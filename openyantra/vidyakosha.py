@@ -45,7 +45,7 @@ import pickle
 import threading
 from datetime import datetime
 from pathlib import Path
-from typing import Any, Callable, Optional
+from typing import Any, Optional
 
 import faiss
 import numpy as np

@@ -214,22 +214,22 @@ for i in range(12):
     frame_idx += 1
 
 # Scene 2: Git commit & hook (8 frames)
-for i in range(8):
+for _ in range(8):
     create_frame(frame_idx, "git_commit")
     frame_idx += 1
 
 # Scene 3: Claude Desktop start & tool call (8 frames)
-for i in range(8):
+for _ in range(8):
     create_frame(frame_idx, "claude_start")
     frame_idx += 1
 
 # Scene 4: Claude Desktop recall response (12 frames)
-for i in range(12):
+for _ in range(12):
     create_frame(frame_idx, "claude_recall")
     frame_idx += 1
 
 # Scene 5: Project isolation proof (14 frames)
-for i in range(14):
+for _ in range(14):
     create_frame(frame_idx, "claude_isolation")
     frame_idx += 1
 

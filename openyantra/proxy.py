@@ -13,10 +13,8 @@ import json
 import logging
 import os
 import re
-import sys
 import time
-from typing import Any, AsyncGenerator, Dict, List, Optional, Tuple
-from pathlib import Path
+from typing import Any, AsyncGenerator, Dict, List, Optional
 
 try:
     from fastapi import FastAPI, Request, Response, HTTPException
@@ -28,7 +26,6 @@ except ImportError:
     _GATEWAY_AVAILABLE = False
 
 from openyantra.core import OpenYantra, detect_active_project
-from openyantra.yantra_sutra import estimate_tokens
 
 logger = logging.getLogger("openyantra.gateway")
 VERSION = "6.3.0"
@@ -221,9 +218,6 @@ class YantraGateway:
         messages = payload.get("messages", [])
         user_prompt = extract_user_prompt(messages)
 
-        memory_injected = False
-        injected_tokens = 0
-
         # Perform Just-In-Time memory routing and injection
         if not bypass and user_prompt and hasattr(self.oy, "compile_context"):
             try:
@@ -239,7 +233,6 @@ class YantraGateway:
                 markdown_ctx = compiled.get("markdown", "")
                 if markdown_ctx:
                     payload["messages"] = inject_memory_context(messages, markdown_ctx)
-                    memory_injected = True
                     injected_tokens = compiled.get("tokens", 0)
                     logger.info(
                         f"[Gateway] JIT memory injected ({injected_tokens} tokens, {elapsed_ms:.1f}ms) "
@@ -333,6 +326,7 @@ class YantraGateway:
                             self._async_harvest_turn(user_prompt, assistant_msg, project_scope)
                         )
                 except Exception:
+                    # Ignore JSON decode errors or non-standard payload shapes during passive harvesting
                     pass
 
             return Response(

@@ -4,8 +4,6 @@ and user opt-out controls in OpenYantra Nidra.
 """
 
 import os
-import subprocess
-import sys
 from unittest.mock import MagicMock, patch
 import pytest
 

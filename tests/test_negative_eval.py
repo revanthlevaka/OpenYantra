@@ -10,8 +10,7 @@ excluded from populated read/retrieval paths:
 6. Repeated consolidation runs do not duplicate beliefs.
 """
 
-import pytest
-from openyantra.core import OpenYantra, WriteRequest, SHEET_TASKS, SHEET_OPEN_LOOPS, SHEET_BELIEFS
+from openyantra.core import OpenYantra, WriteRequest, SHEET_TASKS, SHEET_BELIEFS
 from openyantra.yantra_nidra import NidraConsolidator
 
 

@@ -30,7 +30,6 @@ except ImportError:
     print("pandas required: pip install pandas odfpy"); sys.exit(1)
 
 try:
-    pass
     from openyantra.yantra_sqlite import validate_ods_headers
 except ImportError:
     print("openyantra.py not found."); sys.exit(1)

@@ -2,9 +2,8 @@
 tests/test_proxy.py -- Unit and Integration tests for OpenYantra Transparent Memory Gateway (v6.3.0).
 """
 
-import json
 import pytest
-from unittest.mock import AsyncMock, MagicMock, patch
+from unittest.mock import MagicMock, patch
 from starlette.testclient import TestClient
 
 from openyantra.core import OpenYantra
