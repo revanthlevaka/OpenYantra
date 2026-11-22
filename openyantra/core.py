@@ -316,6 +316,7 @@ class _ReentrantFileLock:
                         try:
                             f.close()
                         except Exception:
+                            # Best-effort file handle cleanup; ignore close errors during lock failure fallback
                             pass
                     self._entry["file"] = None
         self._entry["depth"] += 1
