@@ -31,7 +31,7 @@ from typing import Any, Callable, Optional
 import logging as _oy_logging
 _oy_log = _oy_logging.getLogger("openyantra")
 
-__version__ = "6.2.2"
+__version__ = "6.3.0"
 
 
 try:
@@ -745,12 +745,12 @@ class LedgerAgent:
 
 
 # ══════════════════════════════════════════════════════════════════════════════
-# OpenYantra -- public API v6.2.2
+# OpenYantra -- public API v6.3.0
 # ══════════════════════════════════════════════════════════════════════════════
 
 class OpenYantra:
     """
-    OpenYantra v6.2.2 -- The Sacred Memory Machine
+    OpenYantra v6.3.0 -- The Sacred Memory Machine
 
     New in v2.1:
         oy.inbox(text)           -- quick capture to Inbox sheet
@@ -762,7 +762,7 @@ class OpenYantra:
         oy.health_check()        -- system status + stats
     """
 
-    VERSION = "6.2.2"
+    VERSION = "6.3.0"
 
     def __init__(self, path: str | Path, agent_name: str = "Agent",
                  dead_switch_minutes: int = 30):

@@ -1,4 +1,4 @@
-"""OpenYantra -- The Sacred Memory Machine v6.2.2 (Akasha & Sutra)"""
+"""OpenYantra -- The Sacred Memory Machine v6.3.0 (Prana & Gateway)"""
 
 from openyantra.core import (
     OpenYantra,
@@ -17,8 +17,9 @@ from openyantra.mcp_setup import setup_mcp_config, auto_setup_clients
 from openyantra.yantra_git import install_git_hook, ingest_last_commit
 from openyantra.desktop import launch_desktop
 from openyantra.yantra_tui import render_tui
+from openyantra.proxy import YantraGateway
 
-__version__ = "6.2.2"
+__version__ = "6.3.0"
 __all__ = [
     "OpenYantra",
     "WriteRequest",
@@ -26,6 +27,7 @@ __all__ = [
     "is_superseded",
     "detect_active_project",
     "NidraConsolidator",
+    "NidraDaemon",
     "VaultSync",
     "setup_mcp_config",
     "auto_setup_clients",
@@ -33,6 +35,7 @@ __all__ = [
     "ingest_last_commit",
     "launch_desktop",
     "render_tui",
+    "YantraGateway",
     "SHEET_IDENTITY",
     "SHEET_GOALS",
     "SHEET_PROJECTS",

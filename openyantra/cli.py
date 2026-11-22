@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-OpenYantra CLI v6.2.2
+OpenYantra CLI v6.3.0
 Command-line interface for The Sacred Memory Machine.
 """
 
@@ -202,6 +202,14 @@ def main():
 
     # Terminal TUI (v6.1.0)
     subparsers.add_parser("tui", help="Launch Cyberpunk Terminal TUI Dashboard")
+
+    # Transparent Memory Gateway Proxy (v6.3.0)
+    proxy_parser = subparsers.add_parser("proxy", aliases=["gateway"], help="Start Transparent Local Memory Gateway (:7332)")
+    proxy_parser.add_argument("--port", "-p", type=int, default=7332, help="Gateway port (default: 7332)")
+    proxy_parser.add_argument("--host", default="127.0.0.1", help="Gateway host binding (default: 127.0.0.1)")
+    proxy_parser.add_argument("--upstream", "-u", default=None, help="Upstream LLM base URL (default: https://api.openai.com/v1 or OPENYANTRA_UPSTREAM_URL)")
+    proxy_parser.add_argument("--budget", "-b", type=int, default=512, help="Default token budget for memory injection (default: 512)")
+    proxy_parser.add_argument("--no-harvest", action="store_true", help="Disable passive decision harvesting")
     
     # Maintenance
     subparsers.add_parser("integrity", help="Verify SHA-256 signatures")
@@ -503,6 +511,33 @@ def main():
     elif args.command == "tui":
         from openyantra.yantra_tui import run_tui
         run_tui(oy)
+    elif args.command in ["proxy", "gateway"]:
+        from openyantra.proxy import YantraGateway
+        port = getattr(args, "port", 7332)
+        host = getattr(args, "host", "127.0.0.1")
+        upstream = getattr(args, "upstream", None)
+        budget = getattr(args, "budget", 512)
+        no_harvest = getattr(args, "no_harvest", False)
+
+        gw = YantraGateway(
+            oy,
+            upstream_url=upstream,
+            default_budget=budget,
+            enable_harvesting=not no_harvest,
+            host=host,
+            port=port
+        )
+        print(f"\n{'='*55}")
+        print(f"  ⚡ OpenYantra Memory Gateway v{gw.app.version}")
+        print(f"{'='*55}")
+        print(f"  Endpoint:     http://{host}:{port}/v1")
+        print(f"  Upstream:     {gw.upstream_url}")
+        print(f"  Memory Store: {oy_file}")
+        print(f"  Budget:       {budget} tokens")
+        print(f"  Harvesting:   {'Enabled' if not no_harvest else 'Disabled'}")
+        print(f"\n  Configure your AI client (Cursor / Claude Code / Cline / Aider):")
+        print(f"  Base URL:     http://{host}:{port}/v1\n")
+        gw.run()
     elif args.command == "open":
         if sys.platform == "darwin":
             subprocess.run(["open", oy_file])
