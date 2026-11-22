@@ -315,9 +315,8 @@ class _ReentrantFileLock:
                     if f is not None:
                         try:
                             f.close()
-                        except Exception:
-                            # Best-effort file handle cleanup; ignore close errors during lock failure fallback
-                            pass
+                        except Exception as close_err:
+                            _oy_log.debug("file handle cleanup error: %s", close_err)
                     self._entry["file"] = None
         self._entry["depth"] += 1
         return self

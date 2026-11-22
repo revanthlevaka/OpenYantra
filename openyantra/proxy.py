@@ -325,9 +325,8 @@ class YantraGateway:
                         asyncio.create_task(
                             self._async_harvest_turn(user_prompt, assistant_msg, project_scope)
                         )
-                except Exception:
-                    # Ignore JSON decode errors or non-standard payload shapes during passive harvesting
-                    pass
+                except Exception as exc:
+                    logger.debug("[Gateway] Passive harvesting parse skipped: %s", exc)
 
             return Response(
                 content=body,
