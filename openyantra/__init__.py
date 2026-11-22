@@ -1,4 +1,4 @@
-"""OpenYantra -- The Sacred Memory Machine v6.3.0 (Prana & Gateway)"""
+"""OpenYantra -- The Sacred Memory Machine v6.4.0 (Samsthana & Ambient OS)"""
 
 from openyantra.core import (
     OpenYantra,
@@ -18,8 +18,10 @@ from openyantra.yantra_git import install_git_hook, ingest_last_commit
 from openyantra.desktop import launch_desktop
 from openyantra.yantra_tui import render_tui
 from openyantra.proxy import YantraGateway
+from openyantra.workspace_detector import WorkspaceContext, WorkspaceDetector
+from openyantra.menubar import YantraMenuBar
 
-__version__ = "6.3.0"
+__version__ = "6.4.0"
 __all__ = [
     "OpenYantra",
     "WriteRequest",
@@ -36,6 +38,9 @@ __all__ = [
     "launch_desktop",
     "render_tui",
     "YantraGateway",
+    "WorkspaceContext",
+    "WorkspaceDetector",
+    "YantraMenuBar",
     "SHEET_IDENTITY",
     "SHEET_GOALS",
     "SHEET_PROJECTS",

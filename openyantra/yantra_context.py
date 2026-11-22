@@ -1,5 +1,5 @@
 """
-yantra_context.py -- OpenYantra Copy Context v6.3.0
+yantra_context.py -- OpenYantra Copy Context v6.4.0
 
 Formats your full memory as a clean Markdown block.
 Copies to clipboard automatically.
@@ -33,7 +33,7 @@ try:
 except ImportError:
     _OY_AVAILABLE = False
 
-VERSION = "6.3.0"
+VERSION = "6.4.0"
 
 ALL_SECTIONS = [
     "identity", "goals", "projects", "people",

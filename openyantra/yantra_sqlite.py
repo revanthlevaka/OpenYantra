@@ -1,5 +1,5 @@
 """
-yantra_sqlite.py -- OpenYantra SQLite SyncEngine v6.3.0
+yantra_sqlite.py -- OpenYantra SQLite SyncEngine v6.4.0
 The Setu (सेतु -- Bridge) between Chitrapat.ods and fast local storage.
 
 Architecture decision (7/7 consensus, Round 5 stress test):
@@ -55,7 +55,7 @@ try:
 except ImportError:
     _PANDAS = False
 
-VERSION = "6.3.0"
+VERSION = "6.4.0"
 
 # Sheet name to SQLite table name mapping (plain and emoji names)
 SHEET_TABLE_MAP = {

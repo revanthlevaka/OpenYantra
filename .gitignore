@@ -46,6 +46,7 @@ vidyakosha.faiss
 vidyakosha_bm25.pkl
 vidyakosha_manifest.json
 vidyakosha_registry.json
+vidyakosha_centroids.json
 
 # Scratch files
 scratch/
