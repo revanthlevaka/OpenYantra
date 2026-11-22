@@ -620,6 +620,7 @@ class NidraDaemon:
             signal.signal(signal.SIGINT, _handle_exit)
             signal.signal(signal.SIGTERM, _handle_exit)
         except (ValueError, AttributeError):
+            # Signal handlers can only be registered from the main thread; ignore in worker threads
             pass
 
         cycles = 0

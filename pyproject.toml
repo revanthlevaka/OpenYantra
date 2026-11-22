@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "openyantra"
-version = "6.2.2"
+version = "6.3.0"
 description = "The Sacred Memory Machine -- persistent memory for personal agentic AI"
 authors = [
   { name = "Revanth Levaka", email = "revanth@revanthlevaka.com" }
@@ -65,6 +65,13 @@ mail = [
   "aiosmtpd>=1.4.4",
 ]
 
+# Gateway -- transparent local memory proxy
+gateway = [
+  "fastapi>=0.100",
+  "uvicorn[standard]>=0.22",
+  "httpx>=0.24",
+]
+
 # Full install -- everything
 full = [
   "scikit-learn>=1.2",
@@ -77,6 +84,7 @@ full = [
   "webauthn>=2.0.0",
   "sentence-transformers>=2.2",
   "aiosmtpd>=1.4.4",
+  "httpx>=0.24",
 ]
 
 

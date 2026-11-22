@@ -1,5 +1,5 @@
 """
-yantra_ui.py -- OpenYantra Browser Dashboard v6.2.2
+yantra_ui.py -- OpenYantra Browser Dashboard v6.3.0
 Run: yantra ui -> http://localhost:7331
 
 v6.2.0:
@@ -49,7 +49,7 @@ from openyantra.yantra_passkey import (
 import logging as _oy_logging
 _oy_log = _oy_logging.getLogger("openyantra")
 
-app = FastAPI(title="OpenYantra", version="6.2.2", docs_url=None, redoc_url=None)
+app = FastAPI(title="OpenYantra", version="6.3.0", docs_url=None, redoc_url=None)
 _oy = None
 _cog_store = None
 

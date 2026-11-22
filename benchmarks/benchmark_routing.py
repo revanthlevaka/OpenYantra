@@ -19,7 +19,6 @@ from openyantra.core import (
     SHEET_TASKS,
     SHEET_OPEN_LOOPS,
     SHEET_BELIEFS,
-    SHEET_PROJECTS,
     SHEET_GOALS,
     SHEET_PREFERENCES,
 )

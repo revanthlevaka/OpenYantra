@@ -22,16 +22,14 @@ from __future__ import annotations
 import hashlib
 import logging as _logging
 import json
-import re
 import threading
 import time
 from datetime import date, datetime, timedelta
 from pathlib import Path
-from typing import Any, Callable, Optional
-import logging as _oy_logging
-_oy_log = _oy_logging.getLogger("openyantra")
+from typing import Any, Optional
+_oy_log = _logging.getLogger("openyantra")
 
-__version__ = "6.2.2"
+__version__ = "6.3.0"
 
 
 try:
@@ -307,11 +305,18 @@ class _ReentrantFileLock:
         self._entry["thread_lock"].acquire()
         if self._entry["depth"] == 0:
             if _PORTALOCKER_AVAIL:
+                f = None
                 try:
-                    self._entry["file"] = open(str(self.lock_path), "a+")
-                    portalocker.lock(self._entry["file"], portalocker.LOCK_EX)
+                    f = open(str(self.lock_path), "a+")
+                    portalocker.lock(f, portalocker.LOCK_EX)
+                    self._entry["file"] = f
                 except Exception:
                     _oy_log.debug("file lock unavailable; continuing without lock", exc_info=True)
+                    if f is not None:
+                        try:
+                            f.close()
+                        except Exception as close_err:
+                            _oy_log.debug("file handle cleanup error: %s", close_err)
                     self._entry["file"] = None
         self._entry["depth"] += 1
         return self
@@ -745,12 +750,12 @@ class LedgerAgent:
 
 
 # ══════════════════════════════════════════════════════════════════════════════
-# OpenYantra -- public API v6.2.2
+# OpenYantra -- public API v6.3.0
 # ══════════════════════════════════════════════════════════════════════════════
 
 class OpenYantra:
     """
-    OpenYantra v6.2.2 -- The Sacred Memory Machine
+    OpenYantra v6.3.0 -- The Sacred Memory Machine
 
     New in v2.1:
         oy.inbox(text)           -- quick capture to Inbox sheet
@@ -762,7 +767,7 @@ class OpenYantra:
         oy.health_check()        -- system status + stats
     """
 
-    VERSION = "6.2.2"
+    VERSION = "6.3.0"
 
     def __init__(self, path: str | Path, agent_name: str = "Agent",
                  dead_switch_minutes: int = 30):

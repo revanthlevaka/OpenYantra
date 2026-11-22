@@ -5,7 +5,6 @@ Tests verifying the fixes for defects uncovered by Simon Strandgaard's Agent Mem
 3. Long inbox item routing (> 50 chars) without truncation or orphan row generation.
 """
 
-import pytest
 from openyantra.core import OpenYantra, _is_worth_remembering, SHEET_TASKS
 
 

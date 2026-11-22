@@ -210,6 +210,32 @@ SECRET_PATTERNS = [
 # Raksha -- the security engine
 # ══════════════════════════════════════════════════════════════════════════════
 
+def _strip_script_tags(text: str) -> str:
+    """Deterministic O(N) strip of <script>...</script> blocks without regex backtracking."""
+    lower = text.lower()
+    start_tag = "<script"
+    end_tag = "</script"
+    idx = 0
+    pieces = []
+    while idx < len(text):
+        s_pos = lower.find(start_tag, idx)
+        if s_pos == -1:
+            pieces.append(text[idx:])
+            break
+        pieces.append(text[idx:s_pos])
+        s_close = text.find(">", s_pos + len(start_tag))
+        if s_close == -1:
+            break
+        e_pos = lower.find(end_tag, s_close + 1)
+        if e_pos == -1:
+            break
+        e_close = text.find(">", e_pos + len(end_tag))
+        if e_close == -1:
+            break
+        idx = e_close + 1
+    return "".join(pieces)
+
+
 class Raksha:
     """
     Raksha (रक्षा) -- Protection
@@ -281,10 +307,9 @@ class Raksha:
         # Remove CRLF injection
         cleaned = re.sub(r'\r\n|\n\r|%0d%0a', '\n', cleaned)
 
-        # Remove HTML/script tags
-        cleaned = re.sub(r'<script[^>]*>.*?</script\s*[^>]*>', '', cleaned,
-                          flags=re.IGNORECASE | re.DOTALL)
-        cleaned = re.sub(r'<[^>]+>', '', cleaned)
+        # Remove HTML/script tags deterministically without regex backtracking
+        cleaned = _strip_script_tags(cleaned)
+        cleaned = re.sub(r'<[^<>]+>', '', cleaned)
 
         # Strip system prompt markers
         cleaned = re.sub(r'<\|im_start\|>|<\|im_end\|>|\[INST\]|\[/INST\]',

@@ -59,7 +59,18 @@ Developers often try two extremes: hand-curating a `NOTES.md` file or piping eve
 
 ---
 
-## ⚡ What's New in v6.1 ("Akasha & Sutra") & Desktop v1.0
+## ⚡ What's New in v6.3 ("Prana: Transparent Memory Gateway")
+
+### 1. ⚡ Transparent Local Memory Gateway (`yantra proxy`)
+Zero-friction persistent memory for **Cursor, Claude Code, Cline, Aider, and Windsurf**.
+- **No MCP Configuration Needed:** Run `yantra proxy` and set your editor's custom OpenAI Base URL to `http://127.0.0.1:7332/v1`.
+- **Just-In-Time (JIT) Context Injection:** Uses VidyaKosha's sub-millisecond zero-retention routing to project prompt centroids and inject only the pertinent architectural decisions, open loops, and tasks directly into the system prompt (< 3ms routing overhead).
+- **Passive Decision Harvesting:** OpenYantra listens to turn exchanges asynchronously in the background, automatically logging new architectural choices and tasks to your `Session Log` without model tool calls.
+- See full documentation in [docs/GATEWAY.md](docs/GATEWAY.md).
+
+---
+
+## ⚡ What's New in v6.1 & v6.2 (Desktop & Apple Foundation Model)
 
 ### 1. 🖥️ OpenYantra Desktop & Floating HUD (`Cmd+Shift+Y`)
 No more opening browser tabs. Run `yantra desktop` (or `yantra hud`) to launch an ultra-lightweight native OS HUD (< 15MB binary, zero Electron bloat). Press `Cmd+Shift+Y` to trigger a Raycast/Spotlight-style floating palette directly over Cursor, VS Code, or your terminal.
@@ -182,6 +193,7 @@ yantra tui
 | Command | Action |
 | :--- | :--- |
 | `yantra bootstrap` | Interactive 12-question interview to build your Chitrapat vault |
+| `yantra proxy` | Start Transparent Local Memory Gateway (`:7332`) for Cursor / Claude Code / Cline |
 | `yantra desktop` | Launch native Desktop App & floating HUD palette (`yantra app` / `yantra hud`) |
 | `yantra tui` | Open interactive Cyberpunk Terminal TUI |
 | `yantra mcp setup` | Auto-configure Claude Desktop and Cursor MCP settings |
