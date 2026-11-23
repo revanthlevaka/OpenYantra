@@ -8,11 +8,11 @@
 
 <p align="center">
   <a href="https://github.com/revanthlevaka/OpenYantra/actions/workflows/ci.yml"><img src="https://github.com/revanthlevaka/OpenYantra/actions/workflows/ci.yml/badge.svg" alt="OpenYantra CI" /></a>
-  <img src="https://img.shields.io/badge/Core%20Engine-v6.2.1-saffron?style=flat-square&color=FF9933" />
+  <img src="https://img.shields.io/badge/Core%20Engine-v6.4.0-saffron?style=flat-square&color=FF9933" />
   <img src="https://img.shields.io/badge/Desktop%20App-v1.0.0-blueviolet?style=flat-square" />
   <img src="https://img.shields.io/badge/MCP-Claude%20%26%20Cursor-success?style=flat-square&color=10b981" />
   <img src="https://img.shields.io/badge/Obsidian-Bi--Directional%20Sync-purple?style=flat-square" />
-  <img src="https://img.shields.io/badge/Tests-114%2F114%20Passing-brightgreen?style=flat-square" />
+  <img src="https://img.shields.io/badge/Tests-155%2F155%20Passing-brightgreen?style=flat-square" />
   <img src="https://img.shields.io/badge/License-MIT-blue?style=flat-square" />
 </p>
 
@@ -56,6 +56,19 @@ Developers often try two extremes: hand-curating a `NOTES.md` file or piping eve
 
 > **💡 Does the Desktop HUD write to the same store the MCP server reads?**  
 > **Yes, 100%.** Both the native Desktop HUD (`Cmd+Shift+Y`), the terminal CLI, and the Cognitive MCP Server (serving Cursor & Claude Desktop) connect directly to the same local SQLite database in WAL (Write-Ahead Logging) mode. When you capture a thought or task in the HUD, your next prompt in Cursor or Claude instantly sees it with sub-millisecond read latency.
+
+---
+
+## ⚡ What's New in v6.4 ("Samsthana: Ambient OS Menu Bar & Workspace Detection")
+
+### 1. ☸ Ambient OS Menu Bar & Workspace Detection (`yantra menubar`)
+Continuous, non-intrusive workspace and repository sensing across **macOS, Linux, and Windows**.
+- **Frontmost Window Sensing:** Senses active code editors (VS Code, Cursor, Windsurf, JetBrains) and terminal paths without manual project switching.
+- **Dynamic Ground Truth Binding:** Automatically detects local project `.chitrapat.ods` or scopes the global workbook to the active workspace.
+- **Mandala System Tray with Notification Badge:** Dynamic icon renders real-time open loop and active task counts.
+- **One-Click Cognitive Control:** Instant quick capture note dialog, Desktop HUD trigger (`Cmd+Shift+Y`), Nidra sleep consolidation trigger, and native file manager reveal.
+- **Headless Daemon Graceful Fallback:** Automatically switches to headless background watcher mode on remote servers and CI.
+- See full documentation in [docs/AMBIENT_MENUBAR.md](docs/AMBIENT_MENUBAR.md).
 
 ---
 
@@ -193,6 +206,7 @@ yantra tui
 | Command | Action |
 | :--- | :--- |
 | `yantra bootstrap` | Interactive 12-question interview to build your Chitrapat vault |
+| `yantra menubar` | Start Ambient OS Menu Bar & Workspace Tracker (`yantra ambient` / `yantra tray`) |
 | `yantra proxy` | Start Transparent Local Memory Gateway (`:7332`) for Cursor / Claude Code / Cline |
 | `yantra desktop` | Launch native Desktop App & floating HUD palette (`yantra app` / `yantra hud`) |
 | `yantra tui` | Open interactive Cyberpunk Terminal TUI |

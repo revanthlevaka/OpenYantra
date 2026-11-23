@@ -8,6 +8,7 @@ from starlette.testclient import TestClient
 
 from openyantra.core import OpenYantra
 from openyantra.proxy import (
+    VERSION,
     YantraGateway,
     extract_user_prompt,
     inject_memory_context,
@@ -107,7 +108,7 @@ def test_gateway_health_endpoint(mock_oy):
     data = resp.json()
     assert data["status"] == "healthy"
     assert data["service"] == "openyantra-gateway"
-    assert data["version"] == "6.3.0"
+    assert data["version"] == VERSION
     assert "upstream" in data
     assert "active_project" in data
 

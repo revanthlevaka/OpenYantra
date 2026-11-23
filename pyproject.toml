@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "openyantra"
-version = "6.3.0"
+version = "6.4.0"
 description = "The Sacred Memory Machine -- persistent memory for personal agentic AI"
 authors = [
   { name = "Revanth Levaka", email = "revanth@revanthlevaka.com" }
@@ -72,6 +72,12 @@ gateway = [
   "httpx>=0.24",
 ]
 
+# Ambient Menu Bar -- native system tray & workspace tracker
+menubar = [
+  "pystray>=0.19.5",
+  "pillow>=10.0.0",
+]
+
 # Full install -- everything
 full = [
   "scikit-learn>=1.2",
@@ -85,6 +91,7 @@ full = [
   "sentence-transformers>=2.2",
   "aiosmtpd>=1.4.4",
   "httpx>=0.24",
+  "pillow>=10.0.0",
 ]
 
 

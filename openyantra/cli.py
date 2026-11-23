@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-OpenYantra CLI v6.3.0
+OpenYantra CLI v6.4.0
 Command-line interface for The Sacred Memory Machine.
 """
 
@@ -210,6 +210,13 @@ def main():
     proxy_parser.add_argument("--upstream", "-u", default=None, help="Upstream LLM base URL (default: https://api.openai.com/v1 or OPENYANTRA_UPSTREAM_URL)")
     proxy_parser.add_argument("--budget", "-b", type=int, default=512, help="Default token budget for memory injection (default: 512)")
     proxy_parser.add_argument("--no-harvest", action="store_true", help="Disable passive decision harvesting")
+
+    # Ambient OS Menu Bar & Workspace Detection (v6.4.0)
+    menubar_parser = subparsers.add_parser("menubar", aliases=["ambient", "tray"], help="Start Ambient OS Menu Bar & Workspace Tracker")
+    menubar_parser.add_argument("--interval", "-i", type=float, default=3.0, help="Workspace polling interval in seconds (default: 3.0)")
+    menubar_parser.add_argument("--provider", default="auto", help="AI provider for sleep consolidation (auto, afm, ollama, heuristic)")
+    menubar_parser.add_argument("--once", "--test", action="store_true", help="Perform one workspace detection cycle and display result")
+    menubar_parser.add_argument("--daemon", action="store_true", help="Force headless daemon mode without GUI tray")
     
     # Maintenance
     subparsers.add_parser("integrity", help="Verify SHA-256 signatures")
@@ -538,6 +545,45 @@ def main():
         print(f"\n  Configure your AI client (Cursor / Claude Code / Cline / Aider):")
         print(f"  Base URL:     http://{host}:{port}/v1\n")
         gw.run()
+    elif args.command in ["menubar", "ambient", "tray"]:
+        from openyantra.menubar import YantraMenuBar
+        interval = getattr(args, "interval", 3.0)
+        provider = getattr(args, "provider", "auto")
+        once = getattr(args, "once", False)
+        force_daemon = getattr(args, "daemon", False)
+
+        menubar_app = YantraMenuBar(
+            default_ods_path=Path(oy_file) if oy_file else None,
+            poll_interval=interval,
+            provider=provider,
+        )
+
+        if once:
+            ctx = menubar_app.rescan()
+            print(f"\n{'='*55}")
+            print("  ☸ OpenYantra Ambient Workspace Detection")
+            print(f"{'='*55}")
+            print(f"  Active Project:   {ctx.project}")
+            print(f"  Frontmost App:    {ctx.app_name or 'Unknown'}")
+            print(f"  Window Title:     {ctx.window_title or 'None'}")
+            print(f"  Workspace Root:   {ctx.workspace_dir or 'None'}")
+            print(f"  Workbook (.ods):  {ctx.ods_path} ({'Local ground truth' if ctx.is_local_ods else 'Global ground truth'})")
+            print(f"  Open Loops:       {ctx.open_loops_count}")
+            print(f"  Active Tasks:     {ctx.active_tasks_count}")
+            print(f"  Beliefs Count:    {ctx.beliefs_count}")
+            print(f"  Detection Source: {ctx.source}\n")
+            sys.exit(0)
+
+        if force_daemon:
+            print(f"\n  ☸ Starting OpenYantra Ambient Watcher Daemon (interval: {interval}s)...")
+            menubar_app.start_watcher()
+            try:
+                while True:
+                    time.sleep(1.0)
+            except KeyboardInterrupt:
+                menubar_app.stop()
+        else:
+            menubar_app.run()
     elif args.command == "open":
         if sys.platform == "darwin":
             subprocess.run(["open", oy_file])
