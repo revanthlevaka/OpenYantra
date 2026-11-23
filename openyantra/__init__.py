@@ -1,4 +1,4 @@
-"""OpenYantra -- The Sacred Memory Machine v6.5.0 (Sutra-Baddha & Semantic Anchors)"""
+"""OpenYantra -- The Sacred Memory Machine v6.6.0 (Nidra-Vichara & Cognitive Drift Engine)"""
 
 from openyantra.core import (
     OpenYantra,
@@ -21,8 +21,9 @@ from openyantra.proxy import YantraGateway
 from openyantra.workspace_detector import WorkspaceContext, WorkspaceDetector
 from openyantra.menubar import YantraMenuBar
 from openyantra.yantra_anchors import CodeAnchor, AnchorReport, AnchorScanner, AnchorLinker
+from openyantra.yantra_drift import Contradiction, DriftReport, ContradictionMatrix, DriftEngine
 
-__version__ = "6.5.0"
+__version__ = "6.6.0"
 __all__ = [
     "OpenYantra",
     "WriteRequest",
@@ -46,6 +47,10 @@ __all__ = [
     "AnchorReport",
     "AnchorScanner",
     "AnchorLinker",
+    "Contradiction",
+    "DriftReport",
+    "ContradictionMatrix",
+    "DriftEngine",
     "SHEET_IDENTITY",
     "SHEET_GOALS",
     "SHEET_PROJECTS",

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-OpenYantra CLI v6.5.0
+OpenYantra CLI v6.6.0
 Command-line interface for The Sacred Memory Machine.
 """
 
@@ -238,6 +238,24 @@ def main():
     check_p = anchor_subparsers.add_parser("check", help="Verify integrity of codebase anchors against Chitrapat")
     check_p.add_argument("path", nargs="?", default=".", help="Target directory to scan")
     check_p.add_argument("--strict", action="store_true", help="Fail if any orphan or stale anchor is detected")
+
+    # Counterfactual Dreaming & Cognitive Drift Engine (v6.6.0)
+    drift_parser = subparsers.add_parser("drift", aliases=["vichara"], help="Cognitive drift & contradiction matrix (Nidra-Vichara)")
+    drift_subparsers = drift_parser.add_subparsers(dest="drift_action")
+
+    # yantra drift scan
+    dscan_p = drift_subparsers.add_parser("scan", help="Scan for memory contradictions and architectural drift")
+    dscan_p.add_argument("path", nargs="?", default=".", help="Codebase directory for anchor scanning (default: .)")
+    dscan_p.add_argument("--sessions", type=int, default=30, help="Number of recent sessions to evaluate (default: 30)")
+    dscan_p.add_argument("--json", action="store_true", help="Output report as JSON")
+    dscan_p.add_argument("--strict", action="store_true", help="Fail with non-zero exit code if any contradiction is detected")
+    dscan_p.add_argument("--provider", default="auto", help="Simulation provider (auto, afm, ollama, heuristic)")
+
+    # yantra resolve
+    resolve_parser = subparsers.add_parser("resolve", help="Interactive contradiction and cognitive drift resolver")
+    resolve_parser.add_argument("--auto", action="store_true", help="Automatically resolve contradictions using default heuristics")
+    resolve_parser.add_argument("--action", choices=["supersede", "revert", "quarantine", "dismiss"], help="Apply batch action to all detected contradictions")
+    resolve_parser.add_argument("--sessions", type=int, default=30, help="Number of recent sessions to evaluate (default: 30)")
     
     # Maintenance
     subparsers.add_parser("integrity", help="Verify SHA-256 signatures")
@@ -296,7 +314,7 @@ def main():
     oy = OpenYantra(oy_file) if args.command in [
         "health", "inbox", "stats", "route", "loops", "diff", "ttl", 
         "sync", "corrections", "integrity", "archive", "dream", "consolidate", "nidra", "vault",
-        "hook", "tui"
+        "hook", "tui", "drift", "vichara", "resolve"
     ] else None
 
     # Routing commands
@@ -486,6 +504,15 @@ def main():
             print(f"     • Promoted Preferences: {len(report['promoted_preferences'])}")
             for p in report["promoted_preferences"]:
                 print(f"       - {p['Belief / Principle']}")
+            if report.get("drift_report"):
+                dr = report["drift_report"]
+                print(f"     • Cognitive Drift Score: {dr.get('drift_score', 0.0):.2f}")
+                contras = dr.get("contradictions", [])
+                if contras:
+                    print(f"     ⚠️  {len(contras)} Cognitive Contradiction(s) Detected:")
+                    for c in contras[:3]:
+                        print(f"       - [{c.get('severity', 'MED')}] {c.get('source_identifier', '')} vs {c.get('target_identifier', '')}: {c.get('explanation', '')[:65]}")
+                    print("     💡 Run 'yantra resolve' to reconcile contradictions.")
             print(f"\n  Executive Digest:\n     {report['summary']}\n")
     elif args.command == "vault":
         from openyantra.yantra_vault import VaultSync
@@ -694,6 +721,136 @@ def main():
                 if strict:
                     sys.exit(1)
                 sys.exit(0)
+    elif args.command in ["drift", "vichara"]:
+        from openyantra.yantra_drift import DriftEngine
+        import json
+
+        action = getattr(args, "drift_action", None) or "scan"
+        target_path = Path(getattr(args, "path", ".")).resolve()
+        as_json = getattr(args, "json", False)
+        strict = getattr(args, "strict", False)
+        sessions_cnt = getattr(args, "sessions", 30)
+        provider = getattr(args, "provider", "auto")
+
+        oy = OpenYantra(oy_file)
+        engine = DriftEngine(oy, provider=provider)
+        report = engine.analyze(
+            recent_sessions_count=sessions_cnt,
+            include_tasks=True,
+            include_anchors=True,
+            anchor_root=target_path
+        )
+
+        if as_json:
+            print(json.dumps(report.to_dict(), indent=2))
+            if strict and report.contradictions:
+                sys.exit(1)
+            sys.exit(0)
+
+        print(f"\n{'='*75}")
+        print(f"  ☸ OpenYantra Cognitive Drift & Contradiction Matrix (Nidra-Vichara)")
+        print(f"{'='*75}")
+        print(f"  Scanned: {report.scanned_beliefs} Beliefs | {report.scanned_decisions} Decisions | {report.scanned_tasks} Tasks | {report.scanned_anchors} Anchors")
+        print(f"  Drift Score: {report.drift_score:.2f} ({'Optimal Alignment' if report.drift_score < 0.25 else 'Moderate Drift' if report.drift_score < 0.60 else 'Critical Contradiction'})\n")
+
+        if not report.contradictions:
+            print("  ✅ No cognitive contradictions or architectural drift detected.")
+            print("  Ground truth memory and recent decisions are in harmony.\n")
+            sys.exit(0)
+
+        print(f"  Found {len(report.contradictions)} Contradiction(s):\n")
+        for idx, c in enumerate(report.contradictions, 1):
+            sev_badge = f"[{c.severity}]"
+            print(f"  {idx}. {sev_badge} {c.contradiction_type}: {c.source_type.capitalize()} '{c.source_identifier}' vs {c.target_type} '{c.target_identifier}'")
+            print(f"     Explanation:    {c.explanation}")
+            print(f"     Counterfactual: {c.counterfactual_simulation}")
+            if c.proposed_resolutions:
+                opts = " | ".join(r.get("label", r.get("action")) for r in c.proposed_resolutions)
+                print(f"     Resolutions:    {opts}")
+            print()
+
+        print("  Recommendations:")
+        for r in report.actionable_recommendations:
+            print(f"    • {r}")
+        print("\n  💡 Run `yantra resolve` to reconcile contradictions interactively.\n")
+
+        if strict and report.contradictions:
+            sys.exit(1)
+        sys.exit(0)
+
+    elif args.command == "resolve":
+        from openyantra.yantra_drift import DriftEngine
+
+        auto_mode = getattr(args, "auto", False)
+        batch_action = getattr(args, "action", None)
+        sessions_cnt = getattr(args, "sessions", 30)
+
+        oy = OpenYantra(oy_file)
+        engine = DriftEngine(oy)
+        report = engine.analyze(recent_sessions_count=sessions_cnt, include_tasks=True, include_anchors=False)
+
+        print(f"\n{'='*75}")
+        print(f"  ☸ OpenYantra Cognitive Drift Resolver (Nidra-Vichara)")
+        print(f"{'='*75}")
+
+        if not report.contradictions:
+            print("  ✅ No active contradictions to resolve. Memory state is fully unified.\n")
+            sys.exit(0)
+
+        print(f"  Found {len(report.contradictions)} contradiction(s) requiring resolution:\n")
+
+        for idx, c in enumerate(report.contradictions, 1):
+            print(f"  [{idx}/{len(report.contradictions)}] [{c.severity}] {c.source_type.capitalize()} '{c.source_identifier}' vs {c.target_type} '{c.target_identifier}'")
+            print(f"      Conflict:       {c.explanation}")
+            print(f"      Source Text:    \"{c.source_text}\"")
+            print(f"      Target Text:    \"{c.target_text}\"")
+
+            chosen_action = None
+            if batch_action:
+                chosen_action = "supersede_belief" if batch_action == "supersede" else (
+                    "revert_decision" if batch_action == "revert" else batch_action
+                )
+            elif auto_mode:
+                if c.severity == "HIGH" and c.contradiction_type == "ARCHITECTURAL_DRIFT":
+                    chosen_action = "quarantine"
+                elif c.contradiction_type in ("DIRECT_NEGATION", "BUDGET_VIOLATION"):
+                    chosen_action = "supersede_belief"
+                else:
+                    chosen_action = "dismiss"
+            else:
+                print("\n      Choose resolution action:")
+                print("        [1] Supersede Belief (accept new decision, supersede previous belief)")
+                print("        [2] Revert Decision (record revert in session log)")
+                print("        [3] Quarantine Decision (quarantine for manual review)")
+                print("        [4] Dismiss (acknowledge and ignore warning)")
+                print("        [q] Quit resolver")
+                try:
+                    choice = input("      Select option [1-4/q]: ").strip().lower()
+                except (EOFError, KeyboardInterrupt):
+                    print("\n\nResolver aborted.")
+                    sys.exit(0)
+
+                if choice == "1":
+                    chosen_action = "supersede_belief"
+                elif choice == "2":
+                    chosen_action = "revert_decision"
+                elif choice == "3":
+                    chosen_action = "quarantine"
+                elif choice == "4":
+                    chosen_action = "dismiss"
+                elif choice in ("q", "quit", "exit"):
+                    print("Exiting resolver.")
+                    sys.exit(0)
+                else:
+                    print("Invalid option. Skipping contradiction.")
+                    continue
+
+            if chosen_action:
+                res = engine.resolve_contradiction(c, chosen_action)
+                print(f"      -> Action executed: {chosen_action} ({res.get('status', 'done')})\n")
+
+        print("  ✨ All selected resolutions applied. Run `yantra drift scan` to verify.\n")
+        sys.exit(0)
     elif args.command == "open":
         if sys.platform == "darwin":
             subprocess.run(["open", oy_file])

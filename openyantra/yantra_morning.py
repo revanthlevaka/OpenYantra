@@ -36,7 +36,7 @@ except ImportError:
     _OY_AVAILABLE = False
 
 
-VERSION = "6.5.0"
+VERSION = "6.6.0"
 IMPORTANCE_THRESHOLD = 7    # Only show importance >= this in morning brief
 STALE_DAYS           = 7    # Project counts as stale after this many days
 MAX_LOOPS_SHOWN      = 5    # Max loops to surface in terminal output
@@ -147,6 +147,20 @@ def generate_morning_brief(oy: "OpenYantra") -> dict:
         else:
             break
 
+    # Cognitive Drift (Nidra-Vichara) v6.6.0
+    drift_alerts = []
+    drift_score = 0.0
+    try:
+        from openyantra.yantra_drift import DriftEngine
+        engine = DriftEngine(oy)
+        drift_report = engine.analyze(recent_sessions_count=20, include_tasks=True, include_anchors=False)
+        drift_score = drift_report.drift_score
+        drift_alerts = [c.to_dict() for c in drift_report.contradictions]
+    except Exception as e:
+        # Graceful fallback if drift analysis fails
+        import logging as _log
+        _log.getLogger("openyantra.morning").debug(f"Drift analysis skipped: {e}")
+
     return {
         "user_name":      user_name,
         "date":           today,
@@ -164,6 +178,8 @@ def generate_morning_brief(oy: "OpenYantra") -> dict:
         "suggestion":     suggestion,
         "past_memory":    past_memory,
         "streak":         streak,
+        "drift_score":    drift_score,
+        "drift_alerts":   drift_alerts,
     }
 
 
@@ -228,6 +244,19 @@ def render_terminal(brief: dict) -> str:
         mem = str(brief["past_memory"])[:80]
         lines.append(f"  🕰️   Past memory:")
         lines.append(f'     "{mem}"')
+        lines.append("")
+
+    # Cognitive Drift Warnings (Nidra-Vichara v6.6.0)
+    if brief.get("drift_alerts"):
+        alerts = brief["drift_alerts"]
+        score = brief.get("drift_score", 0.0)
+        lines.append(f"  ⚠️   Cognitive Drift Alerts (Score: {score:.2f}, {len(alerts)} item{'s' if len(alerts) != 1 else ''}):")
+        for a in alerts[:3]:
+            sev = a.get("severity", "MEDIUM")
+            lines.append(f"     [{sev}] {a.get('source_type', '').capitalize()} '{a.get('source_identifier', '')}' vs {a.get('target_type', '')} '{a.get('target_identifier', '')}'")
+            if a.get("explanation"):
+                lines.append(f"       -> {a['explanation'][:72]}")
+        lines.append("     Action: Run `yantra resolve` to reconcile contradictions.")
         lines.append("")
 
     # Streak

@@ -509,6 +509,21 @@ class NidraConsolidator:
             except Exception as e:
                 logger.warning(f"Failed to log Nidra consolidation session: {e}")
 
+        # 5.1 Cognitive Drift Simulation & Contradiction Evaluation (Nidra-Vichara v6.6.0)
+        drift_telemetry = None
+        try:
+            from openyantra.yantra_drift import DriftEngine
+            drift_engine = DriftEngine(self.oy, provider=provider)
+            drift_report = drift_engine.analyze(recent_sessions_count=30, include_tasks=True)
+            drift_telemetry = drift_report.to_dict()
+            if drift_report.contradictions:
+                for c in drift_report.contradictions:
+                    if c.severity == "HIGH":
+                        logger.warning(f"[Nidra-Vichara] High-severity drift: {c.source_identifier} clashes with {c.target_identifier}")
+        except Exception as e:
+            # Cognitive drift analysis optional during consolidation
+            logger.debug(f"[Nidra] Cognitive drift analysis skipped: {e}")
+
         return {
             "timestamp": datetime.now(timezone.utc).isoformat(),
             "dry_run": dry_run,
@@ -519,6 +534,7 @@ class NidraConsolidator:
             "summary": summary_text,
             "loops_resolved": resolved_loops,
             "promoted_preferences": promoted_applied if not dry_run else promoted,
+            "drift_report": drift_telemetry,
         }
 
 
