@@ -347,12 +347,191 @@ footer{
 .hero-stats{animation:fadeUp 0.7s var(--ease) 0.52s both;}
 .hero-panel{animation:fadeUp 0.9s var(--ease) 0.35s both;}
 
+/* ================================================================
+   FEATURES EXPLORER TAB SYSTEM
+   ================================================================ */
+#features{padding:120px 0;border-top:1px solid var(--border);}
+.feat-intro{margin-bottom:48px;}
+.feat-heading{font-size:clamp(28px,3vw,44px);font-weight:300;line-height:1.15;letter-spacing:-0.02em;margin-bottom:16px;}
+.feat-desc{font-family:var(--sans);font-size:14px;font-weight:300;color:var(--text-dim);line-height:1.8;max-width:760px;}
+
+.feat-tab-bar{
+  display:flex;gap:1px;background:var(--border);border:1px solid var(--border);
+  overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  margin-bottom:32px;
+}
+.feat-tab-bar::-webkit-scrollbar{display:none;}
+.feat-tab-btn{
+  flex:1;min-width:135px;background:var(--surface);border:none;padding:16px 12px;
+  color:var(--muted);font-family:var(--mono);font-size:11px;font-weight:500;
+  letter-spacing:0.04em;text-align:center;cursor:pointer;
+  transition:background 0.2s,color 0.2s;position:relative;display:flex;
+  flex-direction:column;align-items:center;gap:6px;white-space:nowrap;
+}
+.feat-tab-btn:hover{background:var(--surface2);color:var(--text);}
+.feat-tab-btn.active{background:var(--surface2);color:var(--text);}
+.feat-tab-btn::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:2px;
+  background:var(--grad-h);transform:scaleX(0);transform-origin:center;
+  transition:transform 0.3s var(--ease);
+}
+.feat-tab-btn.active::after{transform:scaleX(1);}
+.feat-tab-icon{font-size:14px;}
+.feat-tab-tag{font-size:8px;letter-spacing:0.12em;text-transform:uppercase;color:var(--dim);}
+.feat-tab-btn.active .feat-tab-tag{color:var(--amber);}
+
+.feat-pane{display:none;animation:fadeUp 0.35s var(--ease) both;}
+.feat-pane.active{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:start;}
+
+.feat-details{display:flex;flex-direction:column;gap:18px;}
+.feat-badge-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.feat-badge{font-size:9px;letter-spacing:0.14em;text-transform:uppercase;padding:3px 8px;border:1px solid var(--border2);border-radius:2px;color:var(--text-dim);}
+.feat-badge.primary{border-color:var(--blue);color:var(--blue);background:rgba(28,111,255,0.06);}
+.feat-badge.highlight{border-color:var(--amber);color:var(--amber);background:rgba(245,160,0,0.06);}
+.feat-badge.success{border-color:var(--green);color:var(--green);background:rgba(26,161,103,0.06);}
+.feat-badge.alert{border-color:var(--coral);color:var(--coral);background:rgba(232,69,32,0.06);}
+
+.feat-title{font-size:clamp(22px,2.2vw,32px);font-weight:400;letter-spacing:-0.01em;line-height:1.2;}
+.feat-explain{font-family:var(--sans);font-size:13px;font-weight:300;color:var(--text-dim);line-height:1.75;}
+
+.feat-bullets{display:flex;flex-direction:column;gap:10px;margin-top:2px;}
+.feat-bullet{display:flex;align-items:flex-start;gap:10px;font-family:var(--sans);font-size:12px;color:var(--text-dim);line-height:1.6;}
+.feat-bullet-dot{color:var(--amber);flex-shrink:0;font-size:10px;margin-top:2px;}
+.feat-bullet b{color:var(--text);font-family:var(--mono);font-size:11px;font-weight:500;}
+
+.feat-specs{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--border);
+  border:1px solid var(--border);margin-top:8px;
+}
+.feat-spec-cell{background:var(--surface);padding:10px 14px;}
+.feat-spec-k{font-size:8px;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);margin-bottom:3px;}
+.feat-spec-v{font-size:11px;font-weight:500;color:var(--text);}
+
+.feat-cli-box{
+  background:var(--term-bg);border:1px solid var(--border);padding:12px 16px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:6px;
+}
+.feat-cli-code{font-family:var(--mono);font-size:11px;color:var(--amber);overflow-x:auto;white-space:nowrap;}
+.feat-copy-btn{
+  background:transparent;border:1px solid var(--border2);color:var(--muted);
+  font-family:var(--mono);font-size:9px;letter-spacing:0.1em;text-transform:uppercase;
+  padding:4px 8px;cursor:pointer;transition:all 0.15s;flex-shrink:0;
+}
+.feat-copy-btn:hover{color:var(--text);border-color:var(--amber);}
+
+.feat-visual{position:relative;}
+.feat-preview-wrap{
+  background:var(--surface);border:1px solid var(--border);position:relative;
+  overflow:hidden;box-shadow:0 12px 36px rgba(0,0,0,0.3);
+}
+.feat-preview-bar{
+  height:28px;background:var(--surface2);border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;padding:0 12px;
+}
+.feat-dots{display:flex;gap:5px;}
+.feat-preview-title{font-size:10px;letter-spacing:0.08em;color:var(--muted);}
+.feat-preview-img{width:100%;height:auto;display:block;background:#0d0d0f;}
+.feat-expand-link{
+  display:inline-flex;align-items:center;gap:6px;font-size:10px;letter-spacing:0.1em;
+  text-transform:uppercase;color:var(--blue);margin-top:10px;text-decoration:none;
+}
+.feat-expand-link:hover{text-decoration:underline;}
+
+/* ================================================================
+   REAL-TIME USE CASES SHOWCASE
+   ================================================================ */
+#use-cases{padding:120px 0;border-top:1px solid var(--border);}
+.usecase-intro{margin-bottom:48px;}
+.usecase-heading{font-size:clamp(28px,3vw,44px);font-weight:300;line-height:1.15;letter-spacing:-0.02em;margin-bottom:16px;}
+.usecase-desc{font-family:var(--sans);font-size:14px;font-weight:300;color:var(--text-dim);line-height:1.8;max-width:760px;}
+
+.usecase-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border);margin-bottom:32px;}
+.usecase-tab-btn{
+  background:var(--surface);border:none;padding:18px 16px;text-align:left;
+  color:var(--muted);cursor:pointer;transition:background 0.2s,color 0.2s;position:relative;
+}
+.usecase-tab-btn:hover{background:var(--surface2);color:var(--text);}
+.usecase-tab-btn.active{background:var(--surface2);color:var(--text);}
+.usecase-tab-btn::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:2px;
+  background:var(--grad-h);transform:scaleX(0);transform-origin:left;
+  transition:transform 0.3s var(--ease);
+}
+.usecase-tab-btn.active::after{transform:scaleX(1);}
+.uc-num{font-size:9px;letter-spacing:0.18em;color:var(--dim);margin-bottom:6px;}
+.usecase-tab-btn.active .uc-num{color:var(--amber);}
+.uc-tab-title{font-size:12px;font-weight:500;line-height:1.3;}
+
+.usecase-pane{display:none;animation:fadeUp 0.35s var(--ease) both;}
+.usecase-pane.active{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:start;}
+
+.uc-scenario-box{display:flex;flex-direction:column;gap:18px;}
+.uc-problem-box{
+  background:rgba(232,69,32,0.06);border:1px solid rgba(232,69,32,0.22);
+  padding:16px 20px;border-left:3px solid var(--coral);
+}
+.uc-box-tag{font-size:9px;letter-spacing:0.18em;text-transform:uppercase;font-weight:500;margin-bottom:6px;}
+.uc-problem-box .uc-box-tag{color:var(--coral);}
+.uc-box-text{font-family:var(--sans);font-size:12px;color:var(--text-dim);line-height:1.65;}
+
+.uc-solution-box{
+  background:rgba(26,161,103,0.06);border:1px solid rgba(26,161,103,0.22);
+  padding:16px 20px;border-left:3px solid var(--green);
+}
+.uc-solution-box .uc-box-tag{color:var(--green);}
+
+.uc-actions-bar{display:flex;flex-direction:column;gap:10px;margin-top:4px;}
+.uc-actions-label{font-size:9px;letter-spacing:0.16em;text-transform:uppercase;color:var(--muted);}
+.uc-btn-group{display:flex;gap:8px;flex-wrap:wrap;}
+.uc-action-btn{
+  font-family:var(--mono);font-size:11px;padding:9px 14px;background:var(--surface);
+  border:1px solid var(--border2);color:var(--text);cursor:pointer;transition:all 0.2s;
+  display:inline-flex;align-items:center;gap:6px;
+}
+.uc-action-btn:hover{border-color:var(--amber);background:var(--surface2);}
+.uc-action-btn.active{border-color:var(--blue);background:rgba(28,111,255,0.12);color:#fff;}
+
+.uc-simulator{
+  background:var(--term-bg);border:1px solid var(--border);overflow:hidden;
+  box-shadow:0 12px 36px rgba(0,0,0,0.35);
+}
+.uc-sim-bar{
+  height:32px;background:var(--surface2);border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;padding:0 14px;
+}
+.uc-sim-live{
+  display:inline-flex;align-items:center;gap:6px;font-size:9px;letter-spacing:0.16em;
+  text-transform:uppercase;color:var(--green);
+}
+.uc-sim-dot{width:6px;height:6px;border-radius:50%;background:var(--green);animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.3;}}
+.uc-sim-body{padding:16px 20px;font-family:var(--mono);font-size:11px;line-height:1.7;min-height:260px;}
+.uc-sim-footer{
+  padding:10px 16px;background:var(--surface);border-top:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;font-size:10px;
+}
+.uc-metric-badge{
+  font-size:9px;padding:3px 8px;border-radius:2px;letter-spacing:0.1em;
+  text-transform:uppercase;font-weight:500;
+}
+.uc-metric-ok{background:rgba(26,161,103,0.15);color:var(--green);border:1px solid rgba(26,161,103,0.3);}
+.uc-metric-warn{background:rgba(245,160,0,0.15);color:var(--amber);border:1px solid rgba(245,160,0,0.3);}
+.uc-metric-bad{background:rgba(232,69,32,0.15);color:var(--coral);border:1px solid rgba(232,69,32,0.3);}
+
+@media(max-width:960px){
+  .feat-pane.active{grid-template-columns:1fr;gap:32px;}
+  .usecase-pane.active{grid-template-columns:1fr;gap:32px;}
+  .usecase-tabs{grid-template-columns:repeat(2,1fr);}
+}
+
 @media(max-width:640px){
   .hero-inner{grid-template-columns:1fr;gap:40px;}
   .arch-grid{grid-template-columns:1fr;}
   .cli-layout{grid-template-columns:1fr;}
   .agents-intro{grid-template-columns:1fr;}
   .demo-layout{grid-template-columns:1fr;}
+  .usecase-tabs{grid-template-columns:1fr;}
+  .feat-specs{grid-template-columns:1fr;}
   footer{grid-template-columns:1fr;text-align:center;}
   .footer-right{text-align:center;}
   nav{padding:0 20px;}
@@ -382,6 +561,8 @@ footer{
     OpenYantra
   </div>
   <div class="nav-links">
+    <a href="#features">Features</a>
+    <a href="#use-cases">Use Cases</a>
     <a href="#arch">Architecture</a>
     <a href="#cli">CLI</a>
     <a href="#agents">Agents</a>
@@ -460,10 +641,577 @@ footer{
   </div>
 </section>
 
+<!-- FEATURES & ECOSYSTEM -->
+<section id="features">
+  <div class="container">
+    <div class="sec-label"><span>02 / Core Features & Interfaces</span></div>
+    <div class="feat-intro">
+      <h2 class="feat-heading">Complete System Architecture.<br><span class="grad-text">Every Interface. Every Invariant.</span></h2>
+      <p class="feat-desc">From keyboard-driven terminal workflows and ambient macOS menu bar integration to transparent LLM reverse proxies, AST code directives, and git-native team memory mesh -- explore every interface and invariant in the OpenYantra v7.0 stack.</p>
+    </div>
+
+    <!-- Feature Tabs Header Bar -->
+    <div class="feat-tab-bar" role="tablist">
+      <button class="feat-tab-btn active" data-tab="feat-desktop" role="tab" aria-selected="true">
+        <span class="feat-tab-icon">🖥️</span>
+        <span>Desktop & Menu</span>
+        <span class="feat-tab-tag">Ambient OS</span>
+      </button>
+      <button class="feat-tab-btn" data-tab="feat-tui" role="tab" aria-selected="false">
+        <span class="feat-tab-icon">⌨️</span>
+        <span>Terminal UI</span>
+        <span class="feat-tab-tag">TUI & CLI</span>
+      </button>
+      <button class="feat-tab-btn" data-tab="feat-hud" role="tab" aria-selected="false">
+        <span class="feat-tab-icon">⚡</span>
+        <span>Ambient HUD</span>
+        <span class="feat-tab-tag">Quick Capture</span>
+      </button>
+      <button class="feat-tab-btn" data-tab="feat-webui" role="tab" aria-selected="false">
+        <span class="feat-tab-icon">🌐</span>
+        <span>Briefing Room</span>
+        <span class="feat-tab-tag">Web Operations</span>
+      </button>
+      <button class="feat-tab-btn" data-tab="feat-gateway" role="tab" aria-selected="false">
+        <span class="feat-tab-icon">🔌</span>
+        <span>Memory Gateway</span>
+        <span class="feat-tab-tag">Proxy :7332</span>
+      </button>
+      <button class="feat-tab-btn" data-tab="feat-anchors" role="tab" aria-selected="false">
+        <span class="feat-tab-icon">⚓</span>
+        <span>Code Anchors</span>
+        <span class="feat-tab-tag">AST Directives</span>
+      </button>
+      <button class="feat-tab-btn" data-tab="feat-drift" role="tab" aria-selected="false">
+        <span class="feat-tab-icon">💭</span>
+        <span>Cognitive Drift</span>
+        <span class="feat-tab-tag">Nidra-Vichara</span>
+      </button>
+      <button class="feat-tab-btn" data-tab="feat-mesh" role="tab" aria-selected="false">
+        <span class="feat-tab-icon">🐙</span>
+        <span>Team Mesh</span>
+        <span class="feat-tab-tag">Git P2P & Soul</span>
+      </button>
+    </div>
+
+    <!-- PANE 1: Desktop App & Ambient Menubar -->
+    <div class="feat-pane active" id="feat-desktop" role="tabpanel">
+      <div class="feat-details">
+        <div class="feat-badge-row">
+          <span class="feat-badge primary">v7.0.0 Native GUI</span>
+          <span class="feat-badge highlight">macOS Menu Extra</span>
+          <span class="feat-badge">Windows Tray</span>
+          <span class="feat-badge success">PID Auto-Detect</span>
+        </div>
+        <h3 class="feat-title">Ambient OS Menubar & Native Desktop App</h3>
+        <p class="feat-explain">Eliminates cognitive friction by running silently in your operating system status bar. OpenYantra actively monitors your frontmost application (Cursor, VS Code, or Terminal), automatically detecting the active repository and binding ground truth to that project's isolated <code>chitrapat.ods</code> with zero cross-repo context leaks.</p>
+        <div class="feat-bullets">
+          <div class="feat-bullet"><span class="feat-bullet-dot">◆</span><span><b>Frontmost Window Auto-Detection:</b> Real-time PID tracking detects when you Cmd+Tab between client repositories, automatically switching active memory files.</span></div>
+          <div class="feat-bullet"><span class="feat-bullet-dot">◆</span><span><b>Supervised Background Daemons:</b> Spawns and supervises both the Briefing Room (:7331) and Transparent Gateway (:7332) background processes with automatic crash recovery.</span></div>
+          <div class="feat-bullet"><span class="feat-bullet-dot">◆</span><span><b>Live Status LED & Metrics:</b> Color-coded status icons display active gateway connections, pending write queues, open loop counts, and active Git branch.</span></div>
+        </div>
+        <div class="feat-specs">
+          <div class="feat-spec-cell"><div class="feat-spec-k">Protocol</div><div class="feat-spec-v">Local IPC & Native Tray</div></div>
+          <div class="feat-spec-cell"><div class="feat-spec-k">Memory Footprint</div><div class="feat-spec-v">&lt; 22 MB Idle RAM</div></div>
+          <div class="feat-spec-cell"><div class="feat-spec-k">Supported OS</div><div class="feat-spec-v">macOS, Linux, Windows</div></div>
+          <div class="feat-spec-cell"><div class="feat-spec-k">Workspace Detection</div><div class="feat-spec-v">&lt; 15ms Polling Latency</div></div>
+        </div>
+        <div class="feat-cli-box">
+          <span class="feat-cli-code">yantra desktop --all</span>
+          <button class="feat-copy-btn" onclick="copySnippet('yantra desktop --all', this)">Copy</button>
+        </div>
+      </div>
+      <div class="feat-visual">
+        <div class="feat-preview-wrap">
+          <div class="feat-preview-bar">
+            <div class="feat-dots"><div class="td td-r"></div><div class="td td-y"></div><div class="td td-g"></div></div>
+            <span class="feat-preview-title">yantra-menubar -- ambient runner</span>
+          </div>
+          <img src="assets/screenshots/screenshot_menubar.svg" alt="Ambient OS Menubar & Workspace Switcher" class="feat-preview-img"/>
+        </div>
+        <a href="visual-guide.html" class="feat-expand-link">Explore in Visual Guide →</a>
+      </div>
+    </div>
+
+    <!-- PANE 2: Terminal UI (TUI) & Keyboard Center -->
+    <div class="feat-pane" id="feat-tui" role="tabpanel">
+      <div class="feat-details">
+        <div class="feat-badge-row">
+          <span class="feat-badge primary">Terminal UI</span>
+          <span class="feat-badge highlight">Keyboard-First</span>
+          <span class="feat-badge">Vim Keybindings</span>
+          <span class="feat-badge success">&lt; 2ms Latency</span>
+        </div>
+        <h3 class="feat-title">Keyboard-Driven Terminal Dashboard (<code>yantra tui</code>)</h3>
+        <p class="feat-explain">For developers who live inside tmux, zsh, and neovim. The OpenYantra TUI provides a complete, distraction-free operations console directly in your terminal, with split views across daily briefs, open loops, task hierarchies, and the real-time cryptographic ledger.</p>
+        <div class="feat-bullets">
+          <div class="feat-bullet"><span class="feat-bullet-dot">◆</span><span><b>6-Pane Ergonomic Workspace:</b> Effortlessly navigate Morning Brief, Projects, Tasks, Open Loops, Beliefs, and Ledger without leaving your terminal.</span></div>
+          <div class="feat-bullet"><span class="feat-bullet-dot">◆</span><span><b>Vim-Style Navigation:</b> Intuitive keyboard controls: <code>j</code>/<code>k</code> navigation, <code>Tab</code> pane cycling, <code>/</code> fuzzy search, and <code>c</code> instant capture.</span></div>
+          <div class="feat-bullet"><span class="feat-bullet-dot">◆</span><span><b>TrueColor ANSI Rendering:</b> Adapts dynamically to your terminal color palette (Alacritty, Kitty, iTerm2, WezTerm) and respects light/dark theme tokens.</span></div>
+        </div>
+        <div class="feat-specs">
+          <div class="feat-spec-cell"><div class="feat-spec-k">Interface</div><div class="feat-spec-v">Python Rich / ANSI Curses</div></div>
+          <div class="feat-spec-cell"><div class="feat-spec-k">Keystroke Latency</div><div class="feat-spec-v">&lt; 2ms Immediate Output</div></div>
+          <div class="feat-spec-cell"><div class="feat-spec-k">Terminal Support</div><div class="feat-spec-v">xterm-256color, tmux, wezterm</div></div>
+          <div class="feat-spec-cell"><div class="feat-spec-k">Execution Mode</div><div class="feat-spec-v">100% Offline Air-Gapped</div></div>
+        </div>
+        <div class="feat-cli-box">
+          <span class="feat-cli-code">yantra tui</span>
+          <button class="feat-copy-btn" onclick="copySnippet('yantra tui', this)">Copy</button>
+        </div>
+      </div>
+      <div class="feat-visual">
+        <div class="feat-preview-wrap">
+          <div class="feat-preview-bar">
+            <div class="feat-dots"><div class="td td-r"></div><div class="td td-y"></div><div class="td td-g"></div></div>
+            <span class="feat-preview-title">yantra-tui -- interactive terminal</span>
+          </div>
+          <img src="assets/screenshots/screenshot_cli.svg" alt="Terminal UI and Command Suite" class="feat-preview-img"/>
+        </div>
+        <a href="docs.html" class="feat-expand-link">View TUI Command Specs →</a>
+      </div>
+    </div>
+
+    <!-- PANE 3: Ambient HUD Overlay -->
+    <div class="feat-pane" id="feat-hud" role="tabpanel">
+      <div class="feat-details">
+        <div class="feat-badge-row">
+          <span class="feat-badge primary">Sub-Second HUD</span>
+          <span class="feat-badge highlight">Global Hotkey</span>
+          <span class="feat-badge">Instant Recall</span>
+          <span class="feat-badge success">Drift Bar Integrated</span>
+        </div>
+        <h3 class="feat-title">Ultra-Lightweight Ambient HUD Overlay (<code>/hud</code>)</h3>
+        <p class="feat-explain">A floating, translucent head-up display engineered for sub-second thought capture and immediate context recall. Designed to remain unobtrusive until summoned via global hotkey, ensuring zero friction between thinking and recording.</p>
+        <div class="feat-bullets">
+          <div class="feat-bullet"><span class="feat-bullet-dot">◆</span><span><b>Friction-Free Quick Capture:</b> Record ideas, tasks, or meeting decisions without switching windows; items are instantly hashed, signed, and queued to Sanchitta.</span></div>
+          <div class="feat-bullet"><span class="feat-bullet-dot">◆</span><span><b>Direct Cognitive Drift Resolution:</b> Embedded Vichara resolver displays detected contradiction scores and lets you resolve conflicts with a single click.</span></div>
+          <div class="feat-bullet"><span class="feat-bullet-dot">◆</span><span><b>Active Living Anchors Bar:</b> View code directives and invariants active in your current workspace directly in the HUD header.</span></div>
+        </div>
+        <div class="feat-specs">
+          <div class="feat-spec-cell"><div class="feat-spec-k">Access URL</div><div class="feat-spec-v">http://localhost:7331/hud</div></div>
+          <div class="feat-spec-cell"><div class="feat-spec-k">Global Hotkey</div><div class="feat-spec-v">Cmd+Shift+Y / Ctrl+Shift+Y</div></div>
+          <div class="feat-spec-cell"><div class="feat-spec-k">Overlay Load Time</div><div class="feat-spec-v">&lt; 15ms DOM Render</div></div>
+          <div class="feat-spec-cell"><div class="feat-spec-k">Storage Target</div><div class="feat-spec-v">Local SQLite WAL + ODS</div></div>
+        </div>
+        <div class="feat-cli-box">
+          <span class="feat-cli-code">open http://localhost:7331/hud</span>
+          <button class="feat-copy-btn" onclick="copySnippet('open http://localhost:7331/hud', this)">Copy</button>
+        </div>
+      </div>
+      <div class="feat-visual">
+        <div class="feat-preview-wrap">
+          <div class="feat-preview-bar">
+            <div class="feat-dots"><div class="td td-r"></div><div class="td td-y"></div><div class="td td-g"></div></div>
+            <span class="feat-preview-title">openyantra-hud -- ambient overlay</span>
+          </div>
+          <img src="assets/screenshots/screenshot_desktop_hud.svg" alt="Ambient HUD Overlay" class="feat-preview-img"/>
+        </div>
+        <a href="visual-guide.html" class="feat-expand-link">Explore HUD in Visual Guide →</a>
+      </div>
+    </div>
+
+    <!-- PANE 4: Web UI & Briefing Room -->
+    <div class="feat-pane" id="feat-webui" role="tabpanel">
+      <div class="feat-details">
+        <div class="feat-badge-row">
+          <span class="feat-badge primary">FastAPI Backend</span>
+          <span class="feat-badge highlight">14 Domain Sheets</span>
+          <span class="feat-badge">Passkey WebAuthn</span>
+          <span class="feat-badge success">Interactive Graphs</span>
+        </div>
+        <h3 class="feat-title">Visual Briefing Room & Dashboard (<code>:7331</code>)</h3>
+        <p class="feat-explain">The definitive visual command center for your personal memory system. Explore all 14 domain sheets, analyze cognitive evolution through interactive graphs, verify cryptographic ledger integrity, and protect your memory with biometric hardware keys.</p>
+        <div class="feat-bullets">
+          <div class="feat-bullet"><span class="feat-bullet-dot">◆</span><span><b>14 Domain Sheet Inspectors:</b> Real-time tabular exploration across Identity, Goals, Projects, Tasks, People, Beliefs, Decisions, Session Log, and Quarantine.</span></div>
+          <div class="feat-bullet"><span class="feat-bullet-dot">◆</span><span><b>Hardware Passkey Biometrics:</b> Register Touch ID, Face ID, or YubiKeys to enforce biometric access control before viewing sensitive memory domains.</span></div>
+          <div class="feat-bullet"><span class="feat-bullet-dot">◆</span><span><b>Cryptographic Ledger Audit:</b> Watch the Agrasandhanī append-only ledger update live with SHA-256 signature verification and ODS export.</span></div>
+        </div>
+        <div class="feat-specs">
+          <div class="feat-spec-cell"><div class="feat-spec-k">Endpoint</div><div class="feat-spec-v">http://localhost:7331</div></div>
+          <div class="feat-spec-cell"><div class="feat-spec-k">Security Standards</div><div class="feat-spec-v">FIDO2 / WebAuthn / Passkeys</div></div>
+          <div class="feat-spec-cell"><div class="feat-spec-k">Domain Sheets</div><div class="feat-spec-v">14 Structured ODS Tables</div></div>
+          <div class="feat-spec-cell"><div class="feat-spec-k">Synchronization</div><div class="feat-spec-v">Bidirectional SQLite &lt;-> ODS</div></div>
+        </div>
+        <div class="feat-cli-box">
+          <span class="feat-cli-code">yantra serve --port 7331</span>
+          <button class="feat-copy-btn" onclick="copySnippet('yantra serve --port 7331', this)">Copy</button>
+        </div>
+      </div>
+      <div class="feat-visual">
+        <div class="feat-preview-wrap">
+          <div class="feat-preview-bar">
+            <div class="feat-dots"><div class="td td-r"></div><div class="td td-y"></div><div class="td td-g"></div></div>
+            <span class="feat-preview-title">briefing-room -- localhost:7331</span>
+          </div>
+          <img src="assets/screenshots/screenshot_webui.svg" alt="Briefing Room Dashboard" class="feat-preview-img"/>
+        </div>
+        <a href="visual-guide.html" class="feat-expand-link">Explore Dashboard in Visual Guide →</a>
+      </div>
+    </div>
+
+    <!-- PANE 5: Transparent Memory Gateway Proxy -->
+    <div class="feat-pane" id="feat-gateway" role="tabpanel">
+      <div class="feat-details">
+        <div class="feat-badge-row">
+          <span class="feat-badge primary">Drop-in AI Proxy</span>
+          <span class="feat-badge highlight">OpenAI SDK Compatible</span>
+          <span class="feat-badge">Centroid JIT</span>
+          <span class="feat-badge success">Passive Harvest</span>
+        </div>
+        <h3 class="feat-title">Transparent LLM Reverse Proxy Gateway (<code>:7332</code>)</h3>
+        <p class="feat-explain">Zero code changes required. Point Cursor, VS Code, Claude Code, or LangChain to <code>http://127.0.0.1:7332/v1</code>. OpenYantra intercepts <code>/v1/chat/completions</code>, performs VidyaKosha centroid projection, JIT-injects relevant architectural memory, and passively harvests agent decisions into <code>Session Log</code>.</p>
+        <div class="feat-bullets">
+          <div class="feat-bullet"><span class="feat-bullet-dot">◆</span><span><b>Zero-Code-Change Integration:</b> Works with any tool accepting an OpenAI Base URL. Change one setting in your editor and your agents are instantly memory-grounded.</span></div>
+          <div class="feat-bullet"><span class="feat-bullet-dot">◆</span><span><b>Sub-3ms Centroid Projection:</b> Evaluates prompt relevance against Beliefs and Invariants, injecting only what matters to save context window tokens.</span></div>
+          <div class="feat-bullet"><span class="feat-bullet-dot">◆</span><span><b>Passive Decision Harvesting:</b> Analyzes agent streaming responses; automatically logs architectural decisions, dependencies, and completed loops into chitrapat.ods.</span></div>
+        </div>
+        <div class="feat-specs">
+          <div class="feat-spec-cell"><div class="feat-spec-k">Proxy Endpoint</div><div class="feat-spec-v">http://127.0.0.1:7332/v1</div></div>
+          <div class="feat-spec-cell"><div class="feat-spec-k">Injection Latency</div><div class="feat-spec-v">&lt; 2.8ms Overhead</div></div>
+          <div class="feat-spec-cell"><div class="feat-spec-k">Compatibility</div><div class="feat-spec-v">Cursor, Claude, OpenAI, Ollama</div></div>
+          <div class="feat-spec-cell"><div class="feat-spec-k">Streaming Support</div><div class="feat-spec-v">Server-Sent Events (SSE) Passthrough</div></div>
+        </div>
+        <div class="feat-cli-box">
+          <span class="feat-cli-code">yantra proxy --port 7332 --upstream https://api.openai.com/v1</span>
+          <button class="feat-copy-btn" onclick="copySnippet('yantra proxy --port 7332 --upstream https://api.openai.com/v1', this)">Copy</button>
+        </div>
+      </div>
+      <div class="feat-visual">
+        <div class="feat-preview-wrap">
+          <div class="feat-preview-bar">
+            <div class="feat-dots"><div class="td td-r"></div><div class="td td-y"></div><div class="td td-g"></div></div>
+            <span class="feat-preview-title">memory-gateway -- localhost:7332</span>
+          </div>
+          <img src="assets/screenshots/screenshot_gateway.svg" alt="Transparent Memory Gateway Proxy" class="feat-preview-img"/>
+        </div>
+        <a href="docs.html" class="feat-expand-link">Read Gateway Documentation →</a>
+      </div>
+    </div>
+
+    <!-- PANE 6: Living Code Anchors -->
+    <div class="feat-pane" id="feat-anchors" role="tabpanel">
+      <div class="feat-details">
+        <div class="feat-badge-row">
+          <span class="feat-badge primary">AST Code Linking</span>
+          <span class="feat-badge highlight">@yantra Directives</span>
+          <span class="feat-badge">Multi-Language</span>
+          <span class="feat-badge success">Pre-Commit Validation</span>
+        </div>
+        <h3 class="feat-title">Living Code-Level Semantic Anchoring</h3>
+        <p class="feat-explain">Bridges the gap between static memory sheets and dynamic codebases. Tag functions, classes, and architectural boundaries with <code>@yantra</code> directives. The AST scanner builds a living bidirectional link between your source code and <code>chitrapat.ods</code>.</p>
+        <div class="feat-bullets">
+          <div class="feat-bullet"><span class="feat-bullet-dot">◆</span><span><b>Universal Directive Syntax:</b> Use <code>@yantra:anchor &lt;id&gt;</code>, <code>@yantra:rule &lt;text&gt;</code>, or <code>@yantra:invariant &lt;text&gt;</code> in standard comment blocks across Python, TypeScript, Rust, Go, and C++.</span></div>
+          <div class="feat-bullet"><span class="feat-bullet-dot">◆</span><span><b>AST-Aware Resolution:</b> Automatically maps enclosing functions, classes, and scopes to corresponding architectural beliefs in memory.</span></div>
+          <div class="feat-bullet"><span class="feat-bullet-dot">◆</span><span><b>Pre-Commit Enforcement:</b> Integrates with Git pre-commit hooks (<code>yantra hook install</code>) to block commits that break referenced memory invariants.</span></div>
+        </div>
+        <div class="feat-specs">
+          <div class="feat-spec-cell"><div class="feat-spec-k">AST Parsers</div><div class="feat-spec-v">Python AST, Tree-Sitter, Regex</div></div>
+          <div class="feat-spec-cell"><div class="feat-spec-k">Scanning Speed</div><div class="feat-spec-v">&gt; 12,000 LOC / second</div></div>
+          <div class="feat-spec-cell"><div class="feat-spec-k">Languages Supported</div><div class="feat-spec-v">Python, TypeScript, Rust, Go, C++</div></div>
+          <div class="feat-spec-cell"><div class="feat-spec-k">Enforcement Hook</div><div class="feat-spec-v">Git pre-commit & CI/CD Gate</div></div>
+        </div>
+        <div class="feat-cli-box">
+          <span class="feat-cli-code">yantra anchor scan</span>
+          <button class="feat-copy-btn" onclick="copySnippet('yantra anchor scan', this)">Copy</button>
+        </div>
+      </div>
+      <div class="feat-visual">
+        <div class="feat-preview-wrap">
+          <div class="feat-preview-bar">
+            <div class="feat-dots"><div class="td td-r"></div><div class="td td-y"></div><div class="td td-g"></div></div>
+            <span class="feat-preview-title">code-anchors -- semantic directive scanner</span>
+          </div>
+          <img src="assets/screenshots/screenshot_anchors.svg" alt="Code Anchors and AST Directive Scanner" class="feat-preview-img"/>
+        </div>
+        <a href="docs.html" class="feat-expand-link">View Anchor Specification →</a>
+      </div>
+    </div>
+
+    <!-- PANE 7: Cognitive Drift Engine -->
+    <div class="feat-pane" id="feat-drift" role="tabpanel">
+      <div class="feat-details">
+        <div class="feat-badge-row">
+          <span class="feat-badge primary">Nidra-Vichara</span>
+          <span class="feat-badge highlight">Apple Silicon Neural Engine</span>
+          <span class="feat-badge">Counterfactual Simulation</span>
+          <span class="feat-badge success">4-Way Resolution</span>
+        </div>
+        <h3 class="feat-title">Cognitive Drift Engine & Counterfactual Dreaming</h3>
+        <p class="feat-explain">AI systems drift when new decisions contradict historical architectural beliefs. OpenYantra's Nidra-Vichara engine continuously runs pairwise semantic contradiction matrices, detects polarity inversions (<code>always</code> vs <code>never</code>) and budget violations, and simulates counterfactual runtime failures on-device.</p>
+        <div class="feat-bullets">
+          <div class="feat-bullet"><span class="feat-bullet-dot">◆</span><span><b>Pairwise Contradiction Matrix:</b> Compares newly harvested session decisions against existing beliefs, tasks, code anchors, and invariants to detect contradictions before shipping.</span></div>
+          <div class="feat-bullet"><span class="feat-bullet-dot">◆</span><span><b>On-Device Counterfactual Simulation:</b> Uses local Apple Foundation Models (<code>/usr/bin/fm</code> on macOS 15.1+) or Ollama (<code>llama3.2</code>) to simulate failure scenarios with zero network calls.</span></div>
+          <div class="feat-bullet"><span class="feat-bullet-dot">◆</span><span><b>4-Way Deterministic Reconciliation:</b> Resolve conflicts cleanly via <code>yantra resolve</code>: Supersede belief, Revert decision, Quarantine for review, or Dismiss.</span></div>
+        </div>
+        <div class="feat-specs">
+          <div class="feat-spec-cell"><div class="feat-spec-k">Local Model Provider</div><div class="feat-spec-v">Apple FM (/usr/bin/fm) & Ollama</div></div>
+          <div class="feat-spec-cell"><div class="feat-spec-k">Simulation Speed</div><div class="feat-spec-v">120ms - 450ms On-Device</div></div>
+          <div class="feat-spec-cell"><div class="feat-spec-k">Privacy Guarantee</div><div class="feat-spec-v">100% Offline / Zero Network Bytes</div></div>
+          <div class="feat-spec-cell"><div class="feat-spec-k">Resolution Pathways</div><div class="feat-spec-v">Supersede, Revert, Quarantine, Dismiss</div></div>
+        </div>
+        <div class="feat-cli-box">
+          <span class="feat-cli-code">yantra drift</span>
+          <button class="feat-copy-btn" onclick="copySnippet('yantra drift', this)">Copy</button>
+        </div>
+      </div>
+      <div class="feat-visual">
+        <div class="feat-preview-wrap">
+          <div class="feat-preview-bar">
+            <div class="feat-dots"><div class="td td-r"></div><div class="td td-y"></div><div class="td td-g"></div></div>
+            <span class="feat-preview-title">cognitive-drift -- pairwise matrix & simulation</span>
+          </div>
+          <img src="assets/screenshots/screenshot_drift.svg" alt="Cognitive Drift Engine & Counterfactual Dreaming" class="feat-preview-img"/>
+        </div>
+        <a href="docs.html" class="feat-expand-link">Read Cognitive Drift Architecture →</a>
+      </div>
+    </div>
+
+    <!-- PANE 8: Team Memory Mesh & Soul Matrix -->
+    <div class="feat-pane" id="feat-mesh" role="tabpanel">
+      <div class="feat-details">
+        <div class="feat-badge-row">
+          <span class="feat-badge primary">Git-Native P2P</span>
+          <span class="feat-badge highlight">SHA-256 Mudra Hashes</span>
+          <span class="feat-badge">Subagent Soul Matrix</span>
+          <span class="feat-badge success">Conflict Quarantine</span>
+        </div>
+        <h3 class="feat-title">Team Memory Mesh & Soul Matrix Swarm</h3>
+        <p class="feat-explain">Share architectural memory across distributed engineering teams and multi-agent swarms with zero cloud lock-in. OpenYantra serializes team memory into <code>.openyantra/mesh/mesh.jsonl</code> committed directly to your Git repository, and partitions swarm working memory across specialized Soul Personas.</p>
+        <div class="feat-bullets">
+          <div class="feat-bullet"><span class="feat-bullet-dot">◆</span><span><b>Peer-to-Peer Git Synchronization:</b> Run <code>yantra mesh push</code> and <code>yantra mesh pull</code> to synchronize memory alongside your code; conflicting records are quarantined for review.</span></div>
+          <div class="feat-bullet"><span class="feat-bullet-dot">◆</span><span><b>Cryptographic Mudra Signatures:</b> Every team record is signed with a SHA-256 mudra hash (<code>mudra:&lt;hash&gt;</code>) linking content, author, and timestamp.</span></div>
+          <div class="feat-bullet"><span class="feat-bullet-dot">◆</span><span><b>Subagent Soul Matrix:</b> Dedicated operational namespaces (<code>@architect</code>, <code>@coder</code>, <code>@reviewer</code>, <code>@security</code>) partition working memory to eliminate context contamination in swarms.</span></div>
+        </div>
+        <div class="feat-specs">
+          <div class="feat-spec-cell"><div class="feat-spec-k">Mesh Storage</div><div class="feat-spec-v">.openyantra/mesh/mesh.jsonl</div></div>
+          <div class="feat-spec-cell"><div class="feat-spec-k">Sync Protocol</div><div class="feat-spec-v">Git P2P (SSH / HTTPS)</div></div>
+          <div class="feat-spec-cell"><div class="feat-spec-k">Conflict Handling</div><div class="feat-spec-v">Cryptographic Quarantine Sheet</div></div>
+          <div class="feat-spec-cell"><div class="feat-spec-k">Soul Personas</div><div class="feat-spec-v">@architect, @coder, @reviewer, @security</div></div>
+        </div>
+        <div class="feat-cli-box">
+          <span class="feat-cli-code">yantra mesh push</span>
+          <button class="feat-copy-btn" onclick="copySnippet('yantra mesh push', this)">Copy</button>
+        </div>
+      </div>
+      <div class="feat-visual">
+        <div class="feat-preview-wrap">
+          <div class="feat-preview-bar">
+            <div class="feat-dots"><div class="td td-r"></div><div class="td td-y"></div><div class="td td-g"></div></div>
+            <span class="feat-preview-title">team-mesh -- git p2p & soul matrix</span>
+          </div>
+          <img src="assets/screenshots/screenshot_mesh.svg" alt="Team Memory Mesh & Soul Matrix Swarm" class="feat-preview-img"/>
+        </div>
+        <a href="docs.html" class="feat-expand-link">Read Team Mesh Documentation →</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- REAL-TIME USE CASES SHOWCASE -->
+<section id="use-cases">
+  <div class="container">
+    <div class="sec-label"><span>03 / Real-Time Developer Use Cases</span></div>
+    <div class="usecase-intro">
+      <h2 class="usecase-heading">Real-world developer workflows.<br><span class="grad-text">Interactive Live Showcase.</span></h2>
+      <p class="usecase-desc">See how OpenYantra resolves critical engineering bottlenecks in real time. Select a scenario below to trigger interactive simulation actions, observe telemetry streaming, and inspect live memory state transitions.</p>
+    </div>
+
+    <!-- Use Case Tabs -->
+    <div class="usecase-tabs" role="tablist">
+      <button class="usecase-tab-btn active" data-uc="uc-multirepo" role="tab" aria-selected="true">
+        <div class="uc-num">01 / AMBIENT WORKSPACE</div>
+        <div class="uc-tab-title">Multi-Repo Freelancer & Workspace Switcher</div>
+      </button>
+      <button class="usecase-tab-btn" data-uc="uc-loopguard" role="tab" aria-selected="false">
+        <div class="uc-num">02 / GATEWAY PROXY</div>
+        <div class="uc-tab-title">Autonomous Coding Agent Loop Guard</div>
+      </button>
+      <button class="usecase-tab-btn" data-uc="uc-gitrevert" role="tab" aria-selected="false">
+        <div class="uc-num">03 / TEAM MESH</div>
+        <div class="uc-tab-title">Git-Native Team Mesh & Rollback Guard</div>
+      </button>
+      <button class="usecase-tab-btn" data-uc="uc-offline" role="tab" aria-selected="false">
+        <div class="uc-num">04 / ZERO-RETENTION</div>
+        <div class="uc-tab-title">Air-Gapped Offline Defense & Confidential IP</div>
+      </button>
+    </div>
+
+    <!-- USE CASE 1: Multi-Repo Freelancer -->
+    <div class="usecase-pane active" id="uc-multirepo" role="tabpanel">
+      <div class="uc-scenario-box">
+        <div class="uc-problem-box">
+          <div class="uc-box-tag">The Problem: Dangerous Cross-Repo Context Leaks</div>
+          <div class="uc-box-text">Juggling multiple client repositories (e.g. Client A on AWS vs Client B on GCP) leads to catastrophic context leaks. Coding agents in Cursor or Claude hallucinate Client A's IAM infrastructure rules inside Client B's codebase, risking production outages and breaching client confidentiality agreements.</div>
+        </div>
+        <div class="uc-solution-box">
+          <div class="uc-box-tag">The OpenYantra Solution: Real-Time Ambient Auto-Detection</div>
+          <div class="uc-box-text">The Ambient Menubar monitors your frontmost code editor in real-time. As you Cmd+Tab between Cursor, VS Code, and terminal windows, OpenYantra automatically detects the active repository and re-binds ground truth to that project's isolated <code>chitrapat.ods</code>. Zero cross-repo contamination.</div>
+        </div>
+        <div class="uc-actions-bar">
+          <div class="uc-actions-label">Simulate Frontmost Application Switch:</div>
+          <div class="uc-btn-group">
+            <button class="uc-action-btn active" onclick="simMultiRepo('cursor_fintech', this)">Focus: Cursor [Fintech AWS]</button>
+            <button class="uc-action-btn" onclick="simMultiRepo('vscode_health', this)">Focus: VS Code [Healthcare GCP]</button>
+            <button class="uc-action-btn" onclick="simMultiRepo('iterm_engine', this)">Focus: iTerm [Open Engine]</button>
+          </div>
+        </div>
+      </div>
+      <div class="uc-simulator">
+        <div class="uc-sim-bar">
+          <div class="feat-dots"><div class="td td-r"></div><div class="td td-y"></div><div class="td td-g"></div></div>
+          <div class="uc-sim-live"><span class="uc-sim-dot"></span><span>Ambient Menubar Telemetry</span></div>
+        </div>
+        <div class="uc-sim-body" id="uc1-telemetry">
+[MENUBAR 16:42:01] Watching frontmost editor via macOS Accessibility API...
+[WORKSPACE] Frontmost process: Cursor (PID 49120)
+[DETECTED] Git root: /Users/dev/work/client-fintech
+[BINDING] Bound ground truth: ~/work/client-fintech/chitrapat.ods
+[CONSTRAINTS] Loaded 84 active architectural rules:
+  • "Always use KMS-encrypted AWS S3 buckets"
+  • "Never emit unmasked PII into CloudWatch logs"
+  • "Strict PostgreSQL 15 connection pool limit = 20"
+[ISOLATION] Zero cross-repo leakage. Active memory vault: FINTECH-PROD.
+        </div>
+        <div class="uc-sim-footer">
+          <span>Active Vault: <b id="uc1-vault" style="color:var(--blue);">~/work/client-fintech/chitrapat.ods</b></span>
+          <span class="uc-metric-badge uc-metric-ok" id="uc1-badge">100% ISOLATED</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- USE CASE 2: Autonomous Coding Agent Loop Guard -->
+    <div class="usecase-pane" id="uc-loopguard" role="tabpanel">
+      <div class="uc-scenario-box">
+        <div class="uc-problem-box">
+          <div class="uc-box-tag">The Problem: Context Window Blowout & Drift</div>
+          <div class="uc-box-text">During 2-hour autonomous refactoring sessions across 50 files, conversation history exceeds LLM context windows. Earlier messages get compressed or dropped; models forget foundational invariants (e.g. <em>"All DB access must use SQLite WAL; never use multi-process file locks"</em>), rewrite forbidden files, and waste costly API credits.</div>
+        </div>
+        <div class="uc-solution-box">
+          <div class="uc-box-tag">The OpenYantra Solution: Gateway JIT Injection & Passive Harvest</div>
+          <div class="uc-box-text">Point your editor to <code>http://127.0.0.1:7332/v1</code>. OpenYantra uses VidyaKosha's sub-3ms centroid projection to JIT-inject only the exact architectural beliefs pertinent to the prompt. Decisions made by the agent are passively harvested into your <code>Session Log</code> with zero extra model tool calls.</div>
+        </div>
+        <div class="uc-actions-bar">
+          <div class="uc-actions-label">Compare Session Execution:</div>
+          <div class="uc-btn-group">
+            <button class="uc-action-btn" onclick="simLoopGuard('no_gateway', this)">Standard LLM (No Gateway)</button>
+            <button class="uc-action-btn active" onclick="simLoopGuard('with_gateway', this)">OpenYantra Gateway (:7332)</button>
+          </div>
+        </div>
+      </div>
+      <div class="uc-simulator">
+        <div class="uc-sim-bar">
+          <div class="feat-dots"><div class="td td-r"></div><div class="td td-y"></div><div class="td td-g"></div></div>
+          <div class="uc-sim-live"><span class="uc-sim-dot"></span><span>Gateway :7332 Packet Inspection</span></div>
+        </div>
+        <div class="uc-sim-body" id="uc2-telemetry">
+[GATEWAY :7332] Intercepted POST /v1/chat/completions (model: claude-3-7-sonnet)
+[VIDYAKOSHA] Prompt: "Refactor SQLite persistence engine to support background worker thread"
+[CENTROID PROJECTION] Matched 2 relevant invariants in 2.1ms:
+  + [RULE] "Always enable WAL mode (PRAGMA journal_mode=WAL) before opening tables"
+  + [INVARIANT] "Single-writer rule: All writes route via Chitragupta serial queue"
+[STREAMING] Streaming completion to Cursor client...
+[PASSIVE HARVEST] Extracted decision: "Added thread-safe WriteRequest queue wrapper in core.py"
+[LEDGER] Recorded decision #D492A1 to Session Log. Zero token overhead.
+        </div>
+        <div class="uc-sim-footer">
+          <span>Prompt Overhead: <b id="uc2-tokens" style="color:var(--green);">+142 tokens (JIT)</b></span>
+          <span class="uc-metric-badge uc-metric-ok" id="uc2-badge">INVARIANTS PRESERVED</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- USE CASE 3: Git-Native Team Mesh & Rollback Guard -->
+    <div class="usecase-pane" id="uc-gitrevert" role="tabpanel">
+      <div class="uc-scenario-box">
+        <div class="uc-problem-box">
+          <div class="uc-box-tag">The Problem: Zombie Architectural Decisions</div>
+          <div class="uc-box-text">A team attempts an experimental microservice refactor, discovers performance bottlenecks, and runs <code>git revert</code>. However, commit notes get buried, and teammates' AI coding assistants still have the abandoned architecture in their local context, causing them to re-generate the discarded patterns weeks later.</div>
+        </div>
+        <div class="uc-solution-box">
+          <div class="uc-box-tag">The OpenYantra Solution: Automatic Revert Guard & Peer Mesh Sync</div>
+          <div class="uc-box-text">OpenYantra's Git hook detects <code>git revert</code> and marks the prior decision <code>[SUPERSEDED / REVERTED]</code>. Running <code>yantra mesh push</code> packages signed records to <code>.openyantra/mesh/mesh.jsonl</code>. When teammates pull, their AI coding models are instantly updated to never suggest the abandoned pattern again.</div>
+        </div>
+        <div class="uc-actions-bar">
+          <div class="uc-actions-label">Simulate Team Git Lifecycle:</div>
+          <div class="uc-btn-group">
+            <button class="uc-action-btn" onclick="simGitMesh('commit_exp', this)">1. Dev A Commits Experiment</button>
+            <button class="uc-action-btn" onclick="simGitMesh('revert_exp', this)">2. Lead Runs: git revert HEAD</button>
+            <button class="uc-action-btn active" onclick="simGitMesh('pull_mesh', this)">3. Dev B Runs: yantra mesh pull</button>
+          </div>
+        </div>
+      </div>
+      <div class="uc-simulator">
+        <div class="uc-sim-bar">
+          <div class="feat-dots"><div class="td td-r"></div><div class="td td-y"></div><div class="td td-g"></div></div>
+          <div class="uc-sim-live"><span class="uc-sim-dot"></span><span>Git Mesh Synchronization Stream</span></div>
+        </div>
+        <div class="uc-sim-body" id="uc3-telemetry">
+$ yantra mesh pull
+[MESH] Fetching remote records from .openyantra/mesh/mesh.jsonl (origin/main)...
+[VERIFICATION] Verifying 18 cryptographic mudra signatures... SHA-256 OK
+[RECONCILIATION] Ingesting commit revert "feat: split microservice auth":
+  • Decision "Adopt standalone auth microservice" -> MARKED [SUPERSEDED]
+  • Active belief updated: "Keep monolith auth module with JWT verification"
+[CONFLICT GUARD] 0 conflicts. 1 superseded belief synchronized.
+[AI CONTEXT] Dev B's local Claude/Cursor prompt context updated immediately.
+        </div>
+        <div class="uc-sim-footer">
+          <span>Decision State: <b id="uc3-status" style="color:var(--amber);">[SUPERSEDED / REVERTED]</b></span>
+          <span class="uc-metric-badge uc-metric-ok" id="uc3-badge">TEAM ALIGNED</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- USE CASE 4: Air-Gapped Offline Defense -->
+    <div class="usecase-pane" id="uc-offline" role="tabpanel">
+      <div class="uc-scenario-box">
+        <div class="uc-problem-box">
+          <div class="uc-box-tag">The Problem: Cloud Vector Data Leaks & Compliance Violations</div>
+          <div class="uc-box-text">Enterprise healthcare (HIPAA), defense, and algorithmic trading codebases forbid sending internal architecture, database credentials, or patient records to third-party cloud vector SaaS (Pinecone, cloud memory APIs). A single leaked token can cause immense regulatory penalties and compromise corporate IP.</div>
+        </div>
+        <div class="uc-solution-box">
+          <div class="uc-box-tag">The OpenYantra Solution: 100% Offline Air-Gapped Operation</div>
+          <div class="uc-box-text">OpenYantra operates fully offline. All state lives inside your local <code>chitrapat.ods</code> and SQLite WAL cache. Raksha automatically strips credentials and PII prior to write execution. Nightly cognitive dreaming runs on-device using the Apple Silicon Neural Engine (<code>/usr/bin/fm</code>) or Ollama with zero outbound network bytes.</div>
+        </div>
+        <div class="uc-actions-bar">
+          <div class="uc-actions-label">Simulate Air-Gapped Actions:</div>
+          <div class="uc-btn-group">
+            <button class="uc-action-btn active" onclick="simOfflineDefense('ingest_secret', this)">Ingest API Keys & PII Data</button>
+            <button class="uc-action-btn" onclick="simOfflineDefense('run_dream', this)">Run On-Device Neural Dream</button>
+            <button class="uc-action-btn" onclick="simOfflineDefense('audit_ledger', this)">Audit SHA-256 Ledger Chain</button>
+          </div>
+        </div>
+      </div>
+      <div class="uc-simulator">
+        <div class="uc-sim-bar">
+          <div class="feat-dots"><div class="td td-r"></div><div class="td td-y"></div><div class="td td-g"></div></div>
+          <div class="uc-sim-live"><span class="uc-sim-dot"></span><span>Network & Security Sentinel</span></div>
+        </div>
+        <div class="uc-sim-body" id="uc4-telemetry">
+$ yantra inbox "DATABASE_TOKEN=mock_sample_value_123 patient_id: 89412 clinical trial"
+[RAKSHA SENTINEL] Analyzing write payload against 14 security sanitizers...
+[ALERT] Redacted secret token pattern (DATABASE_TOKEN=***REDACTED***)
+[ALERT] Quarantined PII field "patient_id: 89412" to SHEET_QUARANTINE.
+[CHITRAGUPTA] Clean record signed: SHA-256: 7f3b89a24c1d...
+[NETWORK MONITOR] Outbound traffic: 0.00 KB (Zero cloud connections)
+[STORAGE] Written to local Chitrapat.ods in 1.8ms. Compliance verified.
+        </div>
+        <div class="uc-sim-footer">
+          <span>Outbound Bytes: <b id="uc4-net" style="color:var(--green);">0.00 KB (100% Offline)</b></span>
+          <span class="uc-metric-badge uc-metric-ok" id="uc4-badge">HIPAA / AIR-GAPPED</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
 <!-- ARCHITECTURE -->
 <section id="arch">
   <div class="container">
-    <div class="sec-label"><span>02 / Architecture</span></div>
+    <div class="sec-label"><span>04 / Architecture</span></div>
     <div class="arch-intro">
       <h2 class="arch-heading">Built on <span class="grad-text">non-negotiable</span> invariants.</h2>
       <p class="arch-desc">OpenYantra enforces six architectural invariants that can never be broken. v7.0 adds Transparent Local Gateway Proxy, Code Anchoring, and Team Mesh while keeping ODS as the human-readable canonical ground truth.</p>
@@ -528,7 +1276,7 @@ footer{
 <!-- CLI -->
 <section id="cli">
   <div class="container">
-    <div class="sec-label"><span>03 / CLI Interface</span></div>
+    <div class="sec-label"><span>05 / CLI Interface</span></div>
     <div class="cli-layout">
       <div class="cli-left">
         <h2 class="cli-heading">One command.<br><span class="grad-text">Zero friction.</span></h2>
@@ -563,7 +1311,7 @@ footer{
 <!-- AGENTS -->
 <section id="agents">
   <div class="container">
-    <div class="sec-label"><span>04 / Agent Ecosystem</span></div>
+    <div class="sec-label"><span>06 / Agent Ecosystem</span></div>
     <div class="agents-intro">
       <h2 class="agents-heading">Many agents.<br><span class="grad-text">One memory.</span></h2>
       <p class="agents-desc">Multiple AI agents share a single memory file. Each has a defined role. The architecture prevents conflicts, enforces auditability, and keeps the human in control of every record.</p>
@@ -614,7 +1362,7 @@ footer{
 <!-- SIMULATION -->
 <section id="demo">
   <div class="container">
-    <div class="sec-label"><span>05 / Live Simulation</span></div>
+    <div class="sec-label"><span>07 / Live Simulation</span></div>
     <div class="demo-layout">
       <div>
         <h2 class="demo-heading">See it<br><span class="grad-text">in action.</span></h2>
@@ -677,10 +1425,12 @@ footer{
     OpenYantra
   </div>
   <div class="footer-links">
+    <a href="#features">Features</a>
+    <a href="#use-cases">Use Cases</a>
+    <a href="#arch">Architecture</a>
     <a href="https://github.com/revanthlevaka/OpenYantra" target="_blank">GitHub</a>
     <a href="visual-guide.html">Visual Guide</a>
     <a href="docs.html">Documentation</a>
-    <a href="https://github.com/revanthlevaka/OpenYantra/blob/main/README.md" target="_blank">Docs</a>
     <a href="https://github.com/revanthlevaka/OpenYantra/releases" target="_blank">Changelog</a>
     <a href="https://github.com/revanthlevaka/OpenYantra/blob/main/LICENSE" target="_blank">License</a>
   </div>
@@ -789,12 +1539,260 @@ document.getElementById('simClear').addEventListener('click',()=>{
 });
 
 window.addEventListener('DOMContentLoaded',()=>{
+  initFeatureTabs();
+  initUseCaseTabs();
   const out=document.getElementById('simOutput');
   const welcome=document.createElement('div');
   welcome.className='sim-result';
   welcome.innerHTML=`<span class="ok">OpenYantra v7.0.0 Simulation Ready</span>\nGateway Proxy & Team Mesh backend -- <span class="num">${state.records}</span> records, <span class="num">489</span> ledger entries\nType a command or click a preset above.`;
   out.appendChild(welcome);
 });
+
+/* FEATURE TABS */
+function initFeatureTabs(){
+  const tabBtns = document.querySelectorAll('.feat-tab-btn');
+  const panes = document.querySelectorAll('.feat-pane');
+  tabBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const targetId = btn.dataset.tab;
+      tabBtns.forEach(b => {
+        b.classList.remove('active');
+        b.setAttribute('aria-selected', 'false');
+      });
+      panes.forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      btn.setAttribute('aria-selected', 'true');
+      const targetPane = document.getElementById(targetId);
+      if(targetPane) targetPane.classList.add('active');
+    });
+  });
+}
+
+/* SNIPPET COPY */
+function copySnippet(text, btn){
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => {
+      const orig = btn.textContent;
+      btn.textContent = 'COPIED!';
+      btn.style.borderColor = 'var(--green)';
+      btn.style.color = 'var(--green)';
+      setTimeout(() => {
+        btn.textContent = orig;
+        btn.style.borderColor = '';
+        btn.style.color = '';
+      }, 1500);
+    }).catch(() => {
+      const orig = btn.textContent;
+      btn.textContent = 'COPIED!';
+      setTimeout(() => { btn.textContent = orig; }, 1500);
+    });
+  }
+}
+
+/* USE CASE TABS & SIMULATION */
+function initUseCaseTabs(){
+  const ucBtns = document.querySelectorAll('.usecase-tab-btn');
+  const ucPanes = document.querySelectorAll('.usecase-pane');
+  ucBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const targetId = btn.dataset.uc;
+      ucBtns.forEach(b => {
+        b.classList.remove('active');
+        b.setAttribute('aria-selected', 'false');
+      });
+      ucPanes.forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      btn.setAttribute('aria-selected', 'true');
+      const targetPane = document.getElementById(targetId);
+      if(targetPane) targetPane.classList.add('active');
+    });
+  });
+}
+
+/* UC 1: Multi-Repo Switcher */
+function simMultiRepo(mode, btn){
+  if(btn){
+    btn.parentElement.querySelectorAll('.uc-action-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+  const tel = document.getElementById('uc1-telemetry');
+  const vault = document.getElementById('uc1-vault');
+  const badge = document.getElementById('uc1-badge');
+  if(mode === 'cursor_fintech'){
+    tel.textContent = `[MENUBAR 16:42:01] Watching frontmost editor via macOS Accessibility API...
+[WORKSPACE] Frontmost process: Cursor (PID 49120)
+[DETECTED] Git root: /Users/dev/work/client-fintech
+[BINDING] Bound ground truth: ~/work/client-fintech/chitrapat.ods
+[CONSTRAINTS] Loaded 84 active architectural rules:
+  • "Always use KMS-encrypted AWS S3 buckets"
+  • "Never emit unmasked PII into CloudWatch logs"
+  • "Strict PostgreSQL 15 connection pool limit = 20"
+[ISOLATION] Zero cross-repo leakage. Active memory vault: FINTECH-PROD.`;
+    vault.textContent = '~/work/client-fintech/chitrapat.ods';
+    vault.style.color = 'var(--blue)';
+    badge.className = 'uc-metric-badge uc-metric-ok';
+    badge.textContent = '100% ISOLATED';
+  } else if(mode === 'vscode_health'){
+    tel.textContent = `[MENUBAR 16:42:15] Frontmost window switched -> VS Code (PID 51042)
+[WORKSPACE] Auto-detected Git root: /Users/dev/work/client-healthcare
+[REBINDING] Re-bound ground truth: ~/work/client-healthcare/chitrapat.ods
+[CONSTRAINTS] Loaded 62 HIPAA & GCP rules:
+  • "Always enforce Google Cloud KMS CMEK encryption on BigQuery tables"
+  • "Never log FHIR resource identifiers in plaintext"
+  • "All microservice auth tokens must validate against internal Keycloak"
+[PREVENTION] Swapped out Fintech AWS rules. Zero cross-client contamination!`;
+    vault.textContent = '~/work/client-healthcare/chitrapat.ods';
+    vault.style.color = 'var(--coral)';
+    badge.className = 'uc-metric-badge uc-metric-ok';
+    badge.textContent = 'HIPAA ISOLATED';
+  } else if(mode === 'iterm_engine'){
+    tel.textContent = `[MENUBAR 16:42:29] Frontmost window switched -> iTerm2 (PID 38119)
+[WORKSPACE] Auto-detected Git root: /Users/dev/openyantra
+[REBINDING] Bound canonical memory: ~/openyantra/chitrapat.ods
+[CONSTRAINTS] Loaded 41 foundational OpenYantra invariants:
+  • "Chitrapat.ods is the single source of ground truth"
+  • "Single writer rule: Only Chitragupta writes to memory"
+  • "VidyaKosha search latency budget < 3ms"
+[STATUS] Local-first core engine active. Team Mesh: Synced.`;
+    vault.textContent = '~/openyantra/chitrapat.ods';
+    vault.style.color = 'var(--green)';
+    badge.className = 'uc-metric-badge uc-metric-ok';
+    badge.textContent = 'CORE GROUND TRUTH';
+  }
+}
+
+/* UC 2: Autonomous Agent Loop Guard */
+function simLoopGuard(mode, btn){
+  if(btn){
+    btn.parentElement.querySelectorAll('.uc-action-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+  const tel = document.getElementById('uc2-telemetry');
+  const tokens = document.getElementById('uc2-tokens');
+  const badge = document.getElementById('uc2-badge');
+  if(mode === 'no_gateway'){
+    tel.textContent = `[DIRECT CLOUD LLM] Post /v1/chat/completions to cloud endpoint (No OpenYantra)
+[CONVERSATION STEP 42] Refactoring user_auth.py across 35 files...
+[TOKEN CONSUMPTION] 124,580 tokens accumulated in conversation history.
+[WARNING] Context window compaction triggered by remote provider.
+[FATAL DRIFT] Model dropped message #1 constraint ("Never use multi-process SQLite locks").
+[REGRESSION] Agent wrote raw SQLite connection locks in 4 new files!
+[DECISION TRACKING] 0 decisions recorded in memory. Changes lost in chat scroll.`;
+    tokens.textContent = '124,580 tokens (Blowup)';
+    tokens.style.color = 'var(--coral)';
+    badge.className = 'uc-metric-badge uc-metric-bad';
+    badge.textContent = 'INVARIANT VIOLATED';
+  } else {
+    tel.textContent = `[GATEWAY :7332] Intercepted POST /v1/chat/completions (model: claude-3-7-sonnet)
+[VIDYAKOSHA] Prompt: "Refactor SQLite persistence engine to support background worker thread"
+[CENTROID PROJECTION] Matched 2 relevant invariants in 2.1ms:
+  + [RULE] "Always enable WAL mode (PRAGMA journal_mode=WAL) before opening tables"
+  + [INVARIANT] "Single-writer rule: All writes route via Chitragupta serial queue"
+[STREAMING] Streaming completion to Cursor client...
+[PASSIVE HARVEST] Extracted decision: "Added thread-safe WriteRequest queue wrapper in core.py"
+[LEDGER] Recorded decision #D492A1 to Session Log. Zero token overhead.`;
+    tokens.textContent = '+142 tokens (JIT)';
+    tokens.style.color = 'var(--green)';
+    badge.className = 'uc-metric-badge uc-metric-ok';
+    badge.textContent = 'INVARIANTS PRESERVED';
+  }
+}
+
+/* UC 3: Git Team Mesh & Revert Guard */
+function simGitMesh(action, btn){
+  if(btn){
+    btn.parentElement.querySelectorAll('.uc-action-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+  const tel = document.getElementById('uc3-telemetry');
+  const status = document.getElementById('uc3-status');
+  const badge = document.getElementById('uc3-badge');
+  if(action === 'commit_exp'){
+    tel.textContent = `$ git commit -m "feat: split monolith into auth microservice"
+[HOOK] Post-commit hook triggered:
+  • Ingested commit #8f12a4 into Session Log
+  • Proposed belief: "Auth service runs as standalone gRPC microservice on port 9090"
+[MESH] Signed record mudra:7a3e81fc... staged to .openyantra/mesh/mesh.jsonl
+[STATUS] Experiment active. Teammates not yet synchronized.`;
+    status.textContent = '[EXPERIMENT ACTIVE]';
+    status.style.color = 'var(--blue)';
+    badge.className = 'uc-metric-badge uc-metric-warn';
+    badge.textContent = 'EXPERIMENT COMMITTED';
+  } else if(action === 'revert_exp'){
+    tel.textContent = `$ git revert HEAD --no-edit
+[HOOK] Detected revert commit "revert \"feat: split monolith into auth microservice\"":
+  • Correlated reverted commit hash #8f12a4
+  • Updated belief status in Chitrapat.ods: MARKED [SUPERSEDED / REVERTED]
+  • Appended revert audit note to Agrasandhanī ledger
+[MESH] Packaged signed superseding record mudra:99b1c2ff...
+[LOCAL GUARD] Local Cursor/Claude will NO LONGER suggest gRPC auth split!`;
+    status.textContent = '[SUPERSEDED / REVERTED]';
+    status.style.color = 'var(--coral)';
+    badge.className = 'uc-metric-badge uc-metric-warn';
+    badge.textContent = 'REVERT DETECTED';
+  } else {
+    tel.textContent = `$ yantra mesh pull
+[MESH] Fetching remote records from .openyantra/mesh/mesh.jsonl (origin/main)...
+[VERIFICATION] Verifying 18 cryptographic mudra signatures... SHA-256 OK
+[RECONCILIATION] Ingesting commit revert "feat: split microservice auth":
+  • Decision "Adopt standalone auth microservice" -> MARKED [SUPERSEDED]
+  • Active belief updated: "Keep monolith auth module with JWT verification"
+[CONFLICT GUARD] 0 conflicts. 1 superseded belief synchronized.
+[AI CONTEXT] Dev B's local Claude/Cursor prompt context updated immediately.`;
+    status.textContent = '[SUPERSEDED / REVERTED]';
+    status.style.color = 'var(--amber)';
+    badge.className = 'uc-metric-badge uc-metric-ok';
+    badge.textContent = 'TEAM ALIGNED';
+  }
+}
+
+/* UC 4: Air-Gapped Offline Defense */
+function simOfflineDefense(action, btn){
+  if(btn){
+    btn.parentElement.querySelectorAll('.uc-action-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+  const tel = document.getElementById('uc4-telemetry');
+  const net = document.getElementById('uc4-net');
+  const badge = document.getElementById('uc4-badge');
+  if(action === 'ingest_secret'){
+    tel.textContent = `$ yantra inbox "DATABASE_TOKEN=mock_sample_value_123 patient_id: 89412 clinical trial"
+[RAKSHA SENTINEL] Analyzing write payload against 14 security sanitizers...
+[ALERT] Redacted secret token pattern (DATABASE_TOKEN=***REDACTED***)
+[ALERT] Quarantined PII field "patient_id: 89412" to SHEET_QUARANTINE.
+[CHITRAGUPTA] Clean record signed: SHA-256: 7f3b89a24c1d...
+[NETWORK MONITOR] Outbound traffic: 0.00 KB (Zero cloud connections)
+[STORAGE] Written to local Chitrapat.ods in 1.8ms. Compliance verified.`;
+    net.textContent = '0.00 KB (100% Offline)';
+    net.style.color = 'var(--green)';
+    badge.className = 'uc-metric-badge uc-metric-ok';
+    badge.textContent = 'HIPAA / AIR-GAPPED';
+  } else if(action === 'run_dream'){
+    tel.textContent = `$ yantra dream --engine apple-fm
+[NIDRA-VICHARA] Initiating on-device counterfactual dream cycle...
+[NEURAL ENGINE] Executing Apple Foundation Model via /usr/bin/fm respond...
+[LATENCY] Inference completed in 184ms on Apple Silicon M-series NPU.
+[CONTRADICTION SCAN] Evaluated 41 living beliefs against 18 recent decisions.
+[RESULT] Cognitive drift divergence score: 0.00% (Full alignment).
+[NETWORK MONITOR] Outbound network bytes: 0 bytes sent. Zero telemetry.`;
+    net.textContent = '0.00 KB (Neural Engine)';
+    net.style.color = 'var(--green)';
+    badge.className = 'uc-metric-badge uc-metric-ok';
+    badge.textContent = 'ON-DEVICE NPU';
+  } else {
+    tel.textContent = `$ yantra health --verify-ledger
+[AGRASANDHANĪ] Verifying SHA-256 hash chain for 489 audit records...
+  [OK] Genesis block: 0000000000000000...
+  [OK] Hash chain continuous: #0001 -> #0489
+  [OK] Cryptographic mudra signatures valid on all mesh entries
+[INTEGRITY] 100% Tamper-evident ledger integrity confirmed.
+[ACCESS] Passkey WebAuthn biometric security active for sensitive sheets.`;
+    net.textContent = '0.00 KB (Local Agrasandhanī)';
+    net.style.color = 'var(--green)';
+    badge.className = 'uc-metric-badge uc-metric-ok';
+    badge.textContent = 'LEDGER VERIFIED';
+  }
+}
 </script>
 </body>
 </html>
