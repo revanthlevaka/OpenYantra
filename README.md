@@ -8,11 +8,11 @@
 
 <p align="center">
   <a href="https://github.com/revanthlevaka/OpenYantra/actions/workflows/ci.yml"><img src="https://github.com/revanthlevaka/OpenYantra/actions/workflows/ci.yml/badge.svg" alt="OpenYantra CI" /></a>
-  <img src="https://img.shields.io/badge/Core%20Engine-v6.4.0-saffron?style=flat-square&color=FF9933" />
+  <img src="https://img.shields.io/badge/Core%20Engine-v6.5.0-saffron?style=flat-square&color=FF9933" />
   <img src="https://img.shields.io/badge/Desktop%20App-v1.0.0-blueviolet?style=flat-square" />
   <img src="https://img.shields.io/badge/MCP-Claude%20%26%20Cursor-success?style=flat-square&color=10b981" />
   <img src="https://img.shields.io/badge/Obsidian-Bi--Directional%20Sync-purple?style=flat-square" />
-  <img src="https://img.shields.io/badge/Tests-155%2F155%20Passing-brightgreen?style=flat-square" />
+  <img src="https://img.shields.io/badge/Tests-161%2F161%20Passing-brightgreen?style=flat-square" />
   <img src="https://img.shields.io/badge/License-MIT-blue?style=flat-square" />
 </p>
 
@@ -56,6 +56,18 @@ Developers often try two extremes: hand-curating a `NOTES.md` file or piping eve
 
 > **💡 Does the Desktop HUD write to the same store the MCP server reads?**  
 > **Yes, 100%.** Both the native Desktop HUD (`Cmd+Shift+Y`), the terminal CLI, and the Cognitive MCP Server (serving Cursor & Claude Desktop) connect directly to the same local SQLite database in WAL (Write-Ahead Logging) mode. When you capture a thought or task in the HUD, your next prompt in Cursor or Claude instantly sees it with sub-millisecond read latency.
+
+---
+
+## ⚡ What's New in v6.5 ("Sutra-Baddha: Code-Level Semantic Anchoring")
+
+### 1. ⚓ Code-Level Semantic Anchoring (`yantra anchor`)
+Bi-directionally links abstract `.ods` memory rows to exact code symbols (functions, classes, methods) in repositories.
+- **In-Code Directives:** Annotate code using `# @yantra:belief(...)`, `// @yantra:loop(...)`, `# @yantra:decision(...)`, or `// @yantra:task(...)`.
+- **AST-Aware Symbol Resolution:** Python scanner uses `ast.NodeVisitor` to associate anchors directly with enclosing function and method symbols (`Class.method`). Polyglot regex heuristic supports TypeScript, JavaScript, Rust, Go, C/C++, Java, and SQL.
+- **Architectural Drift Guard:** Automatically detects when code depends on a belief that has been marked `SUPERSEDED`, or carries `@yantra:loop(...)` directives for loops that were already marked `RESOLVED`.
+- **CI Quality Gate:** Run `yantra anchor check --strict` in CI/CD to prevent orphaned anchors or broken memory links.
+- See full documentation in [docs/SEMANTIC_ANCHORS.md](docs/SEMANTIC_ANCHORS.md).
 
 ---
 
@@ -205,6 +217,7 @@ yantra tui
 
 | Command | Action |
 | :--- | :--- |
+| `yantra anchor [scan\|trace\|check]` | Code-level semantic anchoring and AST memory linking (`@yantra`) |
 | `yantra bootstrap` | Interactive 12-question interview to build your Chitrapat vault |
 | `yantra menubar` | Start Ambient OS Menu Bar & Workspace Tracker (`yantra ambient` / `yantra tray`) |
 | `yantra proxy` | Start Transparent Local Memory Gateway (`:7332`) for Cursor / Claude Code / Cline |

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-OpenYantra CLI v6.4.0
+OpenYantra CLI v6.5.0
 Command-line interface for The Sacred Memory Machine.
 """
 
@@ -21,7 +21,9 @@ import logging as _oy_logging
 _oy_log = _oy_logging.getLogger("openyantra")
 
 def get_oy_file(args):
-    return os.environ.get("OPENYANTRA_FILE", args.file)
+    if getattr(args, "file", None) and args.file != "chitrapat.ods":
+        return args.file
+    return os.environ.get("OPENYANTRA_FILE", getattr(args, "file", "chitrapat.ods"))
 
 def print_banner():
     print(f"\n  \033[38;2;255;153;51mOpenYantra v{__version__} -- The Sacred Memory Machine\033[0m")
@@ -217,6 +219,25 @@ def main():
     menubar_parser.add_argument("--provider", default="auto", help="AI provider for sleep consolidation (auto, afm, ollama, heuristic)")
     menubar_parser.add_argument("--once", "--test", action="store_true", help="Perform one workspace detection cycle and display result")
     menubar_parser.add_argument("--daemon", action="store_true", help="Force headless daemon mode without GUI tray")
+
+    # Code-Level Semantic Anchoring (v6.5.0)
+    anchor_parser = subparsers.add_parser("anchor", aliases=["anchors"], help="Code-level semantic anchoring (@yantra AST linking)")
+    anchor_subparsers = anchor_parser.add_subparsers(dest="anchor_action")
+
+    # yantra anchor scan
+    scan_p = anchor_subparsers.add_parser("scan", help="Scan codebase for @yantra directives")
+    scan_p.add_argument("path", nargs="?", default=".", help="Target directory to scan (default: .)")
+    scan_p.add_argument("--json", action="store_true", help="Output report as JSON")
+
+    # yantra anchor trace
+    trace_p = anchor_subparsers.add_parser("trace", help="Trace memory provenance for a symbol, topic, or file")
+    trace_p.add_argument("query", help="Symbol name, topic, or file path to trace")
+    trace_p.add_argument("--path", default=".", help="Target directory to scan")
+
+    # yantra anchor check
+    check_p = anchor_subparsers.add_parser("check", help="Verify integrity of codebase anchors against Chitrapat")
+    check_p.add_argument("path", nargs="?", default=".", help="Target directory to scan")
+    check_p.add_argument("--strict", action="store_true", help="Fail if any orphan or stale anchor is detected")
     
     # Maintenance
     subparsers.add_parser("integrity", help="Verify SHA-256 signatures")
@@ -584,6 +605,95 @@ def main():
                 menubar_app.stop()
         else:
             menubar_app.run()
+    elif args.command in ["anchor", "anchors"]:
+        from openyantra.yantra_anchors import AnchorScanner, AnchorLinker
+        import json
+
+        action = getattr(args, "anchor_action", None) or "scan"
+        target_path = Path(getattr(args, "path", ".")).resolve()
+        as_json = getattr(args, "json", False)
+
+        oy = OpenYantra(oy_file)
+        scanner = AnchorScanner(target_path)
+        raw_report = scanner.scan()
+        linker = AnchorLinker(oy)
+        report = linker.link_report(raw_report)
+
+        if action == "scan":
+            if as_json:
+                print(json.dumps(report.to_dict(), indent=2))
+                sys.exit(0)
+
+            print(f"\n{'='*75}")
+            print(f"  ☸ OpenYantra Code-Level Semantic Anchoring (@yantra)")
+            print(f"{'='*75}")
+            print(f"  Scanned: {report.scanned_files} files, {report.scanned_lines} lines | Total Anchors: {len(report.anchors)}")
+            print(f"  Status:  {report.linked_count} Linked | {report.orphan_count} Orphan | {report.superseded_count} Superseded | {report.resolved_count} Stale/Resolved\n")
+
+            if not report.anchors:
+                print("  No @yantra directives found in scanned files.")
+                print("  Tip: Annotate your functions with '# @yantra:belief[<topic>]' or '// @yantra:loop[<topic>]'.\n")
+                sys.exit(0)
+
+            print(f"  {'Location':<34} {'Symbol':<20} {'Kind':<9} {'Identifier':<22} {'Status'}")
+            print(f"  {'-'*34} {'-'*20} {'-'*9} {'-'*22} {'-'*10}")
+            for a in report.anchors:
+                try:
+                    rel = str(a.file_path.relative_to(target_path))
+                except Exception:
+                    rel = a.file_path.name
+                loc = f"{rel}:{a.line_number}"
+                sym = a.symbol_name or "-"
+                stat = a.status.upper()
+                print(f"  {loc:<34.34} {sym:<20.20} {a.kind:<9} {a.identifier:<22.22} {stat}")
+            print()
+            sys.exit(0)
+
+        elif action == "trace":
+            query = getattr(args, "query", "")
+            matches = linker.trace_symbol(query, report=report)
+            print(f"\n{'='*75}")
+            print(f"  ☸ OpenYantra Anchor Trace: '{query}'")
+            print(f"{'='*75}")
+            if not matches:
+                print(f"  No code anchors or symbols found matching '{query}'.\n")
+                sys.exit(0)
+
+            for a in matches:
+                try:
+                    rel = str(a.file_path.relative_to(target_path))
+                except Exception:
+                    rel = a.file_path.name
+                print(f"\n  • Location:   {rel}:{a.line_number}")
+                print(f"    Symbol:     {a.symbol_name or 'None'}")
+                print(f"    Directive:  @yantra:{a.kind}({a.identifier})")
+                print(f"    Status:     {a.status.upper()}")
+                print(f"    Provenance: {a.context_notes}")
+                if a.matched_row:
+                    print(f"    Chitrapat:  {a.matched_row}")
+            print()
+            sys.exit(0)
+
+        elif action == "check":
+            strict = getattr(args, "strict", False)
+            is_healthy, warnings = linker.check_health(report)
+
+            print(f"\n{'='*75}")
+            print(f"  ☸ OpenYantra Anchor Integrity Audit")
+            print(f"{'='*75}")
+            print(f"  Scanned {report.scanned_files} files, found {len(report.anchors)} anchors.\n")
+
+            if is_healthy:
+                print("  ✅ All code anchors are verified and cleanly linked to living Chitrapat memory!\n")
+                sys.exit(0)
+            else:
+                print(f"  Found {len(warnings)} anchor warning(s):\n")
+                for w in warnings:
+                    print(f"    {w}")
+                print()
+                if strict:
+                    sys.exit(1)
+                sys.exit(0)
     elif args.command == "open":
         if sys.platform == "darwin":
             subprocess.run(["open", oy_file])

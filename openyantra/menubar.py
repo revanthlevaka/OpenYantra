@@ -22,7 +22,7 @@ from openyantra.core import OpenYantra
 from openyantra.workspace_detector import WorkspaceContext, WorkspaceDetector
 
 logger = logging.getLogger("openyantra.menubar")
-VERSION = "6.4.0"
+VERSION = "6.5.0"
 
 # Try importing GUI tray backends gracefully
 try:
