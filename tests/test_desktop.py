@@ -65,7 +65,14 @@ def test_desktop_v7_api_endpoints(mock_oy):
     assert "drift_score" in drf_data
     assert "contradictions" in drf_data
 
-    # 4. Mesh status
+    # 4. Drift resolve endpoint
+    resolve_res = client.post("/api/drift/resolve", json={"index": 0, "action": "accept_b"})
+    assert resolve_res.status_code == 200
+    resolve_data = resolve_res.json()
+    assert "status" in resolve_data
+    assert resolve_data["index"] == 0
+
+    # 5. Mesh status
     msh_res = client.get("/api/mesh/status")
     assert msh_res.status_code == 200
     msh_data = msh_res.json()

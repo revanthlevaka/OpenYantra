@@ -634,7 +634,7 @@ class DriftEngine:
         action = chosen_action.lower().strip()
         result = {"status": "success", "action": action, "contradiction_id": contradiction.id}
 
-        if action == "supersede_belief":
+        if action in ("supersede_belief", "accept_b"):
             notes = resolution_notes or f"Superseded during Nidra-Vichara resolution by {contradiction.source_identifier}"
             req = WriteRequest(
                 requesting_agent="VicharaResolver",
@@ -649,7 +649,7 @@ class DriftEngine:
             result["write_result"] = write_res
             contradiction.status = "RESOLVED"
 
-        elif action == "revert_decision":
+        elif action in ("revert_decision", "accept_a"):
             notes = resolution_notes or f"Reverted decision from {contradiction.source_identifier} due to contradiction with {contradiction.target_identifier}"
             req = WriteRequest(
                 requesting_agent="VicharaResolver",
@@ -689,8 +689,6 @@ class DriftEngine:
                 source="System",
             )
             write_res = self.oy.request_write(req)
-            result["write_result"] = write_res
-            contradiction.status = "QUARANTINED"
             result["write_result"] = write_res
             contradiction.status = "QUARANTINED"
 

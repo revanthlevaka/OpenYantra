@@ -796,12 +796,10 @@ async def api_gateway_stats():
 
 
 @app.get("/api/anchors/list")
-async def api_anchors_list(repo: Optional[str] = None):
+async def api_anchors_list():
     """Scans repository for @yantra code directives and living anchors."""
-    from openyantra.yantra_anchors import AnchorScanner, AnchorLinker
-    target = Path(repo).expanduser() if repo else Path.cwd()
-    if not target.exists():
-        target = Path.cwd()
+    from openyantra.yantra_anchors import AnchorLinker, AnchorScanner
+    target = Path.cwd().resolve()
     scanner = AnchorScanner(target)
     report = scanner.scan()
     oy = get_oy()
@@ -838,12 +836,35 @@ async def api_drift_resolve(req: Request):
     """Resolves a detected cognitive drift contradiction."""
     body = await req.json()
     index = int(body.get("index", 0))
-    action = body.get("action", "accept_b")
+    raw_action = str(body.get("action", "supersede_belief")).strip()
+    action_map = {
+        "accept_b": "supersede_belief",
+        "accept_a": "revert_decision",
+    }
+    chosen_action = action_map.get(raw_action, raw_action)
     from openyantra.yantra_drift import DriftEngine
     oy = get_oy()
     engine = DriftEngine(oy)
-    res = engine.resolve_contradiction(index=index, action=action)
-    return {"status": "resolved" if res else "failed", "index": index, "action": action}
+    report = engine.analyze()
+    if 0 <= index < len(report.contradictions):
+        contradiction = report.contradictions[index]
+        res = engine.resolve_contradiction(
+            contradiction=contradiction,
+            chosen_action=chosen_action,
+        )
+        is_resolved = res.get("status") in ("success", "resolved")
+        return {
+            "status": "resolved" if is_resolved else "failed",
+            "index": index,
+            "action": chosen_action,
+            "result": res,
+        }
+    return {
+        "status": "failed",
+        "error": f"Invalid contradiction index: {index}",
+        "index": index,
+        "action": chosen_action,
+    }
 
 
 @app.get("/api/mesh/status")
