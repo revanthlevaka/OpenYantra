@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-OpenYantra CLI v6.6.0
+OpenYantra CLI v7.0.0
 Command-line interface for The Sacred Memory Machine.
 """
 
@@ -257,6 +257,47 @@ def main():
     resolve_parser.add_argument("--action", choices=["supersede", "revert", "quarantine", "dismiss"], help="Apply batch action to all detected contradictions")
     resolve_parser.add_argument("--sessions", type=int, default=30, help="Number of recent sessions to evaluate (default: 30)")
     
+    # Git-Native Team Memory Mesh & Soul Matrix (v7.0.0)
+    mesh_parser = subparsers.add_parser("mesh", aliases=["mandala"], help="Git-Native Team Memory Mesh & Swarm Partitioning")
+    mesh_sub = mesh_parser.add_subparsers(dest="mesh_action")
+
+    # yantra mesh push
+    mpush_p = mesh_sub.add_parser("push", help="Export memory to .openyantra/mesh/ and commit to Git")
+    mpush_p.add_argument("--message", "-m", default=None, help="Optional git commit message")
+    mpush_p.add_argument("--json", action="store_true", help="Output report as JSON")
+
+    # yantra mesh pull
+    mpull_p = mesh_sub.add_parser("pull", help="Pull .openyantra/mesh/ records and reconcile with Chitrapat")
+    mpull_p.add_argument("--json", action="store_true", help="Output report as JSON")
+
+    # yantra mesh sync
+    msync_p = mesh_sub.add_parser("sync", help="Bi-directional team mesh sync (pull then push)")
+    msync_p.add_argument("--message", "-m", default=None, help="Optional git commit message")
+    msync_p.add_argument("--json", action="store_true", help="Output report as JSON")
+
+    # yantra mesh soul
+    msoul_p = mesh_sub.add_parser("soul", help="Manage subagent Soul Matrix (roles & namespace partitioning)")
+    msoul_p.add_argument("--list", action="store_true", help="List all available soul personas and metrics")
+    msoul_p.add_argument("--switch", "-s", metavar="ROLE", default=None, help="Switch active soul persona (architect, coder, tester, security, devops)")
+    msoul_p.add_argument("--current", action="store_true", help="Print active soul persona")
+    msoul_p.add_argument("--context", action="store_true", help="Print role-scoped working context (tasks & loops)")
+    msoul_p.add_argument("--json", action="store_true", help="Output soul matrix as JSON")
+
+    # Top-level convenient aliases
+    push_p = subparsers.add_parser("push", help="Export memory to .openyantra/mesh/ and commit to Git (alias for 'yantra mesh push')")
+    push_p.add_argument("--message", "-m", default=None, help="Optional git commit message")
+    push_p.add_argument("--json", action="store_true", help="Output report as JSON")
+
+    pull_p = subparsers.add_parser("pull", help="Pull .openyantra/mesh/ records and reconcile (alias for 'yantra mesh pull')")
+    pull_p.add_argument("--json", action="store_true", help="Output report as JSON")
+
+    soul_p = subparsers.add_parser("soul", help="Manage subagent Soul Matrix (alias for 'yantra mesh soul')")
+    soul_p.add_argument("--list", action="store_true", help="List all available soul personas and metrics")
+    soul_p.add_argument("--switch", "-s", metavar="ROLE", default=None, help="Switch active soul persona")
+    soul_p.add_argument("--current", action="store_true", help="Print active soul persona")
+    soul_p.add_argument("--context", action="store_true", help="Print role-scoped working context")
+    soul_p.add_argument("--json", action="store_true", help="Output soul matrix as JSON")
+
     # Maintenance
     subparsers.add_parser("integrity", help="Verify SHA-256 signatures")
     subparsers.add_parser("archive", help="Rotate old session logs")
@@ -306,16 +347,18 @@ def main():
             print("    Run 'yantra bootstrap' to create one")
         sys.exit(0)
 
-    # All commands below here need a valid chitrapat
-    if not os.path.exists(oy_file) and args.command not in ["ui", "mcp", "mail", "shortcut", "telegram", "stop", "kill", "desktop", "app", "hud"]:
+    # All commands below here need a valid chitrapat (except offline / setup / soul commands)
+    if not os.path.exists(oy_file) and args.command not in [
+        "ui", "mcp", "mail", "shortcut", "telegram", "stop", "kill", "desktop", "app", "hud", "version", "soul"
+    ]:
         print(f"Error: Could not find {oy_file}. Run 'yantra bootstrap' first.")
         sys.exit(1)
 
-    oy = OpenYantra(oy_file) if args.command in [
+    oy = OpenYantra(oy_file) if (args.command in [
         "health", "inbox", "stats", "route", "loops", "diff", "ttl", 
         "sync", "corrections", "integrity", "archive", "dream", "consolidate", "nidra", "vault",
-        "hook", "tui", "drift", "vichara", "resolve"
-    ] else None
+        "hook", "tui", "drift", "vichara", "resolve", "mesh", "mandala", "push", "pull", "soul"
+    ] and os.path.exists(oy_file)) else None
 
     # Routing commands
     if args.command == "health":
@@ -850,6 +893,129 @@ def main():
 
         print("  ✨ All selected resolutions applied. Run `yantra drift scan` to verify.\n")
         sys.exit(0)
+    elif args.command in ["mesh", "mandala", "push", "pull", "soul"]:
+        from openyantra.yantra_mesh import GitMeshEngine, SoulMatrix, VERSION as MESH_VERSION
+        import json
+
+        # Determine action
+        if args.command in ("push", "pull", "soul"):
+            action = args.command
+        else:
+            action = getattr(args, "mesh_action", None) or "sync"
+
+        as_json = getattr(args, "json", False)
+
+        if action == "soul":
+            matrix = SoulMatrix()
+            if getattr(args, "switch", None):
+                res = matrix.set_active_role(args.switch)
+                if as_json:
+                    print(json.dumps(res, indent=2))
+                else:
+                    print(f"\n  ☸ Active Soul Persona switched to: @{res['active_role']}\n")
+                sys.exit(0)
+            elif getattr(args, "current", False):
+                if as_json:
+                    print(json.dumps({"active_role": matrix.get_active_role()}))
+                else:
+                    print(f"@{matrix.get_active_role()}")
+                sys.exit(0)
+            elif getattr(args, "context", False):
+                if not oy:
+                    print("[!] Working context requires an active Chitrapat.")
+                    sys.exit(1)
+                ctx = matrix.get_role_context(oy)
+                if as_json:
+                    print(json.dumps(ctx, indent=2, default=str))
+                else:
+                    print(f"\n{'='*75}")
+                    print(f"  ☸ Soul Persona Working Context: @{ctx['role']} ({ctx['info']['title']})")
+                    print(f"{'='*75}")
+                    print(f"  Description: {ctx['info']['description']}\n")
+                    print(f"  Active Tasks ({len(ctx['active_tasks'])}):")
+                    for t in ctx['active_tasks']:
+                        print(f"    • [{t.get('Priority', 'Medium')}] {t.get('Task', '')} ({t.get('Status', 'Pending')})")
+                    print(f"\n  Open Loops ({len(ctx['open_loops'])}):")
+                    for l in ctx['open_loops']:
+                        print(f"    • {l.get('Topic', '')}: {l.get('Context', '')}")
+                    print()
+                sys.exit(0)
+            else:
+                roles = matrix.list_roles(oy)
+                if as_json:
+                    print(json.dumps(roles, indent=2))
+                else:
+                    print(f"\n{'='*75}")
+                    print(f"  ☸ OpenYantra Swarm Soul Matrix (Role Partitioning)")
+                    print(f"{'='*75}")
+                    active = matrix.get_active_role()
+                    for r in roles:
+                        marker = "▶" if r["is_active"] else " "
+                        print(f"  {marker} {r['tag']:<12} | {r['title']:<24} | Tasks: {r['tasks_count']} | Loops: {r['open_loops_count']}")
+                        print(f"    Description: {r['description']}")
+                    print(f"\n  💡 Active role: @{active}")
+                    print(f"  💡 Use `yantra mesh soul --switch <role>` to activate a persona.\n")
+                sys.exit(0)
+
+        # Mesh actions (push, pull, sync) require oy
+        if not oy:
+            print("[!] Mesh commands require an active Chitrapat. Run 'yantra bootstrap' first.")
+            sys.exit(1)
+
+        engine = GitMeshEngine(oy)
+
+        if action == "push":
+            commit_msg = getattr(args, "message", None)
+            rep = engine.push(commit_message=commit_msg)
+            if as_json:
+                print(json.dumps(rep.to_dict(), indent=2))
+            else:
+                print(f"\n{'='*75}")
+                print(f"  ☸ OpenYantra Team Memory Mesh Push (Mandala v{MESH_VERSION})")
+                print(f"{'='*75}")
+                print(f"  Exported Records:  {rep.exported_records}")
+                print(f"  Mesh Directory:    {rep.mesh_dir}")
+                if rep.git_commit_sha:
+                    print(f"  Git Commit SHA:    {rep.git_commit_sha}")
+                print("  ✅ Team memory state exported to repository mesh.\n")
+            sys.exit(0)
+
+        elif action == "pull":
+            rep = engine.pull()
+            if as_json:
+                print(json.dumps(rep.to_dict(), indent=2))
+            else:
+                print(f"\n{'='*75}")
+                print(f"  ☸ OpenYantra Team Memory Mesh Pull (Mandala v{MESH_VERSION})")
+                print(f"{'='*75}")
+                print(f"  Imported Records:     {rep.imported_records}")
+                print(f"  Merged New:           {rep.merged_new}")
+                print(f"  Identical (Skipped):  {rep.merged_identical}")
+                print(f"  Conflicts Quarantined:{rep.conflicts_quarantined}")
+                if rep.conflicts_quarantined > 0:
+                    print("  ⚠️  Conflicting records routed to Corrections with 'Pending' status.")
+                    print("  💡 Run `yantra corrections` to review and approve them.")
+                print("  ✅ Remote memory mesh reconciled into local Chitrapat.\n")
+            sys.exit(0)
+
+        elif action == "sync":
+            commit_msg = getattr(args, "message", None)
+            rep = engine.sync(commit_message=commit_msg)
+            if as_json:
+                print(json.dumps(rep.to_dict(), indent=2))
+            else:
+                print(f"\n{'='*75}")
+                print(f"  ☸ OpenYantra Team Memory Mesh Sync (Mandala v{MESH_VERSION})")
+                print(f"{'='*75}")
+                print(f"  Imported Records:     {rep.imported_records}")
+                print(f"  Merged New:           {rep.merged_new}")
+                print(f"  Identical (Skipped):  {rep.merged_identical}")
+                print(f"  Conflicts Quarantined:{rep.conflicts_quarantined}")
+                print(f"  Exported Records:     {rep.exported_records}")
+                if rep.git_commit_sha:
+                    print(f"  Git Commit SHA:       {rep.git_commit_sha}")
+                print("  ✅ Bi-directional team memory mesh synchronization complete.\n")
+            sys.exit(0)
     elif args.command == "open":
         if sys.platform == "darwin":
             subprocess.run(["open", oy_file])

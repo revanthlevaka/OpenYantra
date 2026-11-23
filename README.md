@@ -8,11 +8,11 @@
 
 <p align="center">
   <a href="https://github.com/revanthlevaka/OpenYantra/actions/workflows/ci.yml"><img src="https://github.com/revanthlevaka/OpenYantra/actions/workflows/ci.yml/badge.svg" alt="OpenYantra CI" /></a>
-  <img src="https://img.shields.io/badge/Core%20Engine-v6.6.0-saffron?style=flat-square&color=FF9933" />
+  <img src="https://img.shields.io/badge/Core%20Engine-v7.0.0-saffron?style=flat-square&color=FF9933" />
   <img src="https://img.shields.io/badge/Desktop%20App-v1.0.0-blueviolet?style=flat-square" />
   <img src="https://img.shields.io/badge/MCP-Claude%20%26%20Cursor-success?style=flat-square&color=10b981" />
   <img src="https://img.shields.io/badge/Obsidian-Bi--Directional%20Sync-purple?style=flat-square" />
-  <img src="https://img.shields.io/badge/Tests-171%2F171%20Passing-brightgreen?style=flat-square" />
+  <img src="https://img.shields.io/badge/Tests-181%2F181%20Passing-brightgreen?style=flat-square" />
   <img src="https://img.shields.io/badge/License-MIT-blue?style=flat-square" />
 </p>
 
@@ -56,6 +56,23 @@ Developers often try two extremes: hand-curating a `NOTES.md` file or piping eve
 
 > **💡 Does the Desktop HUD write to the same store the MCP server reads?**  
 > **Yes, 100%.** Both the native Desktop HUD (`Cmd+Shift+Y`), the terminal CLI, and the Cognitive MCP Server (serving Cursor & Claude Desktop) connect directly to the same local SQLite database in WAL (Write-Ahead Logging) mode. When you capture a thought or task in the HUD, your next prompt in Cursor or Claude instantly sees it with sub-millisecond read latency.
+
+---
+
+## ⚡ What's New in v7.0 ("Mandala: Git-Native Team Memory Mesh & Swarm Soul Matrix")
+
+### 1. 🌐 Git-Native Team Memory Mesh (`yantra mesh` / `yantra push` / `yantra pull`)
+Decentralized, peer-to-peer architectural memory sharing directly through your Git repository with zero cloud SaaS lock-in.
+- **Repository Mesh Store:** Portable, line-delimited cryptographic records stored at `.openyantra/mesh/mesh.jsonl` and committed directly to Git.
+- **Deterministic Cryptographic Reconciliation:** Monotonically merges new non-conflicting team beliefs, tasks, and projects. When divergence occurs, conflicting records are never overwritten blindly -- they are quarantined and routed to `SHEET_CORRECTIONS` with status `Pending` for human review (`yantra corrections`).
+- **Cryptographic Mudra Hashes:** Every record carries an immutable SHA-256 digital signature (`mudra:<hash>`) linking content, topic, and author.
+
+### 2. 🎭 Subagent Soul Matrix & Swarm Partitioning (`yantra soul` / `yantra mesh soul`)
+Namespace memory partitioning designed specifically for multi-agent coding swarms.
+- **Specialized Personas:** Dedicated operational namespaces (`@architect`, `@coder`, `@tester`, `@security`, `@devops`).
+- **Context Hygiene:** Partitions task queues and open loops to prevent cross-agent context contamination, hallucinations, and prompt bloating while sharing foundational repository beliefs.
+- **CLI Commands:** List personas (`yantra soul --list`), switch active roles (`yantra soul --switch <role>`), check active persona (`yantra soul --current`), or inspect role-filtered working memory (`yantra soul --context`).
+- See full documentation in [docs/TEAM_MESH.md](docs/TEAM_MESH.md).
 
 ---
 

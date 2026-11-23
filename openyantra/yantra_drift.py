@@ -19,7 +19,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Set, Tuple
 
 logger = logging.getLogger("openyantra.drift")
-VERSION = "6.6.0"
+VERSION = "7.0.0"
 
 # Opposing polarity terms for direct negation detection
 OPPOSING_POLARITY_PAIRS = [
