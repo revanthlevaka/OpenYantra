@@ -243,6 +243,63 @@ class ContradictionMatrix:
         return None
 
 
+def _query_local_model(
+    prompt: str, provider: str = "auto", timeout_sec: float = 3.0
+) -> Optional[str]:
+    """
+    Attempts to query local Apple Foundation Model or Ollama for simulation.
+    Standalone implementation avoiding circular imports with yantra_nidra.
+    """
+    import shutil
+    import subprocess
+    import sys
+
+    # 1. Check Apple Foundation Model on macOS
+    if provider in ("auto", "afm") and sys.platform == "darwin":
+        fm_path = shutil.which("fm") or "/usr/bin/fm"
+        try:
+            res = subprocess.run(
+                [fm_path, "respond", "--no-stream", prompt],
+                capture_output=True,
+                text=True,
+                timeout=timeout_sec,
+            )
+            if res.returncode == 0 and res.stdout.strip():
+                return res.stdout.strip()
+        except Exception as e:
+            # Safe fallback if Apple FM is not installed or unlicensed
+            logger.debug(f"[Drift] Apple FM simulation query skipped: {e}")
+
+    # 2. Check local Ollama
+    if provider in ("auto", "ollama"):
+        import json
+        import urllib.error
+        import urllib.request
+        try:
+            payload = json.dumps({
+                "model": "llama3.2:latest",
+                "prompt": prompt,
+                "stream": False,
+                "options": {"temperature": 0.2, "num_predict": 128},
+            }).encode("utf-8")
+            req = urllib.request.Request(
+                "http://localhost:11434/api/generate",
+                data=payload,
+                headers={"Content-Type": "application/json", "User-Agent": "OpenYantra-Drift/6.6"},
+            )
+            with urllib.request.urlopen(req, timeout=timeout_sec) as resp:
+                if resp.status == 200:
+                    data = json.loads(resp.read().decode("utf-8"))
+                    out = data.get("response", "").strip()
+                    if out:
+                        return out
+        except Exception as e:
+            # Safe fallback if Ollama is not active
+            logger.debug(f"[Drift] Ollama simulation query skipped: {e}")
+
+    return None
+
+
 class DriftEngine:
     """
     OpenYantra Cognitive Drift & Counterfactual Dreaming Engine (Nidra-Vichara).
@@ -285,31 +342,16 @@ class DriftEngine:
         """
         Simulates the counterfactual outcome using local LLM if available, or heuristic fallback.
         """
-        # Try local Apple Foundation Model or Ollama if enabled
         if self.provider in ("auto", "afm", "ollama"):
-            try:
-                from openyantra.yantra_nidra import NidraConsolidator
-                consolidator = NidraConsolidator(self.oy)
-                eff_prov, _, _ = consolidator.resolve_provider(self.provider)
-
-                prompt = (
-                    f"Evaluate this architectural contradiction in an AI software system:\n"
-                    f"Statement A (Recent Change): \"{source_text}\"\n"
-                    f"Statement B (Established Belief): \"{target_text}\"\n\n"
-                    f"In 2 sentences, simulate what failure or runtime clash occurs if both are true."
-                )
-
-                if eff_prov == "afm":
-                    res = consolidator.query_apple_fm(prompt, timeout_sec=3.0)
-                    if res and len(res.strip()) > 20:
-                        return f"Simulated outcome (AFM): {res.strip()}"
-                elif eff_prov == "ollama":
-                    res = consolidator.query_ollama(prompt, model_name="llama3.2:latest", timeout_sec=3.0)
-                    if res and len(res.strip()) > 20:
-                        return f"Simulated outcome (Ollama): {res.strip()}"
-            except Exception as e:
-                # Fallback gracefully to heuristic simulator
-                logger.debug(f"[Drift] LLM counterfactual simulation fallback: {e}")
+            prompt = (
+                f"Evaluate this architectural contradiction in an AI software system:\n"
+                f"Statement A (Recent Change): \"{source_text}\"\n"
+                f"Statement B (Established Belief): \"{target_text}\"\n\n"
+                f"In 2 sentences, simulate what failure or runtime clash occurs if both are true."
+            )
+            llm_res = _query_local_model(prompt, provider=self.provider, timeout_sec=3.0)
+            if llm_res and len(llm_res.strip()) > 20:
+                return f"Simulated outcome (Local Model): {llm_res.strip()}"
 
         return self._generate_counterfactual_heuristic(source_text, target_text, c_type)
 

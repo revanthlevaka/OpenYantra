@@ -725,7 +725,6 @@ def main():
         from openyantra.yantra_drift import DriftEngine
         import json
 
-        action = getattr(args, "drift_action", None) or "scan"
         target_path = Path(getattr(args, "path", ".")).resolve()
         as_json = getattr(args, "json", False)
         strict = getattr(args, "strict", False)
