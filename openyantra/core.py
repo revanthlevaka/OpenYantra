@@ -52,15 +52,14 @@ except ImportError:
 
 # Raksha security engine -- graceful fallback
 try:
-    from openyantra.yantra_security import Raksha, TrustTier, get_raksha
+    from openyantra.yantra_security import TrustTier, get_raksha
     _RAKSHA_AVAILABLE = True
 except ImportError:
     try:
-        from yantra_security import Raksha, TrustTier, get_raksha
+        from yantra_security import TrustTier, get_raksha
         _RAKSHA_AVAILABLE = True
     except ImportError:
         _RAKSHA_AVAILABLE = False
-        Raksha = None
 
 try:
     import portalocker

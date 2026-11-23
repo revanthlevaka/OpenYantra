@@ -266,8 +266,9 @@ class YantraMenuBar:
         try:
             from openyantra.desktop import ensure_server_running
             ensure_server_running(str(ods), port=7331)
-        except Exception:
-            pass
+        except Exception as e:
+            # Server may already be active or desktop dependencies not installed
+            logger.debug(f"[MenuBar] Could not pre-start dashboard server: {e}")
         webbrowser.open("http://127.0.0.1:7331/")
 
     def _on_consolidate(self, icon=None, item=None):
@@ -348,6 +349,7 @@ class YantraMenuBar:
         if self._tray_icon and _PYSTRAY_AVAILABLE:
             try:
                 self._tray_icon.stop()
-            except Exception:
-                pass
+            except Exception as e:
+                # Icon may already be stopped or dismantled
+                logger.debug(f"[MenuBar] Error stopping tray icon: {e}")
         logger.info("[Ambient] OpenYantra Ambient Menu Bar stopped.")
