@@ -272,8 +272,9 @@ class WorkspaceDetector:
                     return p
                 if p == home:
                     break
-        except Exception:
-            pass
+        except Exception as e:
+            # Filesystem permissions or unresolvable path; fall back to None
+            logger.debug(f"[Ambient] Error resolving git root: {e}")
         return None
 
     def resolve_memory_counts(

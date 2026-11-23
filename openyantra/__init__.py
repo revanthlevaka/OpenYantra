@@ -1,4 +1,4 @@
-"""OpenYantra -- The Sacred Memory Machine v6.4.0 (Samsthana & Ambient OS)"""
+"""OpenYantra -- The Sacred Memory Machine v6.5.0 (Sutra-Baddha & Semantic Anchors)"""
 
 from openyantra.core import (
     OpenYantra,
@@ -20,8 +20,9 @@ from openyantra.yantra_tui import render_tui
 from openyantra.proxy import YantraGateway
 from openyantra.workspace_detector import WorkspaceContext, WorkspaceDetector
 from openyantra.menubar import YantraMenuBar
+from openyantra.yantra_anchors import CodeAnchor, AnchorReport, AnchorScanner, AnchorLinker
 
-__version__ = "6.4.0"
+__version__ = "6.5.0"
 __all__ = [
     "OpenYantra",
     "WriteRequest",
@@ -41,6 +42,10 @@ __all__ = [
     "WorkspaceContext",
     "WorkspaceDetector",
     "YantraMenuBar",
+    "CodeAnchor",
+    "AnchorReport",
+    "AnchorScanner",
+    "AnchorLinker",
     "SHEET_IDENTITY",
     "SHEET_GOALS",
     "SHEET_PROJECTS",
