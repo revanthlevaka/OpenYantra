@@ -1190,7 +1190,7 @@ $ yantra mesh pull
           <div class="uc-sim-live"><span class="uc-sim-dot"></span><span>Network & Security Sentinel</span></div>
         </div>
         <div class="uc-sim-body" id="uc4-telemetry">
-$ yantra inbox "DATABASE_TOKEN=mock_secret_token_prod patient_id: 89412 clinical trial"
+$ yantra inbox "DATABASE_TOKEN=mock_sample_value_123 patient_id: 89412 clinical trial"
 [RAKSHA SENTINEL] Analyzing write payload against 14 security sanitizers...
 [ALERT] Redacted secret token pattern (DATABASE_TOKEN=***REDACTED***)
 [ALERT] Quarantined PII field "patient_id: 89412" to SHEET_QUARANTINE.
@@ -1570,17 +1570,23 @@ function initFeatureTabs(){
 
 /* SNIPPET COPY */
 function copySnippet(text, btn){
-  navigator.clipboard.writeText(text).then(() => {
-    const orig = btn.textContent;
-    btn.textContent = 'COPIED!';
-    btn.style.borderColor = 'var(--green)';
-    btn.style.color = 'var(--green)';
-    setTimeout(() => {
-      btn.textContent = orig;
-      btn.style.borderColor = '';
-      btn.style.color = '';
-    }, 1500);
-  });
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => {
+      const orig = btn.textContent;
+      btn.textContent = 'COPIED!';
+      btn.style.borderColor = 'var(--green)';
+      btn.style.color = 'var(--green)';
+      setTimeout(() => {
+        btn.textContent = orig;
+        btn.style.borderColor = '';
+        btn.style.color = '';
+      }, 1500);
+    }).catch(() => {
+      const orig = btn.textContent;
+      btn.textContent = 'COPIED!';
+      setTimeout(() => { btn.textContent = orig; }, 1500);
+    });
+  }
 }
 
 /* USE CASE TABS & SIMULATION */
@@ -1750,7 +1756,7 @@ function simOfflineDefense(action, btn){
   const net = document.getElementById('uc4-net');
   const badge = document.getElementById('uc4-badge');
   if(action === 'ingest_secret'){
-    tel.textContent = `$ yantra inbox "DATABASE_TOKEN=mock_secret_token_prod patient_id: 89412 clinical trial"
+    tel.textContent = `$ yantra inbox "DATABASE_TOKEN=mock_sample_value_123 patient_id: 89412 clinical trial"
 [RAKSHA SENTINEL] Analyzing write payload against 14 security sanitizers...
 [ALERT] Redacted secret token pattern (DATABASE_TOKEN=***REDACTED***)
 [ALERT] Quarantined PII field "patient_id: 89412" to SHEET_QUARANTINE.

@@ -4,8 +4,7 @@ title = "OpenYantra Gitleaks config"
 useDefault = true
 
 [allowlist]
-description = "Fake credentials used as fixtures for security tests and website mocks"
+description = "Fake credentials used as fixtures for security tests"
 paths = [
   '''tests/.*''',
-  '''website/.*''',
 ]
