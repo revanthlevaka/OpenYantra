@@ -336,9 +336,11 @@ class AnchorScanner:
                     all_anchors.extend(file_anchors)
                     files_scanned += 1
                     try:
-                        lines_scanned += sum(1 for _ in open(fpath, "rb"))
-                    except Exception:
-                        pass
+                        with open(fpath, "rb") as f:
+                            lines_scanned += sum(1 for _ in f)
+                    except Exception as e:
+                        # Non-critical line count failure on binary or unreadable file
+                        logger.debug(f"[Anchors] Could not count lines in {fpath}: {e}")
 
         report.anchors = all_anchors
         report.scanned_files = files_scanned
