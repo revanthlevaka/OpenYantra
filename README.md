@@ -8,11 +8,11 @@
 
 <p align="center">
   <a href="https://github.com/revanthlevaka/OpenYantra/actions/workflows/ci.yml"><img src="https://github.com/revanthlevaka/OpenYantra/actions/workflows/ci.yml/badge.svg" alt="OpenYantra CI" /></a>
-  <img src="https://img.shields.io/badge/Core%20Engine-v6.5.0-saffron?style=flat-square&color=FF9933" />
+  <img src="https://img.shields.io/badge/Core%20Engine-v6.6.0-saffron?style=flat-square&color=FF9933" />
   <img src="https://img.shields.io/badge/Desktop%20App-v1.0.0-blueviolet?style=flat-square" />
   <img src="https://img.shields.io/badge/MCP-Claude%20%26%20Cursor-success?style=flat-square&color=10b981" />
   <img src="https://img.shields.io/badge/Obsidian-Bi--Directional%20Sync-purple?style=flat-square" />
-  <img src="https://img.shields.io/badge/Tests-161%2F161%20Passing-brightgreen?style=flat-square" />
+  <img src="https://img.shields.io/badge/Tests-171%2F171%20Passing-brightgreen?style=flat-square" />
   <img src="https://img.shields.io/badge/License-MIT-blue?style=flat-square" />
 </p>
 
@@ -56,6 +56,18 @@ Developers often try two extremes: hand-curating a `NOTES.md` file or piping eve
 
 > **💡 Does the Desktop HUD write to the same store the MCP server reads?**  
 > **Yes, 100%.** Both the native Desktop HUD (`Cmd+Shift+Y`), the terminal CLI, and the Cognitive MCP Server (serving Cursor & Claude Desktop) connect directly to the same local SQLite database in WAL (Write-Ahead Logging) mode. When you capture a thought or task in the HUD, your next prompt in Cursor or Claude instantly sees it with sub-millisecond read latency.
+
+---
+
+## ⚡ What's New in v6.6 ("Nidra-Vichara: Counterfactual Dreaming & Cognitive Drift Engine")
+
+### 1. 💭 Counterfactual Dreaming & Cognitive Drift Engine (`yantra drift` / `yantra resolve`)
+Transforms Nidra from an episodic summarizer into an active cognitive guardian defending architectural consistency.
+- **Contradiction Matrix Engine:** Performs pairwise semantic contradiction checks across recent session decisions, active tasks, code anchors, and living beliefs (`always` vs `never`, latency SLA budget violations, and core local-first privacy invariants).
+- **Counterfactual Failure Simulation:** Evaluates what breaks at runtime if contradictory beliefs coexist, leveraging local Apple Foundation Models (`/usr/bin/fm respond`), Ollama (`llama3.2`), or deterministic heuristic simulators.
+- **Morning Briefing Warnings:** Proactively surfaces high-severity cognitive drift alerts during your daily terminal morning briefing (`yantra morning`).
+- **Interactive CLI Resolver:** Reconcile contradictions with `yantra resolve` through four deterministic pathways: supersede belief, revert decision, quarantine for review, or dismiss.
+- See full documentation in [docs/COGNITIVE_DRIFT.md](docs/COGNITIVE_DRIFT.md).
 
 ---
 
@@ -218,6 +230,8 @@ yantra tui
 | Command | Action |
 | :--- | :--- |
 | `yantra anchor [scan\|trace\|check]` | Code-level semantic anchoring and AST memory linking (`@yantra`) |
+| `yantra drift [scan]` | Scan codebase and recent sessions for cognitive contradictions and drift |
+| `yantra resolve` | Interactive contradiction and cognitive drift reconciliation wizard |
 | `yantra bootstrap` | Interactive 12-question interview to build your Chitrapat vault |
 | `yantra menubar` | Start Ambient OS Menu Bar & Workspace Tracker (`yantra ambient` / `yantra tray`) |
 | `yantra proxy` | Start Transparent Local Memory Gateway (`:7332`) for Cursor / Claude Code / Cline |

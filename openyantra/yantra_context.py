@@ -33,7 +33,7 @@ try:
 except ImportError:
     _OY_AVAILABLE = False
 
-VERSION = "6.5.0"
+VERSION = "6.6.0"
 
 ALL_SECTIONS = [
     "identity", "goals", "projects", "people",
