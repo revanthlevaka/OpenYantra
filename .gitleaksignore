@@ -1,0 +1,4 @@
+# Gitleaks ignore list
+# Fingerprints for historical unmerged commit on closed PR #44 branch (mock tokens in website simulation)
+e9a8a6d6a6f3949a57f597e8896c64056fd6824e:website/index.html:aws-access-token:1193
+e9a8a6d6a6f3949a57f597e8896c64056fd6824e:website/index.html:aws-access-token:1753
