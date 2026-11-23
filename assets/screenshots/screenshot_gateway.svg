@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800">
+<defs>
+  <linearGradient id="grad" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#1c6fff"/>
+    <stop offset="32%" stop-color="#5535e0"/>
+    <stop offset="66%" stop-color="#e84520"/>
+    <stop offset="100%" stop-color="#f5a000"/>
+  </linearGradient>
+  <linearGradient id="mG" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+    <stop offset="0%" stop-color="#1c6fff"/>
+    <stop offset="33%" stop-color="#5535e0"/>
+    <stop offset="66%" stop-color="#e84520"/>
+    <stop offset="100%" stop-color="#f5a000"/>
+  </linearGradient>
+  <pattern id="gp" width="32" height="32" patternUnits="userSpaceOnUse">
+    <path d="M32 0L0 0 0 32" fill="none" stroke="rgba(255,255,255,0.017)" stroke-width="1"/>
+  </pattern>
+  <g id="mark">
+    <circle cx="50" cy="50" r="47" stroke="url(#mG)" stroke-width="1.5" fill="none"/>
+    <circle cx="50" cy="50" r="33" stroke="url(#mG)" stroke-width="1" fill="none" opacity="0.5"/>
+    <circle cx="50" cy="50" r="18" stroke="url(#mG)" stroke-width="0.8" fill="none" opacity="0.3"/>
+    <circle cx="50" cy="50" r="4" fill="url(#mG)"/>
+    <line x1="50" y1="3"  x2="50" y2="97" stroke="url(#mG)" stroke-width="0.7" opacity="0.2"/>
+    <line x1="3"  y1="50" x2="97" y2="50" stroke="url(#mG)" stroke-width="0.7" opacity="0.2"/>
+    <line x1="17" y1="17" x2="83" y2="83" stroke="url(#mG)" stroke-width="0.5" opacity="0.12"/>
+    <line x1="83" y1="17" x2="17" y2="83" stroke="url(#mG)" stroke-width="0.5" opacity="0.12"/>
+    <circle cx="50" cy="3"  r="3" fill="#1c6fff"/>
+    <circle cx="97" cy="50" r="3" fill="#5535e0"/>
+    <circle cx="50" cy="97" r="3" fill="#e84520"/>
+    <circle cx="3"  cy="50" r="3" fill="#f5a000"/>
+  </g>
+</defs>
+<rect width="1280" height="800" fill="#0a0a0b"/>
+<rect width="1280" height="800" fill="url(#gp)"/>
+<!-- Window Top Bar -->
+<rect width="1280" height="38" fill="#111113"/>
+<circle cx="16" cy="19" r="5.5" fill="#ff5f57"/>
+<circle cx="32" cy="19" r="5.5" fill="#febc2e"/>
+<circle cx="48" cy="19" r="5.5" fill="#28c840"/>
+<text x="640" y="24" text-anchor="middle" font-size="11" font-family="'IBM Plex Mono', monospace" fill="#524f58" letter-spacing="1">127.0.0.1:7332/v1 -- OpenYantra Memory Gateway Proxy v7.0.0</text>
+<rect x="0" y="38" width="1280" height="2" fill="url(#grad)"/>
+
+<!-- Header / Status Ribbon -->
+<rect x="40" y="60" width="1200" height="74" fill="#111113" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+<rect x="40" y="60" width="1200" height="2" fill="url(#grad)"/>
+<g transform="translate(60, 75) scale(0.45)"><use href="#mark"/></g>
+<text x="120" y="93" font-size="16" font-family="'IBM Plex Mono', monospace" font-weight="600" fill="#e8e5de">OpenYantra Memory Gateway Proxy</text>
+<text x="120" y="115" font-size="11" font-family="'IBM Plex Mono', monospace" fill="#524f58">Transparent local-first memory proxy with sub-3ms JIT Centroid Routing &amp; Passive Harvesting</text>
+
+<!-- Status Pills -->
+<rect x="940" y="80" width="85" height="26" fill="rgba(26,161,103,0.12)" stroke="#1aa167" stroke-width="1"/>
+<text x="982" y="97" text-anchor="middle" font-size="10" font-family="'IBM Plex Mono', monospace" fill="#1aa167" font-weight="600">ONLINE</text>
+<rect x="1035" y="80" width="95" height="26" fill="rgba(28,111,255,0.12)" stroke="#1c6fff" stroke-width="1"/>
+<text x="1082" y="97" text-anchor="middle" font-size="10" font-family="'IBM Plex Mono', monospace" fill="#1c6fff" font-weight="600">:7332/v1</text>
+<rect x="1140" y="80" width="85" height="26" fill="rgba(245,160,0,0.12)" stroke="#f5a000" stroke-width="1"/>
+<text x="1182" y="97" text-anchor="middle" font-size="10" font-family="'IBM Plex Mono', monospace" fill="#f5a000" font-weight="600">v7.0.0</text>
+
+<!-- Metrics Grid -->
+<g transform="translate(40, 150)">
+  <!-- Card 1 -->
+  <rect x="0" y="0" width="285" height="85" fill="#111113" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+  <rect x="0" y="0" width="285" height="2" fill="#1c6fff"/>
+  <text x="20" y="28" font-size="9" font-family="'IBM Plex Mono', monospace" fill="#524f58" letter-spacing="1">JIT ROUTING LATENCY</text>
+  <text x="20" y="60" font-size="22" font-family="'IBM Plex Mono', monospace" font-weight="600" fill="#1aa167">2.1 ms</text>
+  <text x="115" y="60" font-size="10" font-family="'IBM Plex Mono', monospace" fill="#524f58">/ &lt; 3ms SLA</text>
+
+  <!-- Card 2 -->
+  <rect x="305" y="0" width="285" height="85" fill="#111113" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+  <rect x="305" y="0" width="285" height="2" fill="#5535e0"/>
+  <text x="325" y="28" font-size="9" font-family="'IBM Plex Mono', monospace" fill="#524f58" letter-spacing="1">TOKEN BUDGET INJECTION</text>
+  <text x="325" y="60" font-size="22" font-family="'IBM Plex Mono', monospace" font-weight="600" fill="#1c6fff">512</text>
+  <text x="385" y="60" font-size="10" font-family="'IBM Plex Mono', monospace" fill="#524f58">tokens dynamically injected</text>
+
+  <!-- Card 3 -->
+  <rect x="610" y="0" width="285" height="85" fill="#111113" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+  <rect x="610" y="0" width="285" height="2" fill="#e84520"/>
+  <text x="630" y="28" font-size="9" font-family="'IBM Plex Mono', monospace" fill="#524f58" letter-spacing="1">PASSIVE HARVESTER</text>
+  <text x="630" y="60" font-size="22" font-family="'IBM Plex Mono', monospace" font-weight="600" fill="#e84520">18</text>
+  <text x="670" y="60" font-size="10" font-family="'IBM Plex Mono', monospace" fill="#524f58">decisions captured today</text>
+
+  <!-- Card 4 -->
+  <rect x="915" y="0" width="285" height="85" fill="#111113" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+  <rect x="915" y="0" width="285" height="2" fill="#f5a000"/>
+  <text x="935" y="28" font-size="9" font-family="'IBM Plex Mono', monospace" fill="#524f58" letter-spacing="1">AUTONOMOUS LOOP GUARD</text>
+  <text x="935" y="60" font-size="22" font-family="'IBM Plex Mono', monospace" font-weight="600" fill="#f5a000">0 Runaways</text>
+  <text x="1080" y="60" font-size="10" font-family="'IBM Plex Mono', monospace" fill="#1aa167">Protected</text>
+</g>
+
+<!-- Main Terminal Split View -->
+<g transform="translate(40, 255)">
+  <!-- Left Panel: Intercepted Request Flow -->
+  <rect x="0" y="0" width="590" height="505" fill="#060607" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+  <rect x="0" y="0" width="590" height="32" fill="#111113"/>
+  <text x="20" y="21" font-size="10" font-family="'IBM Plex Mono', monospace" fill="#524f58">HTTP INBOUND INTERCEPT -- /v1/chat/completions</text>
+  <rect x="0" y="32" width="590" height="1" fill="rgba(255,255,255,0.05)"/>
+
+  <g transform="translate(20, 55)" font-family="'IBM Plex Mono', monospace" font-size="11" fill="#e8e5de">
+    <text y="0" fill="#524f58"># 1. Incoming payload from Cursor / Claude Code</text>
+    <text y="22" fill="#e84520">POST</text><text x="40" y="22" fill="#e8e5de">/v1/chat/completions HTTP/1.1</text>
+    <text y="42" fill="#524f58">Host: 127.0.0.1:7332</text>
+    <text y="62" fill="#524f58">User-Agent: Cursor-Editor/0.42.3</text>
+    <text y="82" fill="#524f58">Model: claude-3-7-sonnet</text>
+
+    <text y="120" fill="#1c6fff">▼ JIT Centroid Routing Calculation</text>
+    <text y="142" fill="#524f58">Extracting user turn query embeddings (VidyaKosha MiniLM-L6)...</text>
+    <text y="162" fill="#1aa167">Matched Domain: Architecture &amp; Database (score: 0.94)</text>
+    <text y="182" fill="#1aa167">Relevant Beliefs (3): "Local-First ODS", "SQLite WAL Write Bridge"</text>
+    <text y="202" fill="#1aa167">Relevant Loops (2): "Decide session schema", "Audit mudra verify"</text>
+
+    <text y="240" fill="#f5a000">▼ Injected System Prompt Context &lt;yantra_memory&gt;</text>
+    <rect x="-8" y="252" width="560" height="120" fill="#111113" stroke="rgba(245,160,0,0.2)" stroke-width="1"/>
+    <text y="272" fill="#f5a000">&lt;yantra_memory&gt;</text>
+    <text y="292" fill="rgba(232,229,222,0.8)">User: Revanth Levaka | Project: OpenYantra (v7.0.0)</text>
+    <text y="312" fill="rgba(232,229,222,0.8)">Active Belief: SQLite WAL operational, ODS canonical ground truth</text>
+    <text y="332" fill="rgba(232,229,222,0.8)">Open Loops: Decide screenplay structure (2d left)</text>
+    <text y="352" fill="#f5a000">&lt;/yantra_memory&gt;</text>
+
+    <text y="400" fill="#524f58">Forwarding enriched payload to upstream: https://api.openai.com/v1</text>
+    <text y="420" fill="#1aa167">HTTP 200 OK (streamed back to editor in 184ms)</text>
+  </g>
+
+  <!-- Right Panel: Passive Decision Harvesting & Audit -->
+  <rect x="610" y="0" width="590" height="505" fill="#060607" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+  <rect x="610" y="0" width="590" height="32" fill="#111113"/>
+  <text x="630" y="21" font-size="10" font-family="'IBM Plex Mono', monospace" fill="#524f58">PASSIVE HARVESTER &amp; LOOP GUARD LEDGER</text>
+  <rect x="610" y="32" width="590" height="1" fill="rgba(255,255,255,0.05)"/>
+
+  <g transform="translate(630, 55)" font-family="'IBM Plex Mono', monospace" font-size="11" fill="#e8e5de">
+    <text y="0" fill="#524f58"># Stream response parsed in background for architectural decisions</text>
+
+    <!-- Item 1 -->
+    <rect x="-8" y="16" width="560" height="74" fill="#111113" stroke="rgba(28,111,255,0.2)" stroke-width="1"/>
+    <text y="36" fill="#1c6fff">DECISION HARVESTED · #h92b10</text><text x="380" y="36" font-size="9" fill="#524f58">14:02:11</text>
+    <text y="56" fill="#e8e5de">"We decided to use AST visitors for living code anchors."</text>
+    <text y="76" font-size="9" fill="#1aa167">Auto-routed to Chitrapat.ods -&gt; Beliefs [Confidence: High, Mudra: verified]</text>
+
+    <!-- Item 2 -->
+    <rect x="-8" y="105" width="560" height="74" fill="#111113" stroke="rgba(245,160,0,0.2)" stroke-width="1"/>
+    <text y="125" fill="#f5a000">OPEN LOOP HARVESTED · #h92b11</text><text x="380" y="125" font-size="9" fill="#524f58">14:04:30</text>
+    <text y="145" fill="#e8e5de">"TODO: Benchmark Gateway JIT latency under 100 concurrent streams."</text>
+    <text y="165" font-size="9" fill="#f5a000">Auto-routed to Chitrapat.ods -&gt; Open Loops [Priority: High, TTL: 7d]</text>
+
+    <!-- Item 3 -->
+    <rect x="-8" y="195" width="560" height="74" fill="#111113" stroke="rgba(232,69,32,0.2)" stroke-width="1"/>
+    <text y="215" fill="#e84520">LOOP GUARD INTERVENTION · #lg-08</text><text x="380" y="215" font-size="9" fill="#524f58">14:08:44</text>
+    <text y="235" fill="#e8e5de">"Agent attempted identical write 4 times within 60s."</text>
+    <text y="255" font-size="9" fill="#e84520">Blocked duplicate loop generation · Prevented token depletion runaway</text>
+
+    <!-- Terminal Status Box -->
+    <rect x="-8" y="285" width="560" height="135" fill="#0d0d0f" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+    <text y="308" fill="#524f58" font-size="9">CLI SETUP COMMANDS FOR ANY AI AGENT</text>
+    <text y="332" fill="#e84520">$</text><text x="16" y="332" fill="#f5a000">export</text><text x="75" y="332" fill="#1c6fff">OPENAI_BASE_URL</text><text x="200" y="332" fill="#e8e5de">="http://127.0.0.1:7332/v1"</text>
+    <text y="356" fill="#e84520">$</text><text x="16" y="356" fill="#f5a000">yantra</text><text x="75" y="356" fill="#1c6fff">proxy</text><text x="125" y="356" fill="#e8e5de">--port 7332 --budget 512</text>
+    <text y="380" fill="#1aa167">OpenYantra Memory Gateway listening on 127.0.0.1:7332</text>
+    <text y="404" fill="rgba(232,229,222,0.4)">Every tool invocation now inherits persistent personal cognition.</text>
+  </g>
+</g>
+</svg>

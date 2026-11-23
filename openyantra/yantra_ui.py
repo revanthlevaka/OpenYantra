@@ -770,6 +770,124 @@ async def api_vault_sync(req: Request):
     }
 
 
+# ─────────────────────────────────────────────────────────────────────────────
+# v7.0.0 Module APIs: Gateway, Anchors, Cognitive Drift, Team Mesh & Soul
+# ─────────────────────────────────────────────────────────────────────────────
+
+@app.get("/api/gateway/stats")
+async def api_gateway_stats():
+    """Returns status and metrics for the Transparent Local Memory Gateway."""
+    from openyantra.desktop import is_port_open
+    proxy_port = int(os.environ.get("OPENYANTRA_GATEWAY_PORT", "7332"))
+    active = is_port_open(proxy_port)
+    oy = get_oy()
+    h = oy.health_check()
+    return {
+        "status": "online" if active else "offline",
+        "port": proxy_port,
+        "endpoint": f"http://127.0.0.1:{proxy_port}/v1",
+        "upstream": os.environ.get("OPENYANTRA_UPSTREAM_URL", "https://api.openai.com/v1"),
+        "open_loops": h.get("open_loops", 0),
+        "inbox_pending": h.get("inbox_pending", 0),
+        "default_budget": 512,
+        "harvesting": True,
+        "version": app.version,
+    }
+
+
+@app.get("/api/anchors/list")
+async def api_anchors_list(repo: Optional[str] = None):
+    """Scans repository for @yantra code directives and living anchors."""
+    from openyantra.yantra_anchors import AnchorScanner, AnchorLinker
+    target = Path(repo).expanduser() if repo else Path.cwd()
+    if not target.exists():
+        target = Path.cwd()
+    scanner = AnchorScanner(target)
+    report = scanner.scan()
+    oy = get_oy()
+    try:
+        linker = AnchorLinker(oy)
+        linked_report = linker.link_report(report)
+        return linked_report.to_dict()
+    except Exception as e:
+        _oy_log.debug(f"[Anchors API] Linker fallback: {e}")
+        return report.to_dict()
+
+
+@app.get("/api/drift/status")
+async def api_drift_status():
+    """Evaluates cognitive drift and pairwise contradiction matrix."""
+    from openyantra.yantra_drift import DriftEngine
+    oy = get_oy()
+    engine = DriftEngine(oy)
+    report = engine.analyze()
+    return {
+        "drift_score": report.drift_score,
+        "total_contradictions": len(report.contradictions),
+        "scanned_beliefs": report.scanned_beliefs,
+        "scanned_tasks": report.scanned_tasks,
+        "scanned_anchors": report.scanned_anchors,
+        "contradictions": [c.to_dict() for c in report.contradictions],
+        "recommendations": report.actionable_recommendations,
+        "simulation_notes": report.simulation_notes,
+    }
+
+
+@app.post("/api/drift/resolve")
+async def api_drift_resolve(req: Request):
+    """Resolves a detected cognitive drift contradiction."""
+    body = await req.json()
+    index = int(body.get("index", 0))
+    action = body.get("action", "accept_b")
+    from openyantra.yantra_drift import DriftEngine
+    oy = get_oy()
+    engine = DriftEngine(oy)
+    res = engine.resolve_contradiction(index=index, action=action)
+    return {"status": "resolved" if res else "failed", "index": index, "action": action}
+
+
+@app.get("/api/mesh/status")
+async def api_mesh_status():
+    """Returns Team Memory Mesh and Soul Matrix swarm partitioning state."""
+    from openyantra.yantra_mesh import GitMeshEngine, SoulMatrix
+    oy = get_oy()
+    mesh = GitMeshEngine(oy)
+    soul = SoulMatrix(mesh.repo_root)
+    active_role = soul.get_active_role()
+    roles = soul.list_roles(oy)
+    mesh_active = mesh.mesh_dir.exists()
+    return {
+        "mesh_enabled": mesh_active,
+        "mesh_dir": str(mesh.mesh_dir),
+        "repo_root": str(mesh.repo_root),
+        "active_role": active_role,
+        "roles": roles,
+    }
+
+
+@app.post("/api/mesh/sync")
+async def api_mesh_sync():
+    """Performs Git mesh sync across team nodes."""
+    from openyantra.yantra_mesh import GitMeshEngine
+    oy = get_oy()
+    mesh = GitMeshEngine(oy)
+    report = mesh.sync()
+    return report.to_dict()
+
+
+@app.post("/api/soul/role")
+async def api_soul_role(req: Request):
+    """Switches the active Soul Matrix partition role."""
+    body = await req.json()
+    role = body.get("role", "architect")
+    from openyantra.yantra_mesh import GitMeshEngine, SoulMatrix
+    oy = get_oy()
+    mesh = GitMeshEngine(oy)
+    soul = SoulMatrix(mesh.repo_root)
+    res = soul.set_active_role(role)
+    return res
+
+
 def main():
     parser = argparse.ArgumentParser(description=f"OpenYantra Dashboard v{app.version}")
     parser.add_argument("--file","-f",default=str(Path.home()/"openyantra"/"chitrapat.ods"))

@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800">
+<defs>
+  <linearGradient id="grad" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0%" stop-color="#1c6fff"/>
+    <stop offset="32%" stop-color="#5535e0"/>
+    <stop offset="66%" stop-color="#e84520"/>
+    <stop offset="100%" stop-color="#f5a000"/>
+  </linearGradient>
+  <linearGradient id="mG" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+    <stop offset="0%" stop-color="#1c6fff"/>
+    <stop offset="33%" stop-color="#5535e0"/>
+    <stop offset="66%" stop-color="#e84520"/>
+    <stop offset="100%" stop-color="#f5a000"/>
+  </linearGradient>
+  <pattern id="gp" width="32" height="32" patternUnits="userSpaceOnUse">
+    <path d="M32 0L0 0 0 32" fill="none" stroke="rgba(255,255,255,0.017)" stroke-width="1"/>
+  </pattern>
+  <g id="mark">
+    <circle cx="50" cy="50" r="47" stroke="url(#mG)" stroke-width="1.5" fill="none"/>
+    <circle cx="50" cy="50" r="33" stroke="url(#mG)" stroke-width="1" fill="none" opacity="0.5"/>
+    <circle cx="50" cy="50" r="18" stroke="url(#mG)" stroke-width="0.8" fill="none" opacity="0.3"/>
+    <circle cx="50" cy="50" r="4" fill="url(#mG)"/>
+    <line x1="50" y1="3"  x2="50" y2="97" stroke="url(#mG)" stroke-width="0.7" opacity="0.2"/>
+    <line x1="3"  y1="50" x2="97" y2="50" stroke="url(#mG)" stroke-width="0.7" opacity="0.2"/>
+    <line x1="17" y1="17" x2="83" y2="83" stroke="url(#mG)" stroke-width="0.5" opacity="0.12"/>
+    <line x1="83" y1="17" x2="17" y2="83" stroke="url(#mG)" stroke-width="0.5" opacity="0.12"/>
+    <circle cx="50" cy="3"  r="3" fill="#1c6fff"/>
+    <circle cx="97" cy="50" r="3" fill="#5535e0"/>
+    <circle cx="50" cy="97" r="3" fill="#e84520"/>
+    <circle cx="3"  cy="50" r="3" fill="#f5a000"/>
+  </g>
+</defs>
+<rect width="1280" height="800" fill="#0a0a0b"/>
+<rect width="1280" height="800" fill="url(#gp)"/>
+
+<!-- Window Chrome -->
+<rect width="1280" height="38" fill="#111113"/>
+<circle cx="16" cy="19" r="5.5" fill="#ff5f57"/>
+<circle cx="32" cy="19" r="5.5" fill="#febc2e"/>
+<circle cx="48" cy="19" r="5.5" fill="#28c840"/>
+<text x="640" y="24" text-anchor="middle" font-size="11" font-family="'IBM Plex Mono', monospace" fill="#524f58" letter-spacing="1">localhost:7331 -- OpenYantra Code Anchors Inspector (@yantra) v7.0.0</text>
+<rect x="0" y="38" width="1280" height="2" fill="url(#grad)"/>
+
+<!-- Top Stats Header -->
+<g transform="translate(40, 60)">
+  <rect width="1200" height="85" fill="#111113" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+  <rect width="1200" height="2" fill="url(#grad)"/>
+
+  <g transform="translate(24, 25)" font-family="'IBM Plex Mono', monospace">
+    <text font-size="14" font-weight="600" fill="#e8e5de">Sutra-Baddha: Code-Level Semantic Anchoring</text>
+    <text y="24" font-size="10" fill="#524f58">AST-level directives linking source code statements directly to living Chitrapat memories &amp; beliefs.</text>
+  </g>
+
+  <!-- Metric pills -->
+  <g transform="translate(680, 22)" font-family="'IBM Plex Mono', monospace">
+    <rect x="0" width="110" height="42" fill="#161618" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+    <text x="14" y="16" font-size="8" fill="#524f58">FILES SCANNED</text>
+    <text x="14" y="33" font-size="14" font-weight="600" fill="#1c6fff">48 files</text>
+
+    <rect x="125" width="110" height="42" fill="#161618" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+    <text x="139" y="16" font-size="8" fill="#524f58">TOTAL ANCHORS</text>
+    <text x="139" y="33" font-size="14" font-weight="600" fill="#1aa167">16 active</text>
+
+    <rect x="250" width="110" height="42" fill="#161618" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+    <text x="264" y="16" font-size="8" fill="#524f58">LINKED STATUS</text>
+    <text x="264" y="33" font-size="14" font-weight="600" fill="#1aa167">100% OK</text>
+
+    <rect x="375" width="110" height="42" fill="#161618" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+    <text x="389" y="16" font-size="8" fill="#524f58">STALE / ORPHAN</text>
+    <text x="389" y="33" font-size="14" font-weight="600" fill="#e8e5de">0 broken</text>
+  </g>
+</g>
+
+<!-- Split Code Editor and Anchor Resolver -->
+<g transform="translate(40, 165)">
+  <!-- Left Side: Source Code with @yantra Comments -->
+  <rect width="680" height="595" fill="#060607" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+  <rect width="680" height="34" fill="#111113"/>
+  <text x="24" y="21" font-size="10" font-family="'IBM Plex Mono', monospace" fill="#524f58">SOURCE // openyantra/yantra_sqlite.py</text>
+  <rect x="0" y="34" width="680" height="1" fill="rgba(255,255,255,0.05)"/>
+
+  <g transform="translate(24, 60)" font-family="'IBM Plex Mono', monospace" font-size="11">
+    <text y="0" fill="#524f58">01</text><text x="36" y="0" fill="#e84520">from</text><text x="75" y="0" fill="#e8e5de">pathlib</text><text x="135" y="0" fill="#e84520">import</text><text x="185" y="0" fill="#e8e5de">Path</text>
+    <text y="22" fill="#524f58">02</text><text x="36" y="22" fill="#e84520">import</text><text x="85" y="22" fill="#e8e5de">sqlite3</text>
+    <text y="44" fill="#524f58">03</text>
+
+    <!-- Anchor 1: Belief -->
+    <rect x="28" y="52" width="620" height="24" fill="rgba(85,53,224,0.15)" stroke="#5535e0" stroke-width="0.8"/>
+    <text y="68" fill="#524f58">04</text><text x="36" y="68" fill="#5535e0" font-weight="600"># @yantra:belief("sqlite-wal-source-of-truth")</text>
+    <text y="90" fill="#524f58">05</text><text x="36" y="90" fill="#1c6fff">class</text><text x="80" y="90" fill="#f5a000">SyncEngine</text><text x="160" y="90" fill="#e8e5de">:</text>
+    <text y="112" fill="#524f58">06</text><text x="56" y="112" fill="#e8e5de">&quot;&quot;&quot;Operational 2ms SQLite WAL bridge to Chitrapat.ods canonical.&quot;&quot;&quot;</text>
+
+    <text y="140" fill="#524f58">07</text>
+    <!-- Anchor 2: Decision -->
+    <rect x="28" y="148" width="620" height="24" fill="rgba(28,111,255,0.15)" stroke="#1c6fff" stroke-width="0.8"/>
+    <text y="164" fill="#524f58">08</text><text x="56" y="164" fill="#1c6fff" font-weight="600"># @yantra:decision("single-writer-chitragupta-only")</text>
+    <text y="186" fill="#524f58">09</text><text x="56" y="186" fill="#e84520">def</text><text x="85" y="186" fill="#f5a000">atomic_commit</text><text x="195" y="186" fill="#e8e5de">(self, record: WriteRequest):</text>
+    <text y="208" fill="#524f58">10</text><text x="76" y="208" fill="#e84520">if</text><text x="96" y="208" fill="#e8e5de">record.agent_name != "Chitragupta":</text>
+    <text y="230" fill="#524f58">11</text><text x="96" y="230" fill="#e84520">raise</text><text x="140" y="230" fill="#f5a000">PermissionError</text><text x="250" y="230" fill="#e8e5de">("Single writer invariant broken")</text>
+
+    <text y="258" fill="#524f58">12</text>
+    <!-- Anchor 3: Loop -->
+    <rect x="28" y="266" width="620" height="24" fill="rgba(245,160,0,0.15)" stroke="#f5a000" stroke-width="0.8"/>
+    <text y="282" fill="#524f58">13</text><text x="56" y="282" fill="#f5a000" font-weight="600"># @yantra:loop("audit-benchmarks-on-m1-silicon")</text>
+    <text y="304" fill="#524f58">14</text><text x="56" y="304" fill="#e84520">def</text><text x="85" y="304" fill="#f5a000">measure_latency</text><text x="205" y="304" fill="#e8e5de">(self):</text>
+    <text y="326" fill="#524f58">15</text><text x="76" y="326" fill="#524f58"># Benchmarking against 50,000 writes...</text>
+
+    <!-- Terminal Command snippet -->
+    <rect x="0" y="370" width="630" height="135" fill="#111113" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+    <text x="16" y="395" fill="#524f58">CLI INTEGRITY AUDIT</text>
+    <text x="16" y="420" fill="#e84520">$</text><text x="32" y="420" fill="#f5a000">yantra</text><text x="85" y="420" fill="#1c6fff">anchor audit</text><text x="180" y="420" fill="#e8e5de">--fix</text>
+    <text x="16" y="445" fill="#1aa167">✓ 16/16 Code Anchors linked to canonical memory</text>
+    <text x="16" y="468" fill="#1aa167">✓ 0 stale anchors, 0 orphan IDs, 0 code drift</text>
+    <text x="16" y="490" fill="#524f58">Codebase and Chitrapat.ods are in perfect AST synchronization.</text>
+  </g>
+
+  <!-- Right Side: Living Anchor Table Inspector -->
+  <rect x="700" y="0" width="500" height="595" fill="#060607" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+  <rect x="700" y="0" width="500" height="34" fill="#111113"/>
+  <text x="720" y="21" font-size="10" font-family="'IBM Plex Mono', monospace" fill="#524f58">LIVING ANCHOR MEMORY INSPECTOR</text>
+  <rect x="700" y="34" width="500" height="1" fill="rgba(255,255,255,0.05)"/>
+
+  <g transform="translate(720, 55)" font-family="'IBM Plex Mono', monospace">
+    <!-- Anchor Card 1 -->
+    <rect width="460" height="95" fill="#111113" stroke="rgba(85,53,224,0.25)" stroke-width="1"/>
+    <text x="14" y="24" font-size="11" font-weight="600" fill="#5535e0">BELIEF: "sqlite-wal-source-of-truth"</text>
+    <text x="390" y="24" font-size="9" fill="#1aa167">LINKED</text>
+    <text x="14" y="44" font-size="10" fill="#e8e5de">File: openyantra/yantra_sqlite.py:4</text>
+    <text x="14" y="62" font-size="9" fill="#524f58">Linked Row: Beliefs Sheet #B-04 | Importance: 9/10</text>
+    <text x="14" y="80" font-size="9" fill="#1aa167">Ground Truth: "SQLite WAL provides 2ms write latency."</text>
+
+    <!-- Anchor Card 2 -->
+    <g transform="translate(0, 110)">
+      <rect width="460" height="95" fill="#111113" stroke="rgba(28,111,255,0.25)" stroke-width="1"/>
+      <text x="14" y="24" font-size="11" font-weight="600" fill="#1c6fff">DECISION: "single-writer-chitragupta-only"</text>
+      <text x="390" y="24" font-size="9" fill="#1aa167">LINKED</text>
+      <text x="14" y="44" font-size="10" fill="#e8e5de">File: openyantra/yantra_sqlite.py:8</text>
+      <text x="14" y="62" font-size="9" fill="#524f58">Linked Row: Ledger Sheet #L-18 | Author: Chitragupta</text>
+      <text x="14" y="80" font-size="9" fill="#1aa167">Ground Truth: "Only Chitragupta may commit records."</text>
+    </g>
+
+    <!-- Anchor Card 3 -->
+    <g transform="translate(0, 220)">
+      <rect width="460" height="95" fill="#111113" stroke="rgba(245,160,0,0.25)" stroke-width="1"/>
+      <text x="14" y="24" font-size="11" font-weight="600" fill="#f5a000">LOOP: "audit-benchmarks-on-m1-silicon"</text>
+      <text x="390" y="24" font-size="9" fill="#1aa167">LINKED</text>
+      <text x="14" y="44" font-size="10" fill="#e8e5de">File: openyantra/yantra_sqlite.py:13</text>
+      <text x="14" y="62" font-size="9" fill="#524f58">Linked Row: Open Loops #OL-02 | Priority: High</text>
+      <text x="14" y="80" font-size="9" fill="#f5a000">Ground Truth: "Benchmark SQLite WAL under 50k writes."</text>
+    </g>
+
+    <!-- Feature Description -->
+    <g transform="translate(0, 335)">
+      <rect width="460" height="170" fill="#161618" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+      <text x="14" y="26" font-size="10" font-weight="600" fill="#e8e5de">Why Code Anchors Matter:</text>
+      <text x="14" y="48" font-size="9" fill="#524f58">1. Code is no longer disconnected from architectural rationale.</text>
+      <text x="14" y="68" font-size="9" fill="#524f58">2. Git commits automatically check anchor integrity.</text>
+      <text x="14" y="88" font-size="9" fill="#524f58">3. When a belief changes in Chitrapat, affected code lights up.</text>
+      <text x="14" y="108" font-size="9" fill="#524f58">4. Zero stale documentation: code comments link to living data.</text>
+      <text x="14" y="138" font-size="10" fill="#1aa167">Zero Drift Invariant Enforced across all AI sessions.</text>
+    </g>
+  </g>
+</g>
+</svg>

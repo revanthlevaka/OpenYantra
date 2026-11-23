@@ -37,5 +37,5 @@
   <text x="206" y="62" font-family="'IBM Plex Mono', 'JetBrains Mono', monospace" font-size="38" font-weight="700" letter-spacing="-0.5" fill="url(#grad)">Yantra</text>
 
   <!-- Subtitle Tagline -->
-  <text x="375" y="58" font-family="'IBM Plex Mono', 'JetBrains Mono', monospace" font-size="10" font-weight="400" letter-spacing="2.5" fill="#f5a000">v6.2</text>
+  <text x="375" y="58" font-family="'IBM Plex Mono', 'JetBrains Mono', monospace" font-size="10" font-weight="400" letter-spacing="2.5" fill="#f5a000">v7.0</text>
 </svg>

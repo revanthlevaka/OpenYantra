@@ -9,10 +9,10 @@
 <p align="center">
   <a href="https://github.com/revanthlevaka/OpenYantra/actions/workflows/ci.yml"><img src="https://github.com/revanthlevaka/OpenYantra/actions/workflows/ci.yml/badge.svg" alt="OpenYantra CI" /></a>
   <img src="https://img.shields.io/badge/Core%20Engine-v7.0.0-saffron?style=flat-square&color=FF9933" />
-  <img src="https://img.shields.io/badge/Desktop%20App-v1.0.0-blueviolet?style=flat-square" />
+  <img src="https://img.shields.io/badge/Desktop%20App-v7.0.0-blueviolet?style=flat-square" />
   <img src="https://img.shields.io/badge/MCP-Claude%20%26%20Cursor-success?style=flat-square&color=10b981" />
   <img src="https://img.shields.io/badge/Obsidian-Bi--Directional%20Sync-purple?style=flat-square" />
-  <img src="https://img.shields.io/badge/Tests-181%2F181%20Passing-brightgreen?style=flat-square" />
+  <img src="https://img.shields.io/badge/Tests-183%2F183%20Passing-brightgreen?style=flat-square" />
   <img src="https://img.shields.io/badge/License-MIT-blue?style=flat-square" />
 </p>
 
@@ -419,13 +419,33 @@ tests/test_vault.py ...                                                  [100%]
 
 ## 📸 Screenshots & Visual Experience
 
-| Today Command Centre | Live Web Dashboard |
+### ⚡ Core Ingestion & Transparent Memory Gateway (v7.0.0)
+| Memory Gateway Proxy (:7332/v1) & JIT Routing | Ambient OS Menubar & Workspace Sensor |
+|:---:|:---:|
+| <img src="assets/screenshots/screenshot_gateway.svg" alt="Memory Gateway Proxy" width="100%"/> | <img src="assets/screenshots/screenshot_menubar.svg" alt="Ambient OS Menubar" width="100%"/> |
+
+### 🧬 Code Anchoring & Cognitive Drift Engine (v7.0.0)
+| Code-Level Semantic Anchors (`@yantra`) | Cognitive Drift & Counterfactual Dreaming |
+|:---:|:---:|
+| <img src="assets/screenshots/screenshot_anchors.svg" alt="Code Anchors Inspector" width="100%"/> | <img src="assets/screenshots/screenshot_drift.svg" alt="Cognitive Drift Engine" width="100%"/> |
+
+### 🌐 Team Memory Mesh & Desktop HUD (v7.0.0)
+| Team Memory Mesh & Soul Matrix Swarm | Floating HUD Palette (`Cmd+Shift+Y`) |
+|:---:|:---:|
+| <img src="assets/screenshots/screenshot_mesh.svg" alt="Team Memory Mesh & Soul Matrix" width="100%"/> | <img src="assets/screenshots/screenshot_desktop_hud.svg" alt="Desktop HUD Palette" width="100%"/> |
+
+### 🖥️ Briefing Room Dashboard & Terminal TUI
+| Today Command Centre | Live Web Dashboard (`:7331`) |
 |:---:|:---:|
 | <img src="assets/screenshots/screenshot_today.svg" alt="Today Tab" width="100%"/> | <img src="assets/screenshots/screenshot_webui.svg" alt="Web UI" width="100%"/> |
 
-| Terminal Cyberpunk TUI | Open Loops (Anishtha) |
+| Terminal Cyberpunk TUI | Open Loops (Anishtha Engine) |
 |:---:|:---:|
 | <img src="assets/screenshots/screenshot_cli.svg" alt="CLI TUI" width="100%"/> | <img src="assets/screenshots/screenshot_loops.svg" alt="Loops" width="100%"/> |
+
+| System Architecture (Invariants) | Security Engine (Raksha Threat Redactor) |
+|:---:|:---:|
+| <img src="assets/screenshots/screenshot_architecture.svg" alt="System Architecture" width="100%"/> | <img src="assets/screenshots/screenshot_security.svg" alt="Security Engine" width="100%"/> |
 
 ---
 

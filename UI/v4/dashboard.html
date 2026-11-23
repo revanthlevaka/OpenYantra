@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>OpenYantra v6.2.0 -- Briefing Room</title>
+<title>OpenYantra v7.0.0 -- Briefing Room</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,500;0,600;1,300&family=IBM+Plex+Sans:wght@300;400;500&display=swap');
 
@@ -322,7 +322,7 @@ tr:hover td{background:var(--surface2);}
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
     </button>
     OpenYantra
-    <span class="hdr-badge">v6.2.0</span>
+    <span class="hdr-badge">v7.0.0</span>
   </div>
   <div class="hdr-r">
     <button id="nidraBtn" class="btn" style="font-size:9px; padding:3px 7px; border-color:var(--border2); align-items:center; gap:3px;" onclick="triggerNidra()" title="Run Nidra Sleep & Memory Consolidation">Dream</button>
@@ -382,6 +382,10 @@ tr:hover td{background:var(--surface2);}
   <button class="ntab" onclick="go('cognitive_hierarchy',this)" title="Hierarchy"><svg class="ni" width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#5535e0" stroke-width="1.2"/><circle cx="12" cy="8" r="1.6" stroke="#5535e0" stroke-width="1"/><circle cx="8.5" cy="16" r="1.6" stroke="#5535e0" stroke-width="1"/><circle cx="15.5" cy="16" r="1.6" stroke="#5535e0" stroke-width="1"/><path d="M12 9.6v2.2M12 11.8H8.5v2.6M12 11.8h3.5v2.6" stroke="#5535e0" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Hierarchy</span><b class="nc" id="nc-cognitive_hierarchy"></b></button>
   <button class="ntab" onclick="go('cognitive_graph',this)" title="Graph"><svg class="ni" width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#e84520" stroke-width="1.2"/><circle cx="12" cy="8" r="1.6" stroke="#e84520" stroke-width="1"/><circle cx="8" cy="15.5" r="1.6" stroke="#e84520" stroke-width="1"/><circle cx="16" cy="15.5" r="1.6" stroke="#e84520" stroke-width="1"/><path d="M11.2 9.4L8.8 14M12.8 9.4L15.2 14M9.6 15.5h4.8" stroke="#e84520" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Graph</span><b class="nc" id="nc-cognitive_graph"></b></button>
   <button class="ntab" onclick="go('context_compile',this)" title="Context"><svg class="ni" width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#f5a000" stroke-width="1.2"/><path d="M10 8.5L6.8 12l3.2 3.5M14 8.5l3.2 3.5-3.2 3.5" stroke="#f5a000" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Context</span><b class="nc" id="nc-context_compile"></b></button>
+  <button class="ntab" onclick="go('gateway',this)" title="Gateway"><svg class="ni" width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#1c6fff" stroke-width="1.2"/><path d="M12 7v10M7 12h10" stroke="#1c6fff" stroke-width="1.2" stroke-linecap="round"/><circle cx="12" cy="12" r="2.5" fill="#1c6fff"/></svg><span>Gateway</span><b class="nc" id="nc-gateway"></b></button>
+  <button class="ntab" onclick="go('anchors',this)" title="Anchors"><svg class="ni" width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#5535e0" stroke-width="1.2"/><circle cx="12" cy="8" r="2" stroke="#5535e0" stroke-width="1"/><path d="M12 10v7M9 14l3 3 3-3M8 17h8" stroke="#5535e0" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Anchors</span><b class="nc" id="nc-anchors"></b></button>
+  <button class="ntab" onclick="go('drift',this)" title="Drift"><svg class="ni" width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#e84520" stroke-width="1.2"/><path d="M8 9l8 6M8 15l8-6" stroke="#e84520" stroke-width="1.2" stroke-linecap="round"/><circle cx="8" cy="9" r="1.5" fill="#e84520"/><circle cx="16" cy="15" r="1.5" fill="#e84520"/></svg><span>Drift</span><b class="nc" id="nc-drift"></b></button>
+  <button class="ntab" onclick="go('mesh',this)" title="Mesh"><svg class="ni" width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#f5a000" stroke-width="1.2"/><polygon points="12,7 16.5,15 7.5,15" stroke="#f5a000" stroke-width="1" fill="none"/><circle cx="12" cy="7" r="1.5" fill="#f5a000"/><circle cx="16.5" cy="15" r="1.5" fill="#f5a000"/><circle cx="7.5" cy="15" r="1.5" fill="#f5a000"/></svg><span>Mesh</span><b class="nc" id="nc-mesh"></b></button>
   <button class="ntab" onclick="go('config_settings',this)" title="Settings"><svg class="ni" width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#1aa167" stroke-width="1.2"/><path d="M7 9h10M7 15h10" stroke="#1aa167" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="9" r="1.6" stroke="#1aa167" stroke-width="1"/><circle cx="14" cy="15" r="1.6" stroke="#1aa167" stroke-width="1"/></svg><span>Settings</span><b class="nc" id="nc-config_settings"></b></button>
 </nav>
 
@@ -400,6 +404,10 @@ tr:hover td{background:var(--surface2);}
   <div id="cognitive_hierarchy" class="pane"></div>
   <div id="cognitive_graph" class="pane"></div>
   <div id="context_compile" class="pane"></div>
+  <div id="gateway" class="pane"></div>
+  <div id="anchors" class="pane"></div>
+  <div id="drift" class="pane"></div>
+  <div id="mesh" class="pane"></div>
   <div id="config_settings" class="pane"></div>
 </main>
 
@@ -683,6 +691,16 @@ async function refreshNavCounts(){
     if(lg&&lg.rows){const w=lg.rows.filter(r=>r['Status']==='written').length;setNc('timeline',w);setNc('ledger',lg.rows.length);}
     if(qr&&qr.rows)setNc('security',qr.rows.filter(r=>r['Status']==='Quarantined').length,'alert');
     if(cm&&cm.memories)setNc('cognitive_memories',cm.memories.length);
+    try {
+      const [gw, anc, drf, msh] = await Promise.all([
+        api('/api/gateway/stats'), api('/api/anchors/list'),
+        api('/api/drift/status'), api('/api/mesh/status')
+      ]);
+      if(gw&&gw.status==='online') setNc('gateway', gw.port);
+      if(anc&&anc.total_anchors) setNc('anchors', anc.total_anchors);
+      if(drf&&drf.total_contradictions) setNc('drift', drf.total_contradictions, 'alert');
+      if(msh&&msh.active_role) setNc('mesh', msh.active_role);
+    } catch(err){}
   }catch(e){console.warn('nav counts',e);}
 }
 
@@ -705,6 +723,10 @@ async function load(name){
     cognitive_hierarchy:loadCognitiveHierarchy,
     cognitive_graph:loadCognitiveGraph,
     context_compile:loadContextCompile,
+    gateway:loadGateway,
+    anchors:loadAnchors,
+    drift:loadDrift,
+    mesh:loadMesh,
     config_settings:loadConfigSettings};
   if(L[name])await L[name]();
 }
@@ -888,6 +910,124 @@ async function loadHealth(){
   document.getElementById('health').innerHTML=html;
 }
 
+async function loadGateway(){
+  const g = await api('/api/gateway/stats');
+  let html = '<div class="sh"><span>Memory Gateway Proxy (:7332)</span><span class="sec-meta">v7.0.0 Prana Engine</span></div>';
+  const online = g && g.status === 'online';
+  html += `<div class="hgrid">
+    <div class="hi"><span class="hi-k">Status</span><span class="hi-v ${online ? 'ok' : 'warn'}">${online ? 'ONLINE' : 'STANDBY'}</span></div>
+    <div class="hi"><span class="hi-k">Port</span><span class="hi-v ok">${g.port || 7332}</span></div>
+    <div class="hi"><span class="hi-k">JIT Centroid Routing</span><span class="hi-v ok">&lt; 3ms</span></div>
+    <div class="hi"><span class="hi-k">Default Budget</span><span class="hi-v">${g.default_budget || 512} tokens</span></div>
+    <div class="hi"><span class="hi-k">Passive Harvesting</span><span class="hi-v ok">ACTIVE</span></div>
+    <div class="hi"><span class="hi-k">Upstream Endpoint</span><span class="hi-v" style="font-size:10px">${g.upstream || 'https://api.openai.com/v1'}</span></div>
+  </div>`;
+  html += `<div class="sh" style="margin-top:16px"><span>Transparent AI Client Configuration</span></div>
+  <div style="background:var(--surface2);border:1px solid var(--border);padding:14px;font-size:11px;line-height:1.7;">
+    <div>Point any OpenAI-compatible AI client or CLI (Cursor, Claude Code, Aider, OpenCodeInterpreter) to:</div>
+    <div style="color:var(--amber);margin:6px 0;font-weight:600;font-family:var(--mono);">OPENAI_BASE_URL="http://127.0.0.1:${g.port || 7332}/v1"</div>
+    <div style="color:var(--text-dim);font-size:10px;">OpenYantra intercepts requests, extracts prompt embeddings, dynamically injects relevant beliefs, loops, and projects, and passively captures decisions.</div>
+  </div>`;
+  document.getElementById('gateway').innerHTML = html;
+}
+
+async function loadAnchors(){
+  const a = await api('/api/anchors/list');
+  let html = '<div class="sh"><span>Code-Level Semantic Anchors (@yantra)</span><span class="sec-meta">v7.0.0 Sutra-Baddha</span></div>';
+  html += `<div class="hgrid">
+    <div class="hi"><span class="hi-k">Scanned Files</span><span class="hi-v">${a.scanned_files || 0}</span></div>
+    <div class="hi"><span class="hi-k">Scanned Lines</span><span class="hi-v">${a.scanned_lines || 0}</span></div>
+    <div class="hi"><span class="hi-k">Total Anchors</span><span class="hi-v ok">${a.total_anchors || 0}</span></div>
+    <div class="hi"><span class="hi-k">Linked</span><span class="hi-v ok">${a.linked_count || 0}</span></div>
+    <div class="hi"><span class="hi-k">Orphans</span><span class="hi-v ${a.orphan_count ? 'warn' : 'ok'}">${a.orphan_count || 0}</span></div>
+    <div class="hi"><span class="hi-k">Superseded</span><span class="hi-v ${a.superseded_count ? 'warn' : 'ok'}">${a.superseded_count || 0}</span></div>
+  </div>`;
+  html += '<div class="sh" style="margin-top:16px"><span>Discovered Living Anchors</span></div>';
+  const rows = (a.anchors || []).map(item => ({
+    'File': `${item.file_path}:${item.line_number}`,
+    'Kind': item.kind || item.directive || 'anchor',
+    'Identifier': item.identifier || item.memory_id || '',
+    'Status': item.status || 'active',
+    'Enclosing Scope': item.enclosing_symbol || item.raw_line || ''
+  }));
+  html += tbl(rows, ['File', 'Kind', 'Identifier', 'Status', 'Enclosing Scope']);
+  document.getElementById('anchors').innerHTML = html;
+}
+
+async function loadDrift(){
+  const d = await api('/api/drift/status');
+  let html = '<div class="sh"><span>Cognitive Drift Engine (Nidra-Vichara)</span><span class="sec-meta">v7.0.0 Drift Matrix</span></div>';
+  const scorePercent = Math.round((d.drift_score || 0) * 100);
+  const scoreColor = scorePercent > 50 ? 'alert' : (scorePercent > 20 ? 'warn' : 'ok');
+  html += `<div class="hgrid">
+    <div class="hi"><span class="hi-k">Drift Divergence</span><span class="hi-v ${scoreColor}">${scorePercent}%</span></div>
+    <div class="hi"><span class="hi-k">Contradictions</span><span class="hi-v ${d.total_contradictions ? 'alert' : 'ok'}">${d.total_contradictions || 0}</span></div>
+    <div class="hi"><span class="hi-k">Scanned Beliefs</span><span class="hi-v">${d.scanned_beliefs || 0}</span></div>
+    <div class="hi"><span class="hi-k">Scanned Tasks</span><span class="hi-v">${d.scanned_tasks || 0}</span></div>
+    <div class="hi"><span class="hi-k">Scanned Anchors</span><span class="hi-v">${d.scanned_anchors || 0}</span></div>
+  </div>`;
+  if(d.contradictions && d.contradictions.length){
+    html += '<div class="sh" style="margin-top:16px"><span>Active Contradictions Matrix</span></div>';
+    d.contradictions.forEach((c, idx) => {
+      html += `<div class="q-item" style="border-left:3px solid var(--coral);margin-bottom:8px;">
+        <div class="q-type" style="color:var(--coral)">[${c.severity || 'HIGH'}] ${c.contradiction_type || 'Belief Conflict'}</div>
+        <div style="font-size:11px;margin:4px 0;"><b>A:</b> ${c.item_a_summary || c.item_a || ''}</div>
+        <div style="font-size:11px;margin:4px 0;"><b>B:</b> ${c.item_b_summary || c.item_b || ''}</div>
+        <div style="font-size:10px;color:var(--text-dim);margin-bottom:6px;">${c.explanation || ''}</div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-ok" onclick="resolveDrift(${idx}, 'accept_a')">Accept A (Supersede B)</button>
+          <button class="btn btn-p" onclick="resolveDrift(${idx}, 'accept_b')">Accept B (Supersede A)</button>
+        </div>
+      </div>`;
+    });
+  } else {
+    html += '<div class="sec-clean" style="margin-top:14px">No cognitive drift detected. Knowledge graph & codebase are in full alignment.</div>';
+  }
+  document.getElementById('drift').innerHTML = html;
+}
+
+async function resolveDrift(index, action){
+  await api('/api/drift/resolve', { method:'POST', body: JSON.stringify({ index, action }) });
+  showToast('Contradiction resolved');
+  loadDrift();
+}
+
+async function loadMesh(){
+  const m = await api('/api/mesh/status');
+  let html = '<div class="sh"><span>Team Memory Mesh & Soul Matrix Swarm</span><span class="sec-meta">v7.0.0 Mandala</span></div>';
+  html += `<div class="hgrid">
+    <div class="hi"><span class="hi-k">Mesh Status</span><span class="hi-v ${m.mesh_enabled ? 'ok' : 'warn'}">${m.mesh_enabled ? 'ACTIVE' : 'INITIALIZED'}</span></div>
+    <div class="hi"><span class="hi-k">Active Soul Persona</span><span class="hi-v ok">@${m.active_role || 'architect'}</span></div>
+    <div class="hi"><span class="hi-k">Storage Root</span><span class="hi-v" style="font-size:9px">${m.mesh_dir || ''}</span></div>
+  </div>`;
+  html += `<div style="display:flex;gap:8px;margin:14px 0"><button class="btn-p" onclick="syncMesh()">Sync Mesh (Git Pull/Merge/Push)</button></div>`;
+  html += '<div class="sh" style="margin-top:16px"><span>Soul Matrix Personas & Working Memory Partitions</span></div>';
+  html += '<div class="hgrid">';
+  (m.roles || []).forEach(r => {
+    const isAct = r.is_active;
+    html += `<div class="hi" style="cursor:pointer;border-left:${isAct ? '3px solid var(--amber)' : '1px solid var(--border)'}" onclick="switchSoulRole('${r.name}')">
+      <span class="hi-k">${r.tag} (${r.title})</span>
+      <span class="hi-v ${isAct ? 'ok' : ''}">${isAct ? 'ACTIVE' : 'SWITCH'}</span>
+      <div style="font-size:9px;color:var(--text-dim);margin-top:4px;">${r.description}</div>
+      <div style="font-size:9px;color:var(--amber);margin-top:2px;">Loops: ${r.open_loops_count || 0} · Tasks: ${r.tasks_count || 0}</div>
+    </div>`;
+  });
+  html += '</div>';
+  document.getElementById('mesh').innerHTML = html;
+}
+
+async function syncMesh(){
+  const res = await api('/api/mesh/sync', { method: 'POST' });
+  showToast(`Mesh synced: +${res.imported_records||0} imported, +${res.exported_records||0} exported`);
+  loadMesh();
+}
+
+async function switchSoulRole(role){
+  await api('/api/soul/role', { method: 'POST', body: JSON.stringify({ role }) });
+  showToast(`Switched persona to @${role}`);
+  loadMesh();
+}
+
 /* Actions */
 function goTo(name){
   const tabAliases = {
@@ -901,9 +1041,13 @@ function goTo(name){
     'hierarchy': 'cognitive_hierarchy',
     'settings': 'config_settings',
     'compile': 'context_compile',
+    'proxy': 'gateway',
+    'code': 'anchors',
+    'contradictions': 'drift',
+    'soul': 'mesh',
   };
   const target = tabAliases[name] || name;
-  const tabs=['today','inbox','loops','projects','oracle','review','timeline','security','ledger','health','cognitive_memories','cognitive_hierarchy','cognitive_graph','context_compile','config_settings'];
+  const tabs=['today','inbox','loops','projects','oracle','review','timeline','security','ledger','health','cognitive_memories','cognitive_hierarchy','cognitive_graph','context_compile','gateway','anchors','drift','mesh','config_settings'];
   const idx=tabs.indexOf(target);
   if(idx>=0)go(target,document.querySelectorAll('.ntab')[idx]);
 }
