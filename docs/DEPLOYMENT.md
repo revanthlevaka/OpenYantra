@@ -1,6 +1,6 @@
-# OpenYantra Deployment Guide -- v6.1.0
+# OpenYantra Deployment Guide -- v7.0.0
 
-> OpenYantra Engine · Desktop HUD · MCP Server · Obsidian Vault · LangChain · CrewAI · SQLite WAL · Passkey Lock
+> OpenYantra Engine · Gateway Proxy (:7332) · Ambient Menubar · Desktop HUD · MCP Server · Git Mesh · LangChain · CrewAI · SQLite WAL · Passkey Lock
 
 ## 1. Installation
 
@@ -150,11 +150,50 @@ memory.save("QuantumSync reached 99.9% fault tolerance", metadata={"type": "proj
 
 ---
 
-## 9. Troubleshooting
+## 9. Daemon & Background Services (Gateway & Ambient Menubar)
+
+### Running Gateway Proxy as a Systemd Service (Linux):
+
+Create `/etc/systemd/system/yantra-proxy.service`:
+
+```ini
+[Unit]
+Description=OpenYantra Transparent Memory Gateway (:7332)
+After=network.target
+
+[Service]
+Type=simple
+User=youruser
+WorkingDirectory=/home/youruser
+ExecStart=/usr/local/bin/yantra proxy --port 7332 --budget 512
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
+```
+
+Enable and start:
+```bash
+sudo systemctl daemon-reload
+sudo systemctl enable --now yantra-proxy
+```
+
+### Running Ambient Workspace Watcher Daemon:
+
+For headless servers and continuous workspace detection:
+```bash
+yantra menubar --daemon --interval 3.0
+```
+
+---
+
+## 10. Troubleshooting
 
 | Issue | Solution |
 | :--- | :--- |
 | **"Chitrapat not found"** | Run `yantra bootstrap` to create your initial memory vault. |
 | **"pywebview not found"** | Run `pip install pywebview` for native borderless desktop windows. |
 | **"Port 7331 in use"** | Specify an alternative port: `yantra ui --port 7335` or `yantra desktop --port 7335`. |
+| **"Port 7332 in use"** | Specify an alternative gateway port: `yantra proxy --port 7339`. |
 | **"MCP server not responding"** | Run `yantra doctor` to verify environment and test with `yantra mcp serve`. |

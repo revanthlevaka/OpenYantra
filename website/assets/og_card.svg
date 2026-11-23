@@ -47,5 +47,5 @@
   <text x="674" y="399" font-family="'IBM Plex Mono',monospace" font-size="12" text-anchor="middle" fill="#1aa167" letter-spacing="1">MIT</text>
   <!-- Footer -->
   <text x="362" y="570" font-family="'IBM Plex Mono',monospace" font-size="14" fill="rgba(232,229,222,0.3)" letter-spacing="1">github.com/revanthlevaka/OpenYantra</text>
-  <text x="1140" y="570" font-family="'IBM Plex Mono',monospace" font-size="14" fill="rgba(232,229,222,0.25)" text-anchor="end">v2.12</text>
+  <text x="1140" y="570" font-family="'IBM Plex Mono',monospace" font-size="14" fill="rgba(232,229,222,0.45)" text-anchor="end">v7.0.0</text>
 </svg>

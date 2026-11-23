@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OpenYantra HUD</title>
+<title>OpenYantra HUD v7.0.0</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,500;0,600;1,300&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
@@ -325,12 +325,13 @@ body::before {
         <circle cx="3" cy="50" r="3" fill="#f5a000"/>
       </svg>
       <span><span class="wm-open">Open</span><span class="wm-yantra">Yantra</span></span>
-      <span class="wm-tag">HUD</span>
+      <span class="wm-tag">v7.0.0 HUD</span>
     </div>
     <div class="hud-tabs">
       <button class="tab-btn active" id="tab-capture" onclick="switchTab('capture')">Capture</button>
       <button class="tab-btn" id="tab-recall" onclick="switchTab('recall')">Recall</button>
-      <button class="tab-btn" id="tab-dream" onclick="switchTab('dream')">Dream</button>
+      <button class="tab-btn" id="tab-anchors" onclick="switchTab('anchors')">Anchors</button>
+      <button class="tab-btn" id="tab-dream" onclick="switchTab('dream')">Dream & Drift</button>
     </div>
   </div>
 
@@ -350,18 +351,30 @@ body::before {
       <div id="results" class="results-list"></div>
     </div>
 
+    <div id="anchors-view" style="display: none; flex-direction: column; height: 100%;">
+      <input type="text" id="anchors-input" class="input-box" placeholder="Filter code anchors (@yantra directives)..." />
+      <div id="anchor-results" class="results-list"></div>
+    </div>
+
     <div id="dream-view" style="display: none; flex-direction: column; align-items: center; justify-content: center; height: 100%; text-align: center;">
       <p style="font-family: var(--sans); font-weight: 300; font-size: 13px; line-height: 1.7; color: var(--text-dim); margin-bottom: 14px; max-width: 460px;">
-        Nidra clusters your episodic sessions, resolves finished loops, and promotes preferences into core beliefs.
+        Nidra clusters your episodic sessions, resolves finished loops, and promotes preferences into core beliefs.<br/>
+        The Cognitive Drift Engine analyzes pairwise contradictions and counterfactuals.
       </p>
-      <button id="dream-btn" onclick="triggerDream()" class="btn-p">Consolidate memory now</button>
+      <div style="display:flex;gap:8px;">
+        <button id="dream-btn" onclick="triggerDream()" class="btn-p">Consolidate memory</button>
+        <button id="drift-btn" onclick="triggerDriftResolve()" class="btn-p" style="background:var(--surface2);border:1px solid var(--border2);color:var(--amber);">Resolve Drift</button>
+      </div>
       <div id="dream-status" style="font-size: 10px; color: var(--amber); margin-top: 12px; min-height: 16px;"></div>
     </div>
   </div>
 
   <div class="hud-footer">
     <span class="shortcuts-hint"><kbd>Enter</kbd> Save / Select &nbsp; <kbd>Tab</kbd> Switch &nbsp; <kbd>Esc</kbd> Close</span>
-    <span id="loop-count" class="status"><span class="status-dot"></span>Ready</span>
+    <div style="display:flex;align-items:center;gap:12px;">
+      <span id="gw-indicator" class="status"><span class="status-dot"></span>Gateway :7332</span>
+      <span id="loop-count" class="status"><span class="status-dot"></span>Ready</span>
+    </div>
   </div>
 </div>
 
@@ -390,6 +403,7 @@ function switchTab(tab) {
 
   document.getElementById('capture-view').style.display = tab === 'capture' ? 'block' : 'none';
   document.getElementById('recall-view').style.display = tab === 'recall' ? 'flex' : 'none';
+  document.getElementById('anchors-view').style.display = tab === 'anchors' ? 'flex' : 'none';
   document.getElementById('dream-view').style.display = tab === 'dream' ? 'flex' : 'none';
 
   if (tab === 'capture') {
@@ -397,6 +411,9 @@ function switchTab(tab) {
   } else if (tab === 'recall') {
     document.getElementById('recall-input').focus();
     doSearch('');
+  } else if (tab === 'anchors') {
+    document.getElementById('anchors-input').focus();
+    doSearchAnchors('');
   }
 }
 
@@ -490,13 +507,101 @@ async function triggerDream() {
   }
 }
 
+async function triggerDriftResolve() {
+  const status = document.getElementById('dream-status');
+  const btn = document.getElementById('drift-btn');
+  btn.disabled = true;
+  status.textContent = 'Analyzing cognitive drift matrix...';
+  try {
+    const res = await fetch('/api/drift/status');
+    const d = await res.json();
+    if (d.total_contradictions > 0) {
+      status.textContent = `Found ${d.total_contradictions} contradictions (drift score: ${(d.drift_score*100).toFixed(0)}%)`;
+      // Resolve first active contradiction
+      await fetch('/api/drift/resolve', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ index: 0, action: 'accept_b' })
+      });
+      status.textContent = `Auto-resolved top contradiction. Drift score: ${(d.drift_score*100).toFixed(0)}%`;
+      showToast('Drift resolved');
+    } else {
+      status.textContent = 'Zero cognitive drift detected. Knowledge graph aligned.';
+      showToast('Graph in alignment');
+    }
+  } catch(e) {
+    status.textContent = 'Drift engine error';
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+let anchorDebounce = null;
+document.getElementById('anchors-input')?.addEventListener('input', (e) => {
+  clearTimeout(anchorDebounce);
+  anchorDebounce = setTimeout(() => doSearchAnchors(e.target.value), 200);
+});
+
+async function doSearchAnchors(q) {
+  const container = document.getElementById('anchor-results');
+  container.innerHTML = '<div class="state-msg">Scanning @yantra anchors...</div>';
+  try {
+    const res = await fetch('/api/anchors/list');
+    const d = await res.json();
+    const rows = (d.anchors || []).filter(a => {
+      const text = `${a.file_path} ${a.directive} ${a.memory_id} ${a.notes || ''}`.toLowerCase();
+      return !q || text.includes(q.toLowerCase());
+    }).slice(0, 10);
+
+    if (!rows.length) {
+      container.innerHTML = '<div class="state-msg">No code anchors found. Add //@yantra to source code.</div>';
+      return;
+    }
+
+    container.innerHTML = rows.map(a => {
+      const stmt = `${a.file_path}:${a.line_number} -> ${a.directive || a.kind}(${a.memory_id || a.identifier})`;
+      return `
+        <div class="result-item" data-text="${esc(encodeURIComponent(stmt))}" onclick="copyRecall(this.dataset.text)">
+          <div class="result-meta label">
+            <span class="result-badge" style="color:var(--indigo);border-color:var(--indigo)">${esc(a.status || 'linked')}</span>
+            <span>${esc(a.file_path)}:${a.line_number}</span>
+          </div>
+          <div class="result-text">${esc(stmt)}</div>
+        </div>
+      `;
+    }).join('');
+  } catch(e) {
+    container.innerHTML = '<div class="state-msg err">Anchors scanner unavailable.</div>';
+  }
+}
+
+async function checkGatewayStatus() {
+  try {
+    const res = await fetch('/api/gateway/stats');
+    const d = await res.json();
+    const ind = document.getElementById('gw-indicator');
+    if (ind) {
+      if (d.status === 'online') {
+        ind.innerHTML = `<span class="status-dot" style="background:var(--green)"></span>Gateway :${d.port}`;
+        ind.style.color = 'var(--green)';
+      } else {
+        ind.innerHTML = `<span class="status-dot" style="background:var(--muted)"></span>Gateway Offline`;
+        ind.style.color = 'var(--muted)';
+      }
+    }
+  } catch(e) {}
+}
+
+checkGatewayStatus();
+
 window.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
     if (window.pywebview) window.pywebview.api.close();
   } else if (e.key === 'Tab' && !e.target.value) {
     e.preventDefault();
     if (currentTab === 'capture') switchTab('recall');
-    else if (currentTab === 'recall') switchTab('dream');
+    else if (currentTab === 'recall') switchTab('anchors');
+    else if (currentTab === 'anchors') switchTab('dream');
     else switchTab('capture');
   }
 });

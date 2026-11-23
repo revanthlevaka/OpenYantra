@@ -51,5 +51,5 @@ vidyakosha_centroids.json
 # Scratch files
 scratch/
 
-# OpenYantra local agent soul configuration
-.openyantra/soul.json
+# OpenYantra local runtime data
+.openyantra/

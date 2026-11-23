@@ -182,7 +182,7 @@ Every morning or on your first terminal interaction, OpenYantra checks for cogni
 
 ```text
 ========================================================
-  Good morning, Alice. OpenYantra v6.6.0
+  Good morning, Alice. OpenYantra v7.0.0
   2026-11-23
 ========================================================
 

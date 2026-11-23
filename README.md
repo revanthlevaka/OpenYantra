@@ -9,16 +9,24 @@
 <p align="center">
   <a href="https://github.com/revanthlevaka/OpenYantra/actions/workflows/ci.yml"><img src="https://github.com/revanthlevaka/OpenYantra/actions/workflows/ci.yml/badge.svg" alt="OpenYantra CI" /></a>
   <img src="https://img.shields.io/badge/Core%20Engine-v7.0.0-saffron?style=flat-square&color=FF9933" />
-  <img src="https://img.shields.io/badge/Desktop%20App-v1.0.0-blueviolet?style=flat-square" />
+  <img src="https://img.shields.io/badge/Desktop%20App-v7.0.0-blueviolet?style=flat-square" />
   <img src="https://img.shields.io/badge/MCP-Claude%20%26%20Cursor-success?style=flat-square&color=10b981" />
   <img src="https://img.shields.io/badge/Obsidian-Bi--Directional%20Sync-purple?style=flat-square" />
-  <img src="https://img.shields.io/badge/Tests-181%2F181%20Passing-brightgreen?style=flat-square" />
+  <img src="https://img.shields.io/badge/Tests-183%2F183%20Passing-brightgreen?style=flat-square" />
   <img src="https://img.shields.io/badge/License-MIT-blue?style=flat-square" />
 </p>
 
 <p align="center">
   <strong>Your personal AI agents remember nothing between sessions. OpenYantra fixes that permanently.</strong><br/>
   One open-standard file. Zero cloud lock-in. Omnipresent Desktop HUD. 1-Click MCP. Local AI sleep consolidation.
+</p>
+
+<p align="center">
+  <a href="docs/GETTING_STARTED.md"><strong>📖 Complete Getting Started Guide</strong></a> •
+  <a href="PROTOCOL.md"><strong>Protocol Spec</strong></a> •
+  <a href="docs/TEAM_MESH.md"><strong>Team Mesh</strong></a> •
+  <a href="docs/GATEWAY.md"><strong>Memory Gateway</strong></a> •
+  <a href="docs/COGNITIVE_DRIFT.md"><strong>Cognitive Drift Engine</strong></a>
 </p>
 
 ---
@@ -56,6 +64,48 @@ Developers often try two extremes: hand-curating a `NOTES.md` file or piping eve
 
 > **💡 Does the Desktop HUD write to the same store the MCP server reads?**  
 > **Yes, 100%.** Both the native Desktop HUD (`Cmd+Shift+Y`), the terminal CLI, and the Cognitive MCP Server (serving Cursor & Claude Desktop) connect directly to the same local SQLite database in WAL (Write-Ahead Logging) mode. When you capture a thought or task in the HUD, your next prompt in Cursor or Claude instantly sees it with sub-millisecond read latency.
+
+---
+
+## 💡 Real-World Developer Use Cases
+
+### 1. 🏢 Multi-Repo Freelancer & Ambient Workspace Auto-Detection
+**The Problem:** Juggling multiple client repositories and personal open-source projects leads to dangerous context leaks (e.g. an AI agent attempting to apply Client A's AWS infrastructure rules inside Client B's GCP codebase).  
+**The OpenYantra Solution:** The Ambient OS Menu Bar (`yantra menubar`) monitors your frontmost code editor in real-time. As you `Cmd+Tab` between Cursor, VS Code, and terminal windows, OpenYantra automatically detects the active repository and re-binds ground truth to that project's isolated `chitrapat.ods`. Zero cross-repo context leaks.
+
+<p align="center">
+  <img src="assets/demo_usecase_multirepo.gif" alt="Multi-Repo Ambient Workspace Auto-Detection Demo" width="100%"/>
+</p>
+
+---
+
+### 2. 🛡️ Autonomous Coding Agent Loop Guard (Cursor & Claude Code)
+**The Problem:** When running autonomous coding tasks across long sessions (e.g. 1-2 hours of refactoring), conversations hit context window limits. Models compress earlier messages, forgetting foundational architectural constraints (e.g. *"Never use SQLite in multi-process mode without WAL"*) and rewriting forbidden files.  
+**The OpenYantra Solution:** Start the Transparent Memory Gateway (`yantra proxy`). Point your editor's OpenAI Base URL to `http://127.0.0.1:7332/v1`. OpenYantra uses VidyaKosha's sub-3ms centroid projection to JIT-inject only the exact architectural beliefs and active open loops pertinent to the prompt. During the session, new decisions made by the agent are passively harvested into your `Session Log` with zero model tool calls.
+
+<p align="center">
+  <img src="assets/demo_usecase_loop_guard.gif" alt="Autonomous Coding Agent Loop Guard Demo" width="100%"/>
+</p>
+
+---
+
+### 3. 🐙 Git-Native Team Memory Mesh & Rollback Guard
+**The Problem:** PR descriptions and commit messages get buried; new teammates repeatedly re-try discarded architectural experiments. Furthermore, when an experiment is rolled back via `git revert`, AI agents with stale embeddings keep suggesting the discarded code.  
+**The OpenYantra Solution:** OpenYantra's Git post-commit hook (`yantra hook install`) automatically ingests commits into your `Session Log`. When you run `git revert`, OpenYantra automatically detects the rollback and marks the prior decision `[REVERTED / SUPERSEDED]`. With **Mandala v7.0.0**, run `yantra mesh push` and `yantra mesh pull` to synchronize portable memory records (`.openyantra/mesh/mesh.jsonl`) with deterministic cryptographic reconciliation and conflict quarantine.
+
+<p align="center">
+  <img src="assets/demo_usecase_git_revert.gif" alt="Git-Native Team Memory Mesh & Revert Guard Demo" width="100%"/>
+</p>
+
+---
+
+### 4. 🔒 Zero-Retention Offline Defense & Confidential IP
+**The Problem:** Cloud-hosted memory platforms (e.g. Pinecone, cloud SaaS vectors) expose proprietary algorithms, patient health data (HIPAA), or financial models to third-party data breaches and recurring subscription bills.  
+**The OpenYantra Solution:** OpenYantra operates 100% offline. All state lives inside your local `chitrapat.ods` (ISO/IEC 26300 standard) and SQLite cache. Raksha automatically strips API keys and credentials before disk writes. Nightly sleep memory consolidation (`yantra dream`) executes on-device using the Apple Silicon Neural Engine (`apple-fm` via `/usr/bin/fm` on macOS 15.1+) or local Ollama—with zero bytes ever sent over the network.
+
+<p align="center">
+  <img src="assets/demo_usecase_offline_defense.gif" alt="Zero-Retention Offline Defense Demo" width="100%"/>
+</p>
 
 ---
 
@@ -369,19 +419,39 @@ tests/test_vault.py ...                                                  [100%]
 
 ## 📸 Screenshots & Visual Experience
 
-| Today Command Centre | Live Web Dashboard |
+### ⚡ Core Ingestion & Transparent Memory Gateway (v7.0.0)
+| Memory Gateway Proxy (:7332/v1) & JIT Routing | Ambient OS Menubar & Workspace Sensor |
+|:---:|:---:|
+| <img src="assets/screenshots/screenshot_gateway.svg" alt="Memory Gateway Proxy" width="100%"/> | <img src="assets/screenshots/screenshot_menubar.svg" alt="Ambient OS Menubar" width="100%"/> |
+
+### 🧬 Code Anchoring & Cognitive Drift Engine (v7.0.0)
+| Code-Level Semantic Anchors (`@yantra`) | Cognitive Drift & Counterfactual Dreaming |
+|:---:|:---:|
+| <img src="assets/screenshots/screenshot_anchors.svg" alt="Code Anchors Inspector" width="100%"/> | <img src="assets/screenshots/screenshot_drift.svg" alt="Cognitive Drift Engine" width="100%"/> |
+
+### 🌐 Team Memory Mesh & Desktop HUD (v7.0.0)
+| Team Memory Mesh & Soul Matrix Swarm | Floating HUD Palette (`Cmd+Shift+Y`) |
+|:---:|:---:|
+| <img src="assets/screenshots/screenshot_mesh.svg" alt="Team Memory Mesh & Soul Matrix" width="100%"/> | <img src="assets/screenshots/screenshot_desktop_hud.svg" alt="Desktop HUD Palette" width="100%"/> |
+
+### 🖥️ Briefing Room Dashboard & Terminal TUI
+| Today Command Centre | Live Web Dashboard (`:7331`) |
 |:---:|:---:|
 | <img src="assets/screenshots/screenshot_today.svg" alt="Today Tab" width="100%"/> | <img src="assets/screenshots/screenshot_webui.svg" alt="Web UI" width="100%"/> |
 
-| Terminal Cyberpunk TUI | Open Loops (Anishtha) |
+| Terminal Cyberpunk TUI | Open Loops (Anishtha Engine) |
 |:---:|:---:|
 | <img src="assets/screenshots/screenshot_cli.svg" alt="CLI TUI" width="100%"/> | <img src="assets/screenshots/screenshot_loops.svg" alt="Loops" width="100%"/> |
+
+| System Architecture (Invariants) | Security Engine (Raksha Threat Redactor) |
+|:---:|:---:|
+| <img src="assets/screenshots/screenshot_architecture.svg" alt="System Architecture" width="100%"/> | <img src="assets/screenshots/screenshot_security.svg" alt="Security Engine" width="100%"/> |
 
 ---
 
 ## ⚖️ How OpenYantra Compares
 
-| Dimension / Capability | Living Brain (`livingbrain.com`) | Mem0 / Zep | **OpenYantra (v6.2)** |
+| Dimension / Capability | Living Brain (`livingbrain.com`) | Mem0 / Zep | **OpenYantra (v7.0)** |
 | :--- | :---: | :---: | :---: |
 | **Hosting Model** | Proprietary Cloud SaaS | Cloud SaaS / Complex Self-Host | **100% Local-First / Zero Cloud** |
 | **Data Sovereignty & Privacy** | Third-party cloud servers | Third-party cloud servers | **Your device only (Offline SQLite & ODS)** |

@@ -1,5 +1,5 @@
-# ═══════════════════════════════════════════════════════════════
-#  OpenYantra v6.2.0 Installer -- Windows (PowerShell)
+﻿# ═══════════════════════════════════════════════════════════════
+#  OpenYantra v7.0.0 Installer -- Windows (PowerShell)
 #  The Sacred Memory Machine
 #  Inspired by Chitragupta, the Hindu God of Data
 #

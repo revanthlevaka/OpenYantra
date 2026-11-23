@@ -1,5 +1,5 @@
 """
-yantra_tui.py -- OpenYantra Cyberpunk Terminal TUI v6.1.0
+yantra_tui.py -- OpenYantra Cyberpunk Terminal TUI v7.0.0
 Interactive text user interface for terminal purists and SSH workflows.
 """
 
@@ -39,7 +39,7 @@ def render_tui(oy: Any) -> str:
 
     out = []
     out.append(f"{SAFFRON}{BOLD}╔══════════════════════════════════════════════════════════════════════╗{RESET}")
-    out.append(f"{SAFFRON}{BOLD}║  OPENYANTRA v6.1.0 (Akasha & Sutra) -- Cyberpunk Terminal TUI       ║{RESET}")
+    out.append(f"{SAFFRON}{BOLD}║  OPENYANTRA v7.0.0 (Mandala) -- Cyberpunk Terminal TUI              ║{RESET}")
     out.append(f"{SAFFRON}{BOLD}╚══════════════════════════════════════════════════════════════════════╝{RESET}")
     out.append(f"  {GREEN}● Chitragupta Active{RESET} │ Status: {h.get('status', 'ok').upper()} │ Integrity: {GREEN}VERIFIED{RESET} │ Mode: SQLite WAL")
     out.append("  " + "─" * 68)
