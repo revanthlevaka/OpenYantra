@@ -1,4 +1,4 @@
-# OpenYantra Protocol Specification -- v6.1.0
+# OpenYantra Protocol Specification -- v7.0.0
 
 > *"Your purpose is to stay in the minds of all people and record their thoughts and deeds."*
 > -- Brahma to Chitragupta
@@ -21,6 +21,11 @@
 | v5.0 | Sutradhar SQLite WAL graph edge storage, Sutra pruning engine, Passkey (WebAuthn) lock |
 | v6.0 | Raksha credential redactor, 1-Click MCP auto-setup, Nidra sleep engine, Obsidian vault sync |
 | v6.1 | OpenYantra Desktop v1.0 HUD (`Cmd+Shift+Y`), Git auto-ingest hook, Cyberpunk Terminal TUI |
+| v6.3 | Transparent Local Memory Gateway (`yantra proxy`) with sub-3ms JIT centroid routing |
+| v6.4 | Ambient OS Menu Bar & Workspace Detection (`yantra menubar`) across macOS, Linux, Windows |
+| v6.5 | Code-Level Semantic Anchoring (`@yantra` AST directives & living memory links) |
+| v6.6 | Counterfactual Dreaming & Cognitive Drift Engine (Nidra-Vichara pairwise contradiction matrix) |
+| v7.0 | Git-Native Team Memory Mesh (`yantra mesh`) & Subagent Soul Matrix partitioning |
 
 ---
 
