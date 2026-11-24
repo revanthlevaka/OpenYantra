@@ -218,13 +218,11 @@ def is_inactive_lifecycle(row: dict) -> bool:
     """Check if a memory row represents an inactive, completed, or resolved item."""
     if not isinstance(row, dict) or not row:
         return False
-    if is_superseded(row):
-        return True
     status = str(row.get("Status") or row.get("status") or "").strip().lower()
-    if status in ("done", "completed", "cancelled", "archived", "closed"):
+    if status in ("done", "completed", "cancelled", "archived", "closed", "resolved"):
         return True
     resolved = str(row.get("Resolved?") or row.get("Resolved") or row.get("resolved") or "").strip().lower()
-    if resolved in ("yes", "true", "1") or status == "resolved":
+    if resolved in ("yes", "true", "1"):
         return True
     return False
 
@@ -295,6 +293,10 @@ class WriteRequest:
 _PROCESS_FILE_LOCKS: dict[str, dict] = {}
 _PROCESS_LOCKS_GUARD = threading.Lock()
 
+class WorkbookLockError(RuntimeError):
+    """Raised when strict workbook file locking fails (fail-closed concurrency control)."""
+    pass
+
 class _ReentrantFileLock:
     """
     Process-wide, thread-safe, re-entrant file lock.
@@ -303,8 +305,9 @@ class _ReentrantFileLock:
     same process or thread re-enter the lock for the same file path (e.g., _process
     handling rejected or conflicting writes calling _log_audit -> _write_sheet).
     """
-    def __init__(self, lock_path: Path):
+    def __init__(self, lock_path: Path, strict: bool = False):
         self.lock_path = Path(lock_path).resolve()
+        self.strict = strict
         key = str(self.lock_path)
         with _PROCESS_LOCKS_GUARD:
             if key not in _PROCESS_FILE_LOCKS:
@@ -324,14 +327,21 @@ class _ReentrantFileLock:
                     f = open(str(self.lock_path), "a+")
                     portalocker.lock(f, portalocker.LOCK_EX)
                     self._entry["file"] = f
-                except Exception:
-                    _oy_log.debug("file lock unavailable; continuing without lock", exc_info=True)
+                except Exception as exc:
+                    _oy_log.debug("file lock unavailable; continuing without lock: %s", exc, exc_info=True)
                     if f is not None:
                         try:
                             f.close()
                         except Exception as close_err:
                             _oy_log.debug("file handle cleanup error: %s", close_err)
                     self._entry["file"] = None
+                    if self.strict:
+                        self._entry["thread_lock"].release()
+                        raise WorkbookLockError(f"Failed to acquire strict file lock on {self.lock_path}: {exc}") from exc
+            else:
+                if self.strict:
+                    self._entry["thread_lock"].release()
+                    raise WorkbookLockError(f"Strict lock requested on {self.lock_path} but portalocker is unavailable.")
         self._entry["depth"] += 1
         return self
 
@@ -356,14 +366,15 @@ class _ReentrantFileLock:
 class WriteQueue:
     """Sanchitta -- accumulated karma awaiting reckoning. Crash-safe and multi-process locked."""
 
-    def __init__(self, queue_path: Path):
+    def __init__(self, queue_path: Path, strict_lock: bool = False):
         self.path  = queue_path
         self._lock = threading.RLock()
+        self.strict_lock = strict_lock
         if not self.path.exists():
             self._save([])
 
     def _file_lock(self):
-        return _ReentrantFileLock(self.path.with_suffix(".lock"))
+        return _ReentrantFileLock(self.path.with_suffix(".lock"), strict=self.strict_lock)
 
     def _load(self) -> list[dict]:
         try: return json.loads(self.path.read_text())
@@ -409,12 +420,13 @@ class LedgerAgent:
     """
 
     def __init__(self, memory_path: Path, queue: WriteQueue,
-                 dead_switch_minutes: int = 30):
+                 dead_switch_minutes: int = 30, strict_lock: bool = False):
         self.path              = memory_path
         self.queue             = queue
         self._lock             = threading.RLock()
         self._last_write_time  = time.time()
         self._dead_switch_mins = dead_switch_minutes
+        self.strict_lock       = strict_lock
 
     def submit(self, req: WriteRequest) -> dict:
         """Submit a Karma-Lekha. Enqueue first for crash safety, acknowledge on completion."""
@@ -434,7 +446,7 @@ class LedgerAgent:
         return elapsed < self._dead_switch_mins
 
     def _workbook_lock(self):
-        return _ReentrantFileLock(self.path.with_name(f".{self.path.name}.lock"))
+        return _ReentrantFileLock(self.path.with_name(f".{self.path.name}.lock"), strict=self.strict_lock)
 
     def _is_already_committed(self, request_id: str) -> bool:
         """Check if request_id has already been recorded in Agrasandhanī ledger."""
@@ -784,12 +796,14 @@ class OpenYantra:
     VERSION = "7.0.0"
 
     def __init__(self, path: str | Path, agent_name: str = "Agent",
-                 dead_switch_minutes: int = 30):
+                 dead_switch_minutes: int = 30, strict_lock: bool = False):
         self.path       = Path(path).expanduser()
         self.agent_name = agent_name
-        self._queue     = WriteQueue(self.path.parent / "sanchitta.json")
+        self.strict_lock = strict_lock
+        self._queue     = WriteQueue(self.path.parent / "sanchitta.json", strict_lock=strict_lock)
         self._ledger    = LedgerAgent(self.path, self._queue,
-                                      dead_switch_minutes)
+                                      dead_switch_minutes,
+                                      strict_lock=strict_lock)
         replayed = self._ledger.replay_queue()
         if replayed:
             print(f"[OpenYantra] Replayed {replayed} Karma-Lekha from Sanchitta.")
@@ -1181,31 +1195,35 @@ class OpenYantra:
     def add_project(self, project: str, domain: str = "", status: str = "Active",
                     priority: str = "High", key_decision: str = "",
                     next_step: str = "", notes: str = "",
-                    importance: int = 7) -> dict:
+                    importance: int = 7, confidence: str = "High",
+                    source: str = "User-stated") -> dict:
         return self.request_write(WriteRequest(
             self.agent_name, SHEET_PROJECTS, "add",
             {"Project": project, "Domain": domain, "Status": status,
              "Priority": priority, "Key Decision Made": key_decision,
              "Next Step": next_step, "Notes": notes},
-            confidence="High", source="User-stated", importance=importance,
+            confidence=confidence, source=source, importance=importance,
         ))
 
     def add_task(self, task: str, project: str = "", priority: str = "Medium",
                  deadline: str = "", status: str = "Pending",
-                 notes: str = "", importance: int = 6) -> dict:
+                 notes: str = "", importance: int = 6,
+                 confidence: str = "High",
+                 source: str = "User-stated") -> dict:
         return self.request_write(WriteRequest(
             self.agent_name, SHEET_TASKS, "add",
             {"Task": task, "Project": project, "Priority": priority,
              "Deadline": deadline, "Status": status, "Notes": notes},
-            confidence="High", source="User-stated", importance=importance,
+            confidence=confidence, source=source, importance=importance,
         ))
 
     def add_belief(self, topic: str, position: str, domain: str = "Technical",
-                   confidence: str = "High", importance: int = 7) -> dict:
+                   confidence: str = "High", source: str = "User-stated",
+                   importance: int = 7) -> dict:
         return self.request_write(WriteRequest(
             self.agent_name, SHEET_BELIEFS, "add",
             {"Topic": topic, "Position": position, "Domain": domain},
-            confidence=confidence, source="User-stated", importance=importance,
+            confidence=confidence, source=source, importance=importance,
         ))
 
     def supersede_belief(self, topic: str, superseded_by: str = "") -> dict:

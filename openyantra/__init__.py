@@ -3,6 +3,7 @@
 from openyantra.core import (
     OpenYantra,
     WriteRequest,
+    WorkbookLockError,
     run_bootstrap_interview,
     is_superseded,
     detect_active_project,
@@ -28,6 +29,7 @@ __version__ = "7.0.0"
 __all__ = [
     "OpenYantra",
     "WriteRequest",
+    "WorkbookLockError",
     "run_bootstrap_interview",
     "is_superseded",
     "detect_active_project",

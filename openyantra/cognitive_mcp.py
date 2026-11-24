@@ -275,7 +275,9 @@ TOOLS = [
                             "task": {"type": "string", "description": "Task title"},
                             "project": {"type": "string", "description": "Associated project name (optional)", "default": ""},
                             "priority": {"type": "string", "enum": ["High", "Medium", "Low"], "default": "Medium"},
-                            "deadline": {"type": "string", "description": "Deadline (YYYY-MM-DD) (optional)", "default": ""}
+                            "deadline": {"type": "string", "description": "Deadline (YYYY-MM-DD) (optional)", "default": ""},
+                            "confidence": {"type": "string", "enum": ["High", "Medium", "Low"], "default": "Medium"},
+                            "source": {"type": "string", "enum": ["User-stated", "Agent-observed", "System", "Inferred"], "default": "Agent-observed"}
                         },
                         "required": ["task"]
                     }
@@ -300,7 +302,9 @@ TOOLS = [
                             "project": {"type": "string", "description": "Name of the project"},
                             "domain": {"type": "string", "description": "Domain of the project (optional)", "default": ""},
                             "status": {"type": "string", "enum": ["Active", "Completed", "On Hold"], "default": "Active"},
-                            "next_step": {"type": "string", "description": "Next actions/step description (optional)", "default": ""}
+                            "next_step": {"type": "string", "description": "Next actions/step description (optional)", "default": ""},
+                            "confidence": {"type": "string", "enum": ["High", "Medium", "Low"], "default": "Medium"},
+                            "source": {"type": "string", "enum": ["User-stated", "Agent-observed", "System", "Inferred"], "default": "Agent-observed"}
                         },
                         "required": ["project"]
                     }
@@ -455,7 +459,10 @@ def handle_call_tool(req_id, params, store=None):
             project = arguments.get("project", "")
             priority = arguments.get("priority", "Medium")
             deadline = arguments.get("deadline", "")
-            success = oy.add_task(task, project, priority, deadline)
+            notes = arguments.get("notes", "")
+            confidence = arguments.get("confidence", "Medium")
+            source = arguments.get("source", "Agent-observed")
+            success = oy.add_task(task, project, priority, deadline, notes=notes, confidence=confidence, source=source)
             return make_text_response(req_id, json.dumps({"success": success, "task": task}, indent=2))
 
         elif name == "complete_task":
@@ -482,7 +489,10 @@ def handle_call_tool(req_id, params, store=None):
             status = arguments.get("status", "Active")
             next_step = arguments.get("next_step", "")
             priority = arguments.get("priority", "High")
-            success = oy.add_project(project=project, domain=domain, status=status, priority=priority, next_step=next_step)
+            notes = arguments.get("notes", "")
+            confidence = arguments.get("confidence", "Medium")
+            source = arguments.get("source", "Agent-observed")
+            success = oy.add_project(project=project, domain=domain, status=status, priority=priority, next_step=next_step, notes=notes, confidence=confidence, source=source)
             return make_text_response(req_id, json.dumps({"success": success, "project": project}, indent=2))
 
         elif name == "graph_traverse":
