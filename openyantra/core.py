@@ -2127,7 +2127,8 @@ class OpenYantra:
     def build_context_markdown(self, top_k: int = 10,
                                 include_beliefs: bool = True,
                                 include_people: bool = True,
-                                project_scope: Optional[str] = None) -> str:
+                                project_scope: Optional[str] = None,
+                                cognitive_store: Any = None) -> str:
         """
         v2.10 -- Copy Context button.
         Formats top memories as a clean Markdown block ready to paste
@@ -2281,6 +2282,29 @@ class OpenYantra:
         if alerts:
             lines.append("**Alerts:** " + " · ".join(alerts))
             lines.append("")
+
+        # Agent Notes & Working Memory
+        cog = cognitive_store
+        if cog is None and hasattr(self, "path") and self.path:
+            cmp = self.path.parent / "cognitive_memories.json"
+            if cmp.exists():
+                try:
+                    from openyantra.cognitive_db import CognitiveMemoryStore
+                    cog = CognitiveMemoryStore(cmp)
+                except Exception:
+                    cog = None
+        if cog is not None:
+            try:
+                notes = cog.search()[:5]
+                if notes:
+                    lines.append("**Agent Notes & Working Memory:**")
+                    for n in notes:
+                        k = n.get("key", "")
+                        c = n.get("content", "")
+                        lines.append(f"- **{k}**: {c}")
+                    lines.append("")
+            except Exception:
+                pass
 
         lines.append("---")
         lines.append("*Context from OpenYantra -- personal AI memory system*")

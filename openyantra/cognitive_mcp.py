@@ -118,13 +118,7 @@ def handle_initialize(req_id, params):
         }
     }
 
-def handle_list_tools(req_id):
-    log("Received tools/list request")
-    return {
-        "jsonrpc": "2.0",
-        "id": req_id,
-        "result": {
-            "tools": [
+TOOLS = [
                 {
                     "name": "memory_write",
                     "description": "Creates or updates a memory key (case-insensitive). Use this to persist agent state, identity context, design decisions, and facts.",
@@ -190,7 +184,17 @@ def handle_list_tools(req_id):
                     "description": "Returns the complete formatted system prompt block for OpenYantra, containing active loops, projects, tasks, beliefs, preferences, and identity parameters.",
                     "inputSchema": {
                         "type": "object",
-                        "properties": {}
+                        "properties": {
+                            "project": {
+                                "type": "string",
+                                "description": "Optional project name to scope tasks, projects, and open loops to active workspace"
+                            },
+                            "top_k": {
+                                "type": "integer",
+                                "description": "Maximum number of items to include per section",
+                                "default": 10
+                            }
+                        }
                     }
                 },
                 {
@@ -314,7 +318,15 @@ def handle_list_tools(req_id):
                         "required": ["source_type", "source_id"]
                     }
                 }
-            ]
+]
+
+def handle_list_tools(req_id):
+    log("Received tools/list request")
+    return {
+        "jsonrpc": "2.0",
+        "id": req_id,
+        "result": {
+            "tools": TOOLS
         }
     }
 
@@ -343,6 +355,12 @@ def handle_call_tool(req_id, params, store=None):
 
             try:
                 res = active_db.write(redacted_key, type_val, agent, redacted_content, tags, override_tombstone=override_tombstone)
+                if oy and hasattr(oy, '_ledger') and hasattr(oy._ledger, '_log_audit'):
+                    try:
+                        import time as _t
+                        oy._ledger._log_audit(f"mcp_cog_{int(_t.time()*1000)}", "Notes", "write", redacted_key, "High", "Agent-observed", "written", f"Cognitive note: {type_val}")
+                    except Exception:
+                        pass
                 return make_text_response(req_id, json.dumps(res, indent=2))
             except ValueError as ve:
                 return make_error_response(req_id, str(ve))
