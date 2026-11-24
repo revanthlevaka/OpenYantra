@@ -8,7 +8,8 @@ ALLOWED = set(TOKENS["allowed_text_glyphs"]) | {"✓", "✗", "▶", "★"}
 KEYS = ["🗂 INDEX", "👤 Identity", "🎯 Goals", "🚀 Projects", "👥 People", "💡 Preferences", "🧠 Beliefs",
         "✅ Tasks", "🔓 Open Loops", "📅 Session Log", "⚙️ Agent Config", "⚙ Agent Config", "📒 Agrasandhanī",
         "📥 Inbox", "📊 Stats", "✏️ Corrections", "✏ Corrections", "🔒 Quarantine", "🛡️ Security Log", "🛡 Security Log"]
-EMOJI = re.compile("[\U0001F300-\U0001FAFF\U0001F000-\U0001F2FF☀-☄☆-✒✔-✖✘-➿⭐⭕✨☸]")
+# Non-overlapping ranges: pictographs/emoji (U+1F000-1FAFF), keyboard U+2328, misc symbols and dingbats U+2600-27BF, stars U+2B50/2B55.
+EMOJI = re.compile(r"[\U0001F000-\U0001FAFF\u2328\u2600-\u27BF\u2B50\u2B55]")
 SKIP = {".git", "design", "__pycache__", "node_modules"}
 BIN = {".png", ".ods", ".db", ".pyc", ".gif", ".jpg", ".ico", ".shm", ".wal"}
 
