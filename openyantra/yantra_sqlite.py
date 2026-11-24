@@ -55,7 +55,7 @@ try:
 except ImportError:
     _PANDAS = False
 
-VERSION = "7.0.0"
+VERSION = "7.1.0"
 
 # Sheet name to SQLite table name mapping (plain and emoji names)
 SHEET_TABLE_MAP = {

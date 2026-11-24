@@ -1,6 +1,6 @@
 """
 yantra_mesh.py -- Git-Native Team Memory Mesh & Swarm Soul Matrix (Mandala)
-OpenYantra v7.0.0 ("Mandala" / मण्डल)
+OpenYantra v7.1.0 ("Mandala" / मण्डल)
 
 Enables decentralized, peer-to-peer architectural memory synchronization across
 engineering teams and multi-agent swarms via Git, with deterministic cryptographic
@@ -34,7 +34,7 @@ from openyantra.core import (
 from openyantra.yantra_git import find_git_root
 
 logger = logging.getLogger("openyantra.mesh")
-VERSION = "7.0.0"
+VERSION = "7.1.0"
 
 # Standard subagent roles for the Soul Matrix
 DEFAULT_SOUL_ROLES = [

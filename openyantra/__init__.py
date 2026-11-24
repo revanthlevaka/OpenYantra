@@ -1,4 +1,4 @@
-"""OpenYantra -- The Sacred Memory Machine v7.0.0 (Mandala -- Git-Native Team Memory Mesh)"""
+"""OpenYantra -- The Sacred Memory Machine v7.1.0 (Mandala -- Git-Native Team Memory Mesh)"""
 
 from openyantra.core import (
     OpenYantra,
@@ -25,7 +25,7 @@ from openyantra.yantra_anchors import CodeAnchor, AnchorReport, AnchorScanner, A
 from openyantra.yantra_drift import Contradiction, DriftReport, ContradictionMatrix, DriftEngine
 from openyantra.yantra_mesh import GitMeshEngine, SoulMatrix, MeshRecord, MeshSyncReport
 
-__version__ = "7.0.0"
+__version__ = "7.1.0"
 __all__ = [
     "OpenYantra",
     "WriteRequest",

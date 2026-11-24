@@ -29,7 +29,7 @@ from pathlib import Path
 from typing import Any, Optional
 _oy_log = _logging.getLogger("openyantra")
 
-__version__ = "7.0.0"
+__version__ = "7.1.0"
 
 
 try:
@@ -776,12 +776,12 @@ class LedgerAgent:
 
 
 # ══════════════════════════════════════════════════════════════════════════════
-# OpenYantra -- public API v7.0.0
+# OpenYantra -- public API v7.1.0
 # ══════════════════════════════════════════════════════════════════════════════
 
 class OpenYantra:
     """
-    OpenYantra v7.0.0 -- The Sacred Memory Machine
+    OpenYantra v7.1.0 -- The Sacred Memory Machine
 
     New in v2.1:
         oy.inbox(text)           -- quick capture to Inbox sheet
@@ -793,7 +793,7 @@ class OpenYantra:
         oy.health_check()        -- system status + stats
     """
 
-    VERSION = "7.0.0"
+    VERSION = "7.1.0"
 
     def __init__(self, path: str | Path, agent_name: str = "Agent",
                  dead_switch_minutes: int = 30, strict_lock: bool = False):
