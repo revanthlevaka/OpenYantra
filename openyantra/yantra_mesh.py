@@ -235,23 +235,30 @@ class GitMeshEngine:
         # 1. Beliefs
         beliefs = self.oy.get_sheet(SHEET_BELIEFS)
         for b in beliefs:
-            if not is_superseded(b):
-                topic = str(b.get("Topic") or "Belief").strip()
-                pos = str(b.get("Position") or b.get("Belief / Principle") or "").strip()
-                if pos:
-                    author = str(b.get("Source") or "Team").strip()
-                    rid = _compute_record_hash(topic, pos, author)
-                    records.append(MeshRecord(
-                        id=rid,
-                        sheet="Beliefs",
-                        topic=topic,
-                        content=pos,
-                        author=author,
-                        signature=f"mudra:{rid}",
-                        timestamp=str(b.get("Last Updated") or TODAY),
-                        status="Active",
-                        metadata={"Domain": b.get("Domain", "Architecture"), "Importance": b.get("Importance", 8)},
-                    ))
+            topic = str(b.get("Topic") or "Belief").strip()
+            pos = str(b.get("Position") or b.get("Belief / Principle") or "").strip()
+            if pos:
+                author = str(b.get("Source") or "Team").strip()
+                rid = _compute_record_hash(topic, pos, author)
+                is_sup = is_superseded(b)
+                status_val = "Superseded" if is_sup else "Active"
+                meta = {
+                    "Domain": b.get("Domain", "Architecture"),
+                    "Importance": b.get("Importance", 8),
+                }
+                if is_sup:
+                    meta["Superseded_By"] = str(b.get("Superseded_By") or "")
+                records.append(MeshRecord(
+                    id=rid,
+                    sheet="Beliefs",
+                    topic=topic,
+                    content=pos,
+                    author=author,
+                    signature=f"mudra:{rid}",
+                    timestamp=str(b.get("Last Updated") or TODAY),
+                    status=status_val,
+                    metadata=meta,
+                ))
 
         # 2. Projects
         projects = self.oy.get_sheet(SHEET_PROJECTS)
@@ -380,6 +387,18 @@ class GitMeshEngine:
                 topic_key = rec.topic.strip().lower()
                 existing = existing_topics.get(topic_key)
 
+                # Check if incoming record is a tombstone
+                if rec.status == "Superseded":
+                    if existing and not is_superseded(existing):
+                        sup_by = rec.metadata.get("Superseded_By") or f"Mesh tombstone from {rec.author}"
+                        self.oy.supersede_belief(rec.topic, superseded_by=sup_by)
+                        merged_new += 1
+                        existing["Status"] = "Superseded"
+                        existing["Superseded_By"] = sup_by
+                    else:
+                        merged_identical += 1
+                    continue
+
                 if existing:
                     # Check if identical content
                     exist_pos = str(existing.get("Position") or existing.get("Belief / Principle") or "").strip()
@@ -429,6 +448,7 @@ class GitMeshEngine:
                     )
                     self.oy.request_write(req)
                     merged_new += 1
+                    existing_topics[topic_key] = {"Topic": rec.topic, "Position": rec.content, "Status": "Active"}
 
             elif rec.sheet == "Tasks":
                 existing_tasks = self.oy.get_sheet(SHEET_TASKS)
