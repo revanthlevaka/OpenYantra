@@ -89,7 +89,7 @@ Rather than an arbitrary aesthetic layer, this mythology provides a precise arch
 | Sanskrit Term | Concept Meaning | OpenYantra Component & Technical Function |
 |:---|:---|:---|
 | **Chitragupta** | The Hidden Scribe | `LedgerAgent`: Sole authorized writer enforcing atomic commits and schema validity |
-| **Agrasandhanī** | Cosmic Register | `📒 Agrasandhanī`: Immutable, append-only SHA-256 audit log sheet |
+| **Agrasandhanī** | Cosmic Register | `Agrasandhanī`: Immutable, append-only SHA-256 audit log sheet |
 | **Chitrapat** | The Life Scroll | `chitrapat.ods`: Canonical ISO/IEC 26300 open-standard spreadsheet |
 | **Karma-Lekha** | Deed for Recording | `WriteRequest`: Typed input payload containing sheet, topic, content, and provenance |
 | **Sanchitta** | Accumulated Karma | `WriteQueue`: Crash-safe, write-ahead queue staging pending commits |
@@ -117,21 +117,21 @@ Rather than an arbitrary aesthetic layer, this mythology provides a precise arch
 OpenYantra partitions cognitive state across 15 structured sheets within `chitrapat.ods`. Each sheet enforces a standardized set of metadata columns: `Topic`, `Content`, `Confidence` (0.0–1.0), `Source` (Agent/User provenance), `Last Updated` (ISO-8601), and `Importance` (1–10).
 
 ```
- 1. 👤 Identity (Svarupa)       -- Core user identity, role, bio, and operational bounds
- 2. 🎯 Goals (Sankalpa)         -- Long-term objectives, quarterly OKRs, and success criteria
- 3. 💼 Projects (Karma)         -- Active workstreams, git repository bindings, and milestones
- 4. 👥 People (Sambandha)       -- Teammates, collaborators, stakeholders, and interaction notes
- 5. ⚙️ Preferences (Ruchi)      -- Coding styles, framework choices, UX preferences, anti-goals
- 6. 🧠 Beliefs (Vishwas)        -- Architectural principles, non-negotiable invariants, tech choices
- 7. 📋 Tasks (Kartavya)         -- Discrete action items, assigned subagents, and priorities
- 8. 🔄 Open Loops (Anishtha)    -- Unresolved questions, open PRs, pending reviews (Zeigarnik)
- 9. 📜 Session Log (Dinacharya) -- Turn-by-turn interactions, git commit ingests, and tool outputs
-10. 🤖 Agent Config (Niyama)    -- Per-agent operational rules, tool constraints, and soul configs
-11. 📒 Agrasandhanī             -- Cryptographic audit trail with SHA-256 Mudra signatures
-12. 📥 Inbox (Avagraha)         -- High-speed triage buffer for raw captures, links, and quick notes
-13. ✍️ Corrections (Sanshodhan) -- Pending agent edits requiring human review or drainage
-14. 🛡️ Quarantine (Nirodh)      -- Blocked prompt injections and quarantined mesh conflicts
-15. 🌐 Security Log / MeshNode  -- Node identity, peer endpoints, authorization logs, and tombstones
+ 1. Identity (Svarupa)       -- Core user identity, role, bio, and operational bounds
+ 2. Goals (Sankalpa)         -- Long-term objectives, quarterly OKRs, and success criteria
+ 3. Projects (Karma)         -- Active workstreams, git repository bindings, and milestones
+ 4. People (Sambandha)       -- Teammates, collaborators, stakeholders, and interaction notes
+ 5. Preferences (Ruchi)      -- Coding styles, framework choices, UX preferences, anti-goals
+ 6. Beliefs (Vishwas)        -- Architectural principles, non-negotiable invariants, tech choices
+ 7. Tasks (Kartavya)         -- Discrete action items, assigned subagents, and priorities
+ 8. Open Loops (Anishtha)    -- Unresolved questions, open PRs, pending reviews (Zeigarnik)
+ 9. Session Log (Dinacharya) -- Turn-by-turn interactions, git commit ingests, and tool outputs
+10. Agent Config (Niyama)    -- Per-agent operational rules, tool constraints, and soul configs
+11. Agrasandhanī             -- Cryptographic audit trail with SHA-256 Mudra signatures
+12. Inbox (Avagraha)         -- High-speed triage buffer for raw captures, links, and quick notes
+13. Corrections (Sanshodhan) -- Pending agent edits requiring human review or drainage
+14. Quarantine (Nirodh)      -- Blocked prompt injections and quarantined mesh conflicts
+15. Security Log / MeshNode  -- Node identity, peer endpoints, authorization logs, and tombstones
 ```
 
 ### 3.2 Dual-Engine Storage: ISO/IEC 26300 `.ods` and SQLite WAL
@@ -395,14 +395,14 @@ OpenYantra's architecture was subjected to four independent rounds of adversaria
 
 | Model | Country | Key Architectural Contribution |
 |:---|:---:|:---|
-| **ChatGPT** (OpenAI) | 🇺🇸 USA | *"Optimizes for human trust over machine efficiency"* — Validated user-as-controller |
-| **Gemini** (Google) | 🇺🇸 USA | Proposed dual-engine sidecar index design pairing `.ods` with fast search |
-| **Grok** (xAI) | 🇺🇸 USA | *"The AI literally cannot lie or overwrite without leaving fingerprints"* — Mudra design |
-| **GLM** (Tsinghua) | 🇨🇳 China | Formalized the Zeigarnik Effect mapping into Open Loops and BDI architecture |
-| **Mistral** (Mistral AI) | 🇫🇷 France | Affirmed GDPR-native architecture where user is the sole data controller |
-| **Qwen** (Alibaba) | 🇨🇳 China | Enforced schema-first modular specification isolating storage engines |
-| **Kimi** (Moonshot) | 🇨🇳 China | Formulated adversarial prompt injection attack vectors, establishing Raksha |
-| **DeepSeek** (DeepSeek) | 🇨🇳 China | Designed BM25 + dense hybrid retrieval formula and modular kernel separation |
+| **ChatGPT** (OpenAI) | USA | *"Optimizes for human trust over machine efficiency"* — Validated user-as-controller |
+| **Gemini** (Google) | USA | Proposed dual-engine sidecar index design pairing `.ods` with fast search |
+| **Grok** (xAI) | USA | *"The AI literally cannot lie or overwrite without leaving fingerprints"* — Mudra design |
+| **GLM** (Tsinghua) | China | Formalized the Zeigarnik Effect mapping into Open Loops and BDI architecture |
+| **Mistral** (Mistral AI) | France | Affirmed GDPR-native architecture where user is the sole data controller |
+| **Qwen** (Alibaba) | China | Enforced schema-first modular specification isolating storage engines |
+| **Kimi** (Moonshot) | China | Formulated adversarial prompt injection attack vectors, establishing Raksha |
+| **DeepSeek** (DeepSeek) | China | Designed BM25 + dense hybrid retrieval formula and modular kernel separation |
 
 **Consensus Findings:**
 - **Unanimous (8/8):** The Chitragupta single-trusted-writer pattern is essential for multi-agent concurrency safety.
@@ -426,10 +426,10 @@ Offline memory consolidation benchmarks measured on Apple M-series hardware:
 
 | Provider Engine | Latency / Session | Private RAM Bloat | Additional Disk | Cloud Telemetry |
 |:---|:---:|:---:|:---:|:---:|
-| **Cloud SaaS (OpenAI gpt-4o)** | 1,850 ms | 0 MB | 0 MB | ⚠️ Full Data Sent |
-| **Local Ollama (Llama-3.2-3B)** | 620 ms | ~3,200 MB | 2,100 MB | ✅ 0 Bytes Sent |
-| **Apple Neural Engine (AFM)** | **42 ms** | **0 MB (OS shared)** | **0 MB (Built-in)**| ✅ **0 Bytes Sent** |
-| **Deterministic Heuristic** | **<2 ms** | **<15 MB** | **0 MB** | ✅ **0 Bytes Sent** |
+| **Cloud SaaS (OpenAI gpt-4o)** | 1,850 ms | 0 MB | 0 MB | Partial: Full Data Sent|
+| **Local Ollama (Llama-3.2-3B)** | 620 ms | ~3,200 MB | 2,100 MB | Yes: 0 Bytes Sent|
+| **Apple Neural Engine (AFM)** | **42 ms** | **0 MB (OS shared)** | **0 MB (Built-in)**| Yes: **0 Bytes Sent**|
+| **Deterministic Heuristic** | **<2 ms** | **<15 MB** | **0 MB** | Yes: **0 Bytes Sent**|
 
 ---
 
@@ -437,21 +437,21 @@ Offline memory consolidation benchmarks measured on Apple M-series hardware:
 
 | Architectural Dimension | Plain Text Notes | Cloud Vector DB | MemGPT / Letta | Mem0 | Zep | **OpenYantra v7.1.0** |
 |:---|:---:|:---:|:---:|:---:|:---:|:---:|
-| **Human Readable (Spreadsheet)** | ✅ | ❌ | ❌ | ❌ | ❌ | ✅ **(ISO/IEC 26300)** |
-| **User Direct Editability** | ✅ | ❌ | ❌ | ❌ | ⚠️ | ✅ **(Dharma-Adesh)** |
-| **Semantic & Keyword Search** | ❌ | ✅ | ⚠️ | ✅ | ✅ | ✅ **(VidyaKosha Hybrid)** |
-| **Compaction-Safe Open Loops** | ❌ | ❌ | ✅ | ⚠️ | ✅ | ✅ **(Zeigarnik Mechanism)**|
-| **Multi-Agent Write Safety** | ❌ | ⚠️ | ❌ | ⚠️ | ✅ | ✅ **(Chitragupta Pattern)**|
-| **Cryptographic Audit Trail** | ❌ | ❌ | ❌ | ❌ | ⚠️ | ✅ **(SHA-256 Mudra)** |
-| **Credential & Injection Guard** | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ **(Raksha Engine)** |
-| **100% Local / Offline Capable** | ✅ | ⚠️ | ⚠️ | ❌ | ❌ | ✅ **(Zero Cloud SaaS)** |
-| **Zero Setup Cost / Free** | ✅ | ❌ | ❌ | ⚠️ | ❌ | ✅ **(FOSS / MIT / CC0)** |
-| **Transparent Gateway Proxy** | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ **(Prana Proxy)** |
-| **Code-Level AST Anchors** | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ **(Sutra-Baddha)** |
-| **Apple Neural Engine (ANE)** | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ **(AFM Native)** |
-| **Git-Native Team Mesh** | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ **(Mandala Mesh)** |
-| **Human Review Drain Queues** | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ **(Atlas Hardened)** |
-| **Topic-Scoped Tombstones** | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ **(Atlas Hardened)** |
+| **Human Readable (Spreadsheet)** | Yes | No | No | No | No | Yes: **(ISO/IEC 26300)**|
+| **User Direct Editability** | Yes | No | No | No | Partial | Yes: **(Dharma-Adesh)**|
+| **Semantic & Keyword Search** | No | Yes | Partial | Yes | Yes | Yes: **(VidyaKosha Hybrid)**|
+| **Compaction-Safe Open Loops** | No | No | Yes | Partial | Yes | Yes: **(Zeigarnik Mechanism)**|
+| **Multi-Agent Write Safety** | No | Partial | No | Partial | Yes | Yes: **(Chitragupta Pattern)**|
+| **Cryptographic Audit Trail** | No | No | No | No | Partial | Yes: **(SHA-256 Mudra)**|
+| **Credential & Injection Guard** | No | No | No | No | No | Yes: **(Raksha Engine)**|
+| **100% Local / Offline Capable** | Yes | Partial | Partial | No | No | Yes: **(Zero Cloud SaaS)**|
+| **Zero Setup Cost / Free** | Yes | No | No | Partial | No | Yes: **(FOSS / MIT / CC0)**|
+| **Transparent Gateway Proxy** | No | No | No | No | No | Yes: **(Prana Proxy)**|
+| **Code-Level AST Anchors** | No | No | No | No | No | Yes: **(Sutra-Baddha)**|
+| **Apple Neural Engine (ANE)** | No | No | No | No | No | Yes: **(AFM Native)**|
+| **Git-Native Team Mesh** | No | No | No | No | No | Yes: **(Mandala Mesh)**|
+| **Human Review Drain Queues** | No | No | No | No | No | Yes: **(Atlas Hardened)**|
+| **Topic-Scoped Tombstones** | No | No | No | No | No | Yes: **(Atlas Hardened)**|
 
 ---
 

@@ -1,4 +1,4 @@
-# ⚡ OpenYantra Transparent Memory Gateway (`yantra proxy`)
+# OpenYantra Transparent Memory Gateway (`yantra proxy`)
 
 **Target Audience:** Developers using Cursor, Claude Code, Cline, Aider, Windsurf, or custom LLM scripts.  
 **Version:** v6.3.0 ("Prana")  
@@ -15,7 +15,7 @@ The **OpenYantra Transparent Memory Gateway** solves this by acting as a zero-la
 ```mermaid
 flowchart LR
     IDE["AI Editor / Client\n(Cursor / Claude Code / Cline / Aider)"]
-    -->|"POST /v1/chat/completions"| Proxy["⚡ OpenYantra Gateway\n(:7332)"]
+    -->|"POST /v1/chat/completions"| Proxy["OpenYantra Gateway\n(:7332)"]
     
     Proxy -->|"1. Sub-5ms Centroid Routing"| VK["VidyaKosha / Sutra\n(Prunes Irrelevant Sheets)"]
     VK -->|"2. Return Top Context"| Proxy

@@ -1,5 +1,5 @@
 """
-telegram_bot.py -- OpenYantra Telegram Bot v6.2.2
+telegram_bot.py -- OpenYantra Telegram Bot v7.1.0
 Mobile capture: message @YourBot → saved to Inbox
 
 Setup:
@@ -75,13 +75,13 @@ def get_oy(oy_path: str) -> OpenYantra:
 async def cmd_start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     context.bot_data.get("oy_path", "")
     await update.message.reply_text(
-        "🪔 *Namaste. I am Chitragupta, your memory keeper.*\n\n"
+        "*Namaste. I am Chitragupta, your memory keeper.*\n\n"
         "Send me any text and I'll save it to your Inbox.\n\n"
         "*Commands:*\n"
         "Any text → 📥 Inbox\n"
-        "/loop [text] → 🔓 Open Loop\n"
-        "/task [text] → ✅ Task\n"
-        "/goal [text] → 🎯 Goal\n"
+        "/loop [text] → Open Loop\n"
+        "/task [text] → Task\n"
+        "/goal [text] → Goal\n"
         "/health → system status\n"
         "/loops → open loops\n"
         "/digest → daily summary\n"
@@ -120,7 +120,7 @@ async def cmd_loops(update: Update, context: ContextTypes.DEFAULT_TYPE):
         loops = [r for r in oy._read_sheet(SHEET_OPEN_LOOPS)
                  if r.get("Resolved?") == "No"]
         if not loops:
-            msg = "✅ No open loops!"
+            msg = "[ok] No open loops!"
         else:
             lines = [f"*Open Loops ({len(loops)}):*"]
             for l in loops[:10]:
@@ -165,7 +165,7 @@ async def cmd_loop(update: Update, context: ContextTypes.DEFAULT_TYPE):
             importance = 7,
         )
         await update.message.reply_text(
-            f"🔓 *Open Loop saved:*\n_{text[:100]}_",
+            f"*Open Loop saved:*\n_{text[:100]}_",
             parse_mode="Markdown"
         )
     except Exception as e:
@@ -182,7 +182,7 @@ async def cmd_task(update: Update, context: ContextTypes.DEFAULT_TYPE):
         oy = get_oy(oy_path)
         oy.add_task(task=text, priority="Medium", importance=6)
         await update.message.reply_text(
-            f"✅ *Task saved:*\n_{text[:100]}_",
+            f"*Task saved:*\n_{text[:100]}_",
             parse_mode="Markdown"
         )
     except Exception as e:
@@ -208,7 +208,7 @@ async def cmd_goal(update: Update, context: ContextTypes.DEFAULT_TYPE):
             importance       = 8,
         ))
         await update.message.reply_text(
-            f"🎯 *Goal saved:*\n_{text[:100]}_",
+            f"*Goal saved:*\n_{text[:100]}_",
             parse_mode="Markdown"
         )
     except Exception as e:
@@ -229,7 +229,7 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
         if receipt.get("status") == "written":
             await update.message.reply_text(
-                f"📥 *Captured to Inbox*\n_{text[:100]}_",
+                f"*Captured to Inbox*\n_{text[:100]}_",
                 parse_mode="Markdown"
             )
         else:
@@ -247,7 +247,7 @@ async def handle_error(update: object, context: ContextTypes.DEFAULT_TYPE):
 
 def main():
     parser = argparse.ArgumentParser(
-        description="OpenYantra Telegram Bot v6.2.2"
+        description="OpenYantra Telegram Bot v7.1.0"
     )
     parser.add_argument(
         "--file", "-f",

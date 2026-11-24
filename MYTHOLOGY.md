@@ -32,12 +32,12 @@ The parallel is not poetic. It is structural, component by component.
 | Mythology | OpenYantra Architecture |
 |---|---|
 | Chitragupta -- the sole, trusted recorder | LedgerAgent -- the only writer to the memory file |
-| Agrasandhanī -- the cosmic register | `📒 Agrasandhanī` sheet -- the immutable audit trail |
+| Agrasandhanī -- the cosmic register | `Agrasandhanī` sheet -- the immutable audit trail |
 | Chitrapat -- the scroll of a person's life | `memory.ods` -- the complete user mind map |
 | Karma-Lekha -- a deed submitted for recording | `WriteRequest` -- a write submitted to LedgerAgent |
 | Sanchitta -- accumulated deeds awaiting reckoning | `WriteQueue` -- writes queued for commit |
 | Smarana -- calling forth the record | Session Load Sequence -- reading context at session start |
-| Anishtha -- unfinished intent | `🔓 Open Loops` -- threads flushed before compaction |
+| Anishtha -- unfinished intent | `Open Loops` -- threads flushed before compaction |
 | Mudra -- the divine seal of authenticity | SHA-256 signature on every write |
 | Vivada -- a dispute escalated for judgment | Conflict escalation to the user |
 | Dharma-Adesh -- the righteous command that overrides | User edits always win over agent writes |
@@ -79,7 +79,7 @@ OpenYantra uses Sanskrit names for its core components as an homage to the mytho
 | Sanskrit | Devanagari | Meaning | OpenYantra Component |
 |---|---|---|---|
 | **Chitragupta** | चित्रगुप्त | Hidden picture / God of Data | LedgerAgent |
-| **Agrasandhanī** | अग्रसंधानी | The cosmic register | `📒` Ledger sheet |
+| **Agrasandhanī** | अग्रसंधानी | The cosmic register | `Agrasandhanī` Ledger sheet |
 | **Chitrapat** | चित्रपट | The life scroll | `memory.ods` |
 | **Karma-Lekha** | कर्मलेख | Written karma / deed | WriteRequest |
 | **Sanchitta** | सञ्चित | Accumulated karma | WriteQueue |

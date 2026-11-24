@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>OpenYantra v7.0.0 -- Briefing Room</title>
+<title>OpenYantra v7.1.0 -- Briefing Room</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,500;0,600;1,300&family=IBM+Plex+Sans:wght@300;400;500&display=swap');
 
@@ -322,7 +322,7 @@ tr:hover td{background:var(--surface2);}
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
     </button>
     OpenYantra
-    <span class="hdr-badge">v7.0.0</span>
+    <span class="hdr-badge">v7.1.0</span>
   </div>
   <div class="hdr-r">
     <button id="nidraBtn" class="btn" style="font-size:9px; padding:3px 7px; border-color:var(--border2); align-items:center; gap:3px;" onclick="triggerNidra()" title="Run Nidra Sleep & Memory Consolidation">Dream</button>
@@ -912,7 +912,7 @@ async function loadHealth(){
 
 async function loadGateway(){
   const g = await api('/api/gateway/stats');
-  let html = '<div class="sh"><span>Memory Gateway Proxy (:7332)</span><span class="sec-meta">v7.0.0 Prana Engine</span></div>';
+  let html = '<div class="sh"><span>Memory Gateway Proxy (:7332)</span><span class="sec-meta">v7.1.0 Prana Engine</span></div>';
   const online = g && g.status === 'online';
   html += `<div class="hgrid">
     <div class="hi"><span class="hi-k">Status</span><span class="hi-v ${online ? 'ok' : 'warn'}">${online ? 'ONLINE' : 'STANDBY'}</span></div>
@@ -933,7 +933,7 @@ async function loadGateway(){
 
 async function loadAnchors(){
   const a = await api('/api/anchors/list');
-  let html = '<div class="sh"><span>Code-Level Semantic Anchors (@yantra)</span><span class="sec-meta">v7.0.0 Sutra-Baddha</span></div>';
+  let html = '<div class="sh"><span>Code-Level Semantic Anchors (@yantra)</span><span class="sec-meta">v7.1.0 Sutra-Baddha</span></div>';
   html += `<div class="hgrid">
     <div class="hi"><span class="hi-k">Scanned Files</span><span class="hi-v">${a.scanned_files || 0}</span></div>
     <div class="hi"><span class="hi-k">Scanned Lines</span><span class="hi-v">${a.scanned_lines || 0}</span></div>
@@ -956,7 +956,7 @@ async function loadAnchors(){
 
 async function loadDrift(){
   const d = await api('/api/drift/status');
-  let html = '<div class="sh"><span>Cognitive Drift Engine (Nidra-Vichara)</span><span class="sec-meta">v7.0.0 Drift Matrix</span></div>';
+  let html = '<div class="sh"><span>Cognitive Drift Engine (Nidra-Vichara)</span><span class="sec-meta">v7.1.0 Drift Matrix</span></div>';
   const scorePercent = Math.round((d.drift_score || 0) * 100);
   const scoreColor = scorePercent > 50 ? 'alert' : (scorePercent > 20 ? 'warn' : 'ok');
   html += `<div class="hgrid">
@@ -994,7 +994,7 @@ async function resolveDrift(index, action){
 
 async function loadMesh(){
   const m = await api('/api/mesh/status');
-  let html = '<div class="sh"><span>Team Memory Mesh & Soul Matrix Swarm</span><span class="sec-meta">v7.0.0 Mandala</span></div>';
+  let html = '<div class="sh"><span>Team Memory Mesh & Soul Matrix Swarm</span><span class="sec-meta">v7.1.0 Mandala</span></div>';
   html += `<div class="hgrid">
     <div class="hi"><span class="hi-k">Mesh Status</span><span class="hi-v ${m.mesh_enabled ? 'ok' : 'warn'}">${m.mesh_enabled ? 'ACTIVE' : 'INITIALIZED'}</span></div>
     <div class="hi"><span class="hi-k">Active Soul Persona</span><span class="hi-v ok">@${m.active_role || 'architect'}</span></div>

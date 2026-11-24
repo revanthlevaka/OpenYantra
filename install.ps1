@@ -1,5 +1,5 @@
 ﻿# ═══════════════════════════════════════════════════════════════
-#  OpenYantra v7.0.0 Installer -- Windows (PowerShell)
+#  OpenYantra v7.1.0 Installer -- Windows (PowerShell)
 #  The Sacred Memory Machine
 #  Inspired by Chitragupta, the Hindu God of Data
 #
@@ -14,7 +14,7 @@
 # ═══════════════════════════════════════════════════════════════
 
 $ErrorActionPreference = "Stop"
-$VERSION = "6.2.0"
+$VERSION = "7.1.0"
 $INSTALL_DIR = "$env:USERPROFILE\openyantra"
 $VENV_DIR    = "$INSTALL_DIR\.venv"
 $RAW         = "https://raw.githubusercontent.com/revanthlevaka/OpenYantra/main"
@@ -31,7 +31,7 @@ function Write-Banner {
 
 function Write-Step  { param($m) Write-Host "`n  ▶ $m" -ForegroundColor Yellow }
 function Write-OK    { param($m) Write-Host "  ✓ $m" -ForegroundColor Green }
-function Write-Warn  { param($m) Write-Host "  ⚠ $m" -ForegroundColor DarkYellow }
+function Write-Warn  { param($m) Write-Host "  ! $m" -ForegroundColor DarkYellow }
 function Write-Info  { param($m) Write-Host "  $m" -ForegroundColor DarkGray }
 function Write-Err   { param($m) Write-Host "  ✗ $m" -ForegroundColor Red; exit 1 }
 

@@ -1,5 +1,5 @@
 """
-yantra_digest.py -- OpenYantra Daily Digest v6.2.2
+yantra_digest.py -- OpenYantra Daily Digest v7.1.0
 
 Proactively surfaces what matters -- open loops, stale projects,
 memory insights, and a random past memory for reflection.
@@ -51,11 +51,11 @@ def generate_digest(oy_path: str, format: str = "terminal") -> str:
     if format == "terminal":
         sections.append(
             f"\n{'═'*55}\n"
-            f"  🌅  OpenYantra Daily Digest -- {today}\n"
+            f"  OpenYantra Daily Digest -- {today}\n"
             f"{'═'*55}"
         )
     elif format == "telegram":
-        sections.append(f"🌅 *OpenYantra Daily Digest*\n_{today}_")
+        sections.append(f"*OpenYantra Daily Digest*\n_{today}_")
     else:
         sections.append(f"OpenYantra Daily Digest -- {today}")
 
@@ -80,7 +80,7 @@ def generate_digest(oy_path: str, format: str = "terminal") -> str:
 
     if urgent_loops:
         if format == "terminal":
-            sections.append(f"\n  🔓  Open Loops ({len(all_loops)} total):")
+            sections.append(f"\n  Open Loops ({len(all_loops)} total):")
             for l in urgent_loops:
                 topic     = l.get("Topic", "?")[:55]
                 priority  = l.get("Priority", "?")
@@ -94,7 +94,7 @@ def generate_digest(oy_path: str, format: str = "terminal") -> str:
                     ttl_str = ""
                 sections.append(f"     [{priority:8}] {topic}{ttl_str}")
         elif format == "telegram":
-            lines = [f"\n🔓 *Open Loops* ({len(all_loops)} total):"]
+            lines = [f"\n*Open Loops* ({len(all_loops)} total):"]
             for l in urgent_loops:
                 lines.append(f"• [{l.get('Priority','?')}] {l.get('Topic','?')[:50]}")
             sections.append("\n".join(lines))
@@ -112,13 +112,13 @@ def generate_digest(oy_path: str, format: str = "terminal") -> str:
 
     if stale:
         if format == "terminal":
-            sections.append(f"\n  🚀  Stale Projects (no update in 7+ days):")
+            sections.append(f"\n  Stale Projects (no update in 7+ days):")
             for p in stale[:3]:
                 name      = p.get("Project", "?")[:50]
                 next_step = p.get("Next Step", "no next step set")[:50]
                 sections.append(f"     {name} → {next_step}")
         elif format == "telegram":
-            lines = [f"\n🚀 *Stale Projects* (7+ days):"]
+            lines = [f"\n*Stale Projects* (7+ days):"]
             for p in stale[:3]:
                 lines.append(f"• {p.get('Project','?')[:40]}")
             sections.append("\n".join(lines))
@@ -129,7 +129,7 @@ def generate_digest(oy_path: str, format: str = "terminal") -> str:
                      if r.get("Routed?") == "No"]
     if inbox_pending:
         if format == "terminal":
-            sections.append(f"\n  📥  Inbox ({len(inbox_pending)} unrouted):")
+            sections.append(f"\n  Inbox ({len(inbox_pending)} unrouted):")
             for item in inbox_pending[:3]:
                 content = str(item.get("Content", ""))[:60]
                 sections.append(f"     {content}")
@@ -137,7 +137,7 @@ def generate_digest(oy_path: str, format: str = "terminal") -> str:
                 sections.append(f"     ...and {len(inbox_pending)-3} more")
         elif format == "telegram":
             sections.append(
-                f"\n📥 *Inbox:* {len(inbox_pending)} items need routing"
+                f"\n*Inbox:* {len(inbox_pending)} items need routing"
                 f"\nRun `yantra route` to sort them")
 
     # ── Memory insight -- pattern detection ────────────────────────────────────
@@ -168,12 +168,12 @@ def generate_digest(oy_path: str, format: str = "terminal") -> str:
             if insight_words:
                 if format == "terminal":
                     sections.append(
-                        f"\n  💡  Memory Insight:"
+                        f"\n  Memory Insight:"
                         f"\n     You've mentioned {insight_words} repeatedly this week."
                     )
                 elif format == "telegram":
                     sections.append(
-                        f"\n💡 *Memory Insight:*\n"
+                        f"\n*Memory Insight:*\n"
                         f"You've mentioned {insight_words} repeatedly this week."
                     )
 
@@ -186,12 +186,12 @@ def generate_digest(oy_path: str, format: str = "terminal") -> str:
 
     if old_tasks:
         if format == "terminal":
-            sections.append(f"\n  ✅  Tasks to confirm:")
+            sections.append(f"\n  [ok] Tasks to confirm:")
             for t in old_tasks[:3]:
                 task = str(t.get("Task",""))[:55]
                 sections.append(f"     Still pending? → {task}")
         elif format == "telegram":
-            lines = [f"\n✅ *Tasks to confirm:*"]
+            lines = [f"\n[ok] *Tasks to confirm:*"]
             for t in old_tasks[:3]:
                 lines.append(f"• {t.get('Task','?')[:50]}")
             sections.append("\n".join(lines))
@@ -209,12 +209,12 @@ def generate_digest(oy_path: str, format: str = "terminal") -> str:
         if val and len(str(val)) > 5:
             if format == "terminal":
                 sections.append(
-                    f"\n  🕰️   On this day (past memory):\n"
+                    f"\n  On this day (past memory):\n"
                     f"     \"{str(val)[:100]}\""
                 )
             elif format == "telegram":
                 sections.append(
-                    f"\n🕰️ *On this day:*\n_{str(val)[:100]}_"
+                    f"\n*On this day:*\n_{str(val)[:100]}_"
                 )
 
     # ── Footer ────────────────────────────────────────────────────────────────
@@ -271,7 +271,7 @@ def run_scheduled(oy_path: str, time_str: str = "08:00"):
 
 def main():
     parser = argparse.ArgumentParser(
-        description="OpenYantra Daily Digest v6.2.2"
+        description="OpenYantra Daily Digest v7.1.0"
     )
     parser.add_argument(
         "--file", "-f",

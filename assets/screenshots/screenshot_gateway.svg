@@ -53,7 +53,7 @@
 <rect x="1035" y="80" width="95" height="26" fill="rgba(28,111,255,0.12)" stroke="#1c6fff" stroke-width="1"/>
 <text x="1082" y="97" text-anchor="middle" font-size="10" font-family="'IBM Plex Mono', monospace" fill="#1c6fff" font-weight="600">:7332/v1</text>
 <rect x="1140" y="80" width="85" height="26" fill="rgba(245,160,0,0.12)" stroke="#f5a000" stroke-width="1"/>
-<text x="1182" y="97" text-anchor="middle" font-size="10" font-family="'IBM Plex Mono', monospace" fill="#f5a000" font-weight="600">v7.0.0</text>
+<text x="1182" y="97" text-anchor="middle" font-size="10" font-family="'IBM Plex Mono', monospace" fill="#f5a000" font-weight="600">v7.1.0</text>
 
 <!-- Metrics Grid -->
 <g transform="translate(40, 150)">
@@ -110,7 +110,7 @@
     <text y="240" fill="#f5a000">▼ Injected System Prompt Context &lt;yantra_memory&gt;</text>
     <rect x="-8" y="252" width="560" height="120" fill="#111113" stroke="rgba(245,160,0,0.2)" stroke-width="1"/>
     <text y="272" fill="#f5a000">&lt;yantra_memory&gt;</text>
-    <text y="292" fill="rgba(232,229,222,0.8)">User: Revanth Levaka | Project: OpenYantra (v7.0.0)</text>
+    <text y="292" fill="rgba(232,229,222,0.8)">User: Revanth Levaka | Project: OpenYantra (v7.1.0)</text>
     <text y="312" fill="rgba(232,229,222,0.8)">Active Belief: SQLite WAL operational, ODS canonical ground truth</text>
     <text y="332" fill="rgba(232,229,222,0.8)">Open Loops: Decide screenplay structure (2d left)</text>
     <text y="352" fill="#f5a000">&lt;/yantra_memory&gt;</text>

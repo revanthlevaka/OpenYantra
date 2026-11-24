@@ -614,7 +614,7 @@ def run_security_audit(oy_path: str) -> None:
     raksha = Raksha()
 
     print(f"\n{'═'*60}")
-    print(f"  🔒  OpenYantra Security Audit v6.2.2")
+    print(f"  OpenYantra Security Audit v7.1.0")
     print(f"  Chitrapat: {path}")
     print(f"  Scanned:   {datetime.utcnow().isoformat(timespec='seconds')} UTC")
     print(f"{'═'*60}")
@@ -637,7 +637,7 @@ def run_security_audit(oy_path: str) -> None:
     suspicious = [f for f in findings if f["threat_level"] == "suspicious"]
 
     if critical:
-        print(f"\n  🔴 CRITICAL ({len(critical)}):")
+        print(f"\n  CRITICAL ({len(critical)}):")
         for f in critical:
             print(f"     Sheet: {f['sheet']} | Row: {f['row']}")
             print(f"     Type:  {f['threat_type']}")
@@ -645,7 +645,7 @@ def run_security_audit(oy_path: str) -> None:
             print(f"     Data:  {f['preview'][:80]}")
 
     if confirmed:
-        print(f"\n  🟠 CONFIRMED THREATS ({len(confirmed)}):")
+        print(f"\n  CONFIRMED THREATS ({len(confirmed)}):")
         for f in confirmed:
             print(f"     Sheet: {f['sheet']} | Row: {f.get('row','?')}")
             print(f"     Type:  {f['threat_type']}")
@@ -653,7 +653,7 @@ def run_security_audit(oy_path: str) -> None:
             print(f"     Data:  {f['preview'][:80]}")
 
     if suspicious:
-        print(f"\n  🟡 SUSPICIOUS ({len(suspicious)}):")
+        print(f"\n  SUSPICIOUS ({len(suspicious)}):")
         for f in suspicious:
             print(f"     Sheet: {f['sheet']} | Row: {f.get('row','?')}")
             print(f"     Type:  {f['threat_type']}")

@@ -69,7 +69,7 @@ def create_frame(frame_num: int, stage: str, subprogress: float = 1.0):
     draw.line([0, 42, WIDTH, 42], fill=BORDER, width=1)
     
     # Brand title
-    draw.text((20, 12), "⚡ OPENYANTRA", font=font_code_bold, fill=AMBER)
+    draw.text((20, 12), "OPENYANTRA", font=font_code_bold, fill=AMBER)
     draw.text((150, 13), "Cross-App Persistent Memory & Context Mesh", font=font_code, fill=TEXT_MUTED)
     
     # Pill badges
@@ -147,8 +147,8 @@ def create_frame(frame_num: int, stage: str, subprogress: float = 1.0):
     elif stage in ("git_commit", "claude_start"):
         # Claude boots up and calls MCP
         draw.rounded_rectangle([510, 105, 920, 175], radius=6, fill=CARD_BG, outline=BORDER, width=1)
-        draw.text((524, 118), "⚙️ OpenYantra MCP Client Connected", font=font_code_bold, fill=CYAN)
-        draw.text((524, 142), "⚡ Auto-detected local socket via stdio", font=font_code_small, fill=TEXT_MUTED)
+        draw.text((524, 118), "OpenYantra MCP Client Connected", font=font_code_bold, fill=CYAN)
+        draw.text((524, 142), "Auto-detected local socket via stdio", font=font_code_small, fill=TEXT_MUTED)
         
         # Tool call
         draw.rounded_rectangle([510, 195, 920, 275], radius=6, fill=(16, 24, 34), outline=CYAN, width=1)
@@ -159,7 +159,7 @@ def create_frame(frame_num: int, stage: str, subprogress: float = 1.0):
     elif stage in ("claude_recall", "claude_isolation"):
         # Claude context payload
         draw.rounded_rectangle([510, 100, 920, 230], radius=6, fill=(14, 22, 30), outline=GREEN, width=1)
-        draw.text((524, 112), "📥 RECALLED CONTEXT FROM OPENYANTRA", font=font_code_bold, fill=GREEN)
+        draw.text((524, 112), "RECALLED CONTEXT FROM OPENYANTRA", font=font_code_bold, fill=GREEN)
         draw.text((524, 136), "• Project: web-gateway (Active)", font=font_code_small, fill=TEXT_WHITE)
         draw.text((524, 156), "• Core Belief: Migrate session store to Redis JSON", font=font_code_small, fill=AMBER)
         draw.text((524, 176), "• Recent Commit: 9b2d8f1 (arch: use redis json)", font=font_code_small, fill=CYAN)
@@ -180,7 +180,7 @@ def create_frame(frame_num: int, stage: str, subprogress: float = 1.0):
         if stage == "claude_isolation":
             # Project isolation verification call at bottom
             draw.rounded_rectangle([510, 370, 920, 460], radius=6, fill=(22, 18, 28), outline=BORDER, width=1)
-            draw.text((524, 382), "🔒 Project Isolation Check: mobile-app", font=font_code_bold, fill=TEXT_WHITE)
+            draw.text((524, 382), "Project Isolation Check: mobile-app", font=font_code_bold, fill=TEXT_WHITE)
             draw.text((524, 404), "• Context for 'mobile-app': 0 leaking records", font=font_code_small, fill=GREEN)
             draw.text((524, 424), "• Redis decision strictly scoped to web-gateway", font=font_code_small, fill=TEXT_MUTED)
 

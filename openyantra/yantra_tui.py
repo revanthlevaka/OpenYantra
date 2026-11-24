@@ -45,7 +45,7 @@ def render_tui(oy: Any) -> str:
     out.append("  " + "─" * 68)
 
     # 1. Open Loops Section
-    out.append(f"\n  {CORAL}{BOLD}🔓 OPEN LOOPS ({len(active_loops)} pending){RESET}")
+    out.append(f"\n  {CORAL}{BOLD}OPEN LOOPS ({len(active_loops)} pending){RESET}")
     if not active_loops:
         out.append(f"     {DIM}No open loops. Mind is clear (Zeigarnik satisfied).{RESET}")
     else:
@@ -55,7 +55,7 @@ def render_tui(oy: Any) -> str:
             out.append(f"     • [{prio:6}] {BOLD}{topic[:45]}{RESET}")
 
     # 2. Active Projects Section
-    out.append(f"\n  {CYAN}{BOLD}🚀 ACTIVE PROJECTS ({len(active_projects)}){RESET}")
+    out.append(f"\n  {CYAN}{BOLD}ACTIVE PROJECTS ({len(active_projects)}){RESET}")
     if not active_projects:
         out.append(f"     {DIM}No active projects found.{RESET}")
     else:
@@ -67,7 +67,7 @@ def render_tui(oy: Any) -> str:
             out.append(f"     • {name} [{domain}]{DIM}{step_str}{RESET}")
 
     # 3. Recent Decisions / Session Log
-    out.append(f"\n  {SAFFRON}{BOLD}📅 RECENT DECISIONS{RESET}")
+    out.append(f"\n  {SAFFRON}{BOLD}RECENT DECISIONS{RESET}")
     if not recent_sessions:
         out.append(f"     {DIM}No session records found.{RESET}")
     else:
@@ -101,9 +101,9 @@ def run_tui(oy: Any):
                     print("  ✓ Saved to Inbox.")
             elif choice == "d":
                 from openyantra.yantra_nidra import NidraConsolidator
-                print("  🌙 Running Nidra sleep consolidation...")
+                print("  Running Nidra sleep consolidation...")
                 report = NidraConsolidator(oy).consolidate(dry_run=False, provider="auto")
-                print(f"  ✨ {report['summary']}")
+                print(f"  {report['summary']}")
                 input("  Press Enter to continue...")
             elif choice == "h":
                 from openyantra.desktop import launch_desktop

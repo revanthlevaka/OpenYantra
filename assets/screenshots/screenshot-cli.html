@@ -59,14 +59,16 @@ body::before{
 .cursor{display:inline-block;width:7px;height:13px;background:var(--text);vertical-align:middle;animation:blink 1.1s step-start infinite;}
 @keyframes blink{0%,100%{opacity:1;}50%{opacity:0;}}
 </style>
+<style>.ico{width:1em;height:1em;vertical-align:-.15em;flex:none;display:inline-block}</style>
 </head>
 <body>
+<svg xmlns='http://www.w3.org/2000/svg' style='display:none' aria-hidden='true' id='yantra-sprite'><symbol id='i-inbox' viewBox='0 0 24 24' fill='none' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='10' stroke='#e84520' stroke-width='1.2'/><path stroke='#e84520' stroke-width='1' d='M8 12h8M12 8v8'/></symbol><symbol id='i-open-loops' viewBox='0 0 24 24' fill='none' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='10' stroke='#e84520' stroke-width='1.2'/><path stroke='#e84520' stroke-width='1' d='M12 8v4l2 2'/></symbol><symbol id='i-projects' viewBox='0 0 24 24' fill='none' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='10' stroke='#f5a000' stroke-width='1.2'/><rect stroke='#f5a000' stroke-width='1' x='7.5' y='8' width='9' height='8'/><path stroke='#f5a000' stroke-width='1' d='M7.5 11h9'/></symbol><symbol id='i-streak' viewBox='0 0 24 24' fill='none' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='10' stroke='#e84520' stroke-width='1.2'/><path stroke='#e84520' stroke-width='1' d='M12 6.5c.5 2.5 3.5 3.5 3.5 7a3.5 3.5 0 0 1-7 0c0-1.5.8-2.3 1.5-3 .2 1 .8 1.5 1.5 1.5-.5-2 0-4 .5-5.5z'/></symbol></svg>
 <div class="window">
   <div class="window-bar">
     <div class="dot dot-r"></div>
     <div class="dot dot-y"></div>
     <div class="dot dot-g"></div>
-    <span class="window-title">yantra -- zsh -- OpenYantra v4.1.0</span>
+    <span class="window-title">yantra -- zsh -- OpenYantra v7.1.0</span>
   </div>
   <div class="grad-strip"></div>
   <div class="terminal">
@@ -75,15 +77,15 @@ body::before{
     <div class="line"><span class="prompt">$</span> <span class="cmd">yantra</span> <span class="arg">morning</span></div>
     <span class="out">
 ========================================================<br>
-&nbsp;&nbsp;Good morning, Revanth. OpenYantra v4.1.0 &nbsp;&nbsp;2026-03-21<br>
+&nbsp;&nbsp;Good morning, Revanth. OpenYantra v7.1.0 &nbsp;&nbsp;2026-03-21<br>
 ========================================================<br>
-&nbsp;&nbsp;🔓&nbsp;&nbsp;Open Loops (12 total):<br>
+&nbsp;&nbsp;<svg class="ico" aria-hidden="true"><use href="#i-open-loops"/></svg>&nbsp;&nbsp;Open Loops (12 total):<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[High&nbsp;&nbsp;&nbsp;&nbsp;] Decide screenplay structure&nbsp;&nbsp;(2d left)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Medium&nbsp;&nbsp;] Follow up with Priya on budget<br>
-&nbsp;&nbsp;🚀&nbsp;&nbsp;Stale Projects:<br>
+&nbsp;&nbsp;<svg class="ico" aria-hidden="true"><use href="#i-projects"/></svg>&nbsp;&nbsp;Stale Projects:<br>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Feature Screenplay -- no update in 9 days -&gt; Write act 2<br>
-&nbsp;&nbsp;📥&nbsp;&nbsp;Inbox: 3 items unrouted<br>
-&nbsp;&nbsp;🔥&nbsp;&nbsp;Streak: 3 days<br>
+&nbsp;&nbsp;<svg class="ico" aria-hidden="true"><use href="#i-inbox"/></svg>&nbsp;&nbsp;Inbox: 3 items unrouted<br>
+&nbsp;&nbsp;<svg class="ico" aria-hidden="true"><use href="#i-streak"/></svg>&nbsp;&nbsp;Streak: 3 days<br>
 ========================================================
     </span>
 

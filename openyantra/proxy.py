@@ -404,11 +404,11 @@ class YantraGateway:
 </head>
 <body>
     <div class="card">
-        <h1>⚡ OpenYantra Memory Gateway <span class="badge">v{VERSION}</span></h1>
+        <h1>OpenYantra Memory Gateway <span class="badge">v{VERSION}</span></h1>
         <div class="status">● OPERATIONAL & LISTENING ON :{self.port}</div>
         <p>Your local zero-friction cognitive memory proxy. Automatically injects pertinent active context and harvests decisions with <strong>sub-millisecond routing</strong>.</p>
         
-        <h3>🔌 1-Minute Setup for Cursor, Claude Code & Cline</h3>
+        <h3>1-Minute Setup for Cursor, Claude Code & Cline</h3>
         <p>In your AI client's model settings, configure the custom OpenAI Base URL:</p>
         <pre>Base URL: http://127.0.0.1:{self.port}/v1
 API Key:  (Any string, e.g. "yantra")</pre>

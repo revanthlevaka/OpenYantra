@@ -58,7 +58,7 @@
     <circle cx="12" cy="12" r="2.5" fill="#1c6fff"/>
     <text x="32" y="16" font-size="13" font-family="'IBM Plex Mono', monospace" font-weight="600" fill="#e8e5de">OpenYantra</text>
     <rect x="115" y="4" width="45" height="18" fill="rgba(245,160,0,0.15)" stroke="#f5a000" stroke-width="0.8"/>
-    <text x="137" y="16" text-anchor="middle" font-size="9" font-family="'IBM Plex Mono', monospace" fill="#f5a000" font-weight="600">v7.0.0</text>
+    <text x="137" y="16" text-anchor="middle" font-size="9" font-family="'IBM Plex Mono', monospace" fill="#f5a000" font-weight="600">v7.1.0</text>
 
     <!-- Tabs -->
     <g transform="translate(360, 2)" font-family="'IBM Plex Mono', monospace" font-size="11">

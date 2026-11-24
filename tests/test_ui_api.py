@@ -23,7 +23,7 @@ def test_ui_root(mock_oy):
     res = client.get("/")
     assert res.status_code == 200
     assert "OpenYantra" in res.text
-    assert "v7.0.0" in res.text
+    assert "v7.1.0" in res.text
 
 
 def test_ui_health_and_stats(mock_oy):

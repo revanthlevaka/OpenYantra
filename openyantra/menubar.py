@@ -181,7 +181,7 @@ class YantraMenuBar:
         task_badge = f"{ctx.active_tasks_count} tasks"
 
         menu_items = [
-            pystray.MenuItem(f"☸ OpenYantra v{VERSION}", None, enabled=False),
+            pystray.MenuItem(f"OpenYantra v{VERSION}", None, enabled=False),
             pystray.Menu.SEPARATOR,
             pystray.MenuItem(
                 f"● Active: {ctx.project}",

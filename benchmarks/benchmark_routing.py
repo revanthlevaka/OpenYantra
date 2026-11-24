@@ -214,6 +214,6 @@ def format_benchmark_table(stats: Dict[str, Any]) -> str:
 
 
 if __name__ == "__main__":
-    print("\n⚡ Running OpenYantra Routing & Latency Benchmark...")
+    print("\nRunning OpenYantra Routing & Latency Benchmark...")
     results = run_benchmark(iterations=10)
     print("\n" + format_benchmark_table(results) + "\n")

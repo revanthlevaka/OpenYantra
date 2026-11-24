@@ -507,7 +507,7 @@ def main():
         if getattr(args, "subcommand", "serve") == "setup":
             from openyantra.mcp_setup import auto_setup_clients
             results = auto_setup_clients(client_filter=args.client, oy_file=oy_file)
-            print("\n  🚀 OpenYantra MCP Client Configuration:")
+            print("\n  OpenYantra MCP Client Configuration:")
             for r in results:
                 print(f"     • {r['client'].capitalize()}: {r['status']} at {r['config_path']}")
             print("\n  Restart your MCP client (Claude Desktop / Cursor) to start using OpenYantra memory tools!\n")
@@ -528,17 +528,17 @@ def main():
                 provider=provider,
                 dry_run=dry_run
             )
-            print(f"\n  👁️ OpenYantra Soul-Engine Daemon active (polling every {interval_sec}s, idle trigger: {idle_sec // 60}m)")
+            print(f"\n  OpenYantra Soul-Engine Daemon active (polling every {interval_sec}s, idle trigger: {idle_sec // 60}m)")
             print("     Press Ctrl+C to stop.")
             daemon.run_loop()
         else:
             from openyantra.yantra_nidra import NidraConsolidator
             nidra = NidraConsolidator(oy)
-            print(f"\n  🌙 Running Nidra Memory Consolidation (dry_run={dry_run}, provider={provider})...")
+            print(f"\n  Running Nidra Memory Consolidation (dry_run={dry_run}, provider={provider})...")
             report = nidra.consolidate(dry_run=dry_run, provider=provider)
-            print(f"  ✨ Consolidation Complete ({report['provider_used']}):")
+            print(f"  Consolidation Complete ({report['provider_used']}):")
             if report.get("license_notice"):
-                print(f"     💡 Tip: {report['license_notice']}")
+                print(f"     Tip: {report['license_notice']}")
             print(f"     • Sessions Clustered: {report['sessions_clustered']}")
             print(f"     • Active Projects: {', '.join(report['projects_active']) or 'None'}")
             print(f"     • Open Loops Resolved: {len(report['loops_resolved'])}")
@@ -552,10 +552,10 @@ def main():
                 print(f"     • Cognitive Drift Score: {dr.get('drift_score', 0.0):.2f}")
                 contras = dr.get("contradictions", [])
                 if contras:
-                    print(f"     ⚠️  {len(contras)} Cognitive Contradiction(s) Detected:")
+                    print(f"     [!] {len(contras)} Cognitive Contradiction(s) Detected:")
                     for c in contras[:3]:
                         print(f"       - [{c.get('severity', 'MED')}] {c.get('source_identifier', '')} vs {c.get('target_identifier', '')}: {c.get('explanation', '')[:65]}")
-                    print("     💡 Run 'yantra resolve' to reconcile contradictions.")
+                    print("     Run 'yantra resolve' to reconcile contradictions.")
             print(f"\n  Executive Digest:\n     {report['summary']}\n")
     elif args.command == "vault":
         from openyantra.yantra_vault import VaultSync
@@ -564,11 +564,11 @@ def main():
         action = getattr(args, "action", "export")
         if action == "export":
             res = sync.export_vault()
-            print(f"\n  📓 Obsidian Vault Exported: {res['vault_dir']}")
+            print(f"\n  Obsidian Vault Exported: {res['vault_dir']}")
             print(f"     • Total files exported: {res['files_exported']}\n")
         elif action == "import":
             res = sync.import_vault()
-            print(f"\n  📥 Obsidian Vault Imported: {res['vault_dir']}")
+            print(f"\n  Obsidian Vault Imported: {res['vault_dir']}")
             print(f"     • Loops resolved: {len(res['loops_resolved'])}")
             for l in res["loops_resolved"]:
                 print(f"       - Resolved: {l}")
@@ -579,7 +579,7 @@ def main():
         elif action == "sync":
             res_imp = sync.import_vault()
             res_exp = sync.export_vault()
-            print(f"\n  🔄 Obsidian Vault Synced: {sync.vault_dir}")
+            print(f"\n  Obsidian Vault Synced: {sync.vault_dir}")
             print(f"     • Loops resolved from Obsidian: {len(res_imp['loops_resolved'])}")
             print(f"     • Total files re-exported: {res_exp['files_exported']}\n")
     elif args.command in ["desktop", "app", "hud"]:
@@ -626,7 +626,7 @@ def main():
             port=port
         )
         print(f"\n{'='*55}")
-        print(f"  ⚡ OpenYantra Memory Gateway v{gw.app.version}")
+        print(f"  OpenYantra Memory Gateway v{gw.app.version}")
         print(f"{'='*55}")
         print(f"  Endpoint:     http://{host}:{port}/v1")
         print(f"  Upstream:     {gw.upstream_url}")
@@ -652,7 +652,7 @@ def main():
         if once:
             ctx = menubar_app.rescan()
             print(f"\n{'='*55}")
-            print("  ☸ OpenYantra Ambient Workspace Detection")
+            print("  OpenYantra Ambient Workspace Detection")
             print(f"{'='*55}")
             print(f"  Active Project:   {ctx.project}")
             print(f"  Frontmost App:    {ctx.app_name or 'Unknown'}")
@@ -666,7 +666,7 @@ def main():
             sys.exit(0)
 
         if force_daemon:
-            print(f"\n  ☸ Starting OpenYantra Ambient Watcher Daemon (interval: {interval}s)...")
+            print(f"\n  Starting OpenYantra Ambient Watcher Daemon (interval: {interval}s)...")
             menubar_app.start_watcher()
             try:
                 while True:
@@ -695,7 +695,7 @@ def main():
                 sys.exit(0)
 
             print(f"\n{'='*75}")
-            print(f"  ☸ OpenYantra Code-Level Semantic Anchoring (@yantra)")
+            print(f"  OpenYantra Code-Level Semantic Anchoring (@yantra)")
             print(f"{'='*75}")
             print(f"  Scanned: {report.scanned_files} files, {report.scanned_lines} lines | Total Anchors: {len(report.anchors)}")
             print(f"  Status:  {report.linked_count} Linked | {report.orphan_count} Orphan | {report.superseded_count} Superseded | {report.resolved_count} Stale/Resolved\n")
@@ -723,7 +723,7 @@ def main():
             query = getattr(args, "query", "")
             matches = linker.trace_symbol(query, report=report)
             print(f"\n{'='*75}")
-            print(f"  ☸ OpenYantra Anchor Trace: '{query}'")
+            print(f"  OpenYantra Anchor Trace: '{query}'")
             print(f"{'='*75}")
             if not matches:
                 print(f"  No code anchors or symbols found matching '{query}'.\n")
@@ -749,12 +749,12 @@ def main():
             is_healthy, warnings = linker.check_health(report)
 
             print(f"\n{'='*75}")
-            print(f"  ☸ OpenYantra Anchor Integrity Audit")
+            print(f"  OpenYantra Anchor Integrity Audit")
             print(f"{'='*75}")
             print(f"  Scanned {report.scanned_files} files, found {len(report.anchors)} anchors.\n")
 
             if is_healthy:
-                print("  ✅ All code anchors are verified and cleanly linked to living Chitrapat memory!\n")
+                print("  [ok] All code anchors are verified and cleanly linked to living Chitrapat memory!\n")
                 sys.exit(0)
             else:
                 print(f"  Found {len(warnings)} anchor warning(s):\n")
@@ -790,13 +790,13 @@ def main():
             sys.exit(0)
 
         print(f"\n{'='*75}")
-        print(f"  ☸ OpenYantra Cognitive Drift & Contradiction Matrix (Nidra-Vichara)")
+        print(f"  OpenYantra Cognitive Drift & Contradiction Matrix (Nidra-Vichara)")
         print(f"{'='*75}")
         print(f"  Scanned: {report.scanned_beliefs} Beliefs | {report.scanned_decisions} Decisions | {report.scanned_tasks} Tasks | {report.scanned_anchors} Anchors")
         print(f"  Drift Score: {report.drift_score:.2f} ({'Optimal Alignment' if report.drift_score < 0.25 else 'Moderate Drift' if report.drift_score < 0.60 else 'Critical Contradiction'})\n")
 
         if not report.contradictions:
-            print("  ✅ No cognitive contradictions or architectural drift detected.")
+            print("  [ok] No cognitive contradictions or architectural drift detected.")
             print("  Ground truth memory and recent decisions are in harmony.\n")
             sys.exit(0)
 
@@ -814,7 +814,7 @@ def main():
         print("  Recommendations:")
         for r in report.actionable_recommendations:
             print(f"    • {r}")
-        print("\n  💡 Run `yantra resolve` to reconcile contradictions interactively.\n")
+        print("\n  Run `yantra resolve` to reconcile contradictions interactively.\n")
 
         if strict and report.contradictions:
             sys.exit(1)
@@ -832,11 +832,11 @@ def main():
         report = engine.analyze(recent_sessions_count=sessions_cnt, include_tasks=True, include_anchors=False)
 
         print(f"\n{'='*75}")
-        print(f"  ☸ OpenYantra Cognitive Drift Resolver (Nidra-Vichara)")
+        print(f"  OpenYantra Cognitive Drift Resolver (Nidra-Vichara)")
         print(f"{'='*75}")
 
         if not report.contradictions:
-            print("  ✅ No active contradictions to resolve. Memory state is fully unified.\n")
+            print("  [ok] No active contradictions to resolve. Memory state is fully unified.\n")
             sys.exit(0)
 
         print(f"  Found {len(report.contradictions)} contradiction(s) requiring resolution:\n")
@@ -891,7 +891,7 @@ def main():
                 res = engine.resolve_contradiction(c, chosen_action)
                 print(f"      -> Action executed: {chosen_action} ({res.get('status', 'done')})\n")
 
-        print("  ✨ All selected resolutions applied. Run `yantra drift scan` to verify.\n")
+        print("  All selected resolutions applied. Run `yantra drift scan` to verify.\n")
         sys.exit(0)
     elif args.command in ["mesh", "mandala", "push", "pull", "soul"]:
         from openyantra.yantra_mesh import GitMeshEngine, SoulMatrix, VERSION as MESH_VERSION
@@ -912,7 +912,7 @@ def main():
                 if as_json:
                     print(json.dumps(res, indent=2))
                 else:
-                    print(f"\n  ☸ Active Soul Persona switched to: @{res['active_role']}\n")
+                    print(f"\n  Active Soul Persona switched to: @{res['active_role']}\n")
                 sys.exit(0)
             elif getattr(args, "current", False):
                 if as_json:
@@ -929,7 +929,7 @@ def main():
                     print(json.dumps(ctx, indent=2, default=str))
                 else:
                     print(f"\n{'='*75}")
-                    print(f"  ☸ Soul Persona Working Context: @{ctx['role']} ({ctx['info']['title']})")
+                    print(f"  Soul Persona Working Context: @{ctx['role']} ({ctx['info']['title']})")
                     print(f"{'='*75}")
                     print(f"  Description: {ctx['info']['description']}\n")
                     print(f"  Active Tasks ({len(ctx['active_tasks'])}):")
@@ -946,15 +946,15 @@ def main():
                     print(json.dumps(roles, indent=2))
                 else:
                     print(f"\n{'='*75}")
-                    print(f"  ☸ OpenYantra Swarm Soul Matrix (Role Partitioning)")
+                    print(f"  OpenYantra Swarm Soul Matrix (Role Partitioning)")
                     print(f"{'='*75}")
                     active = matrix.get_active_role()
                     for r in roles:
                         marker = "▶" if r["is_active"] else " "
                         print(f"  {marker} {r['tag']:<12} | {r['title']:<24} | Tasks: {r['tasks_count']} | Loops: {r['open_loops_count']}")
                         print(f"    Description: {r['description']}")
-                    print(f"\n  💡 Active role: @{active}")
-                    print(f"  💡 Use `yantra mesh soul --switch <role>` to activate a persona.\n")
+                    print(f"\n  Active role: @{active}")
+                    print(f"  Use `yantra mesh soul --switch <role>` to activate a persona.\n")
                 sys.exit(0)
 
         # Mesh actions (push, pull, sync) require oy
@@ -971,13 +971,13 @@ def main():
                 print(json.dumps(rep.to_dict(), indent=2))
             else:
                 print(f"\n{'='*75}")
-                print(f"  ☸ OpenYantra Team Memory Mesh Push (Mandala v{MESH_VERSION})")
+                print(f"  OpenYantra Team Memory Mesh Push (Mandala v{MESH_VERSION})")
                 print(f"{'='*75}")
                 print(f"  Exported Records:  {rep.exported_records}")
                 print(f"  Mesh Directory:    {rep.mesh_dir}")
                 if rep.git_commit_sha:
                     print(f"  Git Commit SHA:    {rep.git_commit_sha}")
-                print("  ✅ Team memory state exported to repository mesh.\n")
+                print("  [ok] Team memory state exported to repository mesh.\n")
             sys.exit(0)
 
         elif action == "pull":
@@ -986,16 +986,16 @@ def main():
                 print(json.dumps(rep.to_dict(), indent=2))
             else:
                 print(f"\n{'='*75}")
-                print(f"  ☸ OpenYantra Team Memory Mesh Pull (Mandala v{MESH_VERSION})")
+                print(f"  OpenYantra Team Memory Mesh Pull (Mandala v{MESH_VERSION})")
                 print(f"{'='*75}")
                 print(f"  Imported Records:     {rep.imported_records}")
                 print(f"  Merged New:           {rep.merged_new}")
                 print(f"  Identical (Skipped):  {rep.merged_identical}")
                 print(f"  Conflicts Quarantined:{rep.conflicts_quarantined}")
                 if rep.conflicts_quarantined > 0:
-                    print("  ⚠️  Conflicting records routed to Corrections with 'Pending' status.")
-                    print("  💡 Run `yantra corrections` to review and approve them.")
-                print("  ✅ Remote memory mesh reconciled into local Chitrapat.\n")
+                    print("  [!] Conflicting records routed to Corrections with 'Pending' status.")
+                    print("  Run `yantra corrections` to review and approve them.")
+                print("  [ok] Remote memory mesh reconciled into local Chitrapat.\n")
             sys.exit(0)
 
         elif action == "sync":
@@ -1005,7 +1005,7 @@ def main():
                 print(json.dumps(rep.to_dict(), indent=2))
             else:
                 print(f"\n{'='*75}")
-                print(f"  ☸ OpenYantra Team Memory Mesh Sync (Mandala v{MESH_VERSION})")
+                print(f"  OpenYantra Team Memory Mesh Sync (Mandala v{MESH_VERSION})")
                 print(f"{'='*75}")
                 print(f"  Imported Records:     {rep.imported_records}")
                 print(f"  Merged New:           {rep.merged_new}")
@@ -1014,7 +1014,7 @@ def main():
                 print(f"  Exported Records:     {rep.exported_records}")
                 if rep.git_commit_sha:
                     print(f"  Git Commit SHA:       {rep.git_commit_sha}")
-                print("  ✅ Bi-directional team memory mesh synchronization complete.\n")
+                print("  [ok] Bi-directional team memory mesh synchronization complete.\n")
             sys.exit(0)
     elif args.command == "open":
         if sys.platform == "darwin":

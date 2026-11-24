@@ -1,7 +1,7 @@
-# 🌐 OpenYantra Git-Native Team Memory Mesh & Swarm Soul Matrix (Mandala)
+# OpenYantra Git-Native Team Memory Mesh & Swarm Soul Matrix (Mandala)
 
 **Target Audience:** Distributed engineering teams, multi-agent swarms, tech leads, and autonomous AI agents.  
-**Version:** v7.0.0 ("Mandala" / मण्डल)  
+**Version:** v7.1.0 ("Mandala" / मण्डल)  
 **CLI Subcommands:** `yantra mesh [push|pull|sync|soul]`, `yantra push`, `yantra pull`, `yantra soul`  
 
 ---
@@ -31,7 +31,7 @@ flowchart TD
         MeshFile --> EngineB["GitMeshEngine"]
         EngineB --> Recon["Reconciliation Engine"]
         Recon -->|"New Items"| OdsB["Chitrapat (.ods/.db)\nMonotonic Append"]
-        Recon -->|"Conflict"| CorrB["🧠 Corrections Sheet\nStatus=Pending"]
+        Recon -->|"Conflict"| CorrB["Corrections Sheet\nStatus=Pending"]
         SoulB["Soul Matrix\n(@coder, @tester)"]
     end
 

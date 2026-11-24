@@ -1,5 +1,5 @@
 """
-Unit tests for OpenYantra Desktop App and HUD (v7.0.0).
+Unit tests for OpenYantra Desktop App and HUD (v7.1.0).
 """
 
 import pytest
@@ -27,14 +27,14 @@ def test_hud_endpoint(mock_oy):
     assert "capture-input" in res.text
     assert "recall-input" in res.text
     assert "anchors-input" in res.text
-    assert "v7.0.0" in res.text
+    assert "v7.1.0" in res.text
 
 
 def test_dashboard_v7_panes(mock_oy):
     client = TestClient(app)
     res = client.get("/")
     assert res.status_code == 200
-    assert "v7.0.0" in res.text
+    assert "v7.1.0" in res.text
     assert 'id="gateway"' in res.text
     assert 'id="anchors"' in res.text
     assert 'id="drift"' in res.text

@@ -4,6 +4,19 @@ All notable changes documented here. Follows semantic versioning.
 
 ---
 
+## [7.1.0] -- 2026-11-24 ("One icon set, one source")
+
+### Changed
+- **No emoji anywhere**: the interface, website, docs, screenshots, CLI/TUI, digest, Telegram and installer output no longer use emoji. Status is a word or an ASCII tag (`[ok]`, `[!]`, `[x]`); the only text glyphs kept are `✓ ✗ ▶ ★`.
+- **New 65-icon line set** with an ASCII fallback per icon, replacing every emoji in HTML (inline sprite) and text.
+- **Single source of truth for design**: `design/tokens.json` and `design/icons.json` generate the sprite, `tokens.css`, `openyantra/glyphs.py` and the token and icon sections of `website/visual-guide.html` (`python3 design/build.py`).
+- **Version alignment**: dashboard, HUD, website, screenshots and installers all show v7.1.0 (screenshots still read v4.1.0, installers v6.2.0).
+- Removed the third-party brand reference from the brand-manual screenshots.
+
+### Added
+- `tests/test_design_ssot.py`: fails on generated-file drift, on any emoji outside the legacy sheet-key literals, and on page hues that differ from the tokens.
+- `openyantra.glyphs`: `sheet_label()` / `sheet_icon()` / `tag()`. Chitrapat sheet names keep their legacy glyph as storage keys and are never displayed.
+
 ## [6.2.0] -- 2026-11-07 ("Design System & Living Brain Comparison")
 
 ### Added
@@ -49,7 +62,7 @@ All notable changes documented here. Follows semantic versioning.
   - `OpenYantraCrewMemory` for multi-agent CrewAI teams.
 - **FastAPI UI & Dashboard v6 Enhancements**:
   - Resolved Python 3.9 type evaluation crashes.
-  - Added 1-click `🌙 Dream` and `📓 Sync Vault` buttons directly to dashboard header.
+  - Added 1-click ` Dream` and ` Sync Vault` buttons directly to dashboard header.
   - Fixed stat card routing (`goTo()`), enter-key submission on inbox input, and canvas fallback geometry.
 
 ---
@@ -296,8 +309,8 @@ All notable changes documented here. Follows semantic versioning.
 ## [2.1.0] -- 2026-01-15
 
 ### Added
-- `📥 Inbox` sheet (Avagraha) -- quick capture without categorisation
-- `✏️ Corrections` sheet (Sanshodhan) -- agent-proposed edits
+- ` Inbox` sheet (Avagraha) -- quick capture without categorisation
+- ` Corrections` sheet (Sanshodhan) -- agent-proposed edits
 - Importance column (1-10) on all sheets
 - TTL_Days column on Open Loops
 - Admission rules (filter noise writes)

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ═══════════════════════════════════════════════════════════════
-#  OpenYantra v7.0.0 Installer -- Mac + Linux
+#  OpenYantra v7.1.0 Installer -- Mac + Linux
 #  The Sacred Memory Machine
 #  Inspired by Chitragupta, the Hindu God of Data
 #
@@ -15,7 +15,7 @@
 
 set -e
 
-VERSION="6.2.0"
+VERSION="7.1.0"
 INSTALL_DIR="$HOME/openyantra"
 VENV_DIR="$INSTALL_DIR/.venv"
 RAW="https://raw.githubusercontent.com/revanthlevaka/OpenYantra/main"
@@ -36,7 +36,7 @@ banner() {
 }
 
 log()  { echo -e "  ${GREEN}✓${RESET} $1"; }
-warn() { echo -e "  ${SAFFRON}⚠${RESET}  $1"; }
+warn() { echo -e "  ${SAFFRON}!${RESET}  $1"; }
 err()  { echo -e "  ${RED}✗${RESET} $1"; exit 1; }
 step() { echo -e "\n  ${SAFFRON}▶${RESET} ${BOLD}$1${RESET}"; }
 info() { echo -e "  ${DIM}$1${RESET}"; }
