@@ -1,7 +1,6 @@
-from pathlib import Path
-
-from openyantra.core import OpenYantra, SHEET_BELIEFS, is_superseded
+from openyantra.core import SHEET_BELIEFS, OpenYantra, is_superseded
 from openyantra.yantra_mesh import GitMeshEngine
+
 
 def test_mesh_tombstone_export_and_pull_propagation(tmp_path):
     repo_a = tmp_path / "repo_a"

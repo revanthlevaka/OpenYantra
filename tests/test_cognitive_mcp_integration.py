@@ -1,12 +1,12 @@
-from pathlib import Path
-from openyantra.core import OpenYantra
-from openyantra.cognitive_db import CognitiveMemoryStore
 import openyantra.cognitive_mcp as mcp_mod
+from openyantra.cognitive_db import CognitiveMemoryStore
+from openyantra.core import OpenYantra
+
 
 def test_cognitive_memories_recalled_in_context(tmp_path):
     workbook = tmp_path / "chitrapat.ods"
     oy = OpenYantra(str(workbook), agent_name="TestAgent")
-    
+
     # Store a cognitive note via CognitiveMemoryStore
     cog_path = tmp_path / "cognitive_memories.json"
     store = CognitiveMemoryStore(cog_path)
@@ -17,7 +17,7 @@ def test_cognitive_memories_recalled_in_context(tmp_path):
         content="Always use JWT Bearer tokens with RS256 signing for internal auth",
         tags=["auth", "security"]
     )
-    
+
     # Verify build_context_markdown contains the cognitive note
     ctx = oy.build_context_markdown(cognitive_store=store)
     assert "Always use JWT Bearer tokens with RS256 signing" in ctx
@@ -43,7 +43,7 @@ def test_cognitive_memory_write_logs_audit_ledger(tmp_path, monkeypatch):
     monkeypatch.setattr(mcp_mod, "oy", oy)
 
     # Call handle_call_tool with memory_write
-    resp = mcp_mod.handle_call_tool(
+    call_result = mcp_mod.handle_call_tool(
         req_id="req_test_write",
         params={
             "name": "memory_write",
@@ -57,8 +57,8 @@ def test_cognitive_memory_write_logs_audit_ledger(tmp_path, monkeypatch):
         },
         store=store
     )
-    assert resp is not None
-    assert "error" not in resp
+    assert call_result is not None
+    assert "error" not in call_result
 
     # Verify audit log in SHEET_LEDGER
     ledger = oy.get_sheet(SHEET_LEDGER)

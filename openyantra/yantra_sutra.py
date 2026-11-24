@@ -5,16 +5,33 @@ Calculates memory weights and greedy-packs context items to fit token budgets.
 
 from __future__ import annotations
 
+import logging as _oy_logging
 import math
 from datetime import datetime
 from typing import Any, Optional
-import logging as _oy_logging
+
 _oy_log = _oy_logging.getLogger("openyantra")
 
-try:
-    from openyantra.core import is_superseded
-except ImportError:
-    def is_superseded(r): return False
+def is_superseded(row: dict) -> bool:
+    """Check if a memory record has been superseded or invalidated."""
+    if not isinstance(row, dict):
+        return False
+    sup = row.get("Superseded_By")
+    if sup is not None:
+        if isinstance(sup, float):
+            if not (math.isnan(sup) or math.isinf(sup)):
+                return True
+        else:
+            s = str(sup).strip()
+            if s and s.lower() not in ("none", "nan", "null", "false", "no", "0"):
+                return True
+    flag = str(row.get("Contradiction_Flag", "") or "").strip().lower()
+    if flag.startswith("superseded"):
+        return True
+    status = str(row.get("Status", "") or "").strip().lower()
+    if status in ("superseded", "reverted"):
+        return True
+    return False
 
 EMOJI_TO_SECTION = {
     "👤 Identity": "identity",
@@ -124,9 +141,12 @@ class SutraCompiler:
             hours = id_map.get("Working Hours", "")
 
             identity_lines.append("### Identity")
-            if name: identity_lines.append(f"- **Name:** {name}")
-            if occ:  identity_lines.append(f"- **Role:** {occ}")
-            if loc:  identity_lines.append(f"- **Location:** {loc}")
+            if name:
+                identity_lines.append(f"- **Name:** {name}")
+            if occ:
+                identity_lines.append(f"- **Role:** {occ}")
+            if loc:
+                identity_lines.append(f"- **Location:** {loc}")
             if lang and lang.lower() != "english":
                 identity_lines.append(f"- **Language:** {lang}")
             if hours:
@@ -152,7 +172,7 @@ class SutraCompiler:
 
         # 3. Gather dynamic candidate entities
         candidates = []
-        
+
         # Load sheets directly to get all raw entries
         sheet_configs = {
             "projects": ("🚀 Projects", self._format_project),
@@ -187,7 +207,7 @@ class SutraCompiler:
                     table_exists = conn.execute(
                         "SELECT name FROM sqlite_master WHERE type='table' AND name='edges'"
                     ).fetchone()
-                    
+
                     if table_exists:
                         # Find source entities that are semantically relevant
                         start_nodes = []
@@ -198,7 +218,7 @@ class SutraCompiler:
                                 s_id = hit.get("primary_value")
                                 if s_id:
                                     start_nodes.append((s_type, s_id))
-                        
+
                         # Add active projects as starts
                         for proj in ctx.get("active_projects", []):
                             p_name = proj.get("Project")
@@ -212,12 +232,12 @@ class SutraCompiler:
                             for s_type, s_id in start_nodes:
                                 queue.append((s_type, s_id, 0))
                                 visited[(s_type, s_id)] = 0
-                            
+
                             while queue:
                                 curr_type, curr_id, dist = queue.pop(0)
                                 if dist >= 2:
                                     continue
-                                
+
                                 # Query direct edges from current node
                                 rows = conn.execute(
                                     "SELECT target_type, target_id FROM edges WHERE source_type=? AND source_id=?",
@@ -227,7 +247,7 @@ class SutraCompiler:
                                     if (t_type, t_id) not in visited:
                                         visited[(t_type, t_id)] = dist + 1
                                         queue.append((t_type, t_id, dist + 1))
-                                        
+
                                 # Also query incoming edges (undirected logic)
                                 rows_in = conn.execute(
                                     "SELECT source_type, source_id FROM edges WHERE target_type=? AND target_id=?",
@@ -306,14 +326,20 @@ class SutraCompiler:
                         _oy_log.debug("ignored error", exc_info=True)
                 elif row.get("Priority"):
                     p = str(row["Priority"]).lower()
-                    if "high" in p: importance_val = 0.8
-                    elif "low" in p: importance_val = 0.2
-                    else: importance_val = 0.5
+                    if "high" in p:
+                        importance_val = 0.8
+                    elif "low" in p:
+                        importance_val = 0.2
+                    else:
+                        importance_val = 0.5
                 elif row.get("Strength"):
                     s = str(row["Strength"]).lower()
-                    if "strong" in s: importance_val = 0.8
-                    elif "weak" in s: importance_val = 0.2
-                    else: importance_val = 0.5
+                    if "strong" in s:
+                        importance_val = 0.8
+                    elif "weak" in s:
+                        importance_val = 0.2
+                    else:
+                        importance_val = 0.5
                 else:
                     # Sheet specific defaults
                     if sec_name in ("projects", "goals"):
@@ -367,7 +393,7 @@ class SutraCompiler:
             grouped.setdefault(c["sheet"], []).append(c)
 
         lines = [static_markdown]
-        
+
         # Order sheets logically
         sheet_order = ["projects", "loops", "goals", "tasks", "preferences", "beliefs", "people"]
         for sec in sheet_order:
@@ -404,9 +430,12 @@ class SutraCompiler:
         dom = row.get("Domain", "")
         pri = row.get("Priority", "")
         line = f"- **{proj}**"
-        if pri: line += f" [{pri}]"
-        if dom: line += f" ({dom})"
-        if ns:  line += f" -- next: {ns}"
+        if pri:
+            line += f" [{pri}]"
+        if dom:
+            line += f" ({dom})"
+        if ns:
+            line += f" -- next: {ns}"
         return line
 
     def _format_loop(self, row: dict) -> str:
@@ -414,7 +443,8 @@ class SutraCompiler:
         context = row.get("Context / What's Unresolved", "")
         pri = row.get("Priority", "?")
         line = f"- [{pri}] **{topic}**"
-        if context: line += f": {context[:120]}"
+        if context:
+            line += f": {context[:120]}"
         return line
 
     def _format_goal(self, row: dict) -> str:
@@ -427,7 +457,8 @@ class SutraCompiler:
         proj = row.get("Project", "")
         pri = row.get("Priority", "Medium")
         line = f"- [{pri}] {task}"
-        if proj: line += f" ({proj})"
+        if proj:
+            line += f" ({proj})"
         return line
 
     def _format_preference(self, row: dict) -> str:
@@ -445,6 +476,8 @@ class SutraCompiler:
         rel = row.get("Relationship", "")
         ctx_text = row.get("Context", "")
         line = f"- **{name}**"
-        if rel: line += f" ({rel})"
-        if ctx_text: line += f": {ctx_text[:100]}"
+        if rel:
+            line += f" ({rel})"
+        if ctx_text:
+            line += f": {ctx_text[:100]}"
         return line
