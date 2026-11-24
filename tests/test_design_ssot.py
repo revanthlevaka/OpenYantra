@@ -8,8 +8,11 @@ ALLOWED = set(TOKENS["allowed_text_glyphs"]) | {"✓", "✗", "▶", "★"}
 KEYS = ["🗂 INDEX", "👤 Identity", "🎯 Goals", "🚀 Projects", "👥 People", "💡 Preferences", "🧠 Beliefs",
         "✅ Tasks", "🔓 Open Loops", "📅 Session Log", "⚙️ Agent Config", "⚙ Agent Config", "📒 Agrasandhanī",
         "📥 Inbox", "📊 Stats", "✏️ Corrections", "✏ Corrections", "🔒 Quarantine", "🛡️ Security Log", "🛡 Security Log"]
-# Non-overlapping ranges: pictographs/emoji (U+1F000-1FAFF), keyboard U+2328, misc symbols and dingbats U+2600-27BF, stars U+2B50/2B55.
-EMOJI = re.compile(r"[\U0001F000-\U0001FAFF\u2328\u2600-\u27BF\u2B50\u2B55]")
+def _is_emoji(ch):
+    """Pictographs/emoji U+1F000-1FAFF, keyboard U+2328, symbols and dingbats U+2600-27BF, stars U+2B50/2B55.
+    Plain code-point comparisons: no regex character class, so no overlapping ranges."""
+    cp = ord(ch)
+    return 0x1F000 <= cp <= 0x1FAFF or 0x2600 <= cp <= 0x27BF or cp in (0x2328, 0x2B50, 0x2B55)
 SKIP = {".git", "design", "__pycache__", "node_modules"}
 BIN = {".png", ".ods", ".db", ".pyc", ".gif", ".jpg", ".ico", ".shm", ".wal"}
 
@@ -32,7 +35,7 @@ def test_no_emoji_outside_storage_keys():
             continue
         for k in KEYS:
             t = t.replace(k, "")
-        hits = [m.group() for m in EMOJI.finditer(t) if m.group() not in ALLOWED]
+        hits = [ch for ch in t if _is_emoji(ch) and ch not in ALLOWED]
         if hits:
             bad[str(p.relative_to(ROOT))] = hits[:5]
     assert not bad, bad
