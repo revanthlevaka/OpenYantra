@@ -169,24 +169,25 @@ async def api_sheet(name: str):
         table = SHEET_TABLE_MAP.get(sheet)
         if table:
             db_rows = oy.db_engine.read(table)
-            # Convert to Title Case keys and boolean fields for frontend compat
-            title_rows = []
-            for r in db_rows:
-                tr = {}
-                for k, v in r.items():
-                    if k in ('id', 'last_updated', 'added_by'):
-                        continue
-                    tk = k.replace('_', ' ').title()
-                    # Boolean field conversions
-                    if k == 'resolved':
-                        v = 'Yes' if v else 'No'
-                    elif k == 'routed':
-                        v = 'Yes' if v else 'No'
-                    elif k == 'active':
-                        v = 'Yes' if v else 'No'
-                    tr[tk] = v
-                title_rows.append(tr)
-            return {"sheet": sheet, "rows": title_rows, "count": len(title_rows)}
+            if db_rows:
+                # Convert to Title Case keys and boolean fields for frontend compat
+                title_rows = []
+                for r in db_rows:
+                    tr = {}
+                    for k, v in r.items():
+                        if k in ('id', 'last_updated', 'added_by'):
+                            continue
+                        tk = k.replace('_', ' ').title()
+                        # Boolean field conversions
+                        if k == 'resolved':
+                            v = 'Yes' if v else 'No'
+                        elif k == 'routed':
+                            v = 'Yes' if v else 'No'
+                        elif k == 'active':
+                            v = 'Yes' if v else 'No'
+                        tr[tk] = v
+                    title_rows.append(tr)
+                return {"sheet": sheet, "rows": title_rows, "count": len(title_rows)}
     rows = oy._read_sheet(sheet)
     return {"sheet": sheet, "rows": rows, "count": len(rows)}
 
@@ -237,8 +238,14 @@ async def api_sec_scan(): return get_oy().security_scan()
 
 @app.post("/api/security/quarantine/release")
 async def api_release_q(req: Request):
-    d = await req.json()
-    return get_oy().release_quarantine(d.get("request_id",""))
+    req_id = req.query_params.get("request_id")
+    if not req_id:
+        try:
+            d = await req.json()
+            req_id = d.get("request_id", "")
+        except Exception:
+            req_id = ""
+    return get_oy().release_quarantine(req_id or "")
 
 @app.get("/api/stats")
 async def api_stats():

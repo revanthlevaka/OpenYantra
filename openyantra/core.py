@@ -1703,24 +1703,39 @@ class OpenYantra:
 
     def release_quarantine(self, request_id: str) -> dict:
         """Dharma-Adesh -- user releases a quarantined write."""
+        import json as _json, pandas as _pd
         quarantined = self._read_sheet(SHEET_QUARANTINE)
+        target_item = None
         for item in quarantined:
-            if item.get("Request ID") == request_id:
-                import json as _json
+            if str(item.get("Request ID")) == str(request_id) and str(item.get("Status", "")).lower() != "released":
+                target_item = item
+                break
+        if not target_item:
+            return {"status": "not_found"}
+
+        try:
+            fields = _json.loads(target_item.get("Fields JSON", "{}"))
+            sheet  = target_item.get("Target Sheet", "")
+            op     = target_item.get("Operation", "add")
+            if sheet and fields:
+                receipt = self._ledger.submit(WriteRequest(
+                    requesting_agent="User", sheet=sheet, operation=op,
+                    fields=fields, confidence="High",
+                    source="User-stated", importance=8,
+                ))
+                # Drain released item from Quarantine sheet
                 try:
-                    fields = _json.loads(item.get("Fields JSON", "{}"))
-                    sheet  = item.get("Target Sheet", "")
-                    op     = item.get("Operation", "add")
-                    if sheet and fields:
-                        receipt = self._ledger.submit(WriteRequest(
-                            requesting_agent="User", sheet=sheet, operation=op,
-                            fields=fields, confidence="High",
-                            source="User-stated", importance=8,
-                        ))
-                        return {"status": "released", "receipt": receipt}
+                    df = _pd.read_excel(str(self.path), sheet_name=SHEET_QUARANTINE,
+                                        engine="odf", header=0, dtype=str)
+                    if not df.empty and "Request ID" in df.columns:
+                        df = df[df["Request ID"].astype(str) != str(request_id)]
+                        self._ledger._write_sheet(SHEET_QUARANTINE, df)
                 except Exception:
-                    _logging.getLogger("openyantra").exception("release_quarantine failed")
-                    return {"status": "error", "error": "release failed; see the server log"}
+                    _oy_log.debug("failed to drain quarantine sheet", exc_info=True)
+                return {"status": "released", "receipt": receipt}
+        except Exception:
+            _logging.getLogger("openyantra").exception("release_quarantine failed")
+            return {"status": "error", "error": "release failed; see the server log"}
         return {"status": "not_found"}
 
     def _quarantine(self, req: WriteRequest, scan) -> None:
