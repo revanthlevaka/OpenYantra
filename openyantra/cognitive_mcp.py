@@ -14,6 +14,15 @@ try:
 except ImportError:
     from cognitive_db import CognitiveMemoryStore
 
+try:
+    from openyantra.core import WriteRequest, OpenYantra
+except ImportError:
+    try:
+        from core import WriteRequest, OpenYantra
+    except ImportError:
+        WriteRequest = None
+        OpenYantra = None
+
 # Map short sheet names to correct OpenYantra SHEET constants
 SHEET_MAP = {
     "index": "🗂 INDEX",
@@ -359,12 +368,23 @@ def handle_call_tool(req_id, params, store=None):
 
             try:
                 res = active_db.write(redacted_key, type_val, agent, redacted_content, tags, override_tombstone=override_tombstone)
-                if oy and hasattr(oy, '_ledger') and hasattr(oy._ledger, '_log_audit'):
+                if oy and hasattr(oy, '_ledger') and hasattr(oy._ledger, '_log_audit') and WriteRequest:
                     try:
                         import time as _t
-                        oy._ledger._log_audit(f"mcp_cog_{int(_t.time()*1000)}", "Notes", "write", redacted_key, "High", "Agent-observed", "written", f"Cognitive note: {type_val}")
-                    except Exception:
-                        pass
+                        audit_req = WriteRequest(
+                            requesting_agent=agent,
+                            sheet="Notes",
+                            operation="add",
+                            fields={"Key": redacted_key, "Content": redacted_content, "Type": type_val},
+                            row_identifier=redacted_key,
+                            confidence="High",
+                            source="Agent-observed",
+                            importance=6,
+                            request_id=f"mcp_cog_{int(_t.time()*1000)}"
+                        )
+                        oy._ledger._log_audit(audit_req, status="written", reason=f"Cognitive note: {type_val}")
+                    except Exception as _audit_err:
+                        log(f"Cognitive audit log error: {_audit_err}")
                 return make_text_response(req_id, json.dumps(res, indent=2))
             except ValueError as ve:
                 return make_error_response(req_id, str(ve))
@@ -402,7 +422,7 @@ def handle_call_tool(req_id, params, store=None):
                 return make_error_response(req_id, "OpenYantra sheet engine not initialized.")
             project = arguments.get("project")
             top_k = arguments.get("top_k", 10)
-            res = oy.build_context_markdown(top_k=top_k, project_scope=project)
+            res = oy.build_context_markdown(top_k=top_k, project_scope=project, cognitive_store=active_db)
             return make_text_response(req_id, res)
 
         elif name == "health_check":

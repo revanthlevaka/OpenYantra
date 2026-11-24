@@ -1788,6 +1788,13 @@ class OpenYantra:
                         self._ledger._write_sheet(SHEET_QUARANTINE, df)
                 except Exception:
                     _oy_log.debug("failed to drain quarantine sheet", exc_info=True)
+
+                if hasattr(self, "db_engine") and self.db_engine:
+                    try:
+                        self.db_engine.delete_record("quarantine", "request_id", str(request_id))
+                    except Exception:
+                        _oy_log.debug("failed to drain quarantine from sqlite cache", exc_info=True)
+
                 return {"status": "released", "receipt": receipt}
         except Exception:
             _logging.getLogger("openyantra").exception("release_quarantine failed")
