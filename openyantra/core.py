@@ -214,6 +214,21 @@ def is_superseded(row: dict) -> bool:
     return False
 
 
+def is_inactive_lifecycle(row: dict) -> bool:
+    """Check if a memory row represents an inactive, completed, or resolved item."""
+    if not isinstance(row, dict) or not row:
+        return False
+    if is_superseded(row):
+        return True
+    status = str(row.get("Status") or row.get("status") or "").strip().lower()
+    if status in ("done", "completed", "cancelled", "archived", "closed"):
+        return True
+    resolved = str(row.get("Resolved?") or row.get("Resolved") or row.get("resolved") or "").strip().lower()
+    if resolved in ("yes", "true", "1") or status == "resolved":
+        return True
+    return False
+
+
 # ══════════════════════════════════════════════════════════════════════════════
 # WriteRequest (Karma-Lekha)
 # ══════════════════════════════════════════════════════════════════════════════
@@ -1479,7 +1494,8 @@ class OpenYantra:
     def search(self, query: str, top_k: int = 5, sheets: list = None,
                snapshot_mode: str = None, hybrid_alpha: float = 0.7,
                importance_weight: float = 0.3,
-               include_superseded: bool = False) -> list[dict]:
+               include_superseded: bool = False,
+               include_completed: bool = False) -> list[dict]:
         """
         VidyaKosha semantic search -- v2.7: importance-weighted results.
 
@@ -1500,14 +1516,21 @@ class OpenYantra:
             text=query, agent_name=self.agent_name, top_k=top_k * 3,
             sheets=sheets, snapshot_mode=snapshot_mode or "live",
             hybrid_alpha=hybrid_alpha,
-            include_superseded=include_superseded)
+            include_superseded=include_superseded,
+            include_completed=include_completed)
 
-        # Exclude superseded rows unless explicitly requested
-        if not include_superseded and results:
-            results = [
-                r for r in results
-                if not is_superseded(r.get("row") if isinstance(r.get("row"), dict) else {})
-            ]
+        # Exclude superseded and inactive rows unless explicitly requested
+        if results:
+            if not include_superseded:
+                results = [
+                    r for r in results
+                    if not is_superseded(r.get("row") if isinstance(r.get("row"), dict) else {})
+                ]
+            if not include_completed:
+                results = [
+                    r for r in results
+                    if not is_inactive_lifecycle(r.get("row") if isinstance(r.get("row"), dict) else {})
+                ]
 
         # v2.7 -- re-rank by importance × relevance × recency
         if importance_weight > 0 and results:

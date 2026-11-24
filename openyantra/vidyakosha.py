@@ -374,6 +374,7 @@ class VidyaKosha:
         snapshot_mode: str = "live",
         hybrid_alpha: float = 0.7,
         include_superseded: bool = False,
+        include_completed: bool = False,
     ) -> list[dict]:
         """
         Hybrid semantic + keyword search across the Chitrapat.
@@ -386,6 +387,7 @@ class VidyaKosha:
             snapshot_mode:      "live" | "per-session" | configurable
             hybrid_alpha:       Weight for vector score vs BM25 (0=BM25 only, 1=vector only)
             include_superseded: Whether to include superseded/reverted items (default: False)
+            include_completed:  Whether to include Done tasks, Resolved loops, and closed projects (default: False)
 
         Returns:
             List of result dicts sorted by hybrid score:
@@ -450,6 +452,11 @@ class VidyaKosha:
                 from openyantra.core import is_superseded
                 row_data = rec.get("row")
                 if isinstance(row_data, dict) and is_superseded(row_data):
+                    continue
+            if not include_completed:
+                from openyantra.core import is_inactive_lifecycle
+                row_data = rec.get("row")
+                if isinstance(row_data, dict) and is_inactive_lifecycle(row_data):
                     continue
             rec["score"]        = round(hs, 4)
             rec["vector_score"] = round(vs, 4)
