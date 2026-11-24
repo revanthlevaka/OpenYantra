@@ -550,12 +550,12 @@ class LedgerAgent:
                     topic = str(row_dict.get("Topic") or "").strip().lower()
                     match_pos = bool(req_pos and pos and req_pos == pos)
                     match_topic = bool(req_topic and topic and req_topic == topic)
-                    if match_pos or match_topic:
+                    if match_pos or (req.operation == "update" and match_topic and not req_pos):
                         sup_by = row_dict.get("Superseded_By") or "Prior Decision / Revert"
                         target_val = req.fields.get("Position") or req.row_identifier or req.fields.get("Topic")
                         return {
                             "status": "rejected",
-                            "reason": f"Tombstone conflict: Position/Topic '{target_val}' has been superseded by '{sup_by}'. Write refused without explicit override."
+                            "reason": f"Tombstone conflict: Position '{target_val}' has been superseded by '{sup_by}'. Write refused without explicit override."
                         }
         except Exception:
             _oy_log.debug("ignored error in _check_tombstone", exc_info=True)
@@ -1198,6 +1198,21 @@ class OpenYantra:
             {"Task": task, "Project": project, "Priority": priority,
              "Deadline": deadline, "Status": status, "Notes": notes},
             confidence="High", source="User-stated", importance=importance,
+        ))
+
+    def add_belief(self, topic: str, position: str, domain: str = "Technical",
+                   confidence: str = "High", importance: int = 7) -> dict:
+        return self.request_write(WriteRequest(
+            self.agent_name, SHEET_BELIEFS, "add",
+            {"Topic": topic, "Position": position, "Domain": domain},
+            confidence=confidence, source="User-stated", importance=importance,
+        ))
+
+    def supersede_belief(self, topic: str, superseded_by: str = "") -> dict:
+        return self.request_write(WriteRequest(
+            self.agent_name, SHEET_BELIEFS, "supersede",
+            {"Superseded_By": superseded_by}, row_identifier=topic,
+            confidence="High", source="User-stated",
         ))
 
     def add_person(self, name: str, relationship: str = "", context: str = "",
