@@ -29,7 +29,7 @@ from pathlib import Path
 from typing import Any, Optional
 _oy_log = _logging.getLogger("openyantra")
 
-__version__ = "7.0.0"
+__version__ = "7.1.0"
 
 
 try:
@@ -214,6 +214,19 @@ def is_superseded(row: dict) -> bool:
     return False
 
 
+def is_inactive_lifecycle(row: dict) -> bool:
+    """Check if a memory row represents an inactive, completed, or resolved item."""
+    if not isinstance(row, dict) or not row:
+        return False
+    status = str(row.get("Status") or row.get("status") or "").strip().lower()
+    if status in ("done", "completed", "cancelled", "archived", "closed", "resolved"):
+        return True
+    resolved = str(row.get("Resolved?") or row.get("Resolved") or row.get("resolved") or "").strip().lower()
+    if resolved in ("yes", "true", "1"):
+        return True
+    return False
+
+
 # ══════════════════════════════════════════════════════════════════════════════
 # WriteRequest (Karma-Lekha)
 # ══════════════════════════════════════════════════════════════════════════════
@@ -280,6 +293,10 @@ class WriteRequest:
 _PROCESS_FILE_LOCKS: dict[str, dict] = {}
 _PROCESS_LOCKS_GUARD = threading.Lock()
 
+class WorkbookLockError(RuntimeError):
+    """Raised when strict workbook file locking fails (fail-closed concurrency control)."""
+    pass
+
 class _ReentrantFileLock:
     """
     Process-wide, thread-safe, re-entrant file lock.
@@ -288,8 +305,9 @@ class _ReentrantFileLock:
     same process or thread re-enter the lock for the same file path (e.g., _process
     handling rejected or conflicting writes calling _log_audit -> _write_sheet).
     """
-    def __init__(self, lock_path: Path):
+    def __init__(self, lock_path: Path, strict: bool = False):
         self.lock_path = Path(lock_path).resolve()
+        self.strict = strict
         key = str(self.lock_path)
         with _PROCESS_LOCKS_GUARD:
             if key not in _PROCESS_FILE_LOCKS:
@@ -309,14 +327,21 @@ class _ReentrantFileLock:
                     f = open(str(self.lock_path), "a+")
                     portalocker.lock(f, portalocker.LOCK_EX)
                     self._entry["file"] = f
-                except Exception:
-                    _oy_log.debug("file lock unavailable; continuing without lock", exc_info=True)
+                except Exception as exc:
+                    _oy_log.debug("file lock unavailable; continuing without lock: %s", exc, exc_info=True)
                     if f is not None:
                         try:
                             f.close()
                         except Exception as close_err:
                             _oy_log.debug("file handle cleanup error: %s", close_err)
                     self._entry["file"] = None
+                    if self.strict:
+                        self._entry["thread_lock"].release()
+                        raise WorkbookLockError(f"Failed to acquire strict file lock on {self.lock_path}: {exc}") from exc
+            else:
+                if self.strict:
+                    self._entry["thread_lock"].release()
+                    raise WorkbookLockError(f"Strict lock requested on {self.lock_path} but portalocker is unavailable.")
         self._entry["depth"] += 1
         return self
 
@@ -341,14 +366,15 @@ class _ReentrantFileLock:
 class WriteQueue:
     """Sanchitta -- accumulated karma awaiting reckoning. Crash-safe and multi-process locked."""
 
-    def __init__(self, queue_path: Path):
+    def __init__(self, queue_path: Path, strict_lock: bool = False):
         self.path  = queue_path
         self._lock = threading.RLock()
+        self.strict_lock = strict_lock
         if not self.path.exists():
             self._save([])
 
     def _file_lock(self):
-        return _ReentrantFileLock(self.path.with_suffix(".lock"))
+        return _ReentrantFileLock(self.path.with_suffix(".lock"), strict=self.strict_lock)
 
     def _load(self) -> list[dict]:
         try: return json.loads(self.path.read_text())
@@ -394,12 +420,13 @@ class LedgerAgent:
     """
 
     def __init__(self, memory_path: Path, queue: WriteQueue,
-                 dead_switch_minutes: int = 30):
+                 dead_switch_minutes: int = 30, strict_lock: bool = False):
         self.path              = memory_path
         self.queue             = queue
         self._lock             = threading.RLock()
         self._last_write_time  = time.time()
         self._dead_switch_mins = dead_switch_minutes
+        self.strict_lock       = strict_lock
 
     def submit(self, req: WriteRequest) -> dict:
         """Submit a Karma-Lekha. Enqueue first for crash safety, acknowledge on completion."""
@@ -419,7 +446,7 @@ class LedgerAgent:
         return elapsed < self._dead_switch_mins
 
     def _workbook_lock(self):
-        return _ReentrantFileLock(self.path.with_name(f".{self.path.name}.lock"))
+        return _ReentrantFileLock(self.path.with_name(f".{self.path.name}.lock"), strict=self.strict_lock)
 
     def _is_already_committed(self, request_id: str) -> bool:
         """Check if request_id has already been recorded in Agrasandhanī ledger."""
@@ -535,12 +562,12 @@ class LedgerAgent:
                     topic = str(row_dict.get("Topic") or "").strip().lower()
                     match_pos = bool(req_pos and pos and req_pos == pos)
                     match_topic = bool(req_topic and topic and req_topic == topic)
-                    if match_pos or match_topic:
+                    if match_pos or (req.operation == "update" and match_topic and not req_pos):
                         sup_by = row_dict.get("Superseded_By") or "Prior Decision / Revert"
                         target_val = req.fields.get("Position") or req.row_identifier or req.fields.get("Topic")
                         return {
                             "status": "rejected",
-                            "reason": f"Tombstone conflict: Position/Topic '{target_val}' has been superseded by '{sup_by}'. Write refused without explicit override."
+                            "reason": f"Tombstone conflict: Position '{target_val}' has been superseded by '{sup_by}'. Write refused without explicit override."
                         }
         except Exception:
             _oy_log.debug("ignored error in _check_tombstone", exc_info=True)
@@ -749,12 +776,12 @@ class LedgerAgent:
 
 
 # ══════════════════════════════════════════════════════════════════════════════
-# OpenYantra -- public API v7.0.0
+# OpenYantra -- public API v7.1.0
 # ══════════════════════════════════════════════════════════════════════════════
 
 class OpenYantra:
     """
-    OpenYantra v7.0.0 -- The Sacred Memory Machine
+    OpenYantra v7.1.0 -- The Sacred Memory Machine
 
     New in v2.1:
         oy.inbox(text)           -- quick capture to Inbox sheet
@@ -766,15 +793,17 @@ class OpenYantra:
         oy.health_check()        -- system status + stats
     """
 
-    VERSION = "7.0.0"
+    VERSION = "7.1.0"
 
     def __init__(self, path: str | Path, agent_name: str = "Agent",
-                 dead_switch_minutes: int = 30):
+                 dead_switch_minutes: int = 30, strict_lock: bool = False):
         self.path       = Path(path).expanduser()
         self.agent_name = agent_name
-        self._queue     = WriteQueue(self.path.parent / "sanchitta.json")
+        self.strict_lock = strict_lock
+        self._queue     = WriteQueue(self.path.parent / "sanchitta.json", strict_lock=strict_lock)
         self._ledger    = LedgerAgent(self.path, self._queue,
-                                      dead_switch_minutes)
+                                      dead_switch_minutes,
+                                      strict_lock=strict_lock)
         replayed = self._ledger.replay_queue()
         if replayed:
             print(f"[OpenYantra] Replayed {replayed} Karma-Lekha from Sanchitta.")
@@ -1166,23 +1195,42 @@ class OpenYantra:
     def add_project(self, project: str, domain: str = "", status: str = "Active",
                     priority: str = "High", key_decision: str = "",
                     next_step: str = "", notes: str = "",
-                    importance: int = 7) -> dict:
+                    importance: int = 7, confidence: str = "High",
+                    source: str = "User-stated") -> dict:
         return self.request_write(WriteRequest(
             self.agent_name, SHEET_PROJECTS, "add",
             {"Project": project, "Domain": domain, "Status": status,
              "Priority": priority, "Key Decision Made": key_decision,
              "Next Step": next_step, "Notes": notes},
-            confidence="High", source="User-stated", importance=importance,
+            confidence=confidence, source=source, importance=importance,
         ))
 
     def add_task(self, task: str, project: str = "", priority: str = "Medium",
                  deadline: str = "", status: str = "Pending",
-                 notes: str = "", importance: int = 6) -> dict:
+                 notes: str = "", importance: int = 6,
+                 confidence: str = "High",
+                 source: str = "User-stated") -> dict:
         return self.request_write(WriteRequest(
             self.agent_name, SHEET_TASKS, "add",
             {"Task": task, "Project": project, "Priority": priority,
              "Deadline": deadline, "Status": status, "Notes": notes},
-            confidence="High", source="User-stated", importance=importance,
+            confidence=confidence, source=source, importance=importance,
+        ))
+
+    def add_belief(self, topic: str, position: str, domain: str = "Technical",
+                   confidence: str = "High", source: str = "User-stated",
+                   importance: int = 7) -> dict:
+        return self.request_write(WriteRequest(
+            self.agent_name, SHEET_BELIEFS, "add",
+            {"Topic": topic, "Position": position, "Domain": domain},
+            confidence=confidence, source=source, importance=importance,
+        ))
+
+    def supersede_belief(self, topic: str, superseded_by: str = "") -> dict:
+        return self.request_write(WriteRequest(
+            self.agent_name, SHEET_BELIEFS, "supersede",
+            {"Superseded_By": superseded_by}, row_identifier=topic,
+            confidence="High", source="User-stated",
         ))
 
     def add_person(self, name: str, relationship: str = "", context: str = "",
@@ -1479,7 +1527,8 @@ class OpenYantra:
     def search(self, query: str, top_k: int = 5, sheets: list = None,
                snapshot_mode: str = None, hybrid_alpha: float = 0.7,
                importance_weight: float = 0.3,
-               include_superseded: bool = False) -> list[dict]:
+               include_superseded: bool = False,
+               include_completed: bool = False) -> list[dict]:
         """
         VidyaKosha semantic search -- v2.7: importance-weighted results.
 
@@ -1500,14 +1549,21 @@ class OpenYantra:
             text=query, agent_name=self.agent_name, top_k=top_k * 3,
             sheets=sheets, snapshot_mode=snapshot_mode or "live",
             hybrid_alpha=hybrid_alpha,
-            include_superseded=include_superseded)
+            include_superseded=include_superseded,
+            include_completed=include_completed)
 
-        # Exclude superseded rows unless explicitly requested
-        if not include_superseded and results:
-            results = [
-                r for r in results
-                if not is_superseded(r.get("row") if isinstance(r.get("row"), dict) else {})
-            ]
+        # Exclude superseded and inactive rows unless explicitly requested
+        if results:
+            if not include_superseded:
+                results = [
+                    r for r in results
+                    if not is_superseded(r.get("row") if isinstance(r.get("row"), dict) else {})
+                ]
+            if not include_completed:
+                results = [
+                    r for r in results
+                    if not is_inactive_lifecycle(r.get("row") if isinstance(r.get("row"), dict) else {})
+                ]
 
         # v2.7 -- re-rank by importance × relevance × recency
         if importance_weight > 0 and results:
@@ -1703,24 +1759,46 @@ class OpenYantra:
 
     def release_quarantine(self, request_id: str) -> dict:
         """Dharma-Adesh -- user releases a quarantined write."""
+        import json as _json, pandas as _pd
         quarantined = self._read_sheet(SHEET_QUARANTINE)
+        target_item = None
         for item in quarantined:
-            if item.get("Request ID") == request_id:
-                import json as _json
+            if str(item.get("Request ID")) == str(request_id) and str(item.get("Status", "")).lower() != "released":
+                target_item = item
+                break
+        if not target_item:
+            return {"status": "not_found"}
+
+        try:
+            fields = _json.loads(target_item.get("Fields JSON", "{}"))
+            sheet  = target_item.get("Target Sheet", "")
+            op     = target_item.get("Operation", "add")
+            if sheet and fields:
+                receipt = self._ledger.submit(WriteRequest(
+                    requesting_agent="User", sheet=sheet, operation=op,
+                    fields=fields, confidence="High",
+                    source="User-stated", importance=8,
+                ))
+                # Drain released item from Quarantine sheet
                 try:
-                    fields = _json.loads(item.get("Fields JSON", "{}"))
-                    sheet  = item.get("Target Sheet", "")
-                    op     = item.get("Operation", "add")
-                    if sheet and fields:
-                        receipt = self._ledger.submit(WriteRequest(
-                            requesting_agent="User", sheet=sheet, operation=op,
-                            fields=fields, confidence="High",
-                            source="User-stated", importance=8,
-                        ))
-                        return {"status": "released", "receipt": receipt}
+                    df = _pd.read_excel(str(self.path), sheet_name=SHEET_QUARANTINE,
+                                        engine="odf", header=0, dtype=str)
+                    if not df.empty and "Request ID" in df.columns:
+                        df = df[df["Request ID"].astype(str) != str(request_id)]
+                        self._ledger._write_sheet(SHEET_QUARANTINE, df)
                 except Exception:
-                    _logging.getLogger("openyantra").exception("release_quarantine failed")
-                    return {"status": "error", "error": "release failed; see the server log"}
+                    _oy_log.debug("failed to drain quarantine sheet", exc_info=True)
+
+                if hasattr(self, "db_engine") and self.db_engine:
+                    try:
+                        self.db_engine.delete_record("quarantine", "request_id", str(request_id))
+                    except Exception:
+                        _oy_log.debug("failed to drain quarantine from sqlite cache", exc_info=True)
+
+                return {"status": "released", "receipt": receipt}
+        except Exception:
+            _logging.getLogger("openyantra").exception("release_quarantine failed")
+            return {"status": "error", "error": "release failed; see the server log"}
         return {"status": "not_found"}
 
     def _quarantine(self, req: WriteRequest, scan) -> None:
@@ -2112,7 +2190,8 @@ class OpenYantra:
     def build_context_markdown(self, top_k: int = 10,
                                 include_beliefs: bool = True,
                                 include_people: bool = True,
-                                project_scope: Optional[str] = None) -> str:
+                                project_scope: Optional[str] = None,
+                                cognitive_store: Any = None) -> str:
         """
         v2.10 -- Copy Context button.
         Formats top memories as a clean Markdown block ready to paste
@@ -2266,6 +2345,31 @@ class OpenYantra:
         if alerts:
             lines.append("**Alerts:** " + " · ".join(alerts))
             lines.append("")
+
+        # Agent Notes & Working Memory
+        cog = cognitive_store
+        if cog is None and hasattr(self, "path") and self.path:
+            cmp = self.path.parent / "cognitive_memories.json"
+            if cmp.exists():
+                try:
+                    from openyantra.cognitive_db import CognitiveMemoryStore
+                    cog = CognitiveMemoryStore(cmp)
+                except Exception as _load_err:
+                    _oy_log.debug("cognitive store load failed: %s", _load_err)
+                    cog = None
+        if cog is not None:
+            try:
+                notes = cog.search()[:5]
+                if notes:
+                    lines.append("**Agent Notes & Working Memory:**")
+                    for n in notes:
+                        k = n.get("key", "")
+                        c = n.get("content", "")
+                        lines.append(f"- **{k}**: {c}")
+                    lines.append("")
+            except Exception as _search_err:
+                # Fall through gracefully if cognitive store is empty or uninitialized
+                _oy_log.debug("cognitive store search in context failed: %s", _search_err)
 
         lines.append("---")
         lines.append("*Context from OpenYantra -- personal AI memory system*")

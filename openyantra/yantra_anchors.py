@@ -17,7 +17,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Set, Tuple
 
 logger = logging.getLogger("openyantra.anchors")
-VERSION = "7.0.0"
+VERSION = "7.1.0"
 
 # Supported source file extensions
 SUPPORTED_EXTENSIONS = {

@@ -14,6 +14,15 @@ try:
 except ImportError:
     from cognitive_db import CognitiveMemoryStore
 
+try:
+    from openyantra.core import WriteRequest, OpenYantra
+except ImportError:
+    try:
+        from core import WriteRequest, OpenYantra
+    except ImportError:
+        WriteRequest = None
+        OpenYantra = None
+
 # Map short sheet names to correct OpenYantra SHEET constants
 SHEET_MAP = {
     "index": "🗂 INDEX",
@@ -118,13 +127,7 @@ def handle_initialize(req_id, params):
         }
     }
 
-def handle_list_tools(req_id):
-    log("Received tools/list request")
-    return {
-        "jsonrpc": "2.0",
-        "id": req_id,
-        "result": {
-            "tools": [
+TOOLS = [
                 {
                     "name": "memory_write",
                     "description": "Creates or updates a memory key (case-insensitive). Use this to persist agent state, identity context, design decisions, and facts.",
@@ -190,7 +193,17 @@ def handle_list_tools(req_id):
                     "description": "Returns the complete formatted system prompt block for OpenYantra, containing active loops, projects, tasks, beliefs, preferences, and identity parameters.",
                     "inputSchema": {
                         "type": "object",
-                        "properties": {}
+                        "properties": {
+                            "project": {
+                                "type": "string",
+                                "description": "Optional project name to scope tasks, projects, and open loops to active workspace"
+                            },
+                            "top_k": {
+                                "type": "integer",
+                                "description": "Maximum number of items to include per section",
+                                "default": 10
+                            }
+                        }
                     }
                 },
                 {
@@ -271,7 +284,9 @@ def handle_list_tools(req_id):
                             "task": {"type": "string", "description": "Task title"},
                             "project": {"type": "string", "description": "Associated project name (optional)", "default": ""},
                             "priority": {"type": "string", "enum": ["High", "Medium", "Low"], "default": "Medium"},
-                            "deadline": {"type": "string", "description": "Deadline (YYYY-MM-DD) (optional)", "default": ""}
+                            "deadline": {"type": "string", "description": "Deadline (YYYY-MM-DD) (optional)", "default": ""},
+                            "confidence": {"type": "string", "enum": ["High", "Medium", "Low"], "default": "Medium"},
+                            "source": {"type": "string", "enum": ["User-stated", "Agent-observed", "System", "Inferred"], "default": "Agent-observed"}
                         },
                         "required": ["task"]
                     }
@@ -296,7 +311,9 @@ def handle_list_tools(req_id):
                             "project": {"type": "string", "description": "Name of the project"},
                             "domain": {"type": "string", "description": "Domain of the project (optional)", "default": ""},
                             "status": {"type": "string", "enum": ["Active", "Completed", "On Hold"], "default": "Active"},
-                            "next_step": {"type": "string", "description": "Next actions/step description (optional)", "default": ""}
+                            "next_step": {"type": "string", "description": "Next actions/step description (optional)", "default": ""},
+                            "confidence": {"type": "string", "enum": ["High", "Medium", "Low"], "default": "Medium"},
+                            "source": {"type": "string", "enum": ["User-stated", "Agent-observed", "System", "Inferred"], "default": "Agent-observed"}
                         },
                         "required": ["project"]
                     }
@@ -314,7 +331,15 @@ def handle_list_tools(req_id):
                         "required": ["source_type", "source_id"]
                     }
                 }
-            ]
+]
+
+def handle_list_tools(req_id):
+    log("Received tools/list request")
+    return {
+        "jsonrpc": "2.0",
+        "id": req_id,
+        "result": {
+            "tools": TOOLS
         }
     }
 
@@ -343,6 +368,23 @@ def handle_call_tool(req_id, params, store=None):
 
             try:
                 res = active_db.write(redacted_key, type_val, agent, redacted_content, tags, override_tombstone=override_tombstone)
+                if oy and hasattr(oy, '_ledger') and hasattr(oy._ledger, '_log_audit') and WriteRequest:
+                    try:
+                        import time as _t
+                        audit_req = WriteRequest(
+                            requesting_agent=agent,
+                            sheet="Notes",
+                            operation="add",
+                            fields={"Key": redacted_key, "Content": redacted_content, "Type": type_val},
+                            row_identifier=redacted_key,
+                            confidence="High",
+                            source="Agent-observed",
+                            importance=6,
+                            request_id=f"mcp_cog_{int(_t.time()*1000)}"
+                        )
+                        oy._ledger._log_audit(audit_req, status="written", reason=f"Cognitive note: {type_val}")
+                    except Exception as _audit_err:
+                        log(f"Cognitive audit log error: {_audit_err}")
                 return make_text_response(req_id, json.dumps(res, indent=2))
             except ValueError as ve:
                 return make_error_response(req_id, str(ve))
@@ -380,7 +422,7 @@ def handle_call_tool(req_id, params, store=None):
                 return make_error_response(req_id, "OpenYantra sheet engine not initialized.")
             project = arguments.get("project")
             top_k = arguments.get("top_k", 10)
-            res = oy.build_context_markdown(top_k=top_k, project_scope=project)
+            res = oy.build_context_markdown(top_k=top_k, project_scope=project, cognitive_store=active_db)
             return make_text_response(req_id, res)
 
         elif name == "health_check":
@@ -437,7 +479,10 @@ def handle_call_tool(req_id, params, store=None):
             project = arguments.get("project", "")
             priority = arguments.get("priority", "Medium")
             deadline = arguments.get("deadline", "")
-            success = oy.add_task(task, project, priority, deadline)
+            notes = arguments.get("notes", "")
+            confidence = arguments.get("confidence", "Medium")
+            source = arguments.get("source", "Agent-observed")
+            success = oy.add_task(task, project, priority, deadline, notes=notes, confidence=confidence, source=source)
             return make_text_response(req_id, json.dumps({"success": success, "task": task}, indent=2))
 
         elif name == "complete_task":
@@ -464,7 +509,10 @@ def handle_call_tool(req_id, params, store=None):
             status = arguments.get("status", "Active")
             next_step = arguments.get("next_step", "")
             priority = arguments.get("priority", "High")
-            success = oy.add_project(project=project, domain=domain, status=status, priority=priority, next_step=next_step)
+            notes = arguments.get("notes", "")
+            confidence = arguments.get("confidence", "Medium")
+            source = arguments.get("source", "Agent-observed")
+            success = oy.add_project(project=project, domain=domain, status=status, priority=priority, next_step=next_step, notes=notes, confidence=confidence, source=source)
             return make_text_response(req_id, json.dumps({"success": success, "project": project}, indent=2))
 
         elif name == "graph_traverse":

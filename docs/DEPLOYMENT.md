@@ -1,4 +1,4 @@
-# OpenYantra Deployment Guide -- v7.0.0
+# OpenYantra Deployment Guide -- v7.1.0
 
 > OpenYantra Engine · Gateway Proxy (:7332) · Ambient Menubar · Desktop HUD · MCP Server · Git Mesh · LangChain · CrewAI · SQLite WAL · Passkey Lock
 

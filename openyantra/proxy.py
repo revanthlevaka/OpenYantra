@@ -28,7 +28,7 @@ except ImportError:
 from openyantra.core import OpenYantra, detect_active_project
 
 logger = logging.getLogger("openyantra.gateway")
-VERSION = "7.0.0"
+VERSION = "7.1.0"
 
 # Architectural decision indicators for passive harvesting
 DECISION_PATTERNS = [

@@ -20,12 +20,14 @@ def test_import_ods_syncs_to_sqlite(tmp_path):
     # Add task and open loop directly via OpenYantra workbook
     oy.add_task(task="Refactor SQLite bridge", project="OpenYantra", priority="High")
     oy.add_open_loop(topic="Cache invalidation protocol", context="Review TTL", related_project="OpenYantra")
+    oy.propose_correction(sheet="🧠 Beliefs", row_identifier="Offline Invariant", field="Position", new_value="Strictly local-first", reason="Testing sync")
+    oy.log_session(topics=["Sync engine overhaul"], decisions=["Map all 14 sheets"], notes="SQLite test")
 
     engine = SyncEngine(db_file, chitrapat)
     report = engine.import_ods(chitrapat)
 
     assert "error" not in report
-    assert report.get("imported", 0) >= 2
+    assert report.get("imported", 0) >= 4
 
     # Verify rows in SQLite tables
     tasks = engine.read("tasks")
@@ -33,6 +35,12 @@ def test_import_ods_syncs_to_sqlite(tmp_path):
 
     loops = engine.read("open_loops")
     assert any(l.get("topic") == "Cache invalidation protocol" for l in loops)
+
+    corrs = engine.read("corrections")
+    assert any("Offline Invariant" in str(c.get("row_identifier")) for c in corrs)
+
+    sessions = engine.read("session_log")
+    assert any("Sync engine overhaul" in str(s.get("topics_discussed")) for s in sessions)
 
     # Verify edge auto-inference during import
     edges = engine.get_edges(source_type="tasks")

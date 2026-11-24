@@ -55,7 +55,7 @@ try:
 except ImportError:
     _PANDAS = False
 
-VERSION = "7.0.0"
+VERSION = "7.1.0"
 
 # Sheet name to SQLite table name mapping (plain and emoji names)
 SHEET_TABLE_MAP = {
@@ -805,6 +805,16 @@ class SyncEngine:
             ("Agent Config",   "agent_config", "instruction"),
             ("📥 Inbox",        "inbox",       "content"),
             ("Inbox",          "inbox",       "content"),
+            ("🔒 Quarantine",   "quarantine",   "request_id"),
+            ("Quarantine",     "quarantine",   "request_id"),
+            ("🛡️ Security Log", "security_log", "timestamp"),
+            ("Security Log",   "security_log", "timestamp"),
+            ("✏️ Corrections",  "corrections",  "row_identifier"),
+            ("Corrections",    "corrections",  "row_identifier"),
+            ("📒 Agrasandhanī", "ledger",       "request_id"),
+            ("Ledger",         "ledger",       "request_id"),
+            ("📅 Session Log",  "session_log",  "date"),
+            ("Session Log",    "session_log",  "date"),
         ]
 
         try:

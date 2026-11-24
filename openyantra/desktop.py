@@ -1,5 +1,5 @@
 """
-desktop.py -- OpenYantra Desktop App Launcher v7.0.0
+desktop.py -- OpenYantra Desktop App Launcher v7.1.0
 Launches OpenYantra as a native desktop application or floating HUD palette
 using pywebview (WebKit/Edge WebView2) with zero Electron bloat.
 Supports background daemons: Gateway Proxy (:7332), Ambient Menubar, and Soul Consolidator.
@@ -52,7 +52,7 @@ def launch_desktop(
     oy_file: Optional[str] = None,
     mode: str = "hud",
     port: int = 7331,
-    title: str = "OpenYantra v7.0.0",
+    title: str = "OpenYantra v7.1.0",
     daemon: bool = False,
     proxy: bool = False,
     menubar: bool = False,
@@ -127,7 +127,7 @@ def launch_desktop(
         if mode == "hud":
             # Floating palette mode
             webview.create_window(
-                title="OpenYantra HUD v7.0.0",
+                title="OpenYantra HUD v7.1.0",
                 url=target_url,
                 width=660,
                 height=400,
@@ -148,7 +148,7 @@ def launch_desktop(
             )
             webview.start()
     except ImportError:
-        print("\n  [OpenYantra Desktop v7.0.0]")
+        print("\n  [OpenYantra Desktop v7.1.0]")
         print("  Notice: 'pywebview' not installed. For native borderless HUD:")
         print("  Run: pip install pywebview\n")
         print(f"  Opening {mode.upper()} in your system browser at: {target_url}\n")
@@ -156,7 +156,7 @@ def launch_desktop(
 
 
 def main():
-    parser = argparse.ArgumentParser(description="OpenYantra Desktop App v7.0.0")
+    parser = argparse.ArgumentParser(description="OpenYantra Desktop App v7.1.0")
     parser.add_argument("--file", "-f", default=str(Path.home() / "openyantra" / "chitrapat.ods"))
     parser.add_argument("--port", "-p", type=int, default=7331)
     parser.add_argument("--mode", "-m", choices=["hud", "dashboard"], default="hud", help="Desktop mode: floating 'hud' or full 'dashboard'")
