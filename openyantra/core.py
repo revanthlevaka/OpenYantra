@@ -934,7 +934,7 @@ class OpenYantra:
     def inbox(self, text: str, source: str = "User-stated",
               importance: int = 5) -> dict:
         """
-        📥 Quick capture -- dump anything to Inbox without categorisation.
+        Quick capture -- dump anything to Inbox without categorisation.
         Chitragupta routes to correct sheet later via route_inbox().
 
         Usage:
@@ -1483,9 +1483,9 @@ class OpenYantra:
 
         alerts = []
         if ctx["inbox_pending"] > 0:
-            alerts.append(f"📥 {ctx['inbox_pending']} unrouted Inbox items")
+            alerts.append(f"{ctx['inbox_pending']} unrouted Inbox items")
         if ctx["pending_corrections"]:
-            alerts.append(f"✏️ {len(ctx['pending_corrections'])} corrections pending approval")
+            alerts.append(f"{len(ctx['pending_corrections'])} corrections pending approval")
         alerts_line = " · ".join(alerts) if alerts else "None"
 
         return (
@@ -1992,7 +1992,7 @@ class OpenYantra:
         if urgent:
             any_content = True
             if format == "terminal":
-                lines.append(f"  🔓  Open Loops ({len(all_loops)} total):")
+                lines.append(f"  Open Loops ({len(all_loops)} total):")
                 for l in urgent[:4]:
                     topic     = l.get("Topic", "?")[:52]
                     priority  = l.get("Priority", "?")
@@ -2025,20 +2025,20 @@ class OpenYantra:
             any_content = True
             if format == "terminal":
                 if overdue:
-                    lines.append(f"  ⚠️   Overdue Tasks ({len(overdue)}):")
+                    lines.append(f"  [!] Overdue Tasks ({len(overdue)}):")
                     for t in overdue[:3]:
                         lines.append(f"     {t.get('Task','?')[:55]}")
                 if due_today:
-                    lines.append(f"  ✅  Due Today ({len(due_today)}):")
+                    lines.append(f"  [ok] Due Today ({len(due_today)}):")
                     for t in due_today[:3]:
                         lines.append(f"     {t.get('Task','?')[:55]}")
             elif format == "telegram":
                 if overdue:
-                    lines.append(f"*⚠️ Overdue:*")
+                    lines.append(f"*[!] Overdue:*")
                     for t in overdue[:3]:
                         lines.append(f"• {t.get('Task','?')[:50]}")
                 if due_today:
-                    lines.append(f"*✅ Due today:*")
+                    lines.append(f"*[ok] Due today:*")
                     for t in due_today[:3]:
                         lines.append(f"• {t.get('Task','?')[:50]}")
             lines.append("")
@@ -2051,13 +2051,13 @@ class OpenYantra:
         if stale:
             any_content = True
             if format == "terminal":
-                lines.append(f"  🚀  Stale Projects ({len(stale)} no update 7+ days):")
+                lines.append(f"  Stale Projects ({len(stale)} no update 7+ days):")
                 for p in stale[:2]:
                     lines.append(
                         f"     {p.get('Project','?')[:45]} "
                         f"→ {p.get('Next Step','not set')[:35]}")
             elif format == "telegram":
-                lines.append(f"*🚀 Stale Projects:*")
+                lines.append(f"*Stale Projects:*")
                 for p in stale[:2]:
                     lines.append(f"• {p.get('Project','?')[:45]}")
             lines.append("")
@@ -2069,7 +2069,7 @@ class OpenYantra:
             any_content = True
             count = len(inbox_pending)
             if format == "terminal":
-                lines.append(f"  📥  Inbox: {count} item{'s' if count>1 else ''} unrouted")
+                lines.append(f"  Inbox: {count} item{'s' if count>1 else ''} unrouted")
                 for i in inbox_pending[:2]:
                     lines.append(
                         f"     {str(i.get('Content',''))[:58]}")
@@ -2102,10 +2102,10 @@ class OpenYantra:
             if suggestion:
                 any_content = True
                 if format == "terminal":
-                    lines.append(f"  💡  Suggestion:")
+                    lines.append(f"  Suggestion:")
                     lines.append(f"     {suggestion}")
                 elif format == "telegram":
-                    lines.append(f"*💡 Suggestion:*\n_{suggestion}_")
+                    lines.append(f"*Suggestion:*\n_{suggestion}_")
                 lines.append("")
 
         # ── Past memory ───────────────────────────────────────────────────────
@@ -2122,11 +2122,11 @@ class OpenYantra:
             memory = random.choice(past_pool[:10])
             any_content = True
             if format == "terminal":
-                lines.append(f"  🕰️   On this day (past memory):")
+                lines.append(f"  On this day (past memory):")
                 lines.append(f"     \"{memory['val'][:80]}\"")
             elif format == "telegram":
                 lines.append(
-                    f"*🕰️ Past memory:*\n_{memory['val'][:80]}_")
+                    f"*Past memory:*\n_{memory['val'][:80]}_")
             lines.append("")
 
         # ── Oracle insights (v2.12) ───────────────────────────────────────────
@@ -2157,7 +2157,7 @@ class OpenYantra:
             lines.append("")
 
         if format == "terminal":
-            streak_str = f"  🔥  Streak: {streak} day{'s' if streak!=1 else ''}" if streak > 0 else ""
+            streak_str = f"  Streak: {streak} day{'s' if streak!=1 else ''}" if streak > 0 else ""
             if streak_str:
                 lines.append(streak_str)
             lines.append(f"  ─────────────────────────────────────────────────")
@@ -2165,7 +2165,7 @@ class OpenYantra:
             lines.append(f"{'='*58}\n")
         elif format == "telegram":
             if streak > 0:
-                lines.append(f"*🔥 Streak: {streak} day{'s' if streak!=1 else ''}*")
+                lines.append(f"*Streak: {streak} day{'s' if streak!=1 else ''}*")
 
         return "\n".join(lines)
 

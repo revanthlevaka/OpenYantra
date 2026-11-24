@@ -1,5 +1,5 @@
 """
-yantra_migrate.py -- OpenYantra Schema Migration Tool v6.2.2
+yantra_migrate.py -- OpenYantra Schema Migration Tool v7.1.0
 Upgrades older Chitrapat files to the current schema.
 
 Detects version from sheet count and column presence.
@@ -189,11 +189,11 @@ def run_migration(path: str, dry_run: bool = False) -> dict:
     from_version = detect_version(str(file_path))
 
     print(f"\n{'='*55}")
-    print(f"  OpenYantra Migration Tool v6.2.2")
+    print(f"  OpenYantra Migration Tool v7.1.0")
     print(f"{'='*55}")
     print(f"\n  File:         {file_path}")
     print(f"  Detected:     v{from_version}")
-    print(f"  Target:       v6.2.2")
+    print(f"  Target:       v7.1.0")
 
     if from_version in ("2.4+",):
         print(f"\n  ✓ Already at v2.4+ schema -- checking for v4.1.0 additions...")
@@ -249,7 +249,7 @@ def run_migration(path: str, dry_run: bool = False) -> dict:
     # Post-migration compatibility check
     post_errors = validate_ods_headers(str(file_path))
     if post_errors:
-        print(f"\n  ⚠ Warning: Migrated file has template compatibility deviations:")
+        print(f"\n  [!] Warning: Migrated file has template compatibility deviations:")
         for err in post_errors:
             print(f"    - {err}")
     else:
@@ -345,7 +345,7 @@ def _write_sheet(path: str, sheet_name: str, df: pd.DataFrame):
 
 def main():
     parser = argparse.ArgumentParser(
-        description="OpenYantra Schema Migration Tool v6.2.2"
+        description="OpenYantra Schema Migration Tool v7.1.0"
     )
     parser.add_argument(
         "--file", "-f",

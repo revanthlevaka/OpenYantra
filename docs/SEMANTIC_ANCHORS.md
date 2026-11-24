@@ -1,4 +1,4 @@
-# ⚓ OpenYantra Code-Level Semantic Anchoring (`@yantra`)
+# OpenYantra Code-Level Semantic Anchoring (`@yantra`)
 
 **Target Audience:** Developers and autonomous coding agents working on evolving codebases.  
 **Version:** v6.5.0 ("Sutra-Baddha" / सूत्र-बद्ध)  
@@ -42,10 +42,10 @@ Directives can be placed in single-line comments, block comments, or docstrings:
 ### Supported Directive Kinds:
 | Directive | Target Memory Sheet | Example |
 |---|---|---|
-| `@yantra:belief(...)` | `🧠 Beliefs` | `# @yantra:belief("SQLite WAL Mode")` |
-| `@yantra:loop(...)` | `🔓 Open Loops` | `// @yantra:loop("Optimize cache read latency")` |
-| `@yantra:decision(...)` | `📅 Session Log` | `# @yantra:decision("Zero external network telemetry")` |
-| `@yantra:task(...)` | `✅ Tasks` | `// @yantra:task("Refactor SQLite lock")` |
+| `@yantra:belief(...)` | `Beliefs` | `# @yantra:belief("SQLite WAL Mode")` |
+| `@yantra:loop(...)` | `Open Loops` | `// @yantra:loop("Optimize cache read latency")` |
+| `@yantra:decision(...)` | `Session Log` | `# @yantra:decision("Zero external network telemetry")` |
+| `@yantra:task(...)` | `Tasks` | `// @yantra:task("Refactor SQLite lock")` |
 
 ### Polyglot Syntax Examples:
 
@@ -99,7 +99,7 @@ yantra anchor scan
 **Example Output:**
 ```text
 ===========================================================================
-  ☸ OpenYantra Code-Level Semantic Anchoring (@yantra)
+  OpenYantra Code-Level Semantic Anchoring (@yantra)
 ===========================================================================
   Scanned: 42 files, 8,920 lines | Total Anchors: 14
   Status:  11 Linked | 1 Orphan | 1 Superseded | 1 Stale/Resolved
@@ -131,7 +131,7 @@ yantra anchor trace "sqlite-wal-only"
 **Example Output:**
 ```text
 ===========================================================================
-  ☸ OpenYantra Anchor Trace: 'SyncEngine'
+  OpenYantra Anchor Trace: 'SyncEngine'
 ===========================================================================
 
   • Location:   openyantra/yantra_sqlite.py:45

@@ -1,4 +1,4 @@
-# 💭 OpenYantra Counterfactual Dreaming & Cognitive Drift Engine (Nidra-Vichara)
+# OpenYantra Counterfactual Dreaming & Cognitive Drift Engine (Nidra-Vichara)
 
 **Target Audience:** Autonomous AI agents, engineering leads, and developers managing evolving long-lived software systems.  
 **Version:** v6.6.0 ("Nidra-Vichara" / निद्रा-विचार)  
@@ -18,13 +18,13 @@ In human cognitive psychology, **slow-wave and REM sleep dreaming** allows the b
 ```mermaid
 flowchart TD
     subgraph Inputs ["Memory Inputs"]
-        Decisions["Recent Session Decisions\n(📅 Session Log)"]
-        Tasks["Active In-Progress Tasks\n(✅ Tasks)"]
+        Decisions["Recent Session Decisions\n(Session Log)"]
+        Tasks["Active In-Progress Tasks\n(Tasks)"]
         Anchors["Code Anchors\n(@yantra AST Directives)"]
     end
 
     subgraph GroundTruth ["Ground Truth Invariants"]
-        Beliefs["Active Foundational Beliefs\n(🧠 Beliefs)"]
+        Beliefs["Active Foundational Beliefs\n(Beliefs)"]
         Invariants["Architectural Invariants\n(Local-First, SLA Budgets)"]
     end
 
@@ -64,7 +64,7 @@ flowchart TD
    - Provides four deterministic resolution pathways:
      - `[1] Supersede Belief`: Accept the newer decision and mark the old belief as superseded in `.chitrapat.ods`.
      - `[2] Revert Decision`: Record an explicit revert entry in the Session Log.
-     - `[3] Quarantine Decision`: Move the conflicting decision to `✏️ Corrections` for review.
+     - `[3] Quarantine Decision`: Move the conflicting decision to `Corrections` for review.
      - `[4] Dismiss`: Acknowledge and accept coexistence as an intentional exception.
 
 ---
@@ -91,7 +91,7 @@ yantra drift scan --strict
 #### Example Output:
 ```text
 ===========================================================================
-  ☸ OpenYantra Cognitive Drift & Contradiction Matrix (Nidra-Vichara)
+  OpenYantra Cognitive Drift & Contradiction Matrix (Nidra-Vichara)
 ===========================================================================
   Scanned: 14 Beliefs | 28 Decisions | 6 Tasks | 18 Anchors
   Drift Score: 0.65 (Critical Contradiction)
@@ -112,7 +112,7 @@ yantra drift scan --strict
     • Resolve 1 high-severity architectural contradiction(s) immediately using `yantra resolve`.
     • Audit 1 budget or task misalignment(s) before closing open loops.
 
-  💡 Run `yantra resolve` to reconcile contradictions interactively.
+  Run `yantra resolve` to reconcile contradictions interactively.
 ```
 
 ---
@@ -153,7 +153,7 @@ yantra resolve --action dismiss
 #### Interactive Terminal Session:
 ```text
 ===========================================================================
-  ☸ OpenYantra Cognitive Drift Resolver (Nidra-Vichara)
+  OpenYantra Cognitive Drift Resolver (Nidra-Vichara)
 ===========================================================================
   Found 1 contradiction(s) requiring resolution:
 
@@ -171,7 +171,7 @@ yantra resolve --action dismiss
       Select option [1-4/q]: 1
       -> Action executed: supersede_belief (success)
 
-  ✨ All selected resolutions applied. Run `yantra drift scan` to verify.
+  All selected resolutions applied. Run `yantra drift scan` to verify.
 ```
 
 ---
@@ -182,18 +182,18 @@ Every morning or on your first terminal interaction, OpenYantra checks for cogni
 
 ```text
 ========================================================
-  Good morning, Alice. OpenYantra v7.0.0
+  Good morning, Alice. OpenYantra v7.1.0
   2026-11-23
 ========================================================
 
-  ⚠️   Cognitive Drift Alerts (Score: 0.65, 2 items):
+  [!] Cognitive Drift Alerts (Score: 0.65, 2 items):
      [HIGH] Decision 'Session-#52' vs Belief 'SQLite Concurrency'
        -> Direct polarity opposition detected regarding 'sqlite, wal'
      [MEDIUM] Decision 'Session-#52' vs Belief 'Write Latency SLA'
        -> Numerical budget violation: Statement reports 25.0ms, exceeds 5.0ms
      Action: Run `yantra resolve` to reconcile contradictions.
 
-  🔓  Open Loops (3 total):
+  Open Loops (3 total):
      [Critical] Optimize database cache write path
 ...
 ```

@@ -203,7 +203,7 @@ OpenYantra-CN supports integration with DingTalk, Feishu (Lark), and WeCom permi
 OpenYantra files persist after the user is no longer alive. Until a formal mechanism is implemented, users are advised to:
 
 1. Include the OpenYantra file location and decryption key in their password manager
-2. Add a `Posthumous_Access` row to `⚙️ Agent Config`:
+2. Add a `Posthumous_Access` row to `Agent Config`:
    - `Agent = "ALL"`, `Instruction = "Posthumous access: [name] may access this file after my death"`
 3. Include the file in estate planning documentation
 

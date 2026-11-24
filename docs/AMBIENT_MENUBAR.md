@@ -1,4 +1,4 @@
-# ☸ OpenYantra Ambient OS Menu Bar & Workspace Detection (`yantra menubar`)
+# OpenYantra Ambient OS Menu Bar & Workspace Detection (`yantra menubar`)
 
 **Target Audience:** Developers working across multiple repositories, terminal sessions, and editors simultaneously.  
 **Version:** v6.4.0 ("Samsthana" / संस्थाना)  
@@ -23,7 +23,7 @@ flowchart TD
     
     ODS -->|"4. Calculate Cognitive State"| Stats["Counts: Active Loops, Tasks, Beliefs"]
     
-    Stats -->|"5. Update Dynamic Tray Icon"| Tray["☸ System Tray / Menu Bar\n(Pystray + PIL Icon + Badge)"]
+    Stats -->|"5. Update Dynamic Tray Icon"| Tray["System Tray / Menu Bar\n(Pystray + PIL Icon + Badge)"]
     
     Tray -->|"Quick Actions"| Actions["- Quick Capture Note\n- Open Desktop HUD (Cmd+Shift+Y)\n- Open Web Dashboard (:7331)\n- Trigger Sleep Consolidation (Nidra)\n- Reveal Chitrapat in Finder/Explorer"]
 ```
@@ -56,7 +56,7 @@ yantra menubar --once
 **Example Output:**
 ```text
 =======================================================
-  ☸ OpenYantra Ambient Workspace Detection
+  OpenYantra Ambient Workspace Detection
 =======================================================
   Active Project:   openyantra
   Frontmost App:    Cursor

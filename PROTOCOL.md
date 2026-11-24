@@ -1,4 +1,4 @@
-# OpenYantra Protocol Specification -- v7.0.0
+# OpenYantra Protocol Specification -- v7.1.0
 
 > *"Your purpose is to stay in the minds of all people and record their thoughts and deeds."*
 > -- Brahma to Chitragupta
@@ -153,7 +153,7 @@ oy.release_pratibimba()   # release at session end
 
 ## 5. Inbox -- Quick Capture (v2.12)
 
-The `📥 Inbox` sheet accepts any content without forced categorisation.
+The `Inbox` sheet accepts any content without forced categorisation.
 
 ```python
 oy.inbox("Priya mentioned budget needs revision by Friday")
@@ -169,14 +169,14 @@ CLI: `yantra inbox "text"`
 ## 6. Smarana -- Session Load Sequence
 
 ```
-1. LOAD  👤 Svarupa (Identity)
-2. LOAD  ⚙️ Niyama (Agent Config)     → filter Agent = this OR "ALL"
-3. LOAD  🚀 Karma (Projects)          → Status = "Active"
-4. LOAD  🔓 Anishtha (Open Loops)     → Resolved? = "No", sorted by Importance × recency, max 15
-5. LOAD  🎯 Sankalpa (Goals)          → Status = "Active"
-6. LOAD  ✅ Kartavya (Tasks)          → Status != "Done"
-7. CHECK 📥 Inbox                     → count unrouted
-8. CHECK ✏️ Corrections               → count pending
+1. LOAD  Svarupa (Identity)
+2. LOAD  Niyama (Agent Config)     → filter Agent = this OR "ALL"
+3. LOAD  Karma (Projects)          → Status = "Active"
+4. LOAD  Anishtha (Open Loops)     → Resolved? = "No", sorted by Importance × recency, max 15
+5. LOAD  Sankalpa (Goals)          → Status = "Active"
+6. LOAD  Kartavya (Tasks)          → Status != "Done"
+7. CHECK Inbox                     → count unrouted
+8. CHECK Corrections               → count pending
 9. (v2.12) take_pratibimba()           → if snapshot_mode = per-session
 ```
 
@@ -189,7 +189,7 @@ Active Projects (Karma): {Project} → {NextStep}
 Open Loops (Anishtha, top 15): [{Priority}] {Topic} -- {Context}
 Goals (Sankalpa): {Goal}
 Tasks (Kartavya): {Task}
-Alerts: 📥 {N} unrouted · ✏️ {N} corrections pending
+Alerts: {N} unrouted · {N} corrections pending
 Agent Instructions (Niyama): {Instruction}
 [/OPENYANTRA CONTEXT]
 ```
@@ -239,7 +239,7 @@ CLI: `yantra ttl`
 ```
 Agent calls propose_correction()
         ↓
-Written to ✏️ Corrections sheet (Status: Pending)
+Written to Corrections sheet (Status: Pending)
         ↓
 User reviews in browser dashboard (yantra ui)
         ↓
@@ -288,10 +288,10 @@ Priority order:
 
 | Profile | Law | Key additions |
 |---|---|---|
-| **OpenYantra-IN** 🇮🇳 | DPDP Act 2023 | `Consent_Flag`, `Localisation_Tag` |
-| **OpenYantra-EU** 🇪🇺 | GDPR, EU AI Act | `Data_Classification`, `Retention_Policy` |
-| **OpenYantra-US** 🇺🇸 | CCPA, HIPAA | `Sensitivity_Tag`, `PHI_Flag` |
-| **OpenYantra-CN** 🇨🇳 | PIPL, DSL | `Owner_Role`, `Domain_Tag` |
+| **OpenYantra-IN** | DPDP Act 2023 | `Consent_Flag`, `Localisation_Tag` |
+| **OpenYantra-EU** | GDPR, EU AI Act | `Data_Classification`, `Retention_Policy` |
+| **OpenYantra-US** | CCPA, HIPAA | `Sensitivity_Tag`, `PHI_Flag` |
+| **OpenYantra-CN** | PIPL, DSL | `Owner_Role`, `Domain_Tag` |
 
 ---
 

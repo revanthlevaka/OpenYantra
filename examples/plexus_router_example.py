@@ -45,7 +45,7 @@ class MockPlexusRouter:
 
 
 def main():
-    print("\n🔌 OpenYantra External Router Integration Example")
+    print("\nOpenYantra External Router Integration Example")
     oy = OpenYantra("~/openyantra/chitrapat.ods")
 
     # 1. Instantiate the external router

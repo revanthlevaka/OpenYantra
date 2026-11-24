@@ -164,8 +164,10 @@ body::before{
 .pg-num{font-size:16px;font-weight:500;line-height:1;margin-bottom:2px;}
 .pg-key{font-size:7px;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);}
 </style>
+<style>.ico{width:1em;height:1em;vertical-align:-.15em;flex:none;display:inline-block}</style>
 </head>
 <body>
+<svg xmlns='http://www.w3.org/2000/svg' style='display:none' aria-hidden='true' id='yantra-sprite'><symbol id='i-gateway' viewBox='0 0 24 24' fill='none' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='10' stroke='#f5a000' stroke-width='1.2'/><path stroke='#f5a000' stroke-width='1' d='M13 6.5L8.5 12.5H12l-1 5 4.5-6H12z'/></symbol><symbol id='i-goals' viewBox='0 0 24 24' fill='none' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='10' stroke='#1aa167' stroke-width='1.2'/><circle stroke='#1aa167' stroke-width='1' cx='12' cy='12' r='3'/><path stroke='#1aa167' stroke-width='1' d='M12 2v4M12 18v4M2 12h4M18 12h4'/></symbol><symbol id='i-health' viewBox='0 0 24 24' fill='none' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='10' stroke='#1aa167' stroke-width='1.2'/><path stroke='#1aa167' stroke-width='1' d='M6 12h3l1.8-3.6 2.4 7.2 1.8-3.6H18'/></symbol><symbol id='i-inbox' viewBox='0 0 24 24' fill='none' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='10' stroke='#e84520' stroke-width='1.2'/><path stroke='#e84520' stroke-width='1' d='M8 12h8M12 8v8'/></symbol><symbol id='i-ledger' viewBox='0 0 24 24' fill='none' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='10' stroke='#f5a000' stroke-width='1.2'/><rect stroke='#f5a000' stroke-width='1' x='8' y='7' width='8' height='10'/><path stroke='#f5a000' stroke-width='1' d='M10 10h4M10 12.5h4M10 15h2.5'/></symbol><symbol id='i-lock' viewBox='0 0 24 24' fill='none' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='10' stroke='#e84520' stroke-width='1.2'/><rect stroke='#e84520' stroke-width='1' x='8' y='11' width='8' height='6'/><path stroke='#e84520' stroke-width='1' d='M9.5 11V9a2.5 2.5 0 0 1 5 0v2'/></symbol><symbol id='i-open-loops' viewBox='0 0 24 24' fill='none' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='10' stroke='#e84520' stroke-width='1.2'/><path stroke='#e84520' stroke-width='1' d='M12 8v4l2 2'/></symbol><symbol id='i-people' viewBox='0 0 24 24' fill='none' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='10' stroke='#5535e0' stroke-width='1.2'/><circle stroke='#5535e0' stroke-width='1' cx='9' cy='9' r='2'/><circle stroke='#5535e0' stroke-width='1' cx='15' cy='9' r='2'/><path stroke='#5535e0' stroke-width='1' d='M7 15c1-1.5 3-2 5-2s4 .5 5 2'/></symbol><symbol id='i-projects' viewBox='0 0 24 24' fill='none' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='10' stroke='#f5a000' stroke-width='1.2'/><rect stroke='#f5a000' stroke-width='1' x='7.5' y='8' width='9' height='8'/><path stroke='#f5a000' stroke-width='1' d='M7.5 11h9'/></symbol><symbol id='i-review' viewBox='0 0 24 24' fill='none' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='10' stroke='#1c6fff' stroke-width='1.2'/><path stroke='#1c6fff' stroke-width='1' d='M8.5 15.5l.8-2.8 5.4-5.4 2 2-5.4 5.4zM13.7 8.3l2 2'/></symbol><symbol id='i-session-log' viewBox='0 0 24 24' fill='none' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='10' stroke='#5535e0' stroke-width='1.2'/><path stroke='#5535e0' stroke-width='1' d='M12 7v5l3 3'/></symbol><symbol id='i-streak' viewBox='0 0 24 24' fill='none' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='10' stroke='#e84520' stroke-width='1.2'/><path stroke='#e84520' stroke-width='1' d='M12 6.5c.5 2.5 3.5 3.5 3.5 7a3.5 3.5 0 0 1-7 0c0-1.5.8-2.3 1.5-3 .2 1 .8 1.5 1.5 1.5-.5-2 0-4 .5-5.5z'/></symbol><symbol id='i-tasks' viewBox='0 0 24 24' fill='none' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='10' stroke='#f5a000' stroke-width='1.2'/><path stroke='#f5a000' stroke-width='1' d='M8 12l3 3 5-5'/></symbol><symbol id='i-today' viewBox='0 0 24 24' fill='none' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='10' stroke='#1c6fff' stroke-width='1.2'/><path stroke='#1c6fff' stroke-width='1' d='M7.5 15a4.5 4.5 0 0 1 9 0M6 15h12M12 7.5V9M8 9l1 1M16 9l-1 1'/></symbol><symbol id='i-graph' viewBox='0 0 24 24' fill='none' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='10' stroke='#e84520' stroke-width='1.2'/><circle stroke='#e84520' stroke-width='1' cx='12' cy='8' r='1.6'/><circle stroke='#e84520' stroke-width='1' cx='8' cy='15.5' r='1.6'/><circle stroke='#e84520' stroke-width='1' cx='16' cy='15.5' r='1.6'/><path stroke='#e84520' stroke-width='1' d='M11.2 9.4L8.8 14M12.8 9.4L15.2 14M9.6 15.5h4.8'/></symbol></svg>
 <div class="app">
   <!-- Title bar -->
   <div class="titlebar">
@@ -174,7 +176,7 @@ body::before{
       <div class="dot dot-y"></div>
       <div class="dot dot-g"></div>
     </div>
-    <div class="tb-url">localhost:7331 -- OpenYantra v4.1.0</div>
+    <div class="tb-url">localhost:7331 -- OpenYantra v7.1.0</div>
     <div class="tb-right">yantra ui</div>
   </div>
   <div class="grad-strip"></div>
@@ -195,34 +197,34 @@ body::before{
         </svg>
         <div>
           <div class="sidebar-logo-text">OpenYantra</div>
-          <div class="sidebar-logo-sub">v4.1.0</div>
+          <div class="sidebar-logo-sub">v7.1.0</div>
         </div>
       </div>
       <div class="nav-section">
         <div class="nav-group-lbl">Daily</div>
-        <div class="nav-item active">🌅 Today</div>
-        <div class="nav-item">📥 Inbox <span class="nav-badge warn">3</span></div>
+        <div class="nav-item active"><svg class="ico" aria-hidden="true"><use href="#i-today"/></svg> Today</div>
+        <div class="nav-item"><svg class="ico" aria-hidden="true"><use href="#i-inbox"/></svg> Inbox <span class="nav-badge warn">3</span></div>
       </div>
       <div class="nav-section">
         <div class="nav-group-lbl">Memory</div>
-        <div class="nav-item">🚀 Projects</div>
-        <div class="nav-item">🔓 Open Loops <span class="nav-badge warn">12</span></div>
-        <div class="nav-item">✅ Tasks</div>
-        <div class="nav-item">🎯 Goals</div>
-        <div class="nav-item">👥 People</div>
+        <div class="nav-item"><svg class="ico" aria-hidden="true"><use href="#i-projects"/></svg> Projects</div>
+        <div class="nav-item"><svg class="ico" aria-hidden="true"><use href="#i-open-loops"/></svg> Open Loops <span class="nav-badge warn">12</span></div>
+        <div class="nav-item"><svg class="ico" aria-hidden="true"><use href="#i-tasks"/></svg> Tasks</div>
+        <div class="nav-item"><svg class="ico" aria-hidden="true"><use href="#i-goals"/></svg> Goals</div>
+        <div class="nav-item"><svg class="ico" aria-hidden="true"><use href="#i-people"/></svg> People</div>
       </div>
       <div class="nav-section">
         <div class="nav-group-lbl">Audit</div>
-        <div class="nav-item">📅 Timeline</div>
-        <div class="nav-item">⚡ Conflicts <span class="nav-badge alert">1</span></div>
-        <div class="nav-item">✏️ Corrections</div>
-        <div class="nav-item">🔒 Security</div>
-        <div class="nav-item">📒 Ledger</div>
+        <div class="nav-item"><svg class="ico" aria-hidden="true"><use href="#i-session-log"/></svg> Timeline</div>
+        <div class="nav-item"><svg class="ico" aria-hidden="true"><use href="#i-gateway"/></svg> Conflicts <span class="nav-badge alert">1</span></div>
+        <div class="nav-item"><svg class="ico" aria-hidden="true"><use href="#i-review"/></svg> Corrections</div>
+        <div class="nav-item"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg> Security</div>
+        <div class="nav-item"><svg class="ico" aria-hidden="true"><use href="#i-ledger"/></svg> Ledger</div>
       </div>
       <div class="nav-section">
         <div class="nav-group-lbl">System</div>
-        <div class="nav-item">💚 Health</div>
-        <div class="nav-item">📊 Stats</div>
+        <div class="nav-item"><svg class="ico" aria-hidden="true"><use href="#i-health"/></svg> Health</div>
+        <div class="nav-item"><svg class="ico" aria-hidden="true"><use href="#i-graph"/></svg> Stats</div>
       </div>
       <div class="sidebar-footer">
         <div class="status-dot"><div class="led"></div>Chitrapat.ods active</div>
@@ -233,7 +235,7 @@ body::before{
     <!-- Main content -->
     <div class="main">
       <div class="topbar">
-        <div class="topbar-title">🌅 Today</div>
+        <div class="topbar-title"><svg class="ico" aria-hidden="true"><use href="#i-today"/></svg> Today</div>
         <div class="topbar-actions">
           <button class="btn-sm">Refresh</button>
           <button class="btn-sm btn-primary">+ Inbox</button>
@@ -251,7 +253,7 @@ body::before{
 
       <!-- Daily Insight card -->
       <div class="insight-card">
-        <div class="insight-tag">🔥 Daily Insight -- 3 day streak</div>
+        <div class="insight-tag"><svg class="ico" aria-hidden="true"><use href="#i-streak"/></svg> Daily Insight -- 3 day streak</div>
         <div class="insight-heading">3 loops need attention today</div>
         <div class="insight-loops">
           <div class="insight-loop">

@@ -199,7 +199,7 @@ def render_terminal(brief: dict) -> str:
     # Open loops
     if brief["loops"]:
         n = brief["loops_total"]
-        lines.append(f"  🔓  Open Loops ({n} total):")
+        lines.append(f"  Open Loops ({n} total):")
         for loop in brief["loops"]:
             priority = f"{loop['priority']:8}"
             topic    = loop["topic"][:48]
@@ -215,7 +215,7 @@ def render_terminal(brief: dict) -> str:
 
     # Stale projects
     if brief["stale_projects"]:
-        lines.append("  🚀  Stale Projects:")
+        lines.append("  Stale Projects:")
         for p in brief["stale_projects"]:
             days  = p.get("days_stale")
             label = f" -- no update in {days} days" if days else ""
@@ -228,13 +228,13 @@ def render_terminal(brief: dict) -> str:
     # Inbox
     if brief["inbox_unrouted"] > 0:
         n = brief["inbox_unrouted"]
-        lines.append(f"  📥  Inbox: {n} item{'s' if n != 1 else ''} unrouted")
+        lines.append(f"  Inbox: {n} item{'s' if n != 1 else ''} unrouted")
         lines.append("")
 
     # Proactive suggestion
     if brief["suggestion"]:
         s = brief["suggestion"]
-        lines.append("  💡  Suggestion:")
+        lines.append("  Suggestion:")
         lines.append(f"     '{s['inbox_text']}' in Inbox may relate to:")
         lines.append(f"     '{s['loop_topic']}'")
         lines.append("")
@@ -242,7 +242,7 @@ def render_terminal(brief: dict) -> str:
     # Past memory
     if brief["past_memory"]:
         mem = str(brief["past_memory"])[:80]
-        lines.append(f"  🕰️   Past memory:")
+        lines.append(f"  Past memory:")
         lines.append(f'     "{mem}"')
         lines.append("")
 
@@ -250,7 +250,7 @@ def render_terminal(brief: dict) -> str:
     if brief.get("drift_alerts"):
         alerts = brief["drift_alerts"]
         score = brief.get("drift_score", 0.0)
-        lines.append(f"  ⚠️   Cognitive Drift Alerts (Score: {score:.2f}, {len(alerts)} item{'s' if len(alerts) != 1 else ''}):")
+        lines.append(f"  [!] Cognitive Drift Alerts (Score: {score:.2f}, {len(alerts)} item{'s' if len(alerts) != 1 else ''}):")
         for a in alerts[:3]:
             sev = a.get("severity", "MEDIUM")
             lines.append(f"     [{sev}] {a.get('source_type', '').capitalize()} '{a.get('source_identifier', '')}' vs {a.get('target_type', '')} '{a.get('target_identifier', '')}'")
@@ -261,7 +261,7 @@ def render_terminal(brief: dict) -> str:
 
     # Streak
     if brief["streak"] > 1:
-        lines.append(f"  🔥  Streak: {brief['streak']} days")
+        lines.append(f"  Streak: {brief['streak']} days")
         lines.append("")
 
     lines += [

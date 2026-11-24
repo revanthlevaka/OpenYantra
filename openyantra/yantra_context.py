@@ -187,9 +187,9 @@ def build_context_markdown(oy: "OpenYantra",
     # Alerts
     alerts = []
     if ctx.get("inbox_pending", 0) > 0:
-        alerts.append(f"📥 {ctx['inbox_pending']} unrouted Inbox items")
+        alerts.append(f"{ctx['inbox_pending']} unrouted Inbox items")
     if ctx.get("pending_corrections"):
-        alerts.append(f"✏️ {len(ctx['pending_corrections'])} corrections pending")
+        alerts.append(f"{len(ctx['pending_corrections'])} corrections pending")
     if alerts:
         lines.append("### Alerts")
         for a in alerts:

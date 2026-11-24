@@ -1,4 +1,4 @@
-# 🚀 Getting Started with OpenYantra
+# Getting Started with OpenYantra
 
 **The Sovereign, Local-First AI Memory Machine**  
 *Inspired by Chitragupta (चित्रगुप्त), Hindu God of Data*
@@ -168,7 +168,7 @@ yantra stats
 
 OpenYantra connects to your AI editors in four distinct ways:
 
-### 🌟 Mode 1: Transparent Memory Gateway (`yantra proxy`) — Recommended for Cursor, Claude Code, Cline & Aider
+### Mode 1: Transparent Memory Gateway (`yantra proxy`) — Recommended for Cursor, Claude Code, Cline & Aider
 
 The gateway acts as a local proxy between your editor and upstream LLMs (OpenAI, Anthropic, OpenRouter, Ollama). It automatically retrieves relevant architectural decisions and injects them into the conversation context window with **zero manual prompting**.
 
@@ -186,7 +186,7 @@ The gateway acts as a local proxy between your editor and upstream LLMs (OpenAI,
    ```
 4. **Passive Decision Harvesting:** The proxy automatically detects architectural decisions made during the conversation and logs them to your `Session Log` in the background.
 
-### 🌟 Mode 2: 1-Click MCP Setup (`yantra mcp setup`) — For Claude Desktop & Cursor Composer
+### Mode 2: 1-Click MCP Setup (`yantra mcp setup`) — For Claude Desktop & Cursor Composer
 
 If you prefer tool-calling over a proxy, install the Model Context Protocol (MCP) server:
 
@@ -201,7 +201,7 @@ Restart Claude Desktop or Cursor. Your agent will now have access to native tool
 - `yantra_open_loop`: Register unresolved questions.
 - `yantra_resolve_loop`: Mark items resolved.
 
-### 🌟 Mode 3: Omnipresent Floating OS HUD (`Cmd+Shift+Y`)
+### Mode 3: Omnipresent Floating OS HUD (`Cmd+Shift+Y`)
 
 Launch the native, ultra-lightweight floating HUD palette (< 15MB binary, zero Electron):
 
@@ -211,7 +211,7 @@ yantra desktop
 
 Press `Cmd+Shift+Y` (macOS) or `Ctrl+Shift+Y` (Linux/Windows) anywhere on your system to toggle a floating Raycast-style palette directly over your editor. Type to search memories or press Enter to capture quick notes.
 
-### 🌟 Mode 4: Ambient OS Menu Bar (`yantra menubar`)
+### Mode 4: Ambient OS Menu Bar (`yantra menubar`)
 
 For automatic workspace detection across repositories:
 

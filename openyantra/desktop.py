@@ -81,7 +81,7 @@ def launch_desktop(
             resolved_p, _, _ = nidra_worker._consolidator.resolve_provider(provider)
             t = threading.Thread(target=nidra_worker.run_loop, daemon=True)
             t.start()
-            print(f"  👁️ Background Soul-Engine daemon started ({resolved_p}) alongside Desktop HUD.")
+            print(f"  Background Soul-Engine daemon started ({resolved_p}) alongside Desktop HUD.")
         except Exception as e:
             print(f"  [Desktop Warning] Could not spawn background daemon: {e}")
 
@@ -102,7 +102,7 @@ def launch_desktop(
                     daemon=True,
                 )
                 gw_thread.start()
-                print(f"  ⚡ Background Memory Gateway Proxy active at http://127.0.0.1:{proxy_port}/v1")
+                print(f"  Background Memory Gateway Proxy active at http://127.0.0.1:{proxy_port}/v1")
         except Exception as e:
             print(f"  [Desktop Warning] Could not spawn gateway proxy: {e}")
 
@@ -115,7 +115,7 @@ def launch_desktop(
             bar = YantraMenuBar(oy)
             mb_thread = threading.Thread(target=bar.run, daemon=True)
             mb_thread.start()
-            print("  🪟 Ambient OS Menubar daemon started in background.")
+            print("  Ambient OS Menubar daemon started in background.")
         except Exception as e:
             print(f"  [Desktop Warning] Could not spawn ambient menubar: {e}")
 
