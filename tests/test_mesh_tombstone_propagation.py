@@ -1,9 +1,7 @@
-import json
 from pathlib import Path
-import pytest
 
 from openyantra.core import OpenYantra, SHEET_BELIEFS, is_superseded
-from openyantra.yantra_mesh import GitMeshEngine, MeshRecord
+from openyantra.yantra_mesh import GitMeshEngine
 
 def test_mesh_tombstone_export_and_pull_propagation(tmp_path):
     repo_a = tmp_path / "repo_a"

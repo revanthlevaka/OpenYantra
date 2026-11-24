@@ -2354,7 +2354,8 @@ class OpenYantra:
                 try:
                     from openyantra.cognitive_db import CognitiveMemoryStore
                     cog = CognitiveMemoryStore(cmp)
-                except Exception:
+                except Exception as _load_err:
+                    _oy_log.debug("cognitive store load failed: %s", _load_err)
                     cog = None
         if cog is not None:
             try:
@@ -2366,8 +2367,9 @@ class OpenYantra:
                         c = n.get("content", "")
                         lines.append(f"- **{k}**: {c}")
                     lines.append("")
-            except Exception:
-                pass
+            except Exception as _search_err:
+                # Fall through gracefully if cognitive store is empty or uninitialized
+                _oy_log.debug("cognitive store search in context failed: %s", _search_err)
 
         lines.append("---")
         lines.append("*Context from OpenYantra -- personal AI memory system*")

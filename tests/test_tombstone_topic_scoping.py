@@ -1,6 +1,5 @@
-import pytest
 from pathlib import Path
-from openyantra.core import OpenYantra, SHEET_BELIEFS
+from openyantra.core import OpenYantra
 
 def test_tombstone_permits_new_position_on_same_topic(tmp_path):
     workbook = tmp_path / "chitrapat.ods"

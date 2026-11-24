@@ -242,6 +242,42 @@ INDEXABLE_SHEETS = [
 SNAPSHOT_MODES = {"per-session", "live", "none"}
 
 
+def _is_superseded_row(row: dict) -> bool:
+    """Check if a memory record has been superseded or invalidated."""
+    if not isinstance(row, dict):
+        return False
+    sup = row.get("Superseded_By")
+    if sup is not None:
+        if isinstance(sup, float):
+            import math
+            if not (math.isnan(sup) or math.isinf(sup)):
+                return True
+        else:
+            s = str(sup).strip()
+            if s and s.lower() not in ("none", "nan", "null", "false", "no", "0"):
+                return True
+    flag = str(row.get("Contradiction_Flag", "") or "").strip().lower()
+    if flag.startswith("superseded"):
+        return True
+    status = str(row.get("Status", "") or "").strip().lower()
+    if status in ("superseded", "reverted"):
+        return True
+    return False
+
+
+def _is_inactive_row(row: dict) -> bool:
+    """Check if a memory row represents an inactive, completed, or resolved item."""
+    if not isinstance(row, dict) or not row:
+        return False
+    status = str(row.get("Status") or row.get("status") or "").strip().lower()
+    if status in ("done", "completed", "cancelled", "archived", "closed", "resolved"):
+        return True
+    resolved = str(row.get("Resolved?") or row.get("Resolved") or row.get("resolved") or "").strip().lower()
+    if resolved in ("yes", "true", "1"):
+        return True
+    return False
+
+
 class VidyaKosha:
     """
     VidyaKosha (विद्याकोश) -- Knowledge Repository
@@ -449,14 +485,12 @@ class VidyaKosha:
                 continue
             rec = registry[idx].copy()
             if not include_superseded:
-                from openyantra.core import is_superseded
                 row_data = rec.get("row")
-                if isinstance(row_data, dict) and is_superseded(row_data):
+                if isinstance(row_data, dict) and _is_superseded_row(row_data):
                     continue
             if not include_completed:
-                from openyantra.core import is_inactive_lifecycle
                 row_data = rec.get("row")
-                if isinstance(row_data, dict) and is_inactive_lifecycle(row_data):
+                if isinstance(row_data, dict) and _is_inactive_row(row_data):
                     continue
             rec["score"]        = round(hs, 4)
             rec["vector_score"] = round(vs, 4)

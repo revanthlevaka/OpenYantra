@@ -1,7 +1,6 @@
-import pytest
 from pathlib import Path
 from openyantra.core import OpenYantra, SHEET_QUARANTINE
-from openyantra.yantra_ui import app
+import openyantra.yantra_ui as ui_mod
 from fastapi.testclient import TestClient
 
 def test_quarantine_visible_and_drainable_in_ui(tmp_path):
@@ -19,9 +18,8 @@ def test_quarantine_visible_and_drainable_in_ui(tmp_path):
     assert any(str(r.get("Request ID")) == str(req_id) for r in q_rows), "Quarantined row must be written to ODS"
     
     # Verify UI endpoint returns the quarantined row (whether via SQLite or fallback)
-    with TestClient(app) as client:
+    with TestClient(ui_mod.app) as client:
         # Patch active openyantra instance in UI
-        import openyantra.yantra_ui as ui_mod
         orig_get_oy = ui_mod.get_oy
         ui_mod.get_oy = lambda: oy
         try:

@@ -1,8 +1,7 @@
-import pytest
 from pathlib import Path
 from openyantra.core import OpenYantra
 from openyantra.cognitive_db import CognitiveMemoryStore
-from openyantra.cognitive_mcp import TOOLS
+import openyantra.cognitive_mcp as mcp_mod
 
 def test_cognitive_memories_recalled_in_context(tmp_path):
     workbook = tmp_path / "chitrapat.ods"
@@ -26,7 +25,7 @@ def test_cognitive_memories_recalled_in_context(tmp_path):
 
 def test_get_system_context_schema_declares_project_scope():
     # Find get_system_context tool in MCP tools list
-    tool = next((t for t in TOOLS if t["name"] == "get_system_context"), None)
+    tool = next((t for t in mcp_mod.TOOLS if t["name"] == "get_system_context"), None)
     assert tool is not None, "get_system_context tool must be registered"
     props = tool["inputSchema"].get("properties", {})
     assert "project" in props, "get_system_context schema must declare project property"
@@ -41,7 +40,6 @@ def test_cognitive_memory_write_logs_audit_ledger(tmp_path, monkeypatch):
     cog_path = tmp_path / "cognitive_memories.json"
     store = CognitiveMemoryStore(cog_path)
 
-    import openyantra.cognitive_mcp as mcp_mod
     monkeypatch.setattr(mcp_mod, "oy", oy)
 
     # Call handle_call_tool with memory_write
@@ -59,6 +57,8 @@ def test_cognitive_memory_write_logs_audit_ledger(tmp_path, monkeypatch):
         },
         store=store
     )
+    assert resp is not None
+    assert "error" not in resp
 
     # Verify audit log in SHEET_LEDGER
     ledger = oy.get_sheet(SHEET_LEDGER)
