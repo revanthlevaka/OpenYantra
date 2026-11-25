@@ -44,6 +44,29 @@ pub struct SearchResult {
     pub score: f64,
 }
 
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct GraphEdge {
+    pub source_id: String,
+    pub target_topic: String,
+    pub relation: String,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct GraphSnapshot {
+    pub nodes: Vec<MemoryRecord>,
+    pub edges: Vec<GraphEdge>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct HealthSummary {
+    pub status: String,
+    pub total_memories: usize,
+    pub active_memories: usize,
+    pub tombstoned_memories: usize,
+    pub edge_count: usize,
+    pub ledger_entries: usize,
+}
+
 /// High-speed local SQLite WAL store for Oyantra (Chitragupta ledger + Sutradhar graph).
 pub struct OyantraDb {
     conn: Connection,
@@ -208,5 +231,194 @@ impl OyantraDb {
             results.push(item?);
         }
         Ok(results)
+    }
+
+    /// Upsert a Markdown note record and refresh its outgoing Sutradhar wikilink edges.
+    pub fn upsert_note_record(
+        &self,
+        id: &str,
+        sheet: &str,
+        topic: &str,
+        content: &str,
+        author: &str,
+        importance: u8,
+        confidence: f32,
+        lifecycle: &str,
+        mudra: &str,
+        updated_at: &str,
+        wikilinks: &[String],
+    ) -> Result<()> {
+        let verdict = inspect_and_redact(content, true);
+        self.conn.execute(
+            "INSERT INTO memories (id, sheet, topic, content, author, importance, confidence, lifecycle, mudra, updated_at)
+             VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10)
+             ON CONFLICT(id) DO UPDATE SET
+                sheet = excluded.sheet,
+                topic = excluded.topic,
+                content = excluded.content,
+                author = excluded.author,
+                importance = excluded.importance,
+                confidence = excluded.confidence,
+                lifecycle = excluded.lifecycle,
+                mudra = excluded.mudra,
+                updated_at = excluded.updated_at",
+            params![
+                id,
+                sheet,
+                topic,
+                verdict.sanitized_content,
+                author,
+                importance.clamp(1, 10),
+                confidence,
+                lifecycle,
+                mudra,
+                updated_at
+            ],
+        )?;
+
+        self.conn
+            .execute("DELETE FROM edges WHERE source_id = ?1", params![id])?;
+        for target in wikilinks {
+            self.conn.execute(
+                "INSERT OR IGNORE INTO edges (source_id, target_topic, relation) VALUES (?1, ?2, 'wikilink')",
+                params![id, target],
+            )?;
+        }
+        Ok(())
+    }
+
+    /// List active memory records in a given sheet.
+    pub fn list_sheet(&self, sheet: &str, limit: usize) -> Result<Vec<MemoryRecord>> {
+        let mut stmt = self.conn.prepare(
+            "SELECT id, sheet, topic, content, author, importance, confidence, lifecycle, mudra, updated_at
+             FROM memories
+             WHERE sheet = ?1 AND lifecycle = 'active'
+             ORDER BY importance DESC, updated_at DESC
+             LIMIT ?2",
+        )?;
+        let rows = stmt.query_map(params![sheet, limit as i64], |r| {
+            Ok(MemoryRecord {
+                id: r.get(0)?,
+                sheet: r.get(1)?,
+                topic: r.get(2)?,
+                content: r.get(3)?,
+                author: r.get(4)?,
+                importance: r.get(5)?,
+                confidence: r.get(6)?,
+                lifecycle: r.get(7)?,
+                mudra: r.get(8)?,
+                updated_at: r.get(9)?,
+            })
+        })?;
+        let mut out = Vec::new();
+        for row in rows {
+            out.push(row?);
+        }
+        Ok(out)
+    }
+
+    /// Return all active notes that link to `topic` via `[[topic]]` (Obsidian Backlinks).
+    pub fn get_backlinks(&self, topic: &str) -> Result<Vec<MemoryRecord>> {
+        let mut stmt = self.conn.prepare(
+            "SELECT m.id, m.sheet, m.topic, m.content, m.author, m.importance, m.confidence, m.lifecycle, m.mudra, m.updated_at
+             FROM memories m
+             INNER JOIN edges e ON e.source_id = m.id
+             WHERE LOWER(e.target_topic) = LOWER(?1) AND m.lifecycle = 'active'
+             ORDER BY m.importance DESC, m.updated_at DESC",
+        )?;
+        let rows = stmt.query_map(params![topic], |r| {
+            Ok(MemoryRecord {
+                id: r.get(0)?,
+                sheet: r.get(1)?,
+                topic: r.get(2)?,
+                content: r.get(3)?,
+                author: r.get(4)?,
+                importance: r.get(5)?,
+                confidence: r.get(6)?,
+                lifecycle: r.get(7)?,
+                mudra: r.get(8)?,
+                updated_at: r.get(9)?,
+            })
+        })?;
+        let mut out = Vec::new();
+        for row in rows {
+            out.push(row?);
+        }
+        Ok(out)
+    }
+
+    /// Return all active nodes and edges for the Sutradhar Knowledge Graph.
+    pub fn get_graph(&self) -> Result<GraphSnapshot> {
+        let mut node_stmt = self.conn.prepare(
+            "SELECT id, sheet, topic, content, author, importance, confidence, lifecycle, mudra, updated_at
+             FROM memories WHERE lifecycle = 'active' ORDER BY importance DESC",
+        )?;
+        let node_rows = node_stmt.query_map([], |r| {
+            Ok(MemoryRecord {
+                id: r.get(0)?,
+                sheet: r.get(1)?,
+                topic: r.get(2)?,
+                content: r.get(3)?,
+                author: r.get(4)?,
+                importance: r.get(5)?,
+                confidence: r.get(6)?,
+                lifecycle: r.get(7)?,
+                mudra: r.get(8)?,
+                updated_at: r.get(9)?,
+            })
+        })?;
+        let mut nodes = Vec::new();
+        for n in node_rows {
+            nodes.push(n?);
+        }
+
+        let mut edge_stmt = self
+            .conn
+            .prepare("SELECT source_id, target_topic, relation FROM edges")?;
+        let edge_rows = edge_stmt.query_map([], |r| {
+            Ok(GraphEdge {
+                source_id: r.get(0)?,
+                target_topic: r.get(1)?,
+                relation: r.get(2)?,
+            })
+        })?;
+        let mut edges = Vec::new();
+        for e in edge_rows {
+            edges.push(e?);
+        }
+
+        Ok(GraphSnapshot { nodes, edges })
+    }
+
+    /// Return system health counts from SQLite WAL.
+    pub fn health_summary(&self) -> Result<HealthSummary> {
+        let total: i64 = self
+            .conn
+            .query_row("SELECT COUNT(*) FROM memories", [], |r| r.get(0))?;
+        let active: i64 = self.conn.query_row(
+            "SELECT COUNT(*) FROM memories WHERE lifecycle = 'active'",
+            [],
+            |r| r.get(0),
+        )?;
+        let tombstoned: i64 = self.conn.query_row(
+            "SELECT COUNT(*) FROM memories WHERE lifecycle = 'tombstoned'",
+            [],
+            |r| r.get(0),
+        )?;
+        let edges: i64 = self
+            .conn
+            .query_row("SELECT COUNT(*) FROM edges", [], |r| r.get(0))?;
+        let ledger: i64 = self
+            .conn
+            .query_row("SELECT COUNT(*) FROM ledger", [], |r| r.get(0))?;
+
+        Ok(HealthSummary {
+            status: "healthy".to_string(),
+            total_memories: total as usize,
+            active_memories: active as usize,
+            tombstoned_memories: tombstoned as usize,
+            edge_count: edges as usize,
+            ledger_entries: ledger as usize,
+        })
     }
 }

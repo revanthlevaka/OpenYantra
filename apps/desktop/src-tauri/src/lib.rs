@@ -1,4 +1,6 @@
-use oyantra_core::{MemoryRecord, OyantraDb, SearchResult};
+use oyantra_core::{
+    GraphSnapshot, HealthSummary, MarkdownNote, MemoryRecord, OyantraDb, SearchResult, VaultEngine,
+};
 use std::fs;
 use std::path::PathBuf;
 use std::sync::Mutex;
@@ -6,6 +8,7 @@ use tauri::{Manager, State};
 
 struct AppState {
     db: Mutex<OyantraDb>,
+    vault: Mutex<VaultEngine>,
 }
 
 #[tauri::command]
@@ -33,6 +36,38 @@ fn tombstone_topic(state: State<AppState>, sheet: String, topic: String) -> Resu
     db.tombstone_topic(&sheet, &topic, "Desktop-User").map_err(|e| e.to_string())
 }
 
+#[tauri::command]
+fn sync_vault(state: State<AppState>) -> Result<usize, String> {
+    let db = state.db.lock().map_err(|e| e.to_string())?;
+    let vault = state.vault.lock().map_err(|e| e.to_string())?;
+    vault.sync_to_db(&db).map_err(|e| e.to_string())
+}
+
+#[tauri::command]
+fn get_backlinks(state: State<AppState>, topic: String) -> Result<Vec<MemoryRecord>, String> {
+    let db = state.db.lock().map_err(|e| e.to_string())?;
+    db.get_backlinks(&topic).map_err(|e| e.to_string())
+}
+
+#[tauri::command]
+fn get_graph(state: State<AppState>) -> Result<GraphSnapshot, String> {
+    let db = state.db.lock().map_err(|e| e.to_string())?;
+    db.get_graph().map_err(|e| e.to_string())
+}
+
+#[tauri::command]
+fn generate_daily_note(state: State<AppState>) -> Result<MarkdownNote, String> {
+    let db = state.db.lock().map_err(|e| e.to_string())?;
+    let vault = state.vault.lock().map_err(|e| e.to_string())?;
+    vault.generate_daily_note(&db).map_err(|e| e.to_string())
+}
+
+#[tauri::command]
+fn get_health(state: State<AppState>) -> Result<HealthSummary, String> {
+    let db = state.db.lock().map_err(|e| e.to_string())?;
+    db.health_summary().map_err(|e| e.to_string())
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
@@ -41,10 +76,24 @@ pub fn run() {
             fs::create_dir_all(&data_dir)?;
             let db = OyantraDb::open(data_dir.join("oyantra.db"))
                 .map_err(|e| std::io::Error::new(std::io::ErrorKind::Other, e.to_string()))?;
-            app.manage(AppState { db: Mutex::new(db) });
+            let vault = VaultEngine::new(data_dir.join("Vault"))
+                .map_err(|e| std::io::Error::new(std::io::ErrorKind::Other, e.to_string()))?;
+            app.manage(AppState {
+                db: Mutex::new(db),
+                vault: Mutex::new(vault),
+            });
             Ok(())
         })
-        .invoke_handler(tauri::generate_handler![search_memories, write_memory, tombstone_topic])
+        .invoke_handler(tauri::generate_handler![
+            search_memories,
+            write_memory,
+            tombstone_topic,
+            sync_vault,
+            get_backlinks,
+            get_graph,
+            generate_daily_note,
+            get_health
+        ])
         .run(tauri::generate_context!())
         .expect("error while running Oyantra Desktop");
 }

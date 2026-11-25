@@ -10,7 +10,9 @@ pub mod mudra;
 pub mod raksha;
 pub mod vault;
 
-pub use db::{LifecycleState, MemoryRecord, OyantraDb, SearchResult};
+pub use db::{
+    GraphEdge, GraphSnapshot, HealthSummary, LifecycleState, MemoryRecord, OyantraDb, SearchResult,
+};
 pub use mudra::{compute_mudra, verify_mudra};
 pub use raksha::{RakshaVerdict, ThreatLevel, inspect_and_redact};
 pub use vault::{MarkdownNote, NoteFrontmatter, VaultEngine};

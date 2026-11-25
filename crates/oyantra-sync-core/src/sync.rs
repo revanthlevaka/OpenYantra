@@ -58,3 +58,41 @@ pub fn merge_deltas(local: &[SyncDelta], remote: &[SyncDelta]) -> MergeOutcome {
         conflicts,
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn delta(topic: &str, content: &str, op: SyncOp, hlc_ms: u64, device: &str) -> SyncDelta {
+        SyncDelta {
+            vault_id: "v1".into(),
+            entity_id: format!("id-{topic}-{hlc_ms}"),
+            sheet: "Beliefs".into(),
+            topic: topic.into(),
+            content: content.into(),
+            op,
+            hlc_ms,
+            device_id: device.into(),
+            mudra: "mudra:test".into(),
+        }
+    }
+
+    #[test]
+    fn tombstone_wins_over_older_or_equal_upsert_and_detects_conflicts() {
+        let local = vec![
+            delta("ORM", "Use Prisma", SyncOp::Upsert, 100, "mac"),
+            delta("Cache", "Use Redis", SyncOp::Upsert, 200, "mac"),
+        ];
+        let remote = vec![
+            delta("ORM", "[TOMBSTONE]", SyncOp::Tombstone, 100, "ios"),
+            delta("Cache", "Use Memcached", SyncOp::Upsert, 200, "ios"),
+        ];
+
+        let out = merge_deltas(&local, &remote);
+        assert_eq!(out.conflicts.len(), 1);
+        assert_eq!(out.conflicts[0].0.topic, "Cache");
+
+        let orm = out.applied.iter().find(|d| d.topic == "ORM").unwrap();
+        assert_eq!(orm.op, SyncOp::Tombstone);
+    }
+}

@@ -25,6 +25,16 @@ enum Commands {
     Search { query: String, #[arg(short, long, default_value_t = 10)] limit: usize },
     /// Soft-delete (tombstone) a topic
     Tombstone { sheet: String, topic: String },
+    /// Sync Markdown Vault (.md) into SQLite WAL + Sutradhar graph
+    Sync,
+    /// Generate today's Daily Note (Daily/YYYY-MM-DD.md)
+    Daily,
+    /// Show backlinks for a topic
+    Backlinks { topic: String },
+    /// Output Sutradhar Knowledge Graph JSON
+    Graph,
+    /// Show system health summary
+    Health,
     /// Run native JSON-RPC stdio MCP server for Claude Desktop & Cursor
     Mcp,
 }
@@ -52,6 +62,26 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         Commands::Tombstone { sheet, topic } => {
             let count = db.tombstone_topic(&sheet, &topic, "User")?;
             println!("Tombstoned {count} record(s) for '{topic}' in '{sheet}'");
+        }
+        Commands::Sync => {
+            let synced = vault.sync_to_db(&db)?;
+            println!("Synced {synced} Markdown note(s) to oyantra.db");
+        }
+        Commands::Daily => {
+            let note = vault.generate_daily_note(&db)?;
+            println!("Generated Daily Note: {}", note.path.display());
+        }
+        Commands::Backlinks { topic } => {
+            let links = db.get_backlinks(&topic)?;
+            println!("{}", serde_json::to_string_pretty(&links)?);
+        }
+        Commands::Graph => {
+            let graph = db.get_graph()?;
+            println!("{}", serde_json::to_string_pretty(&graph)?);
+        }
+        Commands::Health => {
+            let health = db.health_summary()?;
+            println!("{}", serde_json::to_string_pretty(&health)?);
         }
         Commands::Mcp => run_mcp_stdio(&db)?,
     }

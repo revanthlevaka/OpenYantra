@@ -78,3 +78,25 @@ pub fn decrypt_record(dek: &[u8; 32], env: &EncryptedEnvelope) -> Result<Vec<u8>
         )
         .map_err(|_| SyncError::CryptoFailed)
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn kdf_and_aead_roundtrip_with_aad_protection() {
+        let master = derive_master_key(b"correct-horse-battery-staple", b"oyantra-salt-v1").unwrap();
+        let dek = generate_vault_dek();
+        let wrapped = encrypt_record(&master, "vault-1", 0, &dek).unwrap();
+        let unwrapped = decrypt_record(&master, &wrapped).unwrap();
+        assert_eq!(unwrapped.as_slice(), &dek);
+
+        let mut env = encrypt_record(&dek, "vault-1", 42, b"Secret belief payload").unwrap();
+        let pt = decrypt_record(&dek, &env).unwrap();
+        assert_eq!(pt, b"Secret belief payload");
+
+        // Tampering with seq_id (AAD mismatch) must fail decryption
+        env.seq_id = 43;
+        assert!(decrypt_record(&dek, &env).is_err());
+    }
+}
