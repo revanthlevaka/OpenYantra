@@ -1,7 +1,7 @@
 use oyantra_core::{
-    detect_default_provider, export_to_ods, run_nidra_dream, DreamReport, GraphSnapshot,
-    HealthSummary, MarkdownNote, MemoryRecord, OyantraDb, ProviderStatus, SearchResult,
-    VaultEngine,
+    analyze_drift, compile_context, detect_default_provider, export_to_ods, hybrid_search,
+    run_nidra_dream, CompiledContext, DreamReport, DriftReport, GraphSnapshot, HealthSummary,
+    MarkdownNote, MemoryRecord, OyantraDb, ProviderStatus, SearchResult, VaultEngine,
 };
 use std::fs;
 use std::path::PathBuf;
@@ -17,7 +17,7 @@ struct AppState {
 #[tauri::command]
 fn search_memories(state: State<AppState>, query: String, limit: Option<usize>) -> Result<Vec<SearchResult>, String> {
     let db = state.db.lock().map_err(|e| e.to_string())?;
-    db.search(&query, limit.unwrap_or(20)).map_err(|e| e.to_string())
+    hybrid_search(&db, &query, limit.unwrap_or(20)).map_err(|e| e.to_string())
 }
 
 #[tauri::command]
@@ -135,6 +135,22 @@ fn run_dream(state: State<AppState>) -> Result<DreamReport, String> {
     run_nidra_dream(&db).map_err(|e| e.to_string())
 }
 
+#[tauri::command]
+fn compile_sutra_context(
+    state: State<AppState>,
+    query: String,
+    budget: Option<usize>,
+) -> Result<CompiledContext, String> {
+    let db = state.db.lock().map_err(|e| e.to_string())?;
+    compile_context(&db, &query, budget.unwrap_or(512)).map_err(|e| e.to_string())
+}
+
+#[tauri::command]
+fn check_drift(state: State<AppState>) -> Result<DriftReport, String> {
+    let db = state.db.lock().map_err(|e| e.to_string())?;
+    analyze_drift(&db).map_err(|e| e.to_string())
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
@@ -165,7 +181,9 @@ pub fn run() {
             save_note,
             export_ods,
             get_ai_provider,
-            run_dream
+            run_dream,
+            compile_sutra_context,
+            check_drift
         ])
         .run(tauri::generate_context!())
         .expect("error while running Oyantra Desktop");

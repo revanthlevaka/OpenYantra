@@ -1,6 +1,9 @@
+mod proxy;
+
 use clap::{Parser, Subcommand};
 use oyantra_core::{
-    detect_default_provider, export_to_ods, run_nidra_dream, OyantraDb, VaultEngine,
+    analyze_drift, compile_context, detect_default_provider, export_to_ods, hybrid_search,
+    route_prompt, run_nidra_dream, scan_anchors, OyantraDb, VaultEngine,
 };
 use serde_json::json;
 use std::io::{self, BufRead, Write};
@@ -43,6 +46,23 @@ enum Commands {
     Dream,
     /// Show active default Local AI provider
     Ai,
+    /// Zero-retention Apical Arbor subspace routing
+    Route { prompt: String, #[arg(short, long, default_value_t = 3)] top_k: usize },
+    /// Compile token-budgeted Sutra Markdown context
+    Context { query: String, #[arg(short, long, default_value_t = 512)] budget: usize },
+    /// Run Nidra-Vichara Cognitive Drift contradiction scan
+    Drift,
+    /// Scan repository for @yantra code anchors
+    Anchor { #[arg(long, default_value = ".")] root: PathBuf },
+    /// Start Prana Transparent Memory Gateway (OpenAI-compatible proxy)
+    Proxy {
+        #[arg(long, default_value_t = 7332)]
+        port: u16,
+        #[arg(long, default_value = "https://api.openai.com/v1")]
+        upstream: String,
+        #[arg(long, default_value_t = 512)]
+        budget: usize,
+    },
     /// Run native JSON-RPC stdio MCP server for Claude Desktop & Cursor
     Mcp,
 }
@@ -64,7 +84,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             println!("Recorded belief '{}' [{}]", rec.topic, rec.mudra);
         }
         Commands::Search { query, limit } => {
-            let hits = db.search(&query, limit)?;
+            let hits = hybrid_search(&db, &query, limit)?;
             println!("{}", serde_json::to_string_pretty(&hits)?);
         }
         Commands::Tombstone { sheet, topic } => {
@@ -102,6 +122,25 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         Commands::Ai => {
             let status = detect_default_provider();
             println!("{}", serde_json::to_string_pretty(&status)?);
+        }
+        Commands::Route { prompt, top_k } => {
+            let sheets = route_prompt(&prompt, top_k);
+            println!("{}", serde_json::to_string_pretty(&sheets)?);
+        }
+        Commands::Context { query, budget } => {
+            let compiled = compile_context(&db, &query, budget)?;
+            println!("{}", compiled.markdown);
+        }
+        Commands::Drift => {
+            let report = analyze_drift(&db)?;
+            println!("{}", serde_json::to_string_pretty(&report)?);
+        }
+        Commands::Anchor { root } => {
+            let report = scan_anchors(root, &db)?;
+            println!("{}", serde_json::to_string_pretty(&report)?);
+        }
+        Commands::Proxy { port, upstream, budget } => {
+            proxy::run_proxy(&db, port, &upstream, budget)?;
         }
         Commands::Mcp => run_mcp_stdio(&db)?,
     }
