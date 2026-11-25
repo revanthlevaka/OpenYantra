@@ -16,3 +16,4 @@ serde_yaml = "0.9"
 sha2 = "0.10"
 thiserror = "2.0"
 uuid = { version = "1.11", features = ["v4"] }
+zip = { version = "2.2", default-features = false, features = ["deflate"] }

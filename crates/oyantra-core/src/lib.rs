@@ -6,6 +6,7 @@
 //! and sub-millisecond SQLite WAL storage.
 
 pub mod db;
+pub mod export;
 pub mod mudra;
 pub mod raksha;
 pub mod vault;
@@ -13,6 +14,7 @@ pub mod vault;
 pub use db::{
     GraphEdge, GraphSnapshot, HealthSummary, LifecycleState, MemoryRecord, OyantraDb, SearchResult,
 };
+pub use export::export_to_ods;
 pub use mudra::{compute_mudra, verify_mudra};
 pub use raksha::{RakshaVerdict, ThreatLevel, inspect_and_redact};
 pub use vault::{MarkdownNote, NoteFrontmatter, VaultEngine};

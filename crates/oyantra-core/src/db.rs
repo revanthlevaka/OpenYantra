@@ -287,6 +287,35 @@ impl OyantraDb {
         Ok(())
     }
 
+    /// List all active memory records across all sheets.
+    pub fn list_all_active(&self) -> Result<Vec<MemoryRecord>> {
+        let mut stmt = self.conn.prepare(
+            "SELECT id, sheet, topic, content, author, importance, confidence, lifecycle, mudra, updated_at
+             FROM memories
+             WHERE lifecycle = 'active'
+             ORDER BY sheet ASC, importance DESC, updated_at DESC",
+        )?;
+        let rows = stmt.query_map([], |r| {
+            Ok(MemoryRecord {
+                id: r.get(0)?,
+                sheet: r.get(1)?,
+                topic: r.get(2)?,
+                content: r.get(3)?,
+                author: r.get(4)?,
+                importance: r.get(5)?,
+                confidence: r.get(6)?,
+                lifecycle: r.get(7)?,
+                mudra: r.get(8)?,
+                updated_at: r.get(9)?,
+            })
+        })?;
+        let mut out = Vec::new();
+        for row in rows {
+            out.push(row?);
+        }
+        Ok(out)
+    }
+
     /// List active memory records in a given sheet.
     pub fn list_sheet(&self, sheet: &str, limit: usize) -> Result<Vec<MemoryRecord>> {
         let mut stmt = self.conn.prepare(

@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "identifier": "com.oyantra.desktop",
   "build": {
-    "frontendDist": "../../../UI/v4"
+    "frontendDist": "../ui"
   },
   "app": {
     "windows": [

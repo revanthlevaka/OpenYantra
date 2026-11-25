@@ -1,5 +1,6 @@
 use oyantra_core::{
-    GraphSnapshot, HealthSummary, MarkdownNote, MemoryRecord, OyantraDb, SearchResult, VaultEngine,
+    export_to_ods, GraphSnapshot, HealthSummary, MarkdownNote, MemoryRecord, OyantraDb,
+    SearchResult, VaultEngine,
 };
 use std::fs;
 use std::path::PathBuf;
@@ -9,6 +10,7 @@ use tauri::{Manager, State};
 struct AppState {
     db: Mutex<OyantraDb>,
     vault: Mutex<VaultEngine>,
+    data_dir: PathBuf,
 }
 
 #[tauri::command]
@@ -68,6 +70,59 @@ fn get_health(state: State<AppState>) -> Result<HealthSummary, String> {
     db.health_summary().map_err(|e| e.to_string())
 }
 
+#[tauri::command]
+fn list_notes(state: State<AppState>) -> Result<Vec<MemoryRecord>, String> {
+    let db = state.db.lock().map_err(|e| e.to_string())?;
+    db.list_all_active().map_err(|e| e.to_string())
+}
+
+#[tauri::command]
+fn save_note(
+    state: State<AppState>,
+    folder: String,
+    topic: String,
+    body: String,
+    importance: Option<u8>,
+) -> Result<MarkdownNote, String> {
+    let db = state.db.lock().map_err(|e| e.to_string())?;
+    let vault = state.vault.lock().map_err(|e| e.to_string())?;
+    let note = vault
+        .write_note(
+            &folder,
+            &topic,
+            &folder,
+            &topic,
+            &body,
+            "Desktop-User",
+            importance.unwrap_or(7),
+            vec![],
+        )
+        .map_err(|e| e.to_string())?;
+    db.upsert_note_record(
+        &note.frontmatter.id,
+        &note.frontmatter.sheet,
+        &note.frontmatter.topic,
+        &note.body,
+        &note.frontmatter.author,
+        note.frontmatter.importance,
+        note.frontmatter.confidence,
+        &note.frontmatter.status,
+        &note.frontmatter.mudra,
+        &note.frontmatter.updated_at,
+        &note.wikilinks,
+    )
+    .map_err(|e| e.to_string())?;
+    Ok(note)
+}
+
+#[tauri::command]
+fn export_ods(state: State<AppState>) -> Result<String, String> {
+    let db = state.db.lock().map_err(|e| e.to_string())?;
+    let out_path = state.data_dir.join("chitrapat.ods");
+    let count = export_to_ods(&db, &out_path).map_err(|e| e.to_string())?;
+    Ok(format!("Exported {count} record(s) to {}", out_path.display()))
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
@@ -81,6 +136,7 @@ pub fn run() {
             app.manage(AppState {
                 db: Mutex::new(db),
                 vault: Mutex::new(vault),
+                data_dir,
             });
             Ok(())
         })
@@ -92,7 +148,10 @@ pub fn run() {
             get_backlinks,
             get_graph,
             generate_daily_note,
-            get_health
+            get_health,
+            list_notes,
+            save_note,
+            export_ods
         ])
         .run(tauri::generate_context!())
         .expect("error while running Oyantra Desktop");
