@@ -665,6 +665,21 @@ async function triggerVaultSync() {
   }
 }
 const stripEmoji = s => String(s || '').replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu, '').replace(/\s{2,}/g, ' ').trim();
+const sheetIcon = name => {
+  const n = stripEmoji(name).toLowerCase();
+  const icons = {
+    'projects': '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="flex:none"><circle cx="12" cy="12" r="10" stroke="#f5a000" stroke-width="1.3"/><rect x="7.5" y="8" width="9" height="8" stroke="#f5a000" stroke-width="1.1"/><path d="M7.5 11h9" stroke="#f5a000" stroke-width="1.1" stroke-linecap="round"/></svg>',
+    'tasks': '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="flex:none"><circle cx="12" cy="12" r="10" stroke="#1aa167" stroke-width="1.3"/><path d="M8 12.5l2.8 2.8L16.5 9.5" stroke="#1aa167" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    'open loops': '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="flex:none"><circle cx="12" cy="12" r="10" stroke="#e84520" stroke-width="1.3"/><path d="M12 8v4l2 2" stroke="#e84520" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    'session log': '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="flex:none"><circle cx="12" cy="12" r="10" stroke="#5535e0" stroke-width="1.3"/><path d="M9 7v10" stroke="#5535e0" stroke-width="1.1" stroke-linecap="round"/><path d="M12 8h4M12 12h3M12 16h4" stroke="#5535e0" stroke-width="1.1" stroke-linecap="round"/></svg>',
+    'inbox': '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="flex:none"><circle cx="12" cy="12" r="10" stroke="#e84520" stroke-width="1.3"/><path d="M8 12h8M12 8v8" stroke="#e84520" stroke-width="1.3" stroke-linecap="round"/></svg>',
+    'corrections': '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="flex:none"><circle cx="12" cy="12" r="10" stroke="#1c6fff" stroke-width="1.3"/><path d="M8.5 15.5l.8-2.8 5.4-5.4 2 2-5.4 5.4z" stroke="#1c6fff" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    'quarantine': '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="flex:none"><circle cx="12" cy="12" r="10" stroke="#e84520" stroke-width="1.3"/><rect x="8.5" y="11" width="7" height="5.5" stroke="#e84520" stroke-width="1.1"/><path d="M10 11V9a2 2 0 0 1 4 0v2" stroke="#e84520" stroke-width="1.1"/></svg>',
+    'security log': '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="flex:none"><circle cx="12" cy="12" r="10" stroke="#e84520" stroke-width="1.3"/><path d="M12 6.5l4.5 1.7v3.6c0 2.7-1.9 4.5-4.5 5.7-2.6-1.2-4.5-3-4.5-5.7V8.2z" stroke="#e84520" stroke-width="1.1" stroke-linejoin="round"/></svg>',
+    'agrasandhani': '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="flex:none"><circle cx="12" cy="12" r="10" stroke="#f5a000" stroke-width="1.3"/><rect x="8" y="7" width="8" height="10" stroke="#f5a000" stroke-width="1.1"/><path d="M10 10h4M10 12.5h4M10 15h2.5" stroke="#f5a000" stroke-width="1.1" stroke-linecap="round"/></svg>'
+  };
+  return icons[n] || '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="flex:none"><circle cx="12" cy="12" r="10" stroke="#8a8692" stroke-width="1.3"/><circle cx="12" cy="12" r="3" stroke="#8a8692" stroke-width="1.1"/></svg>';
+};
 const ptag = s=>{if(!s)return'';const m={'Active':'b-ok','Pending':'b-md','High':'b-hi','Critical':'b-hi','Medium':'b-md','Low':'b-lo','Done':'b-lo','written':'b-ok','confirmed':'b-hi','suspicious':'b-md','clean':'b-ok'};return`<span class="badge ${m[s]||''}">${s}</span>`;};
 const tbl = (rows,cols)=>{
   if(!rows||!rows.length)return'<div class="empty">No data yet.</div>';
@@ -906,7 +921,7 @@ async function loadHealth(){
   ];
   let html='<div class="sh"><span>System Health</span></div><div class="hgrid">';
   html+=items.map(i=>`<div class="hi"><span class="hi-k">${i.k}</span><span class="hi-v ${i.ok?'ok':'warn'}">${i.v}</span></div>`).join('');
-  if(h.rows){html+='</div><div class="sh" style="margin-top:14px"><span>Row Counts</span></div><div class="hgrid">';html+=Object.entries(h.rows).map(([s,n])=>`<div class="hi"><span class="hi-k" style="font-size:8px">${stripEmoji(s)}</span><span class="hi-v">${n}</span></div>`).join('');}
+  if(h.rows){html+='</div><div class="sh" style="margin-top:14px"><span>Row Counts</span></div><div class="hgrid">';html+=Object.entries(h.rows).map(([s,n])=>{const clean=stripEmoji(s);return`<div class="hi"><span class="hi-k" style="font-size:9px;display:inline-flex;align-items:center;gap:6px">${sheetIcon(clean)}<span>${clean}</span></span><span class="hi-v">${n}</span></div>`;}).join('');}
   html+='</div>';
   document.getElementById('health').innerHTML=html;
 }
@@ -999,18 +1014,20 @@ async function loadMesh(){
   html += `<div class="hgrid">
     <div class="hi"><span class="hi-k">Mesh Status</span><span class="hi-v ${m.mesh_enabled ? 'ok' : 'warn'}">${m.mesh_enabled ? 'ACTIVE' : 'INITIALIZED'}</span></div>
     <div class="hi"><span class="hi-k">Active Soul Persona</span><span class="hi-v ok">@${m.active_role || 'architect'}</span></div>
-    <div class="hi"><span class="hi-k">Storage Root</span><span class="hi-v" style="font-size:9px">${m.mesh_dir || ''}</span></div>
+    <div class="hi" style="min-width:0;gap:10px"><span class="hi-k" style="flex:none">Storage Root</span><span class="hi-v" style="font-size:9px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0" title="${m.mesh_dir || ''}">${m.mesh_dir || ''}</span></div>
   </div>`;
   html += `<div style="display:flex;gap:8px;margin:14px 0"><button class="btn-p" onclick="syncMesh()">Sync Mesh (Git Pull/Merge/Push)</button></div>`;
   html += '<div class="sh" style="margin-top:16px"><span>Soul Matrix Personas & Working Memory Partitions</span></div>';
-  html += '<div class="hgrid">';
+  html += '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px">';
   (m.roles || []).forEach(r => {
     const isAct = r.is_active;
-    html += `<div class="hi" style="cursor:pointer;border-left:${isAct ? '3px solid var(--amber)' : '1px solid var(--border)'}" onclick="switchSoulRole('${r.name}')">
-      <span class="hi-k">${r.tag} (${r.title})</span>
-      <span class="hi-v ${isAct ? 'ok' : ''}">${isAct ? 'ACTIVE' : 'SWITCH'}</span>
-      <div style="font-size:9px;color:var(--text-dim);margin-top:4px;">${r.description}</div>
-      <div style="font-size:9px;color:var(--amber);margin-top:2px;">Loops: ${r.open_loops_count || 0} · Tasks: ${r.tasks_count || 0}</div>
+    html += `<div style="background:var(--surface2);border:1px solid var(--border);border-left:${isAct ? '3px solid var(--amber)' : '1px solid var(--border)'};padding:14px 16px;cursor:pointer;display:flex;flex-direction:column;gap:8px;min-width:0" onclick="switchSoulRole('${r.name}')">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+        <span class="hi-k" style="color:var(--text);font-size:11px;font-weight:500">${r.tag} <span style="color:var(--muted);font-weight:400">(${r.title})</span></span>
+        <span class="hi-v ${isAct ? 'ok' : ''}" style="font-size:10px;letter-spacing:0.08em;flex:none">${isAct ? 'ACTIVE' : 'SWITCH'}</span>
+      </div>
+      <div style="font-size:11px;color:var(--text-dim);line-height:1.5">${r.description}</div>
+      <div style="font-size:10px;color:var(--amber);margin-top:auto;padding-top:4px;border-top:1px solid var(--border)">Loops: ${r.open_loops_count || 0} &middot; Tasks: ${r.tasks_count || 0}</div>
     </div>`;
   });
   html += '</div>';
