@@ -61,11 +61,12 @@ pub fn inspect_and_redact(payload: &str, is_user_direct: bool) -> RakshaVerdict 
     if !is_user_direct {
         for inj in injection_patterns() {
             if let Some(m) = inj.find(&sanitized) {
+                let reason = Some(format!("Prompt injection signature detected: {}", m.as_str()));
                 return RakshaVerdict {
                     threat_level: ThreatLevel::Confirmed,
                     sanitized_content: sanitized,
                     redacted_secrets: redacted,
-                    reason: Some(format!("Prompt injection signature detected: {}", m.as_str())),
+                    reason,
                 };
             }
         }

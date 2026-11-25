@@ -53,3 +53,6 @@ scratch/
 
 # Oyantra local runtime data
 .oyantra/
+
+# Rust build artifacts
+/target/
