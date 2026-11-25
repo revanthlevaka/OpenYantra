@@ -3,31 +3,53 @@
 </p>
 
 <h1 align="center">Oyantra</h1>
-<h3 align="center">The Sacred Memory Machine</h3>
+<h3 align="center">Local-First Markdown PKM + Governed AI Agent Memory</h3>
 <h4 align="center"><em>यन्त्र -- Inspired by Chitragupta, the Hindu God of Data</em></h4>
 
 <p align="center">
-  <a href="https://github.com/revanthlevaka/Oyantra/actions/workflows/ci.yml"><img src="https://github.com/revanthlevaka/Oyantra/actions/workflows/ci.yml/badge.svg" alt="Oyantra CI" /></a>
-  <img src="https://img.shields.io/badge/Core%20Engine-v1.0.0-saffron?style=flat-square&color=FF9933" />
-  <img src="https://img.shields.io/badge/Desktop%20App-v1.0.0-blueviolet?style=flat-square" />
+  <img src="https://img.shields.io/badge/Core%20Engine-Rust%20v1.0.0-saffron?style=flat-square&color=FF9933" />
+  <img src="https://img.shields.io/badge/Desktop%20App-Tauri%20v2%20(4.3MB)-blueviolet?style=flat-square" />
+  <img src="https://img.shields.io/badge/Mobile-Flutter%20E2EE-1c6fff?style=flat-square" />
   <img src="https://img.shields.io/badge/MCP-Claude%20%26%20Cursor-success?style=flat-square&color=10b981" />
-  <img src="https://img.shields.io/badge/Obsidian-Bi--Directional%20Sync-purple?style=flat-square" />
-  <img src="https://img.shields.io/badge/Tests-183%2F183%20Passing-brightgreen?style=flat-square" />
-  <img src="https://img.shields.io/badge/License-MIT-blue?style=flat-square" />
+  <img src="https://img.shields.io/badge/AI%20Default-Apple%20Foundation%20Model-black?style=flat-square" />
+  <img src="https://img.shields.io/badge/License-Proprietary-red?style=flat-square" />
 </p>
 
 <p align="center">
-  <strong>Your personal AI agents remember nothing between sessions. Oyantra fixes that permanently.</strong><br/>
-  One open-standard file. Zero cloud lock-in. Omnipresent Desktop HUD. 1-Click MCP. Local AI sleep consolidation.
+  <strong>Obsidian-grade Markdown notes, wikilinks, and knowledge graphs paired with accountable AI agent memory.</strong><br/>
+  Free local-first Tauri v2 Desktop App · Compiled Rust Core · Apple Neural Engine Local AI · Optional Zero-Knowledge E2EE Cloud Sync (Desktop &harr; iOS &amp; Android).
 </p>
 
 <p align="center">
-  <a href="docs/GETTING_STARTED.md"><strong>📖 Complete Getting Started Guide</strong></a> •
+  <a href="docs/plans/OYANTRA_COMMERCIAL_MASTER_PLAN.md"><strong>Master Execution Plan</strong></a> •
+  <a href="docs/CLOUD_SYNC_ARCHITECTURE.md"><strong>E2EE Cloud Sync Architecture</strong></a> •
   <a href="PROTOCOL.md"><strong>Protocol Spec</strong></a> •
-  <a href="docs/TEAM_MESH.md"><strong>Team Mesh</strong></a> •
   <a href="docs/GATEWAY.md"><strong>Memory Gateway</strong></a> •
   <a href="docs/COGNITIVE_DRIFT.md"><strong>Cognitive Drift Engine</strong></a>
 </p>
+
+---
+
+## Native Rust & Tauri v2 Workspace (`v1.0.0`)
+
+All proprietary core logic compiles to stripped, LTO-optimized native machine code (`opt-level = "z"`, `lto = true`, `strip = true`):
+
+| Crate / App | Role | Output |
+|---|---|---|
+| `crates/oyantra-core` | Markdown Vault (`.md` + YAML frontmatter), `[[wikilinks]]`, backlinks, SQLite WAL, Chitragupta ledger, SHA-256 Mudra, Raksha redactor, VidyaKosha search, Sutra compiler, Nidra (Apple Foundation Model ANE default on macOS), Drift, Code Anchors, `.ods` compliance export | Native Rust library |
+| `crates/oyantra-sync-core` | `Argon2id` + `XChaCha20-Poly1305` E2EE + Hybrid Logical Clock (HLC) tombstone-precedence merge (shared by Tauri & Flutter) | Native Rust library |
+| `crates/oyantra-cli` | Native CLI (`inbox`, `believe`, `search`, `sync`, `daily`, `backlinks`, `graph`, `dream`, `ai`, `route`, `context`, `drift`, `anchor`, `export`, `cloud-push`, `cloud-pull`, `proxy`, `mcp`) | `target/release/yantra` (**3.4 MB**) |
+| `crates/oyantra-relay` | Stateless zero-knowledge E2EE delta sync relay (`POST/GET /v1/vaults/{id}/deltas`) | `target/release/oyantra-relay` |
+| `apps/desktop` | Free Tauri v2 Desktop App (`apps/desktop/ui/index.html` thin view layer) | `target/release/oyantra-desktop` (**4.3 MB**) |
+| `apps/mobile_flutter` | Flutter iOS & Android companion (Quick Capture, Morning Briefing, Swipe Review Drain, 1-Tap Copy Context) | Flutter app |
+
+### Quick Build & Test (Rust)
+```bash
+cargo test --workspace
+cargo build --release --workspace
+./target/release/yantra ai            # Defaults to Apple Foundation Model (ANE) on macOS
+./target/release/oyantra-desktop      # Launch Tauri v2 Desktop App
+```
 
 ---
 
@@ -418,6 +440,11 @@ tests/test_vault.py ...                                                  [100%]
 ---
 
 ## 📸 Screenshots & Visual Experience
+
+### 🖥️ Oyantra Desktop PKM (Tauri v2 — Markdown + SQLite WAL + Apple FM)
+<p align="center">
+  <img src="assets/screenshots/screenshot_desktop_pkm.svg" alt="Oyantra Desktop PKM UI" width="100%"/>
+</p>
 
 ### ⚡ Core Ingestion & Transparent Memory Gateway (v1.0.0)
 | Memory Gateway Proxy (:7332/v1) & JIT Routing | Ambient OS Menubar & Workspace Sensor |

@@ -7,15 +7,15 @@
 
 ---
 
-## Phase 1: Full Brand Transition (`OpenYantra` $\rightarrow$ `Oyantra`)
-**Goal:** Completely decouple the commercial product from the legacy `OpenYantra` name across code, CLI, docs, UI, website, and branding.
+## Phase 1: Brand & Clean Baseline (`Oyantra` v1.0.0)
+**Goal:** Establish Oyantra v1.0.0 across code, CLI, docs, UI, website, and branding with clean single-author IP.
 
 - **Deliverables:**
-  1. Rename Python package `openyantra/` $\rightarrow$ `oyantra/`, `.openyantra/` $\rightarrow$ `.oyantra/`, and `OPENYANTRA_*` env vars $\rightarrow$ `OYANTRA_*`.
-  2. Rename public classes/symbols (`Oyantra`, `OyantraChatMessageHistory`, `OyantraRetriever`, `OyantraCrewMemory`).
-  3. Update `pyproject.toml`, CI workflows, `UI/v4/*`, `website/*`, `assets/*`, `WHITEPAPER.md`, `PROTOCOL.md`, and `docs/*`.
-  4. Verify zero regressions via `ruff check` and full `pytest` suite (192/192 tests).
-- **Exit Gate:** 100% test pass rate, 0 `OpenYantra` references, clean subagent code review.
+  1. Standardized package `oyantra/`, `.oyantra/`, and `OYANTRA_*` environment variables.
+  2. Standardized public classes/symbols (`Oyantra`, `OyantraChatMessageHistory`, `OyantraRetriever`, `OyantraCrewMemory`).
+  3. Updated `pyproject.toml`, CI workflows, `UI/v4/*`, `website/*`, `assets/*`, `WHITEPAPER.md`, `PROTOCOL.md`, and `docs/*`.
+  4. Verified zero regressions via `ruff check` and full `pytest` suite (192/192 tests).
+- **Exit Gate:** 100% test pass rate, clean brand baseline, clean subagent code review.
 
 ---
 

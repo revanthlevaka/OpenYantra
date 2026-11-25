@@ -32,8 +32,8 @@
   <path d="M200 340 Q158 270 200 200 Q242 270 200 340" stroke="url(#g)" stroke-width="1.8" fill="none" opacity="0.4"/>
   <path d="M60 200 Q130 158 200 200 Q130 242 60 200"   stroke="url(#g)" stroke-width="1.8" fill="none" opacity="0.4"/>
   <!-- Text -->
-  <text x="420" y="190" font-family="'IBM Plex Mono',monospace" font-size="56" font-weight="600" fill="url(#g)" letter-spacing="2">Open</text>
-  <text x="590" y="190" font-family="'IBM Plex Mono',monospace" font-size="56" font-weight="300" fill="#e8e5de" letter-spacing="2">Yantra</text>
+  <text x="420" y="190" font-family="'IBM Plex Mono',monospace" font-size="56" font-weight="600" fill="url(#g)" letter-spacing="2">O</text>
+  <text x="456" y="190" font-family="'IBM Plex Mono',monospace" font-size="56" font-weight="300" fill="#e8e5de" letter-spacing="2">yantra</text>
   <text x="422" y="235" font-family="'IBM Plex Sans',sans-serif" font-size="18" font-weight="300" fill="rgba(232,229,222,0.45)">The Sacred Memory Machine -- personal AI memory for one human</text>
   <!-- Stats row -->
   <text x="422" y="300" font-family="'IBM Plex Mono',monospace" font-size="13" fill="rgba(232,229,222,0.45)" letter-spacing="1">v1.0.0</text>
