@@ -1,0 +1,17 @@
+[package]
+name = "oyantra-cli"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+description = "Native stripped Rust CLI & stdio MCP server for Oyantra"
+
+[[bin]]
+name = "yantra"
+path = "src/main.rs"
+
+[dependencies]
+clap = { version = "4.5", features = ["derive"] }
+oyantra-core = { path = "../oyantra-core" }
+oyantra-sync-core = { path = "../oyantra-sync-core" }
+serde_json = "1.0"

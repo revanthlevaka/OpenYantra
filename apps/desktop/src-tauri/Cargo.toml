@@ -1,0 +1,21 @@
+[package]
+name = "oyantra-desktop"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+description = "Oyantra Tauri v2 Desktop App (Free local-first Markdown PKM + AI Memory)"
+
+[lib]
+name = "oyantra_desktop_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2.0", features = [] }
+
+[dependencies]
+oyantra-core = { path = "../../../crates/oyantra-core" }
+oyantra-sync-core = { path = "../../../crates/oyantra-sync-core" }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tauri = { version = "2.0", features = [] }
