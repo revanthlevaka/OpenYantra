@@ -6,11 +6,16 @@
 
 pub mod crypto;
 pub mod sync;
+pub mod team;
 
 pub use crypto::{
     decrypt_record, derive_master_key, encrypt_record, generate_vault_dek, EncryptedEnvelope,
 };
 pub use sync::{merge_deltas, MergeOutcome, SyncDelta, SyncOp};
+pub use team::{
+    generate_member_keypair, unwrap_team_dek, wrap_team_dek, MemberPublicKey, SoulRole,
+    WrappedTeamKey,
+};
 
 use thiserror::Error;
 

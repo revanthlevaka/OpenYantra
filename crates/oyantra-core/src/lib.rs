@@ -6,17 +6,20 @@
 //! and sub-millisecond SQLite WAL storage.
 
 pub mod anchors;
+pub mod canvas;
 pub mod db;
 pub mod drift;
 pub mod export;
 pub mod mudra;
 pub mod nidra;
+pub mod plugins;
 pub mod raksha;
 pub mod sutra;
 pub mod vault;
 pub mod vidyakosha;
 
 pub use anchors::{scan_anchors, AnchorReport, CodeAnchor};
+pub use canvas::{load_canvas, save_canvas, CanvasBoard, CanvasEdge, CanvasNode};
 pub use db::{
     GraphEdge, GraphSnapshot, HealthSummary, LifecycleState, MemoryRecord, OyantraDb, SearchResult,
 };
@@ -24,6 +27,7 @@ pub use drift::{analyze_drift, Contradiction, DriftReport};
 pub use export::export_to_ods;
 pub use mudra::{compute_mudra, verify_mudra};
 pub use nidra::{detect_default_provider, run_nidra_dream, AiProvider, DreamReport, ProviderStatus};
+pub use plugins::{list_plugins, PluginManifest};
 pub use raksha::{inspect_and_redact, RakshaVerdict, ThreatLevel};
 pub use sutra::{compile_context, CompiledContext};
 pub use vault::{MarkdownNote, NoteFrontmatter, VaultEngine};

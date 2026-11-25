@@ -1,7 +1,8 @@
 use oyantra_core::{
     analyze_drift, compile_context, detect_default_provider, export_to_ods, hybrid_search,
-    run_nidra_dream, CompiledContext, DreamReport, DriftReport, GraphSnapshot, HealthSummary,
-    MarkdownNote, MemoryRecord, OyantraDb, ProviderStatus, SearchResult, VaultEngine,
+    list_plugins, load_canvas, run_nidra_dream, save_canvas, CanvasBoard, CompiledContext,
+    DreamReport, DriftReport, GraphSnapshot, HealthSummary, MarkdownNote, MemoryRecord, OyantraDb,
+    PluginManifest, ProviderStatus, SearchResult, VaultEngine,
 };
 use std::fs;
 use std::path::PathBuf;
@@ -151,6 +152,24 @@ fn check_drift(state: State<AppState>) -> Result<DriftReport, String> {
     analyze_drift(&db).map_err(|e| e.to_string())
 }
 
+#[tauri::command]
+fn save_canvas_board(state: State<AppState>, board: CanvasBoard) -> Result<(), String> {
+    let vault = state.vault.lock().map_err(|e| e.to_string())?;
+    save_canvas(vault.root(), &board).map_err(|e| e.to_string())
+}
+
+#[tauri::command]
+fn load_canvas_board(state: State<AppState>, name: String) -> Result<CanvasBoard, String> {
+    let vault = state.vault.lock().map_err(|e| e.to_string())?;
+    load_canvas(vault.root(), &name).map_err(|e| e.to_string())
+}
+
+#[tauri::command]
+fn get_plugins(state: State<AppState>) -> Result<Vec<PluginManifest>, String> {
+    let vault = state.vault.lock().map_err(|e| e.to_string())?;
+    list_plugins(vault.root()).map_err(|e| e.to_string())
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
@@ -183,7 +202,10 @@ pub fn run() {
             get_ai_provider,
             run_dream,
             compile_sutra_context,
-            check_drift
+            check_drift,
+            save_canvas_board,
+            load_canvas_board,
+            get_plugins
         ])
         .run(tauri::generate_context!())
         .expect("error while running Oyantra Desktop");
