@@ -1,5 +1,7 @@
 use clap::{Parser, Subcommand};
-use oyantra_core::{export_to_ods, OyantraDb, VaultEngine};
+use oyantra_core::{
+    detect_default_provider, export_to_ods, run_nidra_dream, OyantraDb, VaultEngine,
+};
 use serde_json::json;
 use std::io::{self, BufRead, Write};
 use std::path::PathBuf;
@@ -37,6 +39,10 @@ enum Commands {
     Health,
     /// Export active memories to ISO/IEC 26300 .ods spreadsheet
     Export { #[arg(long, default_value = "chitrapat.ods")] out: PathBuf },
+    /// Run Nidra offline memory consolidation (defaults to Apple Foundation Model on macOS)
+    Dream,
+    /// Show active default Local AI provider
+    Ai,
     /// Run native JSON-RPC stdio MCP server for Claude Desktop & Cursor
     Mcp,
 }
@@ -88,6 +94,14 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         Commands::Export { out } => {
             let count = export_to_ods(&db, &out)?;
             println!("Exported {count} active record(s) to {}", out.display());
+        }
+        Commands::Dream => {
+            let report = run_nidra_dream(&db)?;
+            println!("{}", serde_json::to_string_pretty(&report)?);
+        }
+        Commands::Ai => {
+            let status = detect_default_provider();
+            println!("{}", serde_json::to_string_pretty(&status)?);
         }
         Commands::Mcp => run_mcp_stdio(&db)?,
     }

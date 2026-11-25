@@ -61,7 +61,9 @@ textarea{width:100%;height:100%;background:var(--ink);color:var(--text);border:n
     <span>Oyantra</span><span class="badge">v1.0.0</span>
   </div>
   <div class="hdr-actions">
+    <span class="badge" id="aiBadge" style="color:var(--green)">Local AI</span>
     <button onclick="openCmd()">Cmd+K</button>
+    <button onclick="runDream()">Dream</button>
     <button onclick="runSync()">Sync Vault</button>
     <button onclick="runDaily()">Daily Note</button>
     <button onclick="runExportOds()">Export .ODS</button>
@@ -258,6 +260,18 @@ async function runExportOds() {
   toast(msg);
 }
 
+async function runDream() {
+  if (!invoke) return toast('Nidra Dream requires Tauri runtime');
+  const r = await invoke('run_dream');
+  toast(r.summary);
+}
+
+async function loadAiBadge() {
+  if (!invoke) return;
+  const st = await invoke('get_ai_provider');
+  document.getElementById('aiBadge').textContent = st.label;
+}
+
 async function loadHealth() {
   const box = document.getElementById('healthBox');
   if (!invoke) { box.textContent = 'Running in standalone browser preview mode.'; return; }
@@ -310,6 +324,7 @@ document.addEventListener('keydown', e => {
 
 renderPreview();
 refreshNotes();
+loadAiBadge();
 </script>
 </body>
 </html>

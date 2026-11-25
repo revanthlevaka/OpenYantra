@@ -8,6 +8,7 @@
 pub mod db;
 pub mod export;
 pub mod mudra;
+pub mod nidra;
 pub mod raksha;
 pub mod vault;
 
@@ -16,6 +17,7 @@ pub use db::{
 };
 pub use export::export_to_ods;
 pub use mudra::{compute_mudra, verify_mudra};
+pub use nidra::{detect_default_provider, run_nidra_dream, AiProvider, DreamReport, ProviderStatus};
 pub use raksha::{RakshaVerdict, ThreatLevel, inspect_and_redact};
 pub use vault::{MarkdownNote, NoteFrontmatter, VaultEngine};
 

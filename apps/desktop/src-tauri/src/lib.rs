@@ -1,6 +1,7 @@
 use oyantra_core::{
-    export_to_ods, GraphSnapshot, HealthSummary, MarkdownNote, MemoryRecord, OyantraDb,
-    SearchResult, VaultEngine,
+    detect_default_provider, export_to_ods, run_nidra_dream, DreamReport, GraphSnapshot,
+    HealthSummary, MarkdownNote, MemoryRecord, OyantraDb, ProviderStatus, SearchResult,
+    VaultEngine,
 };
 use std::fs;
 use std::path::PathBuf;
@@ -123,6 +124,17 @@ fn export_ods(state: State<AppState>) -> Result<String, String> {
     Ok(format!("Exported {count} record(s) to {}", out_path.display()))
 }
 
+#[tauri::command]
+fn get_ai_provider() -> ProviderStatus {
+    detect_default_provider()
+}
+
+#[tauri::command]
+fn run_dream(state: State<AppState>) -> Result<DreamReport, String> {
+    let db = state.db.lock().map_err(|e| e.to_string())?;
+    run_nidra_dream(&db).map_err(|e| e.to_string())
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
@@ -151,7 +163,9 @@ pub fn run() {
             get_health,
             list_notes,
             save_note,
-            export_ods
+            export_ods,
+            get_ai_provider,
+            run_dream
         ])
         .run(tauri::generate_context!())
         .expect("error while running Oyantra Desktop");
