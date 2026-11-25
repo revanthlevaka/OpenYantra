@@ -1,8 +1,8 @@
-from openyantra.core import (
-    OpenYantra, WriteRequest, detect_active_project,
+from oyantra.core import (
+    Oyantra, WriteRequest, detect_active_project,
     SHEET_TASKS, SHEET_OPEN_LOOPS, SHEET_PROJECTS, SHEET_BELIEFS
 )
-from openyantra import cognitive_mcp as mcp_mod
+from oyantra import cognitive_mcp as mcp_mod
 
 
 def test_detect_active_project(tmp_path, monkeypatch):
@@ -13,13 +13,13 @@ def test_detect_active_project(tmp_path, monkeypatch):
     assert detected == "mock-saas-repo"
 
     # 2. Env variable override
-    monkeypatch.setenv("OPENYANTRA_PROJECT", "custom-client-portal")
+    monkeypatch.setenv("OYANTRA_PROJECT", "custom-client-portal")
     assert detect_active_project() == "custom-client-portal"
 
 
 def test_workspace_isolation_load_session_context(tmp_path):
     ods_path = tmp_path / "chitrapat.ods"
-    oy = OpenYantra(path=ods_path)
+    oy = Oyantra(path=ods_path)
     oy.bootstrap("WorkspaceUser")
 
     # Add Project Alpha & Project Beta
@@ -105,7 +105,7 @@ def test_workspace_isolation_load_session_context(tmp_path):
 
 def test_workspace_isolation_context_markdown(tmp_path):
     ods_path = tmp_path / "chitrapat.ods"
-    oy = OpenYantra(path=ods_path)
+    oy = Oyantra(path=ods_path)
     oy.bootstrap("MarkdownUser")
 
     oy.request_write(WriteRequest(
@@ -130,7 +130,7 @@ def test_workspace_isolation_context_markdown(tmp_path):
 
 def test_workspace_isolation_mcp(tmp_path, monkeypatch):
     ods_path = tmp_path / "chitrapat.ods"
-    oy = OpenYantra(path=ods_path)
+    oy = Oyantra(path=ods_path)
     oy.bootstrap("MCPUser")
 
     oy.request_write(WriteRequest(

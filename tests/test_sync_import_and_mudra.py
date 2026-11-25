@@ -5,21 +5,21 @@ tests/test_sync_import_and_mudra.py -- Verification tests for:
 3. Pluggable external routing hook (Plexus / Apical Arbor pattern)
 """
 
-from openyantra.core import OpenYantra, WriteRequest, SHEET_TASKS, SHEET_BELIEFS
-from openyantra.yantra_security import get_raksha
-from openyantra.yantra_sqlite import SyncEngine
+from oyantra.core import Oyantra, WriteRequest, SHEET_TASKS, SHEET_BELIEFS
+from oyantra.yantra_security import get_raksha
+from oyantra.yantra_sqlite import SyncEngine
 
 
 def test_import_ods_syncs_to_sqlite(tmp_path):
     chitrapat = tmp_path / "chitrapat.ods"
     db_file = tmp_path / "chitrapat.db"
 
-    oy = OpenYantra(chitrapat)
+    oy = Oyantra(chitrapat)
     oy.bootstrap(user_name="Sync Tester", occupation="Developer")
 
-    # Add task and open loop directly via OpenYantra workbook
-    oy.add_task(task="Refactor SQLite bridge", project="OpenYantra", priority="High")
-    oy.add_open_loop(topic="Cache invalidation protocol", context="Review TTL", related_project="OpenYantra")
+    # Add task and open loop directly via Oyantra workbook
+    oy.add_task(task="Refactor SQLite bridge", project="Oyantra", priority="High")
+    oy.add_open_loop(topic="Cache invalidation protocol", context="Review TTL", related_project="Oyantra")
     oy.propose_correction(sheet="🧠 Beliefs", row_identifier="Offline Invariant", field="Position", new_value="Strictly local-first", reason="Testing sync")
     oy.log_session(topics=["Sync engine overhaul"], decisions=["Map all 14 sheets"], notes="SQLite test")
 
@@ -44,12 +44,12 @@ def test_import_ods_syncs_to_sqlite(tmp_path):
 
     # Verify edge auto-inference during import
     edges = engine.get_edges(source_type="tasks")
-    assert any(e.get("source_id") == "Refactor SQLite bridge" and e.get("target_id") == "OpenYantra" for e in edges)
+    assert any(e.get("source_id") == "Refactor SQLite bridge" and e.get("target_id") == "Oyantra" for e in edges)
 
 
 def test_verify_mudra_cryptographic_seal(tmp_path):
     chitrapat = tmp_path / "chitrapat.ods"
-    oy = OpenYantra(chitrapat)
+    oy = Oyantra(chitrapat)
     oy.bootstrap(user_name="Seal Tester", occupation="Cryptographer")
 
     req = WriteRequest(
@@ -65,7 +65,7 @@ def test_verify_mudra_cryptographic_seal(tmp_path):
     assert res["status"] == "written"
     mudra = res["signature"]
 
-    # Verify with OpenYantra and LedgerAgent
+    # Verify with Oyantra and LedgerAgent
     assert oy.verify_request_signature(req, mudra) is True
 
     # Tampering with request field MUST invalidate signature
@@ -94,7 +94,7 @@ def test_verify_mudra_cryptographic_seal(tmp_path):
 
 def test_pluggable_external_router(tmp_path):
     chitrapat = tmp_path / "chitrapat.ods"
-    oy = OpenYantra(chitrapat)
+    oy = Oyantra(chitrapat)
     oy.bootstrap(user_name="Router Tester", occupation="Architect")
 
     # Define mock external router function (simulating Plexus / Apical Arbor hook)

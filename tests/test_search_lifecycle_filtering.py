@@ -1,9 +1,9 @@
-from openyantra.core import OpenYantra
+from oyantra.core import Oyantra
 
 
 def test_search_filters_done_tasks_and_resolved_loops(tmp_path):
     workbook = tmp_path / "chitrapat.ods"
-    oy = OpenYantra(str(workbook), agent_name="TestAgent")
+    oy = Oyantra(str(workbook), agent_name="TestAgent")
 
     # Add active task and completed task
     oy.add_task(task="Implement OAuth2 token rotation", status="Pending", importance=8)

@@ -1,12 +1,12 @@
 """
 tests/test_anchors.py -- Unit and Integration tests for Code-Level Semantic Anchoring
-OpenYantra v6.5.0 ("Sutra-Baddha")
+Oyantra v6.5.0 ("Sutra-Baddha")
 """
 
 import pytest
 
-from openyantra.core import OpenYantra, WriteRequest, SHEET_BELIEFS, TODAY
-from openyantra.yantra_anchors import (
+from oyantra.core import Oyantra, WriteRequest, SHEET_BELIEFS, TODAY
+from oyantra.yantra_anchors import (
     AnchorLinker,
     AnchorScanner,
     _extract_symbol_from_regex,
@@ -127,7 +127,7 @@ def test_extract_symbol_from_regex_heuristics():
 @pytest.fixture
 def mock_memory_vault(tmp_path):
     ods = tmp_path / "chitrapat.ods"
-    oy = OpenYantra(ods)
+    oy = Oyantra(ods)
     oy.bootstrap(user_name="Anchor Dev", occupation="Staff Engineer")
 
     # 1. Add active belief
@@ -155,19 +155,19 @@ def mock_memory_vault(tmp_path):
         topic="Optimize cache read latency",
         context="Keep sub-5ms read speeds",
         priority="High",
-        related_project="openyantra"
+        related_project="oyantra"
     )
     oy.add_open_loop(
         topic="Legacy migration cleanup",
         context="Done and resolved",
         priority="Low",
-        related_project="openyantra"
+        related_project="oyantra"
     )
     # Resolve the second loop
     oy.resolve_open_loop(topic="Legacy migration cleanup", resolution="Cleaned up deprecated tables")
 
-    oy.add_task(task="Refactor SQLite lock", project="openyantra", priority="High")
-    oy.add_task(task="Old completed task", project="openyantra", priority="Low", status="Done")
+    oy.add_task(task="Refactor SQLite lock", project="oyantra", priority="High")
+    oy.add_task(task="Old completed task", project="oyantra", priority="Low", status="Done")
 
     oy.log_session(
         topics=["Architecture Sync"],
@@ -268,7 +268,7 @@ def phantom_work():
 
 def test_cli_anchor_scan_and_check(mock_memory_vault, tmp_path, monkeypatch, capsys):
     _, ods = mock_memory_vault
-    from openyantra.cli import main
+    from oyantra.cli import main
 
     code_file = tmp_path / "valid.py"
     code_file.write_text(

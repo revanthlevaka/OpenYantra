@@ -1,6 +1,6 @@
 """
 tests/test_menubar.py -- Unit tests for Ambient OS Menu Bar and Workspace Auto-Detection
-OpenYantra v6.4.0 ("Samsthana")
+Oyantra v6.4.0 ("Samsthana")
 """
 
 from pathlib import Path
@@ -8,13 +8,13 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
-from openyantra.core import OpenYantra
-from openyantra.menubar import (
+from oyantra.core import Oyantra
+from oyantra.menubar import (
     YantraMenuBar,
     create_tray_icon_image,
     reveal_in_file_manager,
 )
-from openyantra.workspace_detector import (
+from oyantra.workspace_detector import (
     WorkspaceContext,
     WorkspaceDetector,
     extract_project_from_title,
@@ -24,9 +24,9 @@ from openyantra.workspace_detector import (
 # ── Title Parsing Tests ───────────────────────────────────────────────────────
 
 def test_extract_project_from_title_vscode():
-    assert extract_project_from_title("core.py — openyantra — Visual Studio Code") == "openyantra"
-    assert extract_project_from_title("openyantra — Visual Studio Code") == "openyantra"
-    assert extract_project_from_title("openyantra (Workspace) — Visual Studio Code") == "openyantra"
+    assert extract_project_from_title("core.py — oyantra — Visual Studio Code") == "oyantra"
+    assert extract_project_from_title("oyantra — Visual Studio Code") == "oyantra"
+    assert extract_project_from_title("oyantra (Workspace) — Visual Studio Code") == "oyantra"
 
 
 def test_extract_project_from_title_cursor():
@@ -36,7 +36,7 @@ def test_extract_project_from_title_cursor():
 
 
 def test_extract_project_from_title_terminal():
-    assert extract_project_from_title("user@mac: ~/openyantra") == "openyantra"
+    assert extract_project_from_title("user@mac: ~/oyantra") == "oyantra"
     assert extract_project_from_title("~/dev/awesome-app — zsh — 80x24") == "awesome-app"
     assert extract_project_from_title("/var/projects/deep-mind — bash") == "deep-mind"
 
@@ -52,11 +52,11 @@ def test_extract_project_from_title_generic():
 
 def test_workspace_context_to_dict():
     ctx = WorkspaceContext(
-        project="openyantra",
-        workspace_dir=Path("/Users/dev/openyantra"),
-        ods_path=Path("/Users/dev/openyantra/chitrapat.ods"),
+        project="oyantra",
+        workspace_dir=Path("/Users/dev/oyantra"),
+        ods_path=Path("/Users/dev/oyantra/chitrapat.ods"),
         app_name="Cursor",
-        window_title="core.py — openyantra",
+        window_title="core.py — oyantra",
         open_loops_count=3,
         active_tasks_count=5,
         beliefs_count=12,
@@ -64,7 +64,7 @@ def test_workspace_context_to_dict():
         source="app_title:Cursor",
     )
     d = ctx.to_dict()
-    assert d["project"] == "openyantra"
+    assert d["project"] == "oyantra"
     assert d["open_loops_count"] == 3
     assert d["active_tasks_count"] == 5
     assert d["beliefs_count"] == 12
@@ -77,10 +77,10 @@ def test_workspace_context_to_dict():
 @pytest.fixture
 def mock_workbook(tmp_path):
     ods = tmp_path / "chitrapat.ods"
-    oy = OpenYantra(ods)
+    oy = Oyantra(ods)
     oy.bootstrap(user_name="Ambient Dev", occupation="Systems Engineer")
-    oy.add_task(task="Ship menubar ambient detection", project="openyantra", priority="High")
-    oy.add_open_loop(topic="Optimize osascript polling frequency", related_project="openyantra", priority="High")
+    oy.add_task(task="Ship menubar ambient detection", project="oyantra", priority="High")
+    oy.add_open_loop(topic="Optimize osascript polling frequency", related_project="oyantra", priority="High")
     oy.add_task(task="General task", project=None, priority="Medium")
     return oy, ods
 
@@ -92,10 +92,10 @@ def test_detector_with_editor_title(mock_workbook, tmp_path):
     with patch.object(
         detector,
         "get_frontmost_app_and_title",
-        return_value=("Cursor", "proxy.py — openyantra — Cursor")
+        return_value=("Cursor", "proxy.py — oyantra — Cursor")
     ):
         ctx = detector.detect(start_path=tmp_path)
-        assert ctx.project == "openyantra"
+        assert ctx.project == "oyantra"
         assert ctx.app_name == "Cursor"
         assert ctx.open_loops_count == 1
         assert ctx.active_tasks_count >= 1
@@ -105,11 +105,11 @@ def test_detector_with_env_override(mock_workbook, tmp_path):
     _, ods = mock_workbook
     detector = WorkspaceDetector(default_ods_path=ods)
 
-    with patch.dict("os.environ", {"OPENYANTRA_PROJECT": "custom-service"}):
+    with patch.dict("os.environ", {"OYANTRA_PROJECT": "custom-service"}):
         with patch.object(detector, "get_frontmost_app_and_title", return_value=(None, None)):
             ctx = detector.detect(start_path=tmp_path)
             assert ctx.project == "custom-service"
-            assert ctx.source == "env:OPENYANTRA_PROJECT"
+            assert ctx.source == "env:OYANTRA_PROJECT"
 
 
 def test_detector_local_chitrapat_discovery(tmp_path):
@@ -117,7 +117,7 @@ def test_detector_local_chitrapat_discovery(tmp_path):
     proj_dir = tmp_path / "my_project"
     proj_dir.mkdir()
     local_ods = proj_dir / "chitrapat.ods"
-    oy = OpenYantra(local_ods)
+    oy = Oyantra(local_ods)
     oy.bootstrap(user_name="Project Dev", occupation="Engineer")
 
     global_ods = tmp_path / "global.ods"
@@ -161,7 +161,7 @@ def test_menubar_quick_capture(mock_workbook, tmp_path):
     # Save note directly
     app._save_inbox_note("Ambient quick thought from menubar")
 
-    oy = OpenYantra(ods)
+    oy = Oyantra(ods)
     sessions = oy.get_sheet("session_log")
     assert len(sessions) > 0
     recent_notes = " ".join(str(r.get("Notes", "")) for r in sessions)

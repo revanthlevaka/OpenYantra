@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Generate high-fidelity animated demo GIF for OpenYantra README & community showcase:
+Generate high-fidelity animated demo GIF for Oyantra README & community showcase:
 Demonstrates:
 1. Capture architectural decision in Cursor via Cmd+Shift+Y HUD
 2. Git commit auto-ingestion
@@ -69,7 +69,7 @@ def create_frame(frame_num: int, stage: str, subprogress: float = 1.0):
     draw.line([0, 42, WIDTH, 42], fill=BORDER, width=1)
     
     # Brand title
-    draw.text((20, 12), "⚡ OPENYANTRA", font=font_code_bold, fill=AMBER)
+    draw.text((20, 12), "⚡ OYANTRA", font=font_code_bold, fill=AMBER)
     draw.text((150, 13), "Cross-App Persistent Memory & Context Mesh", font=font_code, fill=TEXT_MUTED)
     
     # Pill badges
@@ -114,7 +114,7 @@ def create_frame(frame_num: int, stage: str, subprogress: float = 1.0):
         # HUD Header
         draw.rectangle([50, 160, 440, 192], fill=(28, 24, 16))
         draw.line([50, 192, 440, 192], fill=AMBER, width=1)
-        draw.text((64, 168), "⌘+Shift+Y  OPENYANTRA HUD", font=font_code_bold, fill=AMBER)
+        draw.text((64, 168), "⌘+Shift+Y  OYANTRA HUD", font=font_code_bold, fill=AMBER)
         
         # Captured text
         decision_text = "Migrate session store to Redis JSON"
@@ -132,7 +132,7 @@ def create_frame(frame_num: int, stage: str, subprogress: float = 1.0):
     if stage == "git_commit":
         draw.rounded_rectangle([32, 360, 458, 464], radius=6, fill=(10, 12, 16), outline=BORDER, width=1)
         draw.text((44, 372), "$ git commit -m 'arch: use redis json'", font=font_code, fill=CYAN)
-        draw.text((44, 396), "[OpenYantra Git Hook] Auto-ingested commit", font=font_code_small, fill=AMBER)
+        draw.text((44, 396), "[Oyantra Git Hook] Auto-ingested commit", font=font_code_small, fill=AMBER)
         draw.text((44, 414), "✓ Hash: 9b2d8f1  Repo: web-gateway", font=font_code_small, fill=TEXT_MUTED)
         draw.text((44, 432), "✓ Session Log updated atomically", font=font_code_small, fill=GREEN)
 
@@ -147,7 +147,7 @@ def create_frame(frame_num: int, stage: str, subprogress: float = 1.0):
     elif stage in ("git_commit", "claude_start"):
         # Claude boots up and calls MCP
         draw.rounded_rectangle([510, 105, 920, 175], radius=6, fill=CARD_BG, outline=BORDER, width=1)
-        draw.text((524, 118), "⚙️ OpenYantra MCP Client Connected", font=font_code_bold, fill=CYAN)
+        draw.text((524, 118), "⚙️ Oyantra MCP Client Connected", font=font_code_bold, fill=CYAN)
         draw.text((524, 142), "⚡ Auto-detected local socket via stdio", font=font_code_small, fill=TEXT_MUTED)
         
         # Tool call
@@ -159,7 +159,7 @@ def create_frame(frame_num: int, stage: str, subprogress: float = 1.0):
     elif stage in ("claude_recall", "claude_isolation"):
         # Claude context payload
         draw.rounded_rectangle([510, 100, 920, 230], radius=6, fill=(14, 22, 30), outline=GREEN, width=1)
-        draw.text((524, 112), "📥 RECALLED CONTEXT FROM OPENYANTRA", font=font_code_bold, fill=GREEN)
+        draw.text((524, 112), "📥 RECALLED CONTEXT FROM OYANTRA", font=font_code_bold, fill=GREEN)
         draw.text((524, 136), "• Project: web-gateway (Active)", font=font_code_small, fill=TEXT_WHITE)
         draw.text((524, 156), "• Core Belief: Migrate session store to Redis JSON", font=font_code_small, fill=AMBER)
         draw.text((524, 176), "• Recent Commit: 9b2d8f1 (arch: use redis json)", font=font_code_small, fill=CYAN)
@@ -196,7 +196,7 @@ def create_frame(frame_num: int, stage: str, subprogress: float = 1.0):
         "claude_isolation": "STEP 5: Strict workspace isolation guarantees no context bleeding"
     }
     draw.text((24, HEIGHT - 22), stage_text_map.get(stage, ""), font=font_code_bold, fill=AMBER)
-    draw.text((WIDTH - 280, HEIGHT - 22), "github.com/revanthlevaka/OpenYantra", font=font_code_small, fill=TEXT_MUTED)
+    draw.text((WIDTH - 280, HEIGHT - 22), "github.com/revanthlevaka/Oyantra", font=font_code_small, fill=TEXT_MUTED)
 
     # Save frame
     frame_path = OUTPUT_DIR / f"frame_{frame_num:04d}.png"

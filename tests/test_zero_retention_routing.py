@@ -1,11 +1,11 @@
 import time
-from openyantra.core import OpenYantra, WriteRequest, SHEET_TASKS, SHEET_BELIEFS, SHEET_OPEN_LOOPS
-from openyantra.yantra_sutra import SutraCompiler
+from oyantra.core import Oyantra, WriteRequest, SHEET_TASKS, SHEET_BELIEFS, SHEET_OPEN_LOOPS
+from oyantra.yantra_sutra import SutraCompiler
 
 
 def test_zero_retention_routing_accuracy_and_latency(tmp_path):
     ods_path = tmp_path / "chitrapat.ods"
-    oy = OpenYantra(path=ods_path)
+    oy = Oyantra(path=ods_path)
     oy.bootstrap("RoutingTestUser")
 
     # Add diverse items across sheets
@@ -54,7 +54,7 @@ def test_zero_retention_routing_accuracy_and_latency(tmp_path):
 
 def test_sutra_compiler_auto_route(tmp_path):
     ods_path = tmp_path / "chitrapat.ods"
-    oy = OpenYantra(path=ods_path)
+    oy = Oyantra(path=ods_path)
     oy.bootstrap("SutraTestUser")
 
     oy.request_write(WriteRequest(

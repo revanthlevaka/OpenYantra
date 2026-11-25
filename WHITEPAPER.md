@@ -1,9 +1,9 @@
-# OpenYantra: A Human-Readable Persistent Memory Standard for Personal & Team Agentic AI
+# Oyantra: A Human-Readable Persistent Memory Standard for Personal & Team Agentic AI
 
-**Version:** 7.1.0 (Mandala & Atlas Hardened)  
+**Version:** 1.0.0 (Mandala & Atlas Hardened)  
 **Author:** Revanth Levaka, Hyderabad, India  
 **License:** CC0 1.0 Universal / MIT  
-**Repository:** https://github.com/revanthlevaka/OpenYantra  
+**Repository:** https://github.com/revanthlevaka/Oyantra  
 
 ---
 
@@ -11,9 +11,9 @@
 
 Contemporary artificial intelligence memory systems optimize almost exclusively for machine efficiency at the direct expense of human agency, transparency, and architectural safety. They trap persistent state in opaque vector embeddings, proprietary cloud SaaS databases, or unstructured flat notes—leaving users unable to inspect, audit, or correct what their autonomous agents believe about them. Furthermore, as agents engage in long-running coding and reasoning tasks, they suffer from severe context compaction amnesia, ghost-memory resurrections across git rollbacks, cross-project context bleeding, and uncoordinated multi-agent write collisions.
 
-We present **OpenYantra** (यन्त्र), an open-standard, vendor-neutral persistent memory protocol and cognitive engine for personal and team agentic AI. OpenYantra grounds all long-term memory in an open-standard ISO/IEC 26300 spreadsheet (`chitrapat.ods`) coupled with a high-performance, sub-millisecond SQLite Write-Ahead Logging (WAL) cache. The protocol enforces the **Chitragupta Pattern**—a single trusted writer architecture protected by the **Raksha** prompt injection and credential redactor guard, signed with cryptographic SHA-256 **Mudra** seals, and permanently logged to an immutable audit trail (**Agrasandhanī**).
+We present **Oyantra** (यन्त्र), an open-standard, vendor-neutral persistent memory protocol and cognitive engine for personal and team agentic AI. Oyantra grounds all long-term memory in an open-standard ISO/IEC 26300 spreadsheet (`chitrapat.ods`) coupled with a high-performance, sub-millisecond SQLite Write-Ahead Logging (WAL) cache. The protocol enforces the **Chitragupta Pattern**—a single trusted writer architecture protected by the **Raksha** prompt injection and credential redactor guard, signed with cryptographic SHA-256 **Mudra** seals, and permanently logged to an immutable audit trail (**Agrasandhanī**).
 
-Version 7.1.0 introduces **Mandala**, a peer-to-peer git-native team memory mesh with Swarm SoulMatrix persona partitioning, and implements comprehensive hardening against the **Agent Memory Atlas** benchmark. Key innovations include:
+Version 1.0.0 introduces **Mandala**, a peer-to-peer git-native team memory mesh with Swarm SoulMatrix persona partitioning, and implements comprehensive hardening against the **Agent Memory Atlas** benchmark. Key innovations include:
 1. **Sutra-Baddha**: AST-aware, bidirectional code-level semantic anchoring linking abstract memory rows directly to code symbols.
 2. **Prana Gateway**: A zero-config transparent memory proxy (`http://127.0.0.1:7332/v1`) providing just-in-time context injection (<3ms overhead) and passive decision harvesting for Cursor, Claude Code, Cline, and Windsurf without tool-call dependencies.
 3. **Nidra & Nidra-Vichara**: Autonomous offline sleep memory consolidation executing on Apple Silicon Neural Engines (ANE) or local Ollama, augmented with counterfactual failure simulations and contradiction matrix analysis.
@@ -46,9 +46,9 @@ Existing persistent memory systems exacerbate these failure modes by isolating d
 
 The user is left unable to answer fundamental questions: *What does my agent know? Where did this belief originate? How do I modify or delete an erroneous belief?*
 
-### 1.3 The OpenYantra Philosophy
+### 1.3 The Oyantra Philosophy
 
-OpenYantra operates on a foundational axiom: **AI memory must be a human-owned, human-readable file, not an opaque machine database.**
+Oyantra operates on a foundational axiom: **AI memory must be a human-owned, human-readable file, not an opaque machine database.**
 
 ```
 +-----------------------------------------------------------------------------+
@@ -76,17 +76,17 @@ OpenYantra operates on a foundational axiom: **AI memory must be a human-owned, 
 +-------------------+           +--------------------------+    +-------------+
 ```
 
-Memory in OpenYantra is anchored in an ISO/IEC 26300 standard `.ods` workbook (`chitrapat.ods`) openable in LibreOffice, Excel, or any basic spreadsheet editor. High-frequency reads and writes are accelerated through an automated, bidirectional SQLite WAL engine. Every write is mediated by a single trusted agent (**Chitragupta**), validated against the **Raksha** prompt injection and credential redactor filter, sealed with a SHA-256 **Mudra** hash, and permanently logged in the **Agrasandhanī** audit trail.
+Memory in Oyantra is anchored in an ISO/IEC 26300 standard `.ods` workbook (`chitrapat.ods`) openable in LibreOffice, Excel, or any basic spreadsheet editor. High-frequency reads and writes are accelerated through an automated, bidirectional SQLite WAL engine. Every write is mediated by a single trusted agent (**Chitragupta**), validated against the **Raksha** prompt injection and credential redactor filter, sealed with a SHA-256 **Mudra** hash, and permanently logged in the **Agrasandhanī** audit trail.
 
 ---
 
 ## 2. Mythological Foundation & Architecture Mapping
 
-OpenYantra derives its structural terminology from **Chitragupta** (Sanskrit: चित्रगुप्त), the divine scribe in Hindu mythology who maintains the *Agrasandhanī*—the cosmic register recording every action, thought, and deed. The name combines *Chitra* (visible picture, explicit record) and *Gupta* (hidden, persistent reality).
+Oyantra derives its structural terminology from **Chitragupta** (Sanskrit: चित्रगुप्त), the divine scribe in Hindu mythology who maintains the *Agrasandhanī*—the cosmic register recording every action, thought, and deed. The name combines *Chitra* (visible picture, explicit record) and *Gupta* (hidden, persistent reality).
 
 Rather than an arbitrary aesthetic layer, this mythology provides a precise architectural metaphor for distributed, auditable state management:
 
-| Sanskrit Term | Concept Meaning | OpenYantra Component & Technical Function |
+| Sanskrit Term | Concept Meaning | Oyantra Component & Technical Function |
 |:---|:---|:---|
 | **Chitragupta** | The Hidden Scribe | `LedgerAgent`: Sole authorized writer enforcing atomic commits and schema validity |
 | **Agrasandhanī** | Cosmic Register | `📒 Agrasandhanī`: Immutable, append-only SHA-256 audit log sheet |
@@ -104,7 +104,7 @@ Rather than an arbitrary aesthetic layer, this mythology provides a precise arch
 | **Nidra** | Restorative Sleep | Background memory consolidation engine executing episodic clustering and preference promotion |
 | **Vichara** | Contemplative Inquiry | Cognitive drift engine simulating counterfactual failures across contradictory beliefs |
 | **Prana** | Life Breath | Transparent memory proxy gateway JIT-injecting context via OpenAI-compatible endpoints |
-| **Mandala** | Sacred Geometric Circle | Git-native team memory mesh synchronizing `.openyantra/mesh/mesh.jsonl` across peers |
+| **Mandala** | Sacred Geometric Circle | Git-native team memory mesh synchronizing `.oyantra/mesh/mesh.jsonl` across peers |
 | **Sutra-Baddha** | Bound by Thread | Code-level semantic anchoring bi-directionally linking `.ods` rows to AST symbols |
 | **Shuddhi** | Purification / Drain | Automated and interactive drainage workflows clearing review queues (`--drain`) |
 
@@ -114,7 +114,7 @@ Rather than an arbitrary aesthetic layer, this mythology provides a precise arch
 
 ### 3.1 The 15-Sheet Memory Schema
 
-OpenYantra partitions cognitive state across 15 structured sheets within `chitrapat.ods`. Each sheet enforces a standardized set of metadata columns: `Topic`, `Content`, `Confidence` (0.0–1.0), `Source` (Agent/User provenance), `Last Updated` (ISO-8601), and `Importance` (1–10).
+Oyantra partitions cognitive state across 15 structured sheets within `chitrapat.ods`. Each sheet enforces a standardized set of metadata columns: `Topic`, `Content`, `Confidence` (0.0–1.0), `Source` (Agent/User provenance), `Last Updated` (ISO-8601), and `Importance` (1–10).
 
 ```
  1. 👤 Identity (Svarupa)       -- Core user identity, role, bio, and operational bounds
@@ -136,15 +136,15 @@ OpenYantra partitions cognitive state across 15 structured sheets within `chitra
 
 ### 3.2 Dual-Engine Storage: ISO/IEC 26300 `.ods` and SQLite WAL
 
-While high-frequency agent swarms require sub-millisecond database lookups, human trust requires a file format that can be inspected without technical tools. OpenYantra resolves this tension through a **dual-engine synchronization model**:
+While high-frequency agent swarms require sub-millisecond database lookups, human trust requires a file format that can be inspected without technical tools. Oyantra resolves this tension through a **dual-engine synchronization model**:
 
 1. **The Canonical Store (`chitrapat.ods`):** The XML-based OpenDocument Spreadsheet is the permanent source of truth. If the local database is corrupted or deleted, it re-indexes directly from the `.ods` file.
-2. **The High-Performance Cache (`openyantra.sqlite`):** A local SQLite database configured with Write-Ahead Logging (`PRAGMA journal_mode=WAL;`), memory-mapped I/O (`PRAGMA mmap_size=268435456;`), and immediate synchronization. All CLI lookups, Desktop HUD queries, and MCP tools query SQLite with **<1ms read latency**.
+2. **The High-Performance Cache (`oyantra.sqlite`):** A local SQLite database configured with Write-Ahead Logging (`PRAGMA journal_mode=WAL;`), memory-mapped I/O (`PRAGMA mmap_size=268435456;`), and immediate synchronization. All CLI lookups, Desktop HUD queries, and MCP tools query SQLite with **<1ms read latency**.
 3. **Bi-Directional Re-Signing:** When a user modifies `chitrapat.ods` in LibreOffice, Chitragupta detects file hash modifications via OS file watchers, re-validates schema invariants, computes new SHA-256 Mudra signatures, and updates the SQLite WAL tables without data loss.
 
 ### 3.3 The Chitragupta Write Pipeline & Raksha Guard
 
-Every write to OpenYantra passes through an 8-stage deterministic verification pipeline:
+Every write to Oyantra passes through an 8-stage deterministic verification pipeline:
 
 ```
 [Agent or User Write Request]
@@ -208,7 +208,7 @@ VidyaKosha implements hybrid semantic search over structured tabular data using 
 
 $$\text{Score} = \text{Relevance} \times \left(1 + w_{\text{importance}} \times \frac{\text{Importance}}{10}\right) \times \text{Recency Decay}$$
 
-To prevent prompt bloat in multi-agent workflows, OpenYantra utilizes the **Apical Arbor Subspace Router**. Rather than injecting all 15 memory sheets into agent prompts, the router projects the prompt embedding against precomputed sheet centroids, dynamically activating only the minimal subspace required for the specific turn:
+To prevent prompt bloat in multi-agent workflows, Oyantra utilizes the **Apical Arbor Subspace Router**. Rather than injecting all 15 memory sheets into agent prompts, the router projects the prompt embedding against precomputed sheet centroids, dynamically activating only the minimal subspace required for the specific turn:
 - **Token Reduction:** Reduces prompt memory overhead by **-51.9%**.
 - **Routing Speed:** Executes in **5.4ms** on consumer CPUs.
 - **Precision:** Achieves **100.0% precision** against target domain benchmarks.
@@ -217,11 +217,11 @@ To prevent prompt bloat in multi-agent workflows, OpenYantra utilizes the **Apic
 
 In complex engineering workflows, knowledge is rarely isolated in single rows. The **Sutradhar** graph engine constructs a directed acyclic dependency graph linking related tasks, beliefs, code anchors, and project milestones across sheets.
 
-The **Sutra Compiler** (`openyantra/yantra_sutra.py`) traverses this dependency graph to assemble compact, topologically ordered context blocks. If two active beliefs overlap or if an older decision has been superseded, Sutra prunes the redundant branch, ensuring the agent's context window receives only the minimal, non-conflicting root constraints.
+The **Sutra Compiler** (`oyantra/yantra_sutra.py`) traverses this dependency graph to assemble compact, topologically ordered context blocks. If two active beliefs overlap or if an older decision has been superseded, Sutra prunes the redundant branch, ensuring the agent's context window receives only the minimal, non-conflicting root constraints.
 
 ### 3.6 Prana: Transparent Memory Gateway
 
-For developers utilizing AI-native code editors (Cursor, Windsurf) or autonomous CLI agents (Claude Code, Cline, Aider), installing custom MCP configurations or switching tools introduces friction. OpenYantra provides **Prana** (`yantra proxy`), a zero-configuration local reverse proxy:
+For developers utilizing AI-native code editors (Cursor, Windsurf) or autonomous CLI agents (Claude Code, Cline, Aider), installing custom MCP configurations or switching tools introduces friction. Oyantra provides **Prana** (`yantra proxy`), a zero-configuration local reverse proxy:
 
 ```
 [Cursor / Claude Code / Cline]
@@ -245,11 +245,11 @@ For developers utilizing AI-native code editors (Cursor, Windsurf) or autonomous
 
 Prana delivers two transformative capabilities:
 1. **Just-In-Time Context Injection:** Enriches the outgoing prompt with relevant architectural principles and unresolved loops within 3 milliseconds.
-2. **Passive Decision Harvesting:** OpenYantra inspects the response stream asynchronously, parsing newly declared architectural choices and tasks directly into the `Session Log` without requiring the model to trigger explicit tool calls.
+2. **Passive Decision Harvesting:** Oyantra inspects the response stream asynchronously, parsing newly declared architectural choices and tasks directly into the `Session Log` without requiring the model to trigger explicit tool calls.
 
 ### 3.7 Sutra-Baddha: Code-Level Semantic Anchoring
 
-OpenYantra bridges the semantic gap between high-level `.ods` memory rows and physical source code via **Semantic Code Anchors** (`yantra anchor`). Developers annotate source files using language-agnostic comment directives:
+Oyantra bridges the semantic gap between high-level `.ods` memory rows and physical source code via **Semantic Code Anchors** (`yantra anchor`). Developers annotate source files using language-agnostic comment directives:
 
 ```python
 # @yantra:belief(id=B-042, topic="sqlite-wal-mode")
@@ -260,11 +260,11 @@ def initialize_database():
 
 The anchor engine scans repositories using Python AST parsing (`ast.NodeVisitor`) and polyglot heuristics (TypeScript, Go, Rust, C++):
 - **Symbol Binding:** Anchors bind directly to their enclosing function or class symbol (`Class.method`).
-- **Architectural Drift Guard:** If an engineer alters code governed by a belief, or if a belief is marked `SUPERSEDED` in OpenYantra while code still references it, `yantra anchor check --strict` flags an architectural drift violation in CI/CD pipelines.
+- **Architectural Drift Guard:** If an engineer alters code governed by a belief, or if a belief is marked `SUPERSEDED` in Oyantra while code still references it, `yantra anchor check --strict` flags an architectural drift violation in CI/CD pipelines.
 
 ### 3.8 Nidra & Nidra-Vichara: Autonomous Sleep & Cognitive Drift
 
-Biological cognition relies on slow-wave sleep to consolidate short-term episodic experiences into stable long-term semantic structures. OpenYantra mimics this process via the **Nidra Sleep Engine** (`yantra dream`):
+Biological cognition relies on slow-wave sleep to consolidate short-term episodic experiences into stable long-term semantic structures. Oyantra mimics this process via the **Nidra Sleep Engine** (`yantra dream`):
 
 1. **Episodic Clustering:** Consolidates hundreds of raw session log rows into high-level milestone summaries.
 2. **Open Loop Auto-Resolution:** Identifies tasks and loops that were resolved during daytime work sessions and marks them closed.
@@ -282,20 +282,20 @@ To prevent cognitive degeneration over months of operation, **Nidra-Vichara** ev
 
 Scaling agent memory to software engineering teams requires sharing architectural consensus across repositories without centralized cloud databases. **Mandala** (`yantra mesh`) establishes a decentralized, peer-to-peer team memory mesh:
 
-- **Portable Mesh Store:** Architectural beliefs, tasks, and project records are serialized as deterministic, line-delimited cryptographic JSON records at `.openyantra/mesh/mesh.jsonl` within the git repository.
+- **Portable Mesh Store:** Architectural beliefs, tasks, and project records are serialized as deterministic, line-delimited cryptographic JSON records at `.oyantra/mesh/mesh.jsonl` within the git repository.
 - **Git Push/Pull Synchronization:** Team members exchange memory using existing git primitives (`yantra mesh push`, `yantra mesh pull`).
 - **Deterministic Cryptographic Reconciliation:** Monotonically merges non-conflicting team records. If two developers write conflicting beliefs, neither is overwritten; the conflict is quarantined into `SHEET_CORRECTIONS` for team lead review.
 - **Swarm SoulMatrix Partitioning:** Multi-agent swarms operate with partitioned persona namespaces (`@architect`, `@coder`, `@tester`, `@security`, `@devops`). Agents share foundational repository beliefs while maintaining isolated task queues and scratchpads, eliminating context contamination and prompt bloat.
 
 ---
 
-## 4. Agent Memory Atlas Hardening (v7.1.0)
+## 4. Agent Memory Atlas Hardening (v1.0.0)
 
-Independent architectural evaluation against the **Agent Memory Atlas** benchmark (`https://neoneye.github.io/agent-memory-atlas/systems/openyantra`) revealed several frontier edge cases in long-term agent persistence. OpenYantra v7.1.0 implements comprehensive hardening across five core dimensions:
+Independent architectural evaluation against the **Agent Memory Atlas** benchmark (`https://neoneye.github.io/agent-memory-atlas/systems/oyantra`) revealed several frontier edge cases in long-term agent persistence. Oyantra v1.0.0 implements comprehensive hardening across five core dimensions:
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────────┐
-│                 Agent Memory Atlas Hardening Pillars (v7.1.0)               │
+│                 Agent Memory Atlas Hardening Pillars (v1.0.0)               │
 ├────────────────────────────────┬────────────────────────────────────────────┤
 │ 1. Human Review Drain Queues   │ --drain CLI flag & programmatic API to     │
 │    (Corrections & Quarantine)  │ clear backlogged review queues cleanly     │
@@ -318,14 +318,14 @@ Independent architectural evaluation against the **Agent Memory Atlas** benchmar
 
 While the Chitragupta pattern safely diverts conflicting writes to `SHEET_CORRECTIONS` and security threats to `SHEET_QUARANTINE`, high-throughput multi-agent swarms can cause unreviewed items to accumulate indefinitely. 
 
-Version 7.1.0 introduces the **Drain Protocol**:
-- **Programmatic APIs:** `drain_corrections(auto_approve=False)` and `drain_quarantine(auto_quarantine=False)` in `openyantra/core.py`.
+Version 1.0.0 introduces the **Drain Protocol**:
+- **Programmatic APIs:** `drain_corrections(auto_approve=False)` and `drain_quarantine(auto_quarantine=False)` in `oyantra/core.py`.
 - **CLI Workflows:** `yantra corrections --drain` and `yantra quarantine --drain` allow human operators to review pending queues sequentially with one-key decisions (Approve `[y]`, Reject `[n]`, Skip `[s]`, Quit `[q]`), or run automated batch drainage in headless CI environments (`--yes`).
 - **Audit Logging:** Every drained item generates an immutable SHA-256 Mudra record in `SHEET_AGRASANDHANI`, ensuring zero silent deletions.
 
 ### 4.2 Topic-Scoped Tombstones and Lifecycle Filtering
 
-Prior memory architectures relied on either destructive row deletion or ambiguous boolean flags, leading to accidental context loss or resurrection. OpenYantra v7.1.0 introduces formal **Memory Lifecycle States**:
+Prior memory architectures relied on either destructive row deletion or ambiguous boolean flags, leading to accidental context loss or resurrection. Oyantra v1.0.0 introduces formal **Memory Lifecycle States**:
 
 $$\text{State} \in \{\text{ACTIVE}, \text{SUPERSEDED}, \text{TOMBSTONED}\}$$
 
@@ -336,20 +336,20 @@ $$\text{State} \in \{\text{ACTIVE}, \text{SUPERSEDED}, \text{TOMBSTONED}\}$$
 
 In distributed git-native workflows, when Developer A deletes an obsolete architectural constraint and pushes to git, Developer B's local repository must not resurrect the deleted memory during `mesh pull`.
 
-Mandala v7.1.0 implements **Deterministic Tombstone Precedence**:
-- Tombstones are committed to `.openyantra/mesh/mesh.jsonl` as first-class cryptographic records.
+Mandala v1.0.0 implements **Deterministic Tombstone Precedence**:
+- Tombstones are committed to `.oyantra/mesh/mesh.jsonl` as first-class cryptographic records.
 - During `yantra mesh pull`, incoming tombstones unconditionally supersede older active records sharing the same topic.
 - A dedicated synchronization helper (`sync_tombstones()`) guarantees that tombstoned state propagates monotonically across all team clones without zombie resurrects.
 
 ### 4.4 Strict Lock Timeout & Concurrency Safety
 
-To prevent process hangs and deadlocks when dozens of subagents write simultaneously in autonomous loops, OpenYantra enforces strict file lock timeouts:
-- The lock acquisition timeout is bounded to `lock_timeout_seconds=5.0` (configurable via `OPENYANTRA_LOCK_TIMEOUT`).
+To prevent process hangs and deadlocks when dozens of subagents write simultaneously in autonomous loops, Oyantra enforces strict file lock timeouts:
+- The lock acquisition timeout is bounded to `lock_timeout_seconds=5.0` (configurable via `OYANTRA_LOCK_TIMEOUT`).
 - Contended processes immediately raise clear concurrency exceptions rather than hanging indefinitely, allowing agents to back off and retry gracefully.
 
 ### 4.5 Cognitive Model Context Protocol (MCP) Integration
 
-OpenYantra exposes all memory operations natively to Claude Desktop, Cursor, and Windsurf via the Model Context Protocol:
+Oyantra exposes all memory operations natively to Claude Desktop, Cursor, and Windsurf via the Model Context Protocol:
 - `yantra_search`: Hybrid search with lifecycle state filtering (`active`, `superseded`, `tombstoned`).
 - `yantra_write`: Atomic writes routed through Chitragupta and Raksha.
 - `yantra_tombstone`: Topic-scoped soft deletion with auditable provenance.
@@ -360,7 +360,7 @@ OpenYantra exposes all memory operations natively to Claude Desktop, Cursor, and
 
 ## 5. Multi-Interface Ecosystem
 
-OpenYantra recognizes that different tasks demand different interaction models. The system exposes a unified, synchronized cognitive layer across seven interfaces:
+Oyantra recognizes that different tasks demand different interaction models. The system exposes a unified, synchronized cognitive layer across seven interfaces:
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────────┐
@@ -391,7 +391,7 @@ OpenYantra recognizes that different tasks demand different interaction models. 
 
 ### 6.1 Four Rounds of Global Multi-Model Stress-Testing
 
-OpenYantra's architecture was subjected to four independent rounds of adversarial review by 8 frontier AI models across 3 continents (USA, France, China):
+Oyantra's architecture was subjected to four independent rounds of adversarial review by 8 frontier AI models across 3 continents (USA, France, China):
 
 | Model | Country | Key Architectural Contribution |
 |:---|:---:|:---|
@@ -435,7 +435,7 @@ Offline memory consolidation benchmarks measured on Apple M-series hardware:
 
 ## 7. Comparative Analysis with Related Systems
 
-| Architectural Dimension | Plain Text Notes | Cloud Vector DB | MemGPT / Letta | Mem0 | Zep | **OpenYantra v7.1.0** |
+| Architectural Dimension | Plain Text Notes | Cloud Vector DB | MemGPT / Letta | Mem0 | Zep | **Oyantra v1.0.0** |
 |:---|:---:|:---:|:---:|:---:|:---:|:---:|
 | **Human Readable (Spreadsheet)** | ✅ | ❌ | ❌ | ❌ | ❌ | ✅ **(ISO/IEC 26300)** |
 | **User Direct Editability** | ✅ | ❌ | ❌ | ❌ | ⚠️ | ✅ **(Dharma-Adesh)** |
@@ -470,8 +470,8 @@ Offline memory consolidation benchmarks measured on Apple M-series hardware:
 | **v6.3** | *Prana* | Transparent Memory Gateway (`http://127.0.0.1:7332/v1`) with JIT context injection and passive decision harvesting. |
 | **v6.5** | *Sutra-Baddha* | AST-aware code-level semantic anchoring linking `.ods` rows to code symbols; architectural drift CI gate. |
 | **v6.6** | *Vichara* | Cognitive Drift engine; counterfactual failure simulation; pairwise contradiction matrix. |
-| **v7.0** | *Mandala* | Git-native team memory mesh (`.openyantra/mesh/mesh.jsonl`); Swarm SoulMatrix persona partitioning (`@architect`, `@coder`, etc.). |
-| **v7.1** | *Atlas* | **Agent Memory Atlas Hardening:** Interactive/automated human review drain queues (`--drain`); topic-scoped tombstones; deterministic mesh tombstone propagation; strict lock timeouts (5.0s); cognitive MCP suite. |
+| **v1.0** | *Mandala* | Git-native team memory mesh (`.oyantra/mesh/mesh.jsonl`); Swarm SoulMatrix persona partitioning (`@architect`, `@coder`, etc.). |
+| **v1.0** | *Atlas* | **Agent Memory Atlas Hardening:** Interactive/automated human review drain queues (`--drain`); topic-scoped tombstones; deterministic mesh tombstone propagation; strict lock timeouts (5.0s); cognitive MCP suite. |
 
 ---
 
@@ -485,7 +485,7 @@ Offline memory consolidation benchmarks measured on Apple M-series hardware:
 
 ## 10. Regional & Regulatory Compliance
 
-By grounding persistent memory in local files governed exclusively by the end user, OpenYantra is compliant by design with major global privacy frameworks:
+By grounding persistent memory in local files governed exclusively by the end user, Oyantra is compliant by design with major global privacy frameworks:
 - **India (DPDP Act 2023):** The user acts as the sole Data Principal and Data Fiduciary; no personal data transfers to overseas cloud servers without consent.
 - **European Union (GDPR & EU AI Act):** Fully satisfies the Right of Access (Art. 15), Right to Rectification (Art. 16), and Right to Erasure (Art. 17) simply by opening the spreadsheet and editing rows.
 - **United States (CCPA/CPRA, HIPAA):** Healthcare and financial organizations can deploy agentic AI locally without transmitting protected health information (PHI) to third-party memory APIs.
@@ -494,9 +494,9 @@ By grounding persistent memory in local files governed exclusively by the end us
 
 ## 11. Conclusion
 
-OpenYantra addresses the personal and team AI memory crisis by returning sovereignty to the human user. By establishing an open-standard spreadsheet as the canonical ground truth, accelerating it with local SQLite WAL caching, and securing writes through the Chitragupta pattern and Raksha guard, OpenYantra bridges human transparency and machine speed.
+Oyantra addresses the personal and team AI memory crisis by returning sovereignty to the human user. By establishing an open-standard spreadsheet as the canonical ground truth, accelerating it with local SQLite WAL caching, and securing writes through the Chitragupta pattern and Raksha guard, Oyantra bridges human transparency and machine speed.
 
-With Version 7.1.0, the additions of the Mandala git-native team mesh, the Prana transparent gateway proxy, AST-aware code anchors, on-device neural engine sleep consolidation, and Agent Memory Atlas hardening create an auditable, unshakeable memory standard for the agentic era.
+With Version 1.0.0, the additions of the Mandala git-native team mesh, the Prana transparent gateway proxy, AST-aware code anchors, on-device neural engine sleep consolidation, and Agent Memory Atlas hardening create an auditable, unshakeable memory standard for the agentic era.
 
 *The record exists to serve the remembered, not the recorder.*
 
@@ -515,7 +515,7 @@ With Version 7.1.0, the additions of the Mandala git-native team mesh, the Prana
 
 ## Acknowledgements
 
-OpenYantra was conceived and built by **Revanth Levaka** in Hyderabad, India.
+Oyantra was conceived and built by **Revanth Levaka** in Hyderabad, India.
 
 Special appreciation to the global multi-model panel—spanning research laboratories across the United States, France, and China—whose adversarial reviews and stress tests forged the architectural rigor of the Chitragupta pattern.
 

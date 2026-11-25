@@ -1,4 +1,4 @@
-# OpenYantra Changelog
+# Oyantra Changelog
 
 All notable changes documented here. Follows semantic versioning.
 
@@ -18,14 +18,14 @@ All notable changes documented here. Follows semantic versioning.
 ## [6.1.0] -- 2026-11-07 ("Akasha & Sutra")
 
 ### Added
-- **OpenYantra Desktop App v1.0.0** (`openyantra/desktop.py`):
+- **Oyantra Desktop App v1.0.0** (`oyantra/desktop.py`):
   - Ultra-lightweight native OS window launcher using `pywebview` (< 15MB binary, zero Electron bloat).
   - Floating Raycast/Spotlight-style HUD palette (`UI/v4/hud.html`) triggered via `Cmd+Shift+Y` (macOS) / `Ctrl+Shift+Y` (Windows/Linux) directly over Cursor and VS Code.
   - Quick-capture with auto-routing prefixes (`#project`, `@person`, `!urgent`), live semantic recall search, and 1-click sleep consolidation.
-- **Git Commit Auto-Ingest Hook** (`openyantra/yantra_git.py`):
+- **Git Commit Auto-Ingest Hook** (`oyantra/yantra_git.py`):
   - `yantra hook install [repo]`: Installs a git post-commit hook that automatically indexes commits, branches, messages, and diff file lists into `Session Log`.
   - `yantra hook run`: Ingests the latest commit on demand.
-- **Cyberpunk Terminal TUI** (`openyantra/yantra_tui.py`):
+- **Cyberpunk Terminal TUI** (`oyantra/yantra_tui.py`):
   - Interactive terminal dashboard (`yantra tui`) with ANSI styling, live loop tracking, active projects, recent decisions, and hotkeys.
 - **Expanded Test Suite**:
   - 68 automated unit and integration tests passing with 100% success rate across 15 test files.
@@ -33,20 +33,20 @@ All notable changes documented here. Follows semantic versioning.
 ## [6.0.0] -- 2026-11-07 ("Sutra & Nidra")
 
 ### Added
-- **Raksha Secret & Credential Redactor Guard** (`openyantra/yantra_security.py`):
+- **Raksha Secret & Credential Redactor Guard** (`oyantra/yantra_security.py`):
   - Automatically intercepts writes to the Chitrapat ledger and redacts Anthropic, OpenAI, AWS, GitHub, Google API keys, Slack tokens, and private keys.
-- **1-Click MCP Auto-Configurator** (`openyantra/mcp_setup.py`):
+- **1-Click MCP Auto-Configurator** (`oyantra/mcp_setup.py`):
   - `yantra mcp setup [--client all|claude|cursor]`: Safely configures Claude Desktop and Cursor JSON configs with automatic backups.
-- **Nidra: Autonomous Sleep & Memory Consolidation Engine** (`openyantra/yantra_nidra.py`):
+- **Nidra: Autonomous Sleep & Memory Consolidation Engine** (`oyantra/yantra_nidra.py`):
   - `yantra dream` / `yantra consolidate`: Clusters episodic session logs, resolves expired and fulfilled open loops, and promotes repeated user preferences into `Beliefs & Principles`.
   - Integrates with local Ollama (`http://localhost:11434`) with deterministic heuristic fallbacks.
-- **Bi-Directional Obsidian Markdown Vault Sync** (`openyantra/yantra_vault.py`):
+- **Bi-Directional Obsidian Markdown Vault Sync** (`oyantra/yantra_vault.py`):
   - `yantra vault export [dir]`: Converts Chitrapat into structured Markdown with YAML frontmatter and wikilinks.
-  - `yantra vault import [dir]`: Ingests user-checked boxes (`- [x]`) and inbox notes from Obsidian back into OpenYantra.
+  - `yantra vault import [dir]`: Ingests user-checked boxes (`- [x]`) and inbox notes from Obsidian back into Oyantra.
   - `yantra vault sync [dir]`: Bi-directional synchronization.
-- **Drop-in Framework Adapters** (`openyantra/adapters/`):
-  - `OpenYantraChatMessageHistory` and `OpenYantraRetriever` for LangChain and LangGraph.
-  - `OpenYantraCrewMemory` for multi-agent CrewAI teams.
+- **Drop-in Framework Adapters** (`oyantra/adapters/`):
+  - `OyantraChatMessageHistory` and `OyantraRetriever` for LangChain and LangGraph.
+  - `OyantraCrewMemory` for multi-agent CrewAI teams.
 - **FastAPI UI & Dashboard v6 Enhancements**:
   - Resolved Python 3.9 type evaluation crashes.
   - Added 1-click `🌙 Dream` and `📓 Sync Vault` buttons directly to dashboard header.
@@ -68,7 +68,7 @@ All notable changes documented here. Follows semantic versioning.
 - Context tab in dashboard with mode presets (default, creative, analytical, conversational)
 - **Setu Sync Durability**: `_sync_state` table for crash-safe reconciliation, LibreOffice lockfile detection, ODS header validation
 - 1MB clipboard guard in `yantra_context.py`
-- `db_engine` (SyncEngine) instantiated in `OpenYantra.__init__` for SQLite graph access
+- `db_engine` (SyncEngine) instantiated in `Oyantra.__init__` for SQLite graph access
 
 ### Changed
 - Dashboard read endpoints (`/api/sheet/{name}`) now prefer SQLite via `SyncEngine.read()` for 2ms query times, with ODS fallback
@@ -79,7 +79,7 @@ All notable changes documented here. Follows semantic versioning.
 ### Architecture
 - SyncEngine extended with graph capabilities (Sutradhar): edges table with uniqueness constraints and bidirectional indexes
 - Recursive CTE traversal supports forward and reverse edge walking with `instr()` cycle guard
-- Auto-edge inference runs on every write via `OpenYantra.request_write()` hook
+- Auto-edge inference runs on every write via `Oyantra.request_write()` hook
 
 ## [4.1.0] -- 2026-05-20
 
@@ -105,8 +105,8 @@ All notable changes documented here. Follows semantic versioning.
 - ChitraGupta Agent integration with local and remote AI APIs
 - Settings Dashboard in Web UI to manage AI models, API keys, OAuth, and font sizes
 - Dynamic Font Scaling across all Web UI tabs
-- Command-line interface availability via `openyantra.cli` entry points
-- Complete codebase restructure to python standard `openyantra` package and pyproject.toml
+- Command-line interface availability via `oyantra.cli` entry points
+- Complete codebase restructure to python standard `oyantra` package and pyproject.toml
 - Revamped GitHub repository layout moving web files to `website/` for Cloudflare deployment
 - Added automated SEO elements: sitemap.xml, robots.txt, manifest.json
 
@@ -153,10 +153,10 @@ All notable changes documented here. Follows semantic versioning.
 - `yantra context` CLI command -- copy context to clipboard
 
 ### Changed
-- `openyantra.py` VERSION: `2.8` -> `3.0.0`
+- `oyantra.py` VERSION: `2.8` -> `3.0.0`
 - All version strings updated throughout codebase
-- `build_context_markdown()` method added to `OpenYantra` class
-- `morning_brief()` method added to `OpenYantra` class
+- `build_context_markdown()` method added to `Oyantra` class
+- `morning_brief()` method added to `Oyantra` class
 
 ### Fixed
 - All em dashes removed from documentation (v2.13.0 regression cleanup)
@@ -168,7 +168,7 @@ All notable changes documented here. Follows semantic versioning.
 - Removed phantom commands `yantra oracle`, `yantra export` from README
 - Duplicate version history entries in README removed
 - `index.html` nav Docs link now points to `visual-guide.html`
-- `index.html` nav now links to `openyantra-brand-manual.html`
+- `index.html` nav now links to `oyantra-brand-manual.html`
 
 ### Architecture (Round 5 stress test, 7 models)
 - 7/7 consensus: SQLite WAL as operational backend (ODS as export)
@@ -186,7 +186,7 @@ All notable changes documented here. Follows semantic versioning.
 
 ### Added
 - `visual-guide.html` -- interactive architecture diagram (dark/light mode)
-- `openyantra-brand-manual.html` -- full brand identity and design system
+- `oyantra-brand-manual.html` -- full brand identity and design system
 - `assets/brand/` -- SVG logo mark, horizontal logo, minimal mark, favicon
 - `assets/screenshots/` -- screenshot HTML files for web UI, CLI, banner
 

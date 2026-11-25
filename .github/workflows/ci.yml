@@ -1,4 +1,4 @@
-name: OpenYantra CI
+name: Oyantra CI
 
 on:
   push:
@@ -73,7 +73,7 @@ jobs:
 
       - name: Verify Python byte-compilation (Syntax Integrity)
         run: |
-          python -m compileall openyantra
+          python -m compileall oyantra
 
       - name: Run Pytest Suite
         run: |

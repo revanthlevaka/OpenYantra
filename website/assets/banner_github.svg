@@ -36,9 +36,9 @@
   <text x="590" y="190" font-family="'IBM Plex Mono',monospace" font-size="56" font-weight="300" fill="#e8e5de" letter-spacing="2">Yantra</text>
   <text x="422" y="235" font-family="'IBM Plex Sans',sans-serif" font-size="18" font-weight="300" fill="rgba(232,229,222,0.45)">The Sacred Memory Machine -- personal AI memory for one human</text>
   <!-- Stats row -->
-  <text x="422" y="300" font-family="'IBM Plex Mono',monospace" font-size="13" fill="rgba(232,229,222,0.45)" letter-spacing="1">v7.0.0</text>
+  <text x="422" y="300" font-family="'IBM Plex Mono',monospace" font-size="13" fill="rgba(232,229,222,0.45)" letter-spacing="1">v1.0.0</text>
   <text x="480" y="300" font-family="'IBM Plex Mono',monospace" font-size="13" fill="rgba(255,255,255,0.08)">|</text>
   <text x="494" y="300" font-family="'IBM Plex Mono',monospace" font-size="13" fill="rgba(232,229,222,0.25)" letter-spacing="1">MIT + CC0</text>
   <text x="600" y="300" font-family="'IBM Plex Mono',monospace" font-size="13" fill="rgba(255,255,255,0.08)">|</text>
-  <text x="614" y="300" font-family="'IBM Plex Mono',monospace" font-size="13" fill="rgba(232,229,222,0.25)" letter-spacing="1">github.com/revanthlevaka/OpenYantra</text>
+  <text x="614" y="300" font-family="'IBM Plex Mono',monospace" font-size="13" fill="rgba(232,229,222,0.25)" letter-spacing="1">github.com/revanthlevaka/Oyantra</text>
 </svg>

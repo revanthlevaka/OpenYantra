@@ -10,13 +10,13 @@ excluded from populated read/retrieval paths:
 6. Repeated consolidation runs do not duplicate beliefs.
 """
 
-from openyantra.core import OpenYantra, WriteRequest, SHEET_TASKS, SHEET_BELIEFS
-from openyantra.yantra_nidra import NidraConsolidator
+from oyantra.core import Oyantra, WriteRequest, SHEET_TASKS, SHEET_BELIEFS
+from oyantra.yantra_nidra import NidraConsolidator
 
 
 def test_quarantined_material_excluded_from_retrieval(tmp_path):
     oy_file = tmp_path / "chitrapat.ods"
-    oy = OpenYantra(oy_file)
+    oy = Oyantra(oy_file)
     oy.bootstrap(user_name="Safety Tester", occupation="Security Engineer")
 
     # Add a legitimate task so context is populated
@@ -64,7 +64,7 @@ def test_quarantined_material_excluded_from_retrieval(tmp_path):
 
 def test_resolved_loops_excluded_from_active_context(tmp_path):
     oy_file = tmp_path / "chitrapat.ods"
-    oy = OpenYantra(oy_file)
+    oy = Oyantra(oy_file)
     oy.bootstrap(user_name="Loop Tester", occupation="Engineer")
 
     # Add two loops
@@ -86,7 +86,7 @@ def test_resolved_loops_excluded_from_active_context(tmp_path):
 
 def test_completed_tasks_excluded_from_active_context(tmp_path):
     oy_file = tmp_path / "chitrapat.ods"
-    oy = OpenYantra(oy_file)
+    oy = Oyantra(oy_file)
     oy.bootstrap(user_name="Task Tester", occupation="Developer")
 
     oy.add_task(task="Deploy staging environment", project="Infra", priority="High")
@@ -115,7 +115,7 @@ def test_completed_tasks_excluded_from_active_context(tmp_path):
 
 def test_filtered_noise_excluded_from_sheets_and_context(tmp_path):
     oy_file = tmp_path / "chitrapat.ods"
-    oy = OpenYantra(oy_file)
+    oy = Oyantra(oy_file)
     oy.bootstrap(user_name="Filter Tester", occupation="QA")
 
     # Add real task
@@ -147,7 +147,7 @@ def test_filtered_noise_excluded_from_sheets_and_context(tmp_path):
 
 def test_reverted_decisions_excluded_from_preference_promotion(tmp_path):
     oy_file = tmp_path / "chitrapat.ods"
-    oy = OpenYantra(oy_file)
+    oy = Oyantra(oy_file)
     oy.bootstrap(user_name="Revert Tester", occupation="Engineer")
 
     # Log an active session decision
@@ -184,7 +184,7 @@ def test_reverted_decisions_excluded_from_preference_promotion(tmp_path):
 
 def test_repeated_consolidation_does_not_duplicate_beliefs(tmp_path):
     oy_file = tmp_path / "chitrapat.ods"
-    oy = OpenYantra(oy_file)
+    oy = Oyantra(oy_file)
     oy.bootstrap(user_name="Dedup Tester", occupation="Engineer")
 
     oy.log_session(

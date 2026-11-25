@@ -27,7 +27,7 @@ htmlcov/
 .DS_Store
 Thumbs.db
 
-# OpenYantra runtime / user data
+# Oyantra runtime / user data
 chitrapat.ods
 cognitive_memories.json
 sanchitta.json
@@ -51,5 +51,5 @@ vidyakosha_centroids.json
 # Scratch files
 scratch/
 
-# OpenYantra local runtime data
-.openyantra/
+# Oyantra local runtime data
+.oyantra/

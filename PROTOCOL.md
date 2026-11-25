@@ -1,9 +1,9 @@
-# OpenYantra Protocol Specification -- v7.0.0
+# Oyantra Protocol Specification -- v1.0.0
 
 > *"Your purpose is to stay in the minds of all people and record their thoughts and deeds."*
 > -- Brahma to Chitragupta
 
-> **OpenYantra** -- The Sacred Memory Machine
+> **Oyantra** -- The Sacred Memory Machine
 > Protocol License: CC0 1.0 Universal (Public Domain)
 
 ---
@@ -20,12 +20,12 @@
 | v2.12 | Oracle cross-reference engine, export, doc unification |
 | v5.0 | Sutradhar SQLite WAL graph edge storage, Sutra pruning engine, Passkey (WebAuthn) lock |
 | v6.0 | Raksha credential redactor, 1-Click MCP auto-setup, Nidra sleep engine, Obsidian vault sync |
-| v6.1 | OpenYantra Desktop v1.0 HUD (`Cmd+Shift+Y`), Git auto-ingest hook, Cyberpunk Terminal TUI |
+| v6.1 | Oyantra Desktop v1.0 HUD (`Cmd+Shift+Y`), Git auto-ingest hook, Cyberpunk Terminal TUI |
 | v6.3 | Transparent Local Memory Gateway (`yantra proxy`) with sub-3ms JIT centroid routing |
 | v6.4 | Ambient OS Menu Bar & Workspace Detection (`yantra menubar`) across macOS, Linux, Windows |
 | v6.5 | Code-Level Semantic Anchoring (`@yantra` AST directives & living memory links) |
 | v6.6 | Counterfactual Dreaming & Cognitive Drift Engine (Nidra-Vichara pairwise contradiction matrix) |
-| v7.0 | Git-Native Team Memory Mesh (`yantra mesh`) & Subagent Soul Matrix partitioning |
+| v1.0 | Git-Native Team Memory Mesh (`yantra mesh`) & Subagent Soul Matrix partitioning |
 
 ---
 
@@ -52,14 +52,14 @@
 
 ## 1. File Format
 
-OpenYantra uses **OpenDocument Spreadsheet (`.ods`)** -- ISO/IEC 26300.
+Oyantra uses **OpenDocument Spreadsheet (`.ods`)** -- ISO/IEC 26300.
 
 Free on: Linux (LibreOffice), macOS (LibreOffice), Windows (LibreOffice), Android (Collabora), iOS (Collabora).
 
 ### Directory structure
 
 ```
-~/openyantra/
+~/oyantra/
 ├── chitrapat.ods         ← active memory (Chitrapat)
 ├── sanchitta.json        ← pending write queue (Sanchitta)
 ├── vidyakosha.faiss      ← vector index (VidyaKosha)
@@ -183,7 +183,7 @@ CLI: `yantra inbox "text"`
 ### System Prompt Block (v2.12)
 
 ```
-[OPENYANTRA CONTEXT -- v2.12 | Chitragupta-secured]
+[OYANTRA CONTEXT -- v2.12 | Chitragupta-secured]
 User: {Name} | {Occupation} | {Location}
 Active Projects (Karma): {Project} → {NextStep}
 Open Loops (Anishtha, top 15): [{Priority}] {Topic} -- {Context}
@@ -191,7 +191,7 @@ Goals (Sankalpa): {Goal}
 Tasks (Kartavya): {Task}
 Alerts: 📥 {N} unrouted · ✏️ {N} corrections pending
 Agent Instructions (Niyama): {Instruction}
-[/OPENYANTRA CONTEXT]
+[/OYANTRA CONTEXT]
 ```
 
 ---
@@ -288,10 +288,10 @@ Priority order:
 
 | Profile | Law | Key additions |
 |---|---|---|
-| **OpenYantra-IN** 🇮🇳 | DPDP Act 2023 | `Consent_Flag`, `Localisation_Tag` |
-| **OpenYantra-EU** 🇪🇺 | GDPR, EU AI Act | `Data_Classification`, `Retention_Policy` |
-| **OpenYantra-US** 🇺🇸 | CCPA, HIPAA | `Sensitivity_Tag`, `PHI_Flag` |
-| **OpenYantra-CN** 🇨🇳 | PIPL, DSL | `Owner_Role`, `Domain_Tag` |
+| **Oyantra-IN** 🇮🇳 | DPDP Act 2023 | `Consent_Flag`, `Localisation_Tag` |
+| **Oyantra-EU** 🇪🇺 | GDPR, EU AI Act | `Data_Classification`, `Retention_Policy` |
+| **Oyantra-US** 🇺🇸 | CCPA, HIPAA | `Sensitivity_Tag`, `PHI_Flag` |
+| **Oyantra-CN** 🇨🇳 | PIPL, DSL | `Owner_Role`, `Domain_Tag` |
 
 ---
 

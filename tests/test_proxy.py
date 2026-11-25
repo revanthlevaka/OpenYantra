@@ -1,13 +1,13 @@
 """
-tests/test_proxy.py -- Unit and Integration tests for OpenYantra Transparent Memory Gateway (v6.3.0).
+tests/test_proxy.py -- Unit and Integration tests for Oyantra Transparent Memory Gateway (v6.3.0).
 """
 
 import pytest
 from unittest.mock import MagicMock, patch
 from starlette.testclient import TestClient
 
-from openyantra.core import OpenYantra
-from openyantra.proxy import (
+from oyantra.core import Oyantra
+from oyantra.proxy import (
     VERSION,
     YantraGateway,
     extract_user_prompt,
@@ -18,7 +18,7 @@ from openyantra.proxy import (
 @pytest.fixture
 def mock_oy(tmp_path):
     oy_file = tmp_path / "chitrapat.ods"
-    oy = OpenYantra(oy_file)
+    oy = Oyantra(oy_file)
     oy.bootstrap(user_name="Gateway Dev", occupation="Systems Architect")
     # Add a belief and an open loop for context injection tests
     oy.log_session(
@@ -34,7 +34,7 @@ def mock_oy(tmp_path):
 def test_extract_user_prompt_string():
     messages = [
         {"role": "system", "content": "You are an assistant."},
-        {"role": "user", "content": "How do I configure OpenYantra?"},
+        {"role": "user", "content": "How do I configure Oyantra?"},
         {"role": "assistant", "content": "Run yantra bootstrap."},
         {"role": "user", "content": "Can I use it with Cursor?"}
     ]
@@ -107,7 +107,7 @@ def test_gateway_health_endpoint(mock_oy):
     assert resp.status_code == 200
     data = resp.json()
     assert data["status"] == "healthy"
-    assert data["service"] == "openyantra-gateway"
+    assert data["service"] == "oyantra-gateway"
     assert data["version"] == VERSION
     assert "upstream" in data
     assert "active_project" in data
@@ -120,7 +120,7 @@ def test_gateway_landing_page(mock_oy):
     resp = client.get("/")
     assert resp.status_code == 200
     assert "text/html" in resp.headers["content-type"]
-    assert "OpenYantra Memory Gateway" in resp.text
+    assert "Oyantra Memory Gateway" in resp.text
     assert "Base URL: http://127.0.0.1:7332/v1" in resp.text
 
 
@@ -132,7 +132,7 @@ def test_gateway_models_endpoint_fallback(mock_oy):
     assert resp.status_code == 200
     data = resp.json()
     model_ids = [m["id"] for m in data.get("data", [])]
-    assert "openyantra-memory-proxy" in model_ids
+    assert "oyantra-memory-proxy" in model_ids
     assert "claude-3-5-sonnet" in model_ids
 
 
@@ -218,7 +218,7 @@ def test_gateway_passive_harvesting(mock_oy):
         gw._async_harvest_turn(
             user_prompt="Let's decide on the cache strategy.",
             assistant_response="Agreed to: We decided to use Redis for transient sessions.",
-            project_scope="OpenYantra"
+            project_scope="Oyantra"
         )
     )
 

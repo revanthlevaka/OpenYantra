@@ -5,7 +5,7 @@ Tests: edges table, add_edge, delete_edge, get_edges, traverse CTE, infer_edges
 
 import pytest
 
-from openyantra.yantra_sqlite import SyncEngine
+from oyantra.yantra_sqlite import SyncEngine
 
 
 @pytest.fixture
@@ -20,13 +20,13 @@ class TestEdgeCRUD:
     """Test add_edge, get_edges, delete_edge."""
 
     def test_add_edge_creates(self, engine):
-        result = engine.add_edge("projects", "OpenYantra", "tasks", "Build UI", "belongs_to")
+        result = engine.add_edge("projects", "Oyantra", "tasks", "Build UI", "belongs_to")
         assert result["status"] == "created"
         assert result["edge_id"] is not None
 
     def test_add_edge_idempotent(self, engine):
-        r1 = engine.add_edge("projects", "OpenYantra", "tasks", "Build UI", "belongs_to")
-        r2 = engine.add_edge("projects", "OpenYantra", "tasks", "Build UI", "belongs_to")
+        r1 = engine.add_edge("projects", "Oyantra", "tasks", "Build UI", "belongs_to")
+        r2 = engine.add_edge("projects", "Oyantra", "tasks", "Build UI", "belongs_to")
         assert r1["status"] == "created"
         assert r2["status"] == "exists"
         assert r1["edge_id"] == r2["edge_id"]
@@ -111,14 +111,14 @@ class TestInferEdges:
     """Test auto-edge inference."""
 
     def test_infer_task_project_edge(self, engine):
-        engine.infer_edges("tasks", {"task": "Build frontend", "project": "OpenYantra"})
+        engine.infer_edges("tasks", {"task": "Build frontend", "project": "Oyantra"})
         edges = engine.get_edges(source_type="tasks")
         assert len(edges) == 1
         assert edges[0]["target_type"] == "projects"
-        assert edges[0]["target_id"] == "OpenYantra"
+        assert edges[0]["target_id"] == "Oyantra"
 
     def test_infer_loop_project_edge(self, engine):
-        engine.infer_edges("open_loops", {"topic": "Missing API", "related_project": "OpenYantra"})
+        engine.infer_edges("open_loops", {"topic": "Missing API", "related_project": "Oyantra"})
         edges = engine.get_edges(source_type="open_loops")
         assert len(edges) == 1
         assert edges[0]["edge_type"] == "related_to"
@@ -167,32 +167,32 @@ class TestInferEdges:
 
 
 class TestSutradharEndToEnd:
-    """Test full integration with OpenYantra workbook writes and edge inference."""
+    """Test full integration with Oyantra workbook writes and edge inference."""
 
     def test_workbook_write_automatically_infers_edges(self, tmp_path):
-        from openyantra.core import OpenYantra
+        from oyantra.core import Oyantra
         chitrapat = tmp_path / "chitrapat.ods"
-        oy = OpenYantra(chitrapat)
+        oy = Oyantra(chitrapat)
         oy.bootstrap(user_name="Graph Tester", occupation="Engineer")
 
         # 1. Add a task with project
-        res_task = oy.add_task(task="Ship Sutradhar v6.2", project="OpenYantra", priority="High")
+        res_task = oy.add_task(task="Ship Sutradhar v6.2", project="Oyantra", priority="High")
         assert res_task["status"] == "written"
 
         edges = oy.db_engine.get_edges(source_type="tasks")
         assert len(edges) == 1
         assert edges[0]["source_id"] == "Ship Sutradhar v6.2"
-        assert edges[0]["target_id"] == "OpenYantra"
+        assert edges[0]["target_id"] == "Oyantra"
         assert edges[0]["edge_type"] == "belongs_to"
 
         # 2. Add open loop with related project
-        res_loop = oy.add_open_loop(topic="Security Audit Mudra", context="Check SHA256", related_project="OpenYantra")
+        res_loop = oy.add_open_loop(topic="Security Audit Mudra", context="Check SHA256", related_project="Oyantra")
         assert res_loop["status"] == "written"
 
         loop_edges = oy.db_engine.get_edges(source_type="open_loops")
         assert len(loop_edges) == 1
         assert loop_edges[0]["source_id"] == "Security Audit Mudra"
-        assert loop_edges[0]["target_id"] == "OpenYantra"
+        assert loop_edges[0]["target_id"] == "Oyantra"
 
         # 3. Delete task and verify edge cleanup and row removal
         res_del = oy.delete_row("tasks", "Ship Sutradhar v6.2", reason="Task completed and archived")

@@ -38,7 +38,7 @@
 <circle cx="16" cy="19" r="5.5" fill="#ff5f57"/>
 <circle cx="32" cy="19" r="5.5" fill="#febc2e"/>
 <circle cx="48" cy="19" r="5.5" fill="#28c840"/>
-<text x="640" y="24" text-anchor="middle" font-size="11" font-family="'IBM Plex Mono', monospace" fill="#524f58" letter-spacing="1">localhost:7331 -- OpenYantra Code Anchors Inspector (@yantra) v7.0.0</text>
+<text x="640" y="24" text-anchor="middle" font-size="11" font-family="'IBM Plex Mono', monospace" fill="#524f58" letter-spacing="1">localhost:7331 -- Oyantra Code Anchors Inspector (@yantra) v1.0.0</text>
 <rect x="0" y="38" width="1280" height="2" fill="url(#grad)"/>
 
 <!-- Top Stats Header -->
@@ -76,7 +76,7 @@
   <!-- Left Side: Source Code with @yantra Comments -->
   <rect width="680" height="595" fill="#060607" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
   <rect width="680" height="34" fill="#111113"/>
-  <text x="24" y="21" font-size="10" font-family="'IBM Plex Mono', monospace" fill="#524f58">SOURCE // openyantra/yantra_sqlite.py</text>
+  <text x="24" y="21" font-size="10" font-family="'IBM Plex Mono', monospace" fill="#524f58">SOURCE // oyantra/yantra_sqlite.py</text>
   <rect x="0" y="34" width="680" height="1" fill="rgba(255,255,255,0.05)"/>
 
   <g transform="translate(24, 60)" font-family="'IBM Plex Mono', monospace" font-size="11">
@@ -125,7 +125,7 @@
     <rect width="460" height="95" fill="#111113" stroke="rgba(85,53,224,0.25)" stroke-width="1"/>
     <text x="14" y="24" font-size="11" font-weight="600" fill="#5535e0">BELIEF: "sqlite-wal-source-of-truth"</text>
     <text x="390" y="24" font-size="9" fill="#1aa167">LINKED</text>
-    <text x="14" y="44" font-size="10" fill="#e8e5de">File: openyantra/yantra_sqlite.py:4</text>
+    <text x="14" y="44" font-size="10" fill="#e8e5de">File: oyantra/yantra_sqlite.py:4</text>
     <text x="14" y="62" font-size="9" fill="#524f58">Linked Row: Beliefs Sheet #B-04 | Importance: 9/10</text>
     <text x="14" y="80" font-size="9" fill="#1aa167">Ground Truth: "SQLite WAL provides 2ms write latency."</text>
 
@@ -134,7 +134,7 @@
       <rect width="460" height="95" fill="#111113" stroke="rgba(28,111,255,0.25)" stroke-width="1"/>
       <text x="14" y="24" font-size="11" font-weight="600" fill="#1c6fff">DECISION: "single-writer-chitragupta-only"</text>
       <text x="390" y="24" font-size="9" fill="#1aa167">LINKED</text>
-      <text x="14" y="44" font-size="10" fill="#e8e5de">File: openyantra/yantra_sqlite.py:8</text>
+      <text x="14" y="44" font-size="10" fill="#e8e5de">File: oyantra/yantra_sqlite.py:8</text>
       <text x="14" y="62" font-size="9" fill="#524f58">Linked Row: Ledger Sheet #L-18 | Author: Chitragupta</text>
       <text x="14" y="80" font-size="9" fill="#1aa167">Ground Truth: "Only Chitragupta may commit records."</text>
     </g>
@@ -144,7 +144,7 @@
       <rect width="460" height="95" fill="#111113" stroke="rgba(245,160,0,0.25)" stroke-width="1"/>
       <text x="14" y="24" font-size="11" font-weight="600" fill="#f5a000">LOOP: "audit-benchmarks-on-m1-silicon"</text>
       <text x="390" y="24" font-size="9" fill="#1aa167">LINKED</text>
-      <text x="14" y="44" font-size="10" fill="#e8e5de">File: openyantra/yantra_sqlite.py:13</text>
+      <text x="14" y="44" font-size="10" fill="#e8e5de">File: oyantra/yantra_sqlite.py:13</text>
       <text x="14" y="62" font-size="9" fill="#524f58">Linked Row: Open Loops #OL-02 | Priority: High</text>
       <text x="14" y="80" font-size="9" fill="#f5a000">Ground Truth: "Benchmark SQLite WAL under 50k writes."</text>
     </g>

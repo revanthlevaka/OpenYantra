@@ -221,11 +221,11 @@ def test_mcp_memory_write_redacts_secrets(temp_db):
 
 
 def test_mcp_sheet_write_tools(tmp_path):
-    from openyantra.core import OpenYantra
+    from oyantra.core import Oyantra
     import cognitive_mcp
 
     oy_file = tmp_path / "chitrapat.ods"
-    oy = OpenYantra(oy_file)
+    oy = Oyantra(oy_file)
     oy.bootstrap(user_name="MCP Tester", occupation="Bot")
 
     old_oy = cognitive_mcp.oy

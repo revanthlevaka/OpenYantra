@@ -1,12 +1,12 @@
-from openyantra.core import SHEET_BELIEFS, OpenYantra, is_superseded
-from openyantra.yantra_mesh import GitMeshEngine
+from oyantra.core import SHEET_BELIEFS, Oyantra, is_superseded
+from oyantra.yantra_mesh import GitMeshEngine
 
 
 def test_mesh_tombstone_export_and_pull_propagation(tmp_path):
     repo_a = tmp_path / "repo_a"
     repo_a.mkdir()
     ods_a = repo_a / "chitrapat.ods"
-    oy_a = OpenYantra(ods_a)
+    oy_a = Oyantra(ods_a)
     oy_a.bootstrap(user_name="Node A", occupation="Engineer")
 
     # Node A adds belief and then supersedes it
@@ -31,7 +31,7 @@ def test_mesh_tombstone_export_and_pull_propagation(tmp_path):
     repo_b = tmp_path / "repo_b"
     repo_b.mkdir()
     ods_b = repo_b / "chitrapat.ods"
-    oy_b = OpenYantra(ods_b)
+    oy_b = Oyantra(ods_b)
     oy_b.bootstrap(user_name="Node B", occupation="Engineer")
     oy_b.add_belief(topic="Database Engine", position="Use PostgreSQL 15", domain="Technical")
 
@@ -42,9 +42,9 @@ def test_mesh_tombstone_export_and_pull_propagation(tmp_path):
     assert not is_superseded(b_initial)
 
     # Sync Node A's mesh into Node B's mesh directory
-    mesh_dir_b = repo_b / ".openyantra" / "mesh"
+    mesh_dir_b = repo_b / ".oyantra" / "mesh"
     mesh_dir_b.mkdir(parents=True)
-    mesh_file_a = repo_a / ".openyantra" / "mesh" / "mesh.jsonl"
+    mesh_file_a = repo_a / ".oyantra" / "mesh" / "mesh.jsonl"
     (mesh_dir_b / "mesh.jsonl").write_text(mesh_file_a.read_text(encoding="utf-8"), encoding="utf-8")
 
     # Node B pulls from mesh

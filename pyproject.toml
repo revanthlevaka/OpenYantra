@@ -3,8 +3,8 @@ requires = ["setuptools>=68", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "openyantra"
-version = "7.1.0"
+name = "oyantra"
+version = "1.0.0"
 description = "The Sacred Memory Machine -- persistent memory for personal agentic AI"
 authors = [
   { name = "Revanth Levaka", email = "revanth@revanthlevaka.com" }
@@ -14,7 +14,7 @@ readme = "README.md"
 requires-python = ">=3.9"
 keywords = [
   "ai", "memory", "agent", "persistent-memory", "chitragupta",
-  "openyantra", "ods", "local-first", "llm"
+  "oyantra", "ods", "local-first", "llm"
 ]
 classifiers = [
   "Development Status :: 4 - Beta",
@@ -104,17 +104,17 @@ dev = [
 ]
 
 [project.urls]
-Homepage = "https://openyantra.revanthlevaka.com"
-Repository = "https://github.com/revanthlevaka/OpenYantra"
-Documentation = "https://github.com/revanthlevaka/OpenYantra/blob/main/docs/DEPLOYMENT.md"
-Changelog = "https://github.com/revanthlevaka/OpenYantra/blob/main/CHANGELOG.md"
-"Bug Tracker" = "https://github.com/revanthlevaka/OpenYantra/issues"
+Homepage = "https://oyantra.revanthlevaka.com"
+Repository = "https://github.com/revanthlevaka/Oyantra"
+Documentation = "https://github.com/revanthlevaka/Oyantra/blob/main/docs/DEPLOYMENT.md"
+Changelog = "https://github.com/revanthlevaka/Oyantra/blob/main/CHANGELOG.md"
+"Bug Tracker" = "https://github.com/revanthlevaka/Oyantra/issues"
 
 [project.scripts]
-yantra = "openyantra.cli:main"
+yantra = "oyantra.cli:main"
 
 [tool.setuptools]
-packages = ["openyantra", "openyantra.adapters"]
+packages = ["oyantra", "oyantra.adapters"]
 
 [tool.setuptools.package-data]
 "*" = ["chitrapat_template.ods", "SKILL.md"]
@@ -132,5 +132,5 @@ python_version = "3.9"
 ignore_missing_imports = true
 
 [tool.pytest.ini_options]
-pythonpath = ["openyantra"]
+pythonpath = ["oyantra"]
 

@@ -1,9 +1,9 @@
-from openyantra.core import OpenYantra
+from oyantra.core import Oyantra
 
 
 def test_tombstone_permits_new_position_on_same_topic(tmp_path):
     workbook = tmp_path / "chitrapat.ods"
-    oy = OpenYantra(str(workbook), agent_name="TestAgent")
+    oy = Oyantra(str(workbook), agent_name="TestAgent")
 
     # Add initial belief on ORM choice
     res1 = oy.add_belief(topic="Database ORM", position="Use Prisma for all relational models")

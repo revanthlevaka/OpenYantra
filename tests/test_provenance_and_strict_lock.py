@@ -1,10 +1,10 @@
 import pytest
 from pathlib import Path
-from openyantra.core import OpenYantra, SHEET_TASKS, _ReentrantFileLock, WorkbookLockError
+from oyantra.core import Oyantra, SHEET_TASKS, _ReentrantFileLock, WorkbookLockError
 
 def test_add_task_preserves_caller_provenance(tmp_path):
     workbook = tmp_path / "chitrapat.ods"
-    oy = OpenYantra(str(workbook), agent_name="McpAgent")
+    oy = Oyantra(str(workbook), agent_name="McpAgent")
     
     # Call add_task with explicit agent-observed source
     oy.add_task(

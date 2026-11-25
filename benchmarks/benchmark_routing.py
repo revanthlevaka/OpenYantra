@@ -1,5 +1,5 @@
 """
-benchmarks/benchmark_routing.py -- Routing & Latency Benchmark for OpenYantra
+benchmarks/benchmark_routing.py -- Routing & Latency Benchmark for Oyantra
 Compares:
 1. Full unpruned prompt compilation (baseline)
 2. Sub-millisecond zero-retention centroid subspace routing (Apical Arbor pattern)
@@ -13,8 +13,8 @@ import time
 from pathlib import Path
 from typing import Any, Dict, List
 
-from openyantra.core import (
-    OpenYantra,
+from oyantra.core import (
+    Oyantra,
     WriteRequest,
     SHEET_TASKS,
     SHEET_OPEN_LOOPS,
@@ -22,10 +22,10 @@ from openyantra.core import (
     SHEET_GOALS,
     SHEET_PREFERENCES,
 )
-from openyantra.yantra_sutra import SutraCompiler
+from oyantra.yantra_sutra import SutraCompiler
 
 
-def populate_benchmark_workspace(oy: OpenYantra):
+def populate_benchmark_workspace(oy: Oyantra):
     """Seed benchmark workspace with diverse entries across multiple sheets."""
     oy.bootstrap(user_name="Benchmark Agent", occupation="Systems Architect")
 
@@ -34,7 +34,7 @@ def populate_benchmark_workspace(oy: OpenYantra):
         ("Deploy Kubernetes cluster on AWS EKS", "CloudOps", "High"),
         ("Optimize PostgreSQL query execution plan", "Database", "High"),
         ("Refactor OAuth2 token refresh pipeline", "Security", "Medium"),
-        ("Implement zero-retention routing layer", "OpenYantra", "High"),
+        ("Implement zero-retention routing layer", "Oyantra", "High"),
         ("Set up Prometheus and Grafana dashboards", "Observability", "Medium"),
     ]
     for task, proj, prio in tasks:
@@ -68,7 +68,7 @@ def populate_benchmark_workspace(oy: OpenYantra):
 
     # Projects
     projects = [
-        ("OpenYantra", "Core memory runtime", "Active"),
+        ("Oyantra", "Core memory runtime", "Active"),
         ("CloudOps", "Infrastructure automation", "Active"),
         ("Observability", "Telemetry and logs", "Active"),
     ]
@@ -112,7 +112,7 @@ def run_benchmark(iterations: int = 10) -> Dict[str, Any]:
     """Execute comparative benchmark and return statistics."""
     with tempfile.TemporaryDirectory() as tmp_dir:
         ods_path = Path(tmp_dir) / "chitrapat.ods"
-        oy = OpenYantra(ods_path)
+        oy = Oyantra(ods_path)
         populate_benchmark_workspace(oy)
 
         # Ensure VidyaKosha is synced
@@ -214,6 +214,6 @@ def format_benchmark_table(stats: Dict[str, Any]) -> str:
 
 
 if __name__ == "__main__":
-    print("\n⚡ Running OpenYantra Routing & Latency Benchmark...")
+    print("\n⚡ Running Oyantra Routing & Latency Benchmark...")
     results = run_benchmark(iterations=10)
     print("\n" + format_benchmark_table(results) + "\n")

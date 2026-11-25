@@ -5,7 +5,7 @@ from pathlib import Path
 from unittest.mock import patch
 import pytest
 
-from openyantra.core import OpenYantra, run_bootstrap_interview, SHEET_IDENTITY
+from oyantra.core import Oyantra, run_bootstrap_interview, SHEET_IDENTITY
 
 @pytest.fixture
 def temp_ods_path():
@@ -20,9 +20,9 @@ def test_bootstrap_first_time(temp_ods_path):
         "forgotten projects", # Q1: pain
         "Revanth", "Engineer", "Hyderabad, India", "Telugu", # Q2: name, occupation, location, language
         "coding, fitness", # Q3: domains
-        "OpenYantra", "Work", "add WebAuthn", # Q4: project 1
+        "Oyantra", "Work", "add WebAuthn", # Q4: project 1
         "", # Q4: project 2 skip
-        "Finish OpenYantra v4", "Verify NaN fix", "Clean green test suite", # Q5: long_goal, short_goal, success
+        "Finish Oyantra v4", "Verify NaN fix", "Clean green test suite", # Q5: long_goal, short_goal, success
         "Sita", "Colleague", "React developer", "waiting for design assets", # Q6: person 1
         "", # Q6: person 2 skip
         "casual", "VS Code", "10am-7pm IST", # Q7: comm_style, tools, work_hours
@@ -50,7 +50,7 @@ def test_bootstrap_first_time(temp_ods_path):
 
 def test_bootstrap_re_run_decline(temp_ods_path):
     # Create the file first to simulate existing
-    oy_init = OpenYantra(temp_ods_path)
+    oy_init = Oyantra(temp_ods_path)
     oy_init.bootstrap(user_name="Initial Name")
     assert Path(temp_ods_path).exists()
     
@@ -66,7 +66,7 @@ def test_bootstrap_re_run_decline(temp_ods_path):
 
 def test_bootstrap_re_run_accept(temp_ods_path):
     # Create the file first to simulate existing
-    oy_init = OpenYantra(temp_ods_path)
+    oy_init = Oyantra(temp_ods_path)
     oy_init.bootstrap(user_name="Initial Name")
     assert Path(temp_ods_path).exists()
     
@@ -76,9 +76,9 @@ def test_bootstrap_re_run_accept(temp_ods_path):
         "forgotten projects", # Q1: pain
         "Revanth New", "Engineer", "Hyderabad, India", "Telugu", # Q2: name, occupation, location, language
         "coding, fitness", # Q3: domains
-        "OpenYantra", "Work", "add WebAuthn", # Q4: project 1
+        "Oyantra", "Work", "add WebAuthn", # Q4: project 1
         "", # Q4: project 2 skip
-        "Finish OpenYantra v4", "Verify NaN fix", "Clean green test suite", # Q5: long_goal, short_goal, success
+        "Finish Oyantra v4", "Verify NaN fix", "Clean green test suite", # Q5: long_goal, short_goal, success
         "Sita", "Colleague", "React developer", "waiting for design assets", # Q6: person 1
         "", # Q6: person 2 skip
         "casual", "VS Code", "10am-7pm IST", # Q7: comm_style, tools, work_hours

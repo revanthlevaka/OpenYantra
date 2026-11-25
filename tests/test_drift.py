@@ -1,28 +1,28 @@
 """
 tests/test_drift.py -- Unit and Integration tests for Counterfactual Dreaming & Cognitive Drift Engine
-OpenYantra v6.6.0 ("Nidra-Vichara")
+Oyantra v6.6.0 ("Nidra-Vichara")
 """
 
 import json
 
 import pytest
 
-from openyantra.core import (
+from oyantra.core import (
     SHEET_BELIEFS,
     SHEET_CORRECTIONS,
     SHEET_SESSION_LOG,
     TODAY,
-    OpenYantra,
+    Oyantra,
     WriteRequest,
     is_superseded,
 )
-from openyantra.yantra_drift import (
+from oyantra.yantra_drift import (
     ContradictionMatrix,
     DriftEngine,
     DriftReport,
 )
-from openyantra.yantra_morning import generate_morning_brief, render_terminal
-from openyantra.yantra_nidra import NidraConsolidator
+from oyantra.yantra_morning import generate_morning_brief, render_terminal
+from oyantra.yantra_nidra import NidraConsolidator
 
 
 # ── Contradiction Matrix Unit Tests ──────────────────────────────────────────
@@ -121,7 +121,7 @@ def test_contradiction_matrix_architectural_invariants():
 def mock_drift_vault(tmp_path):
     """Initializes a temporary Chitrapat workbook with beliefs, tasks, and conflicting decisions."""
     ods = tmp_path / "chitrapat.ods"
-    oy = OpenYantra(ods)
+    oy = Oyantra(ods)
     oy.bootstrap(user_name="Drift Dev", occupation="Cognitive Engineer")
 
     # 1. Add active belief A: SQLite WAL mode
@@ -177,7 +177,7 @@ def mock_drift_vault(tmp_path):
     # 4. Add an active task that clashes with local-first invariant
     oy.add_task(
         task="Configure mandatory cloud sync for all team memory sheets",
-        project="openyantra",
+        project="oyantra",
         priority="High"
     )
 
@@ -289,7 +289,7 @@ def test_nidra_consolidation_integration_with_drift(mock_drift_vault):
 
 
 def test_cli_drift_scan_and_resolve(mock_drift_vault, monkeypatch, capsys):
-    from openyantra.cli import main
+    from oyantra.cli import main
 
     ods_file = str(mock_drift_vault.path)
 
@@ -311,5 +311,5 @@ def test_cli_drift_scan_and_resolve(mock_drift_vault, monkeypatch, capsys):
         main()
     assert excinfo2.value.code == 0
     captured_res = capsys.readouterr()
-    assert "OpenYantra Cognitive Drift Resolver" in captured_res.out
+    assert "Oyantra Cognitive Drift Resolver" in captured_res.out
     assert "All selected resolutions applied" in captured_res.out

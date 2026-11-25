@@ -1,4 +1,4 @@
-title = "OpenYantra Gitleaks config"
+title = "Oyantra Gitleaks config"
 
 [extend]
 useDefault = true

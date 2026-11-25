@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>OpenYantra v7.0.0 -- Briefing Room</title>
+<title>Oyantra v1.0.0 -- Briefing Room</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,500;0,600;1,300&family=IBM+Plex+Sans:wght@300;400;500&display=swap');
 
@@ -321,8 +321,8 @@ tr:hover td{background:var(--surface2);}
     <button id="sidebarToggle" style="background:none; border:none; color:var(--muted); cursor:pointer; padding:4px; display:inline-flex; align-items:center; transition:var(--tr); margin-left: 2px;" title="Toggle Sidebar">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
     </button>
-    OpenYantra
-    <span class="hdr-badge">v7.0.0</span>
+    Oyantra
+    <span class="hdr-badge">v1.0.0</span>
   </div>
   <div class="hdr-r">
     <button id="nidraBtn" class="btn" style="font-size:9px; padding:3px 7px; border-color:var(--border2); align-items:center; gap:3px;" onclick="triggerNidra()" title="Run Nidra Sleep & Memory Consolidation">Dream</button>
@@ -361,7 +361,7 @@ tr:hover td{background:var(--surface2);}
       <circle cx="50" cy="50" r="33" stroke="url(#lockG)" stroke-width="1" fill="none" opacity="0.5"/>
       <circle cx="50" cy="50" r="4" fill="url(#lockG)"/>
     </svg>
-    <h2 style="font-size: 14px; font-weight: 500; margin-bottom: 8px; font-family: monospace; color: var(--text);">OpenYantra Locked</h2>
+    <h2 style="font-size: 14px; font-weight: 500; margin-bottom: 8px; font-family: monospace; color: var(--text);">Oyantra Locked</h2>
     <p style="font-size: 10px; color: var(--muted); margin-bottom: 24px; font-family: monospace; line-height: 1.5; padding: 0 10px;">Please authenticate with Google or Apple Passkey to access your personal AI memory vault.</p>
     <button class="btn-p" onclick="unlockYantra()" style="width: 100%; padding: 10px; font-family: monospace; font-size: 10px;">Unlock with Passkey</button>
   </div>
@@ -664,11 +664,12 @@ async function triggerVaultSync() {
     if (btn) btn.textContent = 'Sync Vault';
   }
 }
+const stripEmoji = s => String(s || '').replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu, '').replace(/\s{2,}/g, ' ').trim();
 const ptag = s=>{if(!s)return'';const m={'Active':'b-ok','Pending':'b-md','High':'b-hi','Critical':'b-hi','Medium':'b-md','Low':'b-lo','Done':'b-lo','written':'b-ok','confirmed':'b-hi','suspicious':'b-md','clean':'b-ok'};return`<span class="badge ${m[s]||''}">${s}</span>`;};
 const tbl = (rows,cols)=>{
   if(!rows||!rows.length)return'<div class="empty">No data yet.</div>';
   let h='<table><tr>'+cols.map(c=>`<th>${c}</th>`).join('')+'</tr>';
-  rows.forEach(r=>{h+='<tr>'+cols.map(c=>{const v=String(r[c]||'');if(['Status','Priority','Threat Level'].includes(c))return`<td>${ptag(v)}</td>`;return`<td title="${v}">${v.substring(0,55)}</td>`;}).join('')+'</tr>';});
+  rows.forEach(r=>{h+='<tr>'+cols.map(c=>{const v=stripEmoji(r[c]||'');if(['Status','Priority','Threat Level'].includes(c))return`<td>${ptag(v)}</td>`;return`<td title="${v}">${v.substring(0,55)}</td>`;}).join('')+'</tr>';});
   return h+'</table>';
 };
 
@@ -905,14 +906,14 @@ async function loadHealth(){
   ];
   let html='<div class="sh"><span>System Health</span></div><div class="hgrid">';
   html+=items.map(i=>`<div class="hi"><span class="hi-k">${i.k}</span><span class="hi-v ${i.ok?'ok':'warn'}">${i.v}</span></div>`).join('');
-  if(h.rows){html+='</div><div class="sh" style="margin-top:14px"><span>Row Counts</span></div><div class="hgrid">';html+=Object.entries(h.rows).map(([s,n])=>`<div class="hi"><span class="hi-k" style="font-size:8px">${s}</span><span class="hi-v">${n}</span></div>`).join('');}
+  if(h.rows){html+='</div><div class="sh" style="margin-top:14px"><span>Row Counts</span></div><div class="hgrid">';html+=Object.entries(h.rows).map(([s,n])=>`<div class="hi"><span class="hi-k" style="font-size:8px">${stripEmoji(s)}</span><span class="hi-v">${n}</span></div>`).join('');}
   html+='</div>';
   document.getElementById('health').innerHTML=html;
 }
 
 async function loadGateway(){
   const g = await api('/api/gateway/stats');
-  let html = '<div class="sh"><span>Memory Gateway Proxy (:7332)</span><span class="sec-meta">v7.0.0 Prana Engine</span></div>';
+  let html = '<div class="sh"><span>Memory Gateway Proxy (:7332)</span><span class="sec-meta">v1.0.0 Prana Engine</span></div>';
   const online = g && g.status === 'online';
   html += `<div class="hgrid">
     <div class="hi"><span class="hi-k">Status</span><span class="hi-v ${online ? 'ok' : 'warn'}">${online ? 'ONLINE' : 'STANDBY'}</span></div>
@@ -926,14 +927,14 @@ async function loadGateway(){
   <div style="background:var(--surface2);border:1px solid var(--border);padding:14px;font-size:11px;line-height:1.7;">
     <div>Point any OpenAI-compatible AI client or CLI (Cursor, Claude Code, Aider, OpenCodeInterpreter) to:</div>
     <div style="color:var(--amber);margin:6px 0;font-weight:600;font-family:var(--mono);">OPENAI_BASE_URL="http://127.0.0.1:${g.port || 7332}/v1"</div>
-    <div style="color:var(--text-dim);font-size:10px;">OpenYantra intercepts requests, extracts prompt embeddings, dynamically injects relevant beliefs, loops, and projects, and passively captures decisions.</div>
+    <div style="color:var(--text-dim);font-size:10px;">Oyantra intercepts requests, extracts prompt embeddings, dynamically injects relevant beliefs, loops, and projects, and passively captures decisions.</div>
   </div>`;
   document.getElementById('gateway').innerHTML = html;
 }
 
 async function loadAnchors(){
   const a = await api('/api/anchors/list');
-  let html = '<div class="sh"><span>Code-Level Semantic Anchors (@yantra)</span><span class="sec-meta">v7.0.0 Sutra-Baddha</span></div>';
+  let html = '<div class="sh"><span>Code-Level Semantic Anchors (@yantra)</span><span class="sec-meta">v1.0.0 Sutra-Baddha</span></div>';
   html += `<div class="hgrid">
     <div class="hi"><span class="hi-k">Scanned Files</span><span class="hi-v">${a.scanned_files || 0}</span></div>
     <div class="hi"><span class="hi-k">Scanned Lines</span><span class="hi-v">${a.scanned_lines || 0}</span></div>
@@ -956,7 +957,7 @@ async function loadAnchors(){
 
 async function loadDrift(){
   const d = await api('/api/drift/status');
-  let html = '<div class="sh"><span>Cognitive Drift Engine (Nidra-Vichara)</span><span class="sec-meta">v7.0.0 Drift Matrix</span></div>';
+  let html = '<div class="sh"><span>Cognitive Drift Engine (Nidra-Vichara)</span><span class="sec-meta">v1.0.0 Drift Matrix</span></div>';
   const scorePercent = Math.round((d.drift_score || 0) * 100);
   const scoreColor = scorePercent > 50 ? 'alert' : (scorePercent > 20 ? 'warn' : 'ok');
   html += `<div class="hgrid">
@@ -994,7 +995,7 @@ async function resolveDrift(index, action){
 
 async function loadMesh(){
   const m = await api('/api/mesh/status');
-  let html = '<div class="sh"><span>Team Memory Mesh & Soul Matrix Swarm</span><span class="sec-meta">v7.0.0 Mandala</span></div>';
+  let html = '<div class="sh"><span>Team Memory Mesh & Soul Matrix Swarm</span><span class="sec-meta">v1.0.0 Mandala</span></div>';
   html += `<div class="hgrid">
     <div class="hi"><span class="hi-k">Mesh Status</span><span class="hi-v ${m.mesh_enabled ? 'ok' : 'warn'}">${m.mesh_enabled ? 'ACTIVE' : 'INITIALIZED'}</span></div>
     <div class="hi"><span class="hi-k">Active Soul Persona</span><span class="hi-v ok">@${m.active_role || 'architect'}</span></div>
@@ -1122,7 +1123,7 @@ const mcpClients = {
     format: "json",
     template: (paths) => JSON.stringify({
       "mcpServers": {
-        "openyantra": {
+        "oyantra": {
           "command": paths.python_executable,
           "args": [paths.mcp_script_path, "--file", paths.chitrapat_path]
         }
@@ -1133,7 +1134,7 @@ const mcpClients = {
     name: "Cursor",
     instructions: "Navigate to **Cursor Settings -> Features -> MCP**. Click **+ Add New MCP Server**. Fill in the fields:",
     fields: [
-      { label: "Name", value: "OpenYantra" },
+      { label: "Name", value: "Oyantra" },
       { label: "Type", value: "stdio" },
       { label: "Command", value: (paths) => paths.python_executable },
       { label: "Arguments", value: (paths) => `"${paths.mcp_script_path}" --file "${paths.chitrapat_path}"` }
@@ -1147,7 +1148,7 @@ const mcpClients = {
     template: (paths) => JSON.stringify({
       "mcp": {
         "servers": {
-          "openyantra": {
+          "oyantra": {
             "command": paths.python_executable,
             "args": [paths.mcp_script_path, "--file", paths.chitrapat_path]
           }
@@ -1162,7 +1163,7 @@ const mcpClients = {
     format: "json",
     template: (paths) => JSON.stringify({
       "mcpServers": {
-        "openyantra": {
+        "oyantra": {
           "command": paths.python_executable,
           "args": [paths.mcp_script_path, "--file", paths.chitrapat_path]
         }
@@ -1176,7 +1177,7 @@ const mcpClients = {
     format: "json",
     template: (paths) => JSON.stringify({
       "mcpServers": {
-        "openyantra": {
+        "oyantra": {
           "command": paths.python_executable,
           "args": [paths.mcp_script_path, "--file", paths.chitrapat_path],
           "disabled": false
@@ -1191,7 +1192,7 @@ const mcpClients = {
     format: "json",
     template: (paths) => JSON.stringify({
       "mcpServers": {
-        "openyantra": {
+        "oyantra": {
           "command": paths.python_executable,
           "args": [paths.mcp_script_path, "--file", paths.chitrapat_path],
           "disabled": false
@@ -1208,7 +1209,7 @@ const mcpClients = {
       "experimental": {
         "modelContextProtocol": [
           {
-            "name": "openyantra",
+            "name": "oyantra",
             "command": paths.python_executable,
             "args": [paths.mcp_script_path, "--file", paths.chitrapat_path]
           }
@@ -1220,13 +1221,13 @@ const mcpClients = {
     name: "Goose (Block)",
     instructions: "Add the MCP server to Goose using the CLI:",
     format: "bash",
-    template: (paths) => `goose mcp register openyantra ${paths.python_executable} "${paths.mcp_script_path}" --file "${paths.chitrapat_path}"`
+    template: (paths) => `goose mcp register oyantra ${paths.python_executable} "${paths.mcp_script_path}" --file "${paths.chitrapat_path}"`
   },
   "boltai": {
     name: "BoltAI",
     instructions: "Open BoltAI **Preferences -> MCP Servers**. Click **Add Server** and set:",
     fields: [
-      { label: "Name", value: "OpenYantra" },
+      { label: "Name", value: "Oyantra" },
       { label: "Connection Type", value: "Stdio (Command)" },
       { label: "Command / Path", value: (paths) => paths.python_executable },
       { label: "Arguments", value: (paths) => `"${paths.mcp_script_path}" --file "${paths.chitrapat_path}"` }
@@ -1234,15 +1235,15 @@ const mcpClients = {
   },
   "claude_code": {
     name: "Claude Code",
-    instructions: "Run this command inside your terminal to add the OpenYantra MCP server to Claude Code:",
+    instructions: "Run this command inside your terminal to add the Oyantra MCP server to Claude Code:",
     format: "bash",
-    template: (paths) => `claude mcp add openyantra ${paths.python_executable} "${paths.mcp_script_path}" --file "${paths.chitrapat_path}"`
+    template: (paths) => `claude mcp add oyantra ${paths.python_executable} "${paths.mcp_script_path}" --file "${paths.chitrapat_path}"`
   },
   "chatframe": {
     name: "ChatFrame",
     instructions: "In ChatFrame, open **Settings -> MCP**, add a new server with command and arguments:",
     fields: [
-      { label: "Name", value: "OpenYantra" },
+      { label: "Name", value: "Oyantra" },
       { label: "Command", value: (paths) => paths.python_executable },
       { label: "Arguments", value: (paths) => `"${paths.mcp_script_path}" --file "${paths.chitrapat_path}"` }
     ]
@@ -1251,7 +1252,7 @@ const mcpClients = {
     name: "Glama",
     instructions: "Glama uses local MCP connections via the Glama Gateway. Run this gateway command locally to bridge it:",
     format: "bash",
-    template: (paths) => `glama-gateway --server-name openyantra -- ${paths.python_executable} "${paths.mcp_script_path}" --file "${paths.chitrapat_path}"`
+    template: (paths) => `glama-gateway --server-name oyantra -- ${paths.python_executable} "${paths.mcp_script_path}" --file "${paths.chitrapat_path}"`
   },
   "postman": {
     name: "Postman",
@@ -1265,25 +1266,25 @@ const mcpClients = {
     name: "Firebase Genkit",
     instructions: "In your Node.js/TypeScript Genkit project, install `genkitx-mcp` and load the stdio server config:",
     format: "javascript",
-    template: (paths) => `import { mcpClient } from 'genkitx-mcp';\n\nconst openyantraClient = mcpClient({\n  name: 'openyantra',\n  command: '${paths.python_executable}',\n  args: ['${paths.mcp_script_path}', '--file', '${paths.chitrapat_path}'],\n});`
+    template: (paths) => `import { mcpClient } from 'genkitx-mcp';\n\nconst oyantraClient = mcpClient({\n  name: 'oyantra',\n  command: '${paths.python_executable}',\n  args: ['${paths.mcp_script_path}', '--file', '${paths.chitrapat_path}'],\n});`
   },
   "emacs": {
     name: "Emacs (emacs-mcp)",
     instructions: "Add this configuration to your Emacs init file (`init.el`):",
     format: "elisp",
-    template: (paths) => `(use-package mcp\n  :config\n  (mcp-register-server 'openyantra\n                       :command '("${paths.python_executable}" "${paths.mcp_script_path}" "--file" "${paths.chitrapat_path}")))`
+    template: (paths) => `(use-package mcp\n  :config\n  (mcp-register-server 'oyantra\n                       :command '("${paths.python_executable}" "${paths.mcp_script_path}" "--file" "${paths.chitrapat_path}")))`
   },
   "openclaw": {
     name: "OpenClaw",
-    instructions: "OpenClaw interfaces natively with OpenYantra through plugins. Configure this MCP server in `config.yaml`:",
+    instructions: "OpenClaw interfaces natively with Oyantra through plugins. Configure this MCP server in `config.yaml`:",
     format: "yaml",
-    template: (paths) => `mcp_servers:\n  openyantra:\n    command: "${paths.python_executable}"\n    args:\n      - "${paths.mcp_script_path}"\n      - "--file"\n      - "${paths.chitrapat_path}"`
+    template: (paths) => `mcp_servers:\n  oyantra:\n    command: "${paths.python_executable}"\n    args:\n      - "${paths.mcp_script_path}"\n      - "--file"\n      - "${paths.chitrapat_path}"`
   },
   "hermes": {
     name: "Hermes Agent",
-    instructions: "Define OpenYantra as a local tool provider inside your Hermes configuration files:",
+    instructions: "Define Oyantra as a local tool provider inside your Hermes configuration files:",
     format: "yaml",
-    template: (paths) => `tools:\n  - type: mcp\n    name: openyantra\n    command: "${paths.python_executable}"\n    args: ["${paths.mcp_script_path}", "--file", "${paths.chitrapat_path}"]`
+    template: (paths) => `tools:\n  - type: mcp\n    name: oyantra\n    command: "${paths.python_executable}"\n    args: ["${paths.mcp_script_path}", "--file", "${paths.chitrapat_path}"]`
   },
   "five_ire": {
     name: "5ire",
@@ -1299,7 +1300,7 @@ const mcpClients = {
     instructions: "In AIQL TUUI's local settings, add the following MCP tool registration:",
     format: "json",
     template: (paths) => JSON.stringify({
-      "name": "openyantra",
+      "name": "oyantra",
       "command": paths.python_executable,
       "args": [paths.mcp_script_path, "--file", paths.chitrapat_path]
     }, null, 2)
@@ -1321,8 +1322,8 @@ function renderMcpClientConfig() {
 
   const paths = window.resolvedMcpPaths || {
     python_executable: "/usr/bin/python3",
-    mcp_script_path: "/Users/revanthlevaka/openyantra/cognitive_mcp.py",
-    chitrapat_path: "/Users/revanthlevaka/openyantra/chitrapat.ods"
+    mcp_script_path: "/Users/revanthlevaka/oyantra/cognitive_mcp.py",
+    chitrapat_path: "/Users/revanthlevaka/oyantra/chitrapat.ods"
   };
 
   const instrContainer = document.getElementById('mcp-instructions-container');
@@ -1499,7 +1500,7 @@ async function loadConfigSettings() {
       <div style="max-width:600px;background:var(--surface2);border:1px solid var(--border);padding:20px;margin-bottom:20px;">
         <div style="font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--amber);margin-bottom:15px;">Security & Passkeys</div>
         <p style="font-size:11px;color:var(--muted);margin-bottom:15px;line-height:1.5;">
-          Protect your AI memory database with Apple, Google, or hardware passkeys. Once registered, OpenYantra will require verification to load.
+          Protect your AI memory database with Apple, Google, or hardware passkeys. Once registered, Oyantra will require verification to load.
         </p>
         <div id="passkeys-list" style="margin-bottom:15px;"></div>
         <button class="btn-p" onclick="registerPasskey()" style="font-size:10px;padding:6px 12px;font-family:var(--mono);">Register New Passkey</button>
@@ -1513,7 +1514,7 @@ async function loadConfigSettings() {
       <div style="max-width:600px;background:var(--surface2);border:1px solid var(--border);padding:20px;margin-bottom:20px;">
         <div style="font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--amber);margin-bottom:15px;">Local MCP Server Connection</div>
         <p style="font-size:11px;color:var(--muted);margin-bottom:15px;line-height:1.5;">
-          Connect your OpenYantra system locally to any AI client or IDE that supports the Model Context Protocol (MCP).
+          Connect your Oyantra system locally to any AI client or IDE that supports the Model Context Protocol (MCP).
         </p>
 
         <div style="margin-bottom:15px;">

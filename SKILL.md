@@ -1,8 +1,8 @@
 ---
-name: openyantra
-version: 7.0.0
+name: oyantra
+version: 1.0.0
 description: >
-  Implements OpenYantra v7.0.0 -- The Sacred Memory Machine -- persistent,
+  Implements Oyantra v1.0.0 -- The Sacred Memory Machine -- persistent,
   structured, human-readable memory for personal agentic AI, inspired by
   Chitragupta (the Hindu God of Data). Uses open-standard .ods files,
   SQLite WAL operational backend, Chitragupta/LedgerAgent single-writer,
@@ -17,7 +17,7 @@ description: >
   "I have to repeat myself", "how do I give my agent memory".
 ---
 
-# OpenYantra v7.0.0 -- The Sacred Memory Machine
+# Oyantra v1.0.0 -- The Sacred Memory Machine
 
 > *Inspired by Chitragupta, the Hindu God of Data*
 
@@ -48,9 +48,9 @@ description: >
 ## Quick Start
 
 ```python
-from openyantra import OpenYantra
+from oyantra import Oyantra
 
-oy = OpenYantra("~/openyantra/chitrapat.ods", agent_name="Claude")
+oy = Oyantra("~/oyantra/chitrapat.ods", agent_name="Claude")
 oy.bootstrap(user_name="Revanth", occupation="Filmmaker", location="Hyderabad, IN")
 
 # Smarana -- inject into system prompt
@@ -80,7 +80,7 @@ oy.log_session(topics=["screenplay"], decisions=["Use 3-act"])
 
 ```bash
 # Install
-curl -sSL https://raw.githubusercontent.com/revanthlevaka/OpenYantra/main/install.sh | bash
+curl -sSL https://raw.githubusercontent.com/revanthlevaka/Oyantra/main/install.sh | bash
 
 # Daily commands
 yantra bootstrap     # interview-based cold start
@@ -165,7 +165,7 @@ Sync   = bidirectional: yantra sync imports ODS edits back
 ### System Prompt Block
 
 ```
-[OPENYANTRA CONTEXT -- v7.0.0 | Chitragupta-secured]
+[OYANTRA CONTEXT -- v1.0.0 | Chitragupta-secured]
 User: {Name} | {Occupation} | {Location}
 Active Projects (Karma): {Project} -> {NextStep}
 Open Loops (Anishtha, top 15): [{Priority}] {Topic} -- {Context}
@@ -173,7 +173,7 @@ Goals (Sankalpa): {Goal}
 Tasks (Kartavya): {Task}
 Alerts: 📥 {N} unrouted · ✏️ {N} corrections pending
 Agent Instructions (Niyama): {Instruction}
-[/OPENYANTRA CONTEXT]
+[/OYANTRA CONTEXT]
 ```
 
 ---
@@ -232,28 +232,28 @@ oy.release_pratibimba()              # release
 ## Key Files
 
 ```
-openyantra/core.py               <- Core memory library (Chitragupta pattern)
-openyantra/proxy.py              <- Transparent Local Memory Gateway Proxy (:7332/v1)
-openyantra/menubar.py            <- Ambient OS Menubar & System Tray Sensor
-openyantra/workspace_detector.py <- Dynamic Workspace & Active IDE Window Detector
-openyantra/yantra_anchors.py     <- Code-Level Semantic Anchoring (@yantra AST directives)
-openyantra/yantra_drift.py       <- Counterfactual Dreaming & Cognitive Drift Engine
-openyantra/yantra_mesh.py        <- Git-Native Team Memory Mesh & Soul Matrix Swarm
-openyantra/desktop.py            <- Native Desktop App & HUD Launcher (v7.0.0)
-openyantra/yantra_nidra.py       <- Autonomous Sleep & Consolidation Engine (Nidra)
-openyantra/yantra_vault.py       <- Bi-directional Obsidian Markdown Vault Sync
-openyantra/mcp_setup.py          <- 1-Click MCP Auto-Configurator
-openyantra/adapters/             <- LangChain & CrewAI Framework Adapters
-openyantra/yantra_git.py         <- Git Post-Commit Auto-Ingest Hook
-openyantra/yantra_tui.py         <- Cyberpunk Terminal TUI Dashboard
-openyantra/yantra_sqlite.py      <- SyncEngine (SQLite WAL + atomic ODS export)
-openyantra/yantra_morning.py     <- Morning Briefing
-openyantra/yantra_context.py     <- Copy Context (paste into any AI)
-openyantra/vidyakosha.py         <- Semantic vector search
-openyantra/yantra_ui.py          <- Web dashboard & FastAPI server
-openyantra/yantra_security.py    <- Raksha threat & secret redactor engine
-UI/v4/hud.html                   <- Floating Raycast/Spotlight-style HUD palette (v7.0.0)
-UI/v4/dashboard.html             <- Briefing Room Dashboard with Gateway & Mesh (v7.0.0)
+oyantra/core.py               <- Core memory library (Chitragupta pattern)
+oyantra/proxy.py              <- Transparent Local Memory Gateway Proxy (:7332/v1)
+oyantra/menubar.py            <- Ambient OS Menubar & System Tray Sensor
+oyantra/workspace_detector.py <- Dynamic Workspace & Active IDE Window Detector
+oyantra/yantra_anchors.py     <- Code-Level Semantic Anchoring (@yantra AST directives)
+oyantra/yantra_drift.py       <- Counterfactual Dreaming & Cognitive Drift Engine
+oyantra/yantra_mesh.py        <- Git-Native Team Memory Mesh & Soul Matrix Swarm
+oyantra/desktop.py            <- Native Desktop App & HUD Launcher (v1.0.0)
+oyantra/yantra_nidra.py       <- Autonomous Sleep & Consolidation Engine (Nidra)
+oyantra/yantra_vault.py       <- Bi-directional Obsidian Markdown Vault Sync
+oyantra/mcp_setup.py          <- 1-Click MCP Auto-Configurator
+oyantra/adapters/             <- LangChain & CrewAI Framework Adapters
+oyantra/yantra_git.py         <- Git Post-Commit Auto-Ingest Hook
+oyantra/yantra_tui.py         <- Cyberpunk Terminal TUI Dashboard
+oyantra/yantra_sqlite.py      <- SyncEngine (SQLite WAL + atomic ODS export)
+oyantra/yantra_morning.py     <- Morning Briefing
+oyantra/yantra_context.py     <- Copy Context (paste into any AI)
+oyantra/vidyakosha.py         <- Semantic vector search
+oyantra/yantra_ui.py          <- Web dashboard & FastAPI server
+oyantra/yantra_security.py    <- Raksha threat & secret redactor engine
+UI/v4/hud.html                   <- Floating Raycast/Spotlight-style HUD palette (v1.0.0)
+UI/v4/dashboard.html             <- Briefing Room Dashboard with Gateway & Mesh (v1.0.0)
 install.sh                       <- One-command Mac/Linux installer
 install.ps1                      <- One-command Windows installer
 ```

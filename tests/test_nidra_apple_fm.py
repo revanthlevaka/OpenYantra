@@ -1,20 +1,20 @@
 """
 tests/test_nidra_apple_fm.py -- Unit tests for Apple Foundation Model (AFM) inference integration
-and user opt-out controls in OpenYantra Nidra.
+and user opt-out controls in Oyantra Nidra.
 """
 
 import os
 from unittest.mock import MagicMock, patch
 import pytest
 
-from openyantra.core import OpenYantra
-from openyantra.yantra_nidra import NidraConsolidator
+from oyantra.core import Oyantra
+from oyantra.yantra_nidra import NidraConsolidator
 
 
 @pytest.fixture
 def mock_oy(tmp_path):
     oy_file = tmp_path / "chitrapat.ods"
-    oy = OpenYantra(oy_file)
+    oy = Oyantra(oy_file)
     oy.bootstrap(user_name="Apple Dev", occupation="Software Architect")
     return oy
 
@@ -111,7 +111,7 @@ def test_query_apple_fm_custom_timeout_env(mock_oy):
     nidra = NidraConsolidator(mock_oy)
     mock_run = MagicMock(returncode=0, stdout="Success", stderr="")
 
-    with patch.dict(os.environ, {"OPENYANTRA_NIDRA_TIMEOUT": "2.5"}), \
+    with patch.dict(os.environ, {"OYANTRA_NIDRA_TIMEOUT": "2.5"}), \
          patch("subprocess.run", return_value=mock_run) as mock_sub:
         nidra.query_apple_fm("Test prompt")
         assert mock_sub.call_args is not None
@@ -187,21 +187,21 @@ def test_user_opt_out_via_provider_param_ollama(mock_oy):
 
 
 def test_user_opt_out_via_env_var(mock_oy):
-    """User sets OPENYANTRA_NIDRA_PROVIDER=ollama; auto request respects override."""
+    """User sets OYANTRA_NIDRA_PROVIDER=ollama; auto request respects override."""
     nidra = NidraConsolidator(mock_oy)
     with patch.object(nidra, "is_apple_fm_available", return_value=(True, "system")), \
          patch.object(nidra, "is_ollama_available", return_value=(True, "codellama")), \
-         patch.dict(os.environ, {"OPENYANTRA_NIDRA_PROVIDER": "ollama"}):
+         patch.dict(os.environ, {"OYANTRA_NIDRA_PROVIDER": "ollama"}):
         provider, model, notice = nidra.resolve_provider("auto")
         assert provider == "ollama"
         assert model == "codellama"
 
 
 def test_user_opt_out_via_env_var_heuristic(mock_oy):
-    """User sets OPENYANTRA_NIDRA_PROVIDER=heuristic; strictly bypasses all LLMs."""
+    """User sets OYANTRA_NIDRA_PROVIDER=heuristic; strictly bypasses all LLMs."""
     nidra = NidraConsolidator(mock_oy)
     with patch.object(nidra, "is_apple_fm_available", return_value=(True, "system")), \
-         patch.dict(os.environ, {"OPENYANTRA_NIDRA_PROVIDER": "heuristic"}):
+         patch.dict(os.environ, {"OYANTRA_NIDRA_PROVIDER": "heuristic"}):
         provider, model, notice = nidra.resolve_provider("auto")
         assert provider == "heuristic"
         assert model is None
@@ -213,7 +213,7 @@ def test_full_consolidation_with_apple_fm(mock_oy):
     mock_oy.log_session(
         topics=["Apple Neural Engine Integration"],
         decisions=["Configured AFM as default on-device inference engine"],
-        notes="Project: OpenYantra"
+        notes="Project: Oyantra"
     )
 
     nidra = NidraConsolidator(mock_oy)

@@ -9,9 +9,9 @@ Comprehensive verification tests for Simon Strandgaard's round 3 audit findings:
 
 import pytest
 from pathlib import Path
-from openyantra.core import OpenYantra, WriteRequest, SHEET_BELIEFS, SHEET_LEDGER, _PORTALOCKER_AVAIL
-from openyantra.yantra_nidra import NidraConsolidator
-from openyantra.cognitive_db import CognitiveMemoryStore
+from oyantra.core import Oyantra, WriteRequest, SHEET_BELIEFS, SHEET_LEDGER, _PORTALOCKER_AVAIL
+from oyantra.yantra_nidra import NidraConsolidator
+from oyantra.cognitive_db import CognitiveMemoryStore
 
 
 def test_portalocker_is_available():
@@ -24,7 +24,7 @@ def test_portalocker_is_available():
 def test_atomic_commit_and_audit(tmp_path: Path):
     """Verify that sheet update and ledger audit are written in the exact same atomic transaction."""
     chitrapat = tmp_path / "chitrapat.ods"
-    oy = OpenYantra(chitrapat)
+    oy = Oyantra(chitrapat)
     oy.bootstrap(user_name="Atomic Tester", occupation="Engineer")
 
     req = WriteRequest(
@@ -60,7 +60,7 @@ def test_atomic_commit_and_audit(tmp_path: Path):
 def test_revert_empty_decision_does_not_skip_sessions(tmp_path: Path):
     """Verify that having a reverted decision does NOT skip sessions with empty decision text."""
     chitrapat = tmp_path / "chitrapat.ods"
-    oy = OpenYantra(chitrapat)
+    oy = Oyantra(chitrapat)
     oy.bootstrap(user_name="Revert Tester", occupation="Engineer")
 
     # 1. Log a reverted decision
@@ -90,7 +90,7 @@ def test_revert_empty_decision_does_not_skip_sessions(tmp_path: Path):
 def test_promoted_belief_is_superseded_on_subsequent_revert(tmp_path: Path):
     """Verify that a preference promoted before its revert is marked superseded when revert occurs."""
     chitrapat = tmp_path / "chitrapat.ods"
-    oy = OpenYantra(chitrapat)
+    oy = Oyantra(chitrapat)
     oy.bootstrap(user_name="Lineage Tester", occupation="Engineer")
 
     # 1. User sets a preference

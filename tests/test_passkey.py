@@ -8,10 +8,10 @@ from pathlib import Path
 from unittest.mock import patch
 from fastapi.testclient import TestClient
 
-from openyantra.core import OpenYantra
+from oyantra.core import Oyantra
 from cognitive_db import CognitiveMemoryStore
-import openyantra.yantra_ui as yui
-from openyantra.yantra_passkey import (
+import oyantra.yantra_ui as yui
+from oyantra.yantra_passkey import (
     make_registration_options,
     make_authentication_options
 )
@@ -22,8 +22,8 @@ def temp_env():
     temp_dir = tempfile.mkdtemp()
     ods_path = os.path.join(temp_dir, "chitrapat.ods")
     
-    # Initialize and bootstrap OpenYantra
-    oy = OpenYantra(ods_path)
+    # Initialize and bootstrap Oyantra
+    oy = Oyantra(ods_path)
     oy.bootstrap(user_name="Test User")
     
     # Initialize CognitiveMemoryStore
@@ -98,7 +98,7 @@ def test_register_verify_and_login(temp_env):
     }
     
     # We mock check_registration_response so we don't have to provide valid cryptographical signatures
-    with patch("openyantra.yantra_ui.check_registration_response", return_value=mock_reg_verification):
+    with patch("oyantra.yantra_ui.check_registration_response", return_value=mock_reg_verification):
         reg_verify_resp = client.post("/api/passkey/register/verify", json={
             "state_id": state_id,
             "credential": {"id": "test_cred_id_base64"},
@@ -140,7 +140,7 @@ def test_register_verify_and_login(temp_env):
         "verified": True,
         "new_sign_count": 6
     }
-    with patch("openyantra.yantra_ui.check_authentication_response", return_value=mock_auth_verification):
+    with patch("oyantra.yantra_ui.check_authentication_response", return_value=mock_auth_verification):
         login_verify_resp = client.post("/api/passkey/login/verify", json={
             "state_id": login_state_id,
             "credential": {"id": "test_cred_id_base64"}

@@ -10,15 +10,15 @@ Covers:
 """
 
 from pathlib import Path
-from openyantra.core import (
-    OpenYantra,
+from oyantra.core import (
+    Oyantra,
     WriteRequest,
     SHEET_BELIEFS,
     SHEET_LEDGER,
     is_superseded,
 )
-from openyantra.yantra_context import build_context_markdown as build_clipboard_context
-from openyantra.yantra_sutra import SutraCompiler
+from oyantra.yantra_context import build_context_markdown as build_clipboard_context
+from oyantra.yantra_sutra import SutraCompiler
 
 
 def test_is_superseded_helper():
@@ -43,7 +43,7 @@ def test_posix_lock_reentrancy_on_rejected_write(tmp_path: Path):
     and calls _log_audit -> _write_sheet which re-enters the lock.
     """
     chitrapat = tmp_path / "chitrapat.ods"
-    oy = OpenYantra(chitrapat)
+    oy = Oyantra(chitrapat)
     oy.bootstrap(user_name="Lock Tester", occupation="Engineer")
 
     # Write request targeting an unknown sheet (triggers rejection and audit logging)
@@ -72,7 +72,7 @@ def test_posix_lock_reentrancy_on_conflicting_write(tmp_path: Path):
     holds the lock and calls _log_audit -> _write_sheet.
     """
     chitrapat = tmp_path / "chitrapat.ods"
-    oy = OpenYantra(chitrapat)
+    oy = Oyantra(chitrapat)
     oy.bootstrap(user_name="Conflict Tester", occupation="Engineer")
 
     # Add initial belief
@@ -114,7 +114,7 @@ def test_all_context_paths_filter_superseded_beliefs(tmp_path: Path):
     all exclude superseded beliefs and retain active beliefs.
     """
     chitrapat = tmp_path / "chitrapat.ods"
-    oy = OpenYantra(chitrapat)
+    oy = Oyantra(chitrapat)
     oy.bootstrap(user_name="Context Lineage Tester", occupation="Engineer")
 
     # 1. Add an active belief
@@ -180,7 +180,7 @@ def test_search_excludes_superseded_records_by_default(tmp_path: Path):
     Verify that semantic search excludes superseded records unless explicitly requested.
     """
     chitrapat = tmp_path / "chitrapat.ods"
-    oy = OpenYantra(chitrapat)
+    oy = Oyantra(chitrapat)
     oy.bootstrap(user_name="Search Lineage Tester", occupation="Engineer")
 
     # Add active and superseded beliefs

@@ -1,11 +1,11 @@
-import openyantra.cognitive_mcp as mcp_mod
-from openyantra.cognitive_db import CognitiveMemoryStore
-from openyantra.core import OpenYantra
+import oyantra.cognitive_mcp as mcp_mod
+from oyantra.cognitive_db import CognitiveMemoryStore
+from oyantra.core import Oyantra
 
 
 def test_cognitive_memories_recalled_in_context(tmp_path):
     workbook = tmp_path / "chitrapat.ods"
-    oy = OpenYantra(str(workbook), agent_name="TestAgent")
+    oy = Oyantra(str(workbook), agent_name="TestAgent")
 
     # Store a cognitive note via CognitiveMemoryStore
     cog_path = tmp_path / "cognitive_memories.json"
@@ -32,9 +32,9 @@ def test_get_system_context_schema_declares_project_scope():
     assert "top_k" in props, "get_system_context schema must declare top_k property"
 
 def test_cognitive_memory_write_logs_audit_ledger(tmp_path, monkeypatch):
-    from openyantra.core import SHEET_LEDGER
+    from oyantra.core import SHEET_LEDGER
     workbook = tmp_path / "chitrapat.ods"
-    oy = OpenYantra(str(workbook), agent_name="TestAgent")
+    oy = Oyantra(str(workbook), agent_name="TestAgent")
     oy.bootstrap(user_name="Tester", occupation="Engineer")
 
     cog_path = tmp_path / "cognitive_memories.json"

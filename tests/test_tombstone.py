@@ -1,7 +1,7 @@
 import pytest
-from openyantra.core import OpenYantra, WriteRequest, SHEET_BELIEFS, SHEET_LEDGER
-from openyantra.cognitive_db import CognitiveMemoryStore
-from openyantra import cognitive_mcp as mcp_mod
+from oyantra.core import Oyantra, WriteRequest, SHEET_BELIEFS, SHEET_LEDGER
+from oyantra.cognitive_db import CognitiveMemoryStore
+from oyantra import cognitive_mcp as mcp_mod
 
 
 @pytest.fixture
@@ -35,7 +35,7 @@ def test_cognitive_db_tombstone(temp_cognitive_db):
 
 def test_workbook_belief_tombstone(tmp_path):
     ods_path = tmp_path / "chitrapat.ods"
-    oy = OpenYantra(path=ods_path)
+    oy = Oyantra(path=ods_path)
     oy.bootstrap("TestUser")
 
     # 1. Add active belief

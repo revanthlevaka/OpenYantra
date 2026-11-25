@@ -1,24 +1,24 @@
 """
 tests/test_mesh.py -- Unit and Integration tests for Team Memory Mesh & Soul Matrix (Mandala)
-OpenYantra v7.0.0 ("Mandala")
+Oyantra v1.0.0 ("Mandala")
 """
 
 import json
 
 import pytest
 
-import openyantra.cli as cli
-from openyantra.core import (
+import oyantra.cli as cli
+from oyantra.core import (
     SHEET_BELIEFS,
     SHEET_CORRECTIONS,
     SHEET_PROJECTS,
     SHEET_SESSION_LOG,
     SHEET_TASKS,
     TODAY,
-    OpenYantra,
+    Oyantra,
     WriteRequest,
 )
-from openyantra.yantra_mesh import (
+from oyantra.yantra_mesh import (
     DEFAULT_SOUL_ROLES,
     GitMeshEngine,
     MeshRecord,
@@ -30,9 +30,9 @@ from openyantra.yantra_mesh import (
 
 @pytest.fixture
 def mock_team_vault(tmp_path):
-    """Sets up an initialized OpenYantra Chitrapat for mesh testing."""
+    """Sets up an initialized Oyantra Chitrapat for mesh testing."""
     ods_path = tmp_path / "chitrapat.ods"
-    oy = OpenYantra(ods_path)
+    oy = Oyantra(ods_path)
     oy.bootstrap(user_name="Mandala Dev", occupation="Distributed Systems Engineer")
 
     # 1. Active Beliefs
@@ -60,7 +60,7 @@ def mock_team_vault(tmp_path):
         SHEET_PROJECTS,
         "add",
         fields={
-            "Project": "OpenYantra Mandala",
+            "Project": "Oyantra Mandala",
             "Status": "Active",
             "Outcome": "Release Git-native team memory mesh",
             "Next Step": "Implement Soul Matrix partitioning",
@@ -74,14 +74,14 @@ def mock_team_vault(tmp_path):
     # 3. Tasks tagged for subagents
     oy.add_task(
         task="Write regression test suite @tester",
-        project="OpenYantra Mandala",
+        project="Oyantra Mandala",
         priority="High",
         status="Pending",
         notes="Mandatory coverage for mesh sync @tester",
     )
     oy.add_task(
         task="Refactor SQLite mutex lock @coder",
-        project="OpenYantra Mandala",
+        project="Oyantra Mandala",
         priority="Medium",
         status="Pending",
         notes="Improve multi-threaded read concurrency @coder",
@@ -222,18 +222,18 @@ def test_git_mesh_push_and_pull_monotonic_merge(mock_team_vault, tmp_path):
     assert push_report.action == "push"
     assert push_report.exported_records >= 4
 
-    mesh_file = repo_a / ".openyantra" / "mesh" / "mesh.jsonl"
+    mesh_file = repo_a / ".oyantra" / "mesh" / "mesh.jsonl"
     assert mesh_file.exists()
 
     # 2. Setup fresh Vault B
     repo_b = tmp_path / "repo_b"
     repo_b.mkdir()
-    mesh_dir_b = repo_b / ".openyantra" / "mesh"
+    mesh_dir_b = repo_b / ".oyantra" / "mesh"
     mesh_dir_b.mkdir(parents=True)
     (mesh_dir_b / "mesh.jsonl").write_text(mesh_file.read_text(encoding="utf-8"), encoding="utf-8")
 
     ods_b = repo_b / "chitrapat.ods"
-    oy_b = OpenYantra(ods_b)
+    oy_b = Oyantra(ods_b)
     oy_b.bootstrap(user_name="Peer Dev", occupation="Engineer")
 
     engine_b = GitMeshEngine(oy_b, repo_path=repo_b)
@@ -263,7 +263,7 @@ def test_git_mesh_push_and_pull_monotonic_merge(mock_team_vault, tmp_path):
 
 def test_git_mesh_conflict_routing_to_corrections(mock_team_vault, tmp_path):
     repo_dir = tmp_path / "mesh_repo"
-    mesh_dir = repo_dir / ".openyantra" / "mesh"
+    mesh_dir = repo_dir / ".oyantra" / "mesh"
     mesh_dir.mkdir(parents=True)
 
     # Create a conflicting remote belief record for "Offline-First Invariant"
@@ -323,7 +323,7 @@ def test_cli_soul_commands(tmp_path, monkeypatch, capsys):
     captured = capsys.readouterr()
     json_lines = [
         line for line in captured.out.splitlines()
-        if not line.startswith("[VidyaKosha]") and not line.startswith("[OpenYantra]")
+        if not line.startswith("[VidyaKosha]") and not line.startswith("[Oyantra]")
     ]
     roles = json.loads("\n".join(json_lines).strip())
     assert len(roles) == 5
@@ -354,7 +354,7 @@ def test_cli_mesh_push_and_pull(mock_team_vault, monkeypatch, capsys):
     captured = capsys.readouterr()
     push_lines = [
         line for line in captured.out.splitlines()
-        if not line.startswith("[VidyaKosha]") and not line.startswith("[OpenYantra]")
+        if not line.startswith("[VidyaKosha]") and not line.startswith("[Oyantra]")
     ]
     push_data = json.loads("\n".join(push_lines).strip())
     assert push_data["action"] == "push"
@@ -368,7 +368,7 @@ def test_cli_mesh_push_and_pull(mock_team_vault, monkeypatch, capsys):
     captured = capsys.readouterr()
     pull_lines = [
         line for line in captured.out.splitlines()
-        if not line.startswith("[VidyaKosha]") and not line.startswith("[OpenYantra]")
+        if not line.startswith("[VidyaKosha]") and not line.startswith("[Oyantra]")
     ]
     pull_data = json.loads("\n".join(pull_lines).strip())
     assert pull_data["action"] == "pull"

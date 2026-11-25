@@ -1,16 +1,16 @@
 """
-Unit tests for OpenYantra Obsidian Vault Sync (v6.0).
+Unit tests for Oyantra Obsidian Vault Sync (v6.0).
 """
 
 import pytest
-from openyantra.core import OpenYantra
-from openyantra.yantra_vault import VaultSync
+from oyantra.core import Oyantra
+from oyantra.yantra_vault import VaultSync
 
 
 @pytest.fixture
 def mock_oy(tmp_path):
     oy_file = tmp_path / "chitrapat.ods"
-    oy = OpenYantra(oy_file)
+    oy = Oyantra(oy_file)
     oy.bootstrap(user_name="Dev Tester", occupation="Engineer")
     return oy
 
@@ -56,7 +56,7 @@ def test_vault_import_resolves_loops(mock_oy, tmp_path):
     import_res = sync.import_vault()
     assert "Fix memory leak" in import_res["loops_resolved"]
 
-    # Verify in OpenYantra
+    # Verify in Oyantra
     loops = mock_oy.get_sheet("Open Loops")
     target = next((l for l in loops if l.get("Topic") == "Fix memory leak"), None)
     assert target is not None

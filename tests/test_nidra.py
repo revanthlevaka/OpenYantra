@@ -1,16 +1,16 @@
 """
-Unit tests for OpenYantra Nidra Consolidation Engine (v6.0).
+Unit tests for Oyantra Nidra Consolidation Engine (v6.0).
 """
 
 import pytest
-from openyantra.core import OpenYantra
-from openyantra.yantra_nidra import NidraConsolidator
+from oyantra.core import Oyantra
+from oyantra.yantra_nidra import NidraConsolidator
 
 
 @pytest.fixture
 def mock_oy(tmp_path):
     oy_file = tmp_path / "chitrapat.ods"
-    oy = OpenYantra(oy_file)
+    oy = Oyantra(oy_file)
     oy.bootstrap(user_name="Dev Tester", occupation="Engineer")
     return oy
 
@@ -20,12 +20,12 @@ def test_nidra_cluster_sessions(mock_oy):
     mock_oy.log_session(
         topics=["Database schema migration"],
         decisions=["Switched to SQLite WAL mode", "User prefers SQLite over Postgres for local dev"],
-        notes="Project: OpenYantra"
+        notes="Project: Oyantra"
     )
     mock_oy.log_session(
         topics=["FastAPI UI fixes"],
         decisions=["Resolved broken navigation cards"],
-        notes="Project: OpenYantra"
+        notes="Project: Oyantra"
     )
 
     nidra = NidraConsolidator(mock_oy)

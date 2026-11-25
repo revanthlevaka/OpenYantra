@@ -1,16 +1,16 @@
 """
-Unit tests for OpenYantra Cyberpunk Terminal TUI (v6.1.0).
+Unit tests for Oyantra Cyberpunk Terminal TUI (v6.1.0).
 """
 
 import pytest
-from openyantra.core import OpenYantra
-from openyantra.yantra_tui import render_tui
+from oyantra.core import Oyantra
+from oyantra.yantra_tui import render_tui
 
 
 @pytest.fixture
 def mock_oy(tmp_path):
     oy_file = tmp_path / "chitrapat.ods"
-    oy = OpenYantra(oy_file)
+    oy = Oyantra(oy_file)
     oy.bootstrap(user_name="TUI Tester", occupation="Hacker")
     return oy
 
@@ -20,7 +20,7 @@ def test_render_tui(mock_oy):
     mock_oy.flush_open_loop("Solder GPIO headers", context="Hardware test")
 
     output = render_tui(mock_oy)
-    assert "OPENYANTRA" in output
+    assert "OYANTRA" in output
     assert "OPEN LOOPS" in output
     assert "ACTIVE PROJECTS" in output
     assert "CyberDeck" in output

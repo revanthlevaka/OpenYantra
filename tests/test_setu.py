@@ -6,8 +6,8 @@ from unittest.mock import patch
 import pytest
 import pandas as pd
 
-from openyantra.yantra_sqlite import SyncEngine, validate_ods_headers
-from openyantra.yantra_context import run_context
+from oyantra.yantra_sqlite import SyncEngine, validate_ods_headers
+from oyantra.yantra_context import run_context
 
 @pytest.fixture
 def temp_dir():
@@ -21,7 +21,7 @@ def sync_engine(temp_dir):
     ods_path = temp_dir / "chitrapat.ods"
     
     # Create a basic ODS file to start with, or copy the template
-    template_src = Path(__file__).parent.parent / "openyantra" / "chitrapat_template.ods"
+    template_src = Path(__file__).parent.parent / "oyantra" / "chitrapat_template.ods"
     if template_src.exists():
         shutil.copy2(template_src, ods_path)
     else:
@@ -96,7 +96,7 @@ def test_sync_wal_reconciliation(temp_dir):
     ods_path = temp_dir / "chitrapat.ods"
     
     # Copy template to ODS path
-    template_src = Path(__file__).parent.parent / "openyantra" / "chitrapat_template.ods"
+    template_src = Path(__file__).parent.parent / "oyantra" / "chitrapat_template.ods"
     if template_src.exists():
         shutil.copy2(template_src, ods_path)
     else:
@@ -151,7 +151,7 @@ def test_ods_header_validation(temp_dir):
     ods_path = temp_dir / "chitrapat.ods"
     
     # Copy template to ODS path
-    template_src = Path(__file__).parent.parent / "openyantra" / "chitrapat_template.ods"
+    template_src = Path(__file__).parent.parent / "oyantra" / "chitrapat_template.ods"
     assert template_src.exists(), "Template file must exist for this test"
     shutil.copy2(template_src, ods_path)
     
@@ -189,30 +189,30 @@ def test_ods_header_validation(temp_dir):
     assert len(import_res["details"]) > 0
 
 def test_1mb_clipboard_guard(temp_dir, monkeypatch):
-    monkeypatch.setenv("OPENYANTRA_DIR", str(temp_dir / ".openyantra"))
+    monkeypatch.setenv("OYANTRA_DIR", str(temp_dir / ".oyantra"))
     ods_path = temp_dir / "chitrapat.ods"
     db_path = temp_dir / "chitrapat.db"
     
-    template_src = Path(__file__).parent.parent / "openyantra" / "chitrapat_template.ods"
+    template_src = Path(__file__).parent.parent / "oyantra" / "chitrapat_template.ods"
     if template_src.exists():
         shutil.copy2(template_src, ods_path)
         
     SyncEngine(db_path, ods_path)
     
-    # Mock OpenYantra load_session_context to return a very large payload
+    # Mock Oyantra load_session_context to return a very large payload
     # Or just mock build_context_markdown to return a >1MB string
     large_markdown = "A" * (1024 * 1024 + 10)  # > 1MB
     
-    with patch("openyantra.yantra_context.build_context_markdown", return_value=large_markdown), \
-         patch("openyantra.yantra_context.copy_to_clipboard", return_value=True) as mock_copy, \
-         patch("openyantra.yantra_context.OpenYantra") as mock_oy:
+    with patch("oyantra.yantra_context.build_context_markdown", return_value=large_markdown), \
+         patch("oyantra.yantra_context.copy_to_clipboard", return_value=True) as mock_copy, \
+         patch("oyantra.yantra_context.Oyantra") as mock_oy:
          
         mock_oy.return_value.compile_context.return_value = {"markdown": large_markdown, "tokens": 1234}
         # Run context on the dummy file
         run_context(str(ods_path))
         
         # Verify fallback file creation
-        fallback_file = Path(os.environ.get("OPENYANTRA_DIR", "~/.openyantra")).expanduser() / "active_context.md"
+        fallback_file = Path(os.environ.get("OYANTRA_DIR", "~/.oyantra")).expanduser() / "active_context.md"
         assert fallback_file.exists()
         assert len(fallback_file.read_text(encoding="utf-8")) > 1024 * 1024
         

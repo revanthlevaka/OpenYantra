@@ -1,15 +1,15 @@
 <p align="center">
-  <img src="assets/brand/logo-horizontal.svg" alt="OpenYantra" width="540"/>
+  <img src="assets/brand/logo-horizontal.svg" alt="Oyantra" width="540"/>
 </p>
 
-<h1 align="center">OpenYantra</h1>
+<h1 align="center">Oyantra</h1>
 <h3 align="center">The Sacred Memory Machine</h3>
 <h4 align="center"><em>यन्त्र -- Inspired by Chitragupta, the Hindu God of Data</em></h4>
 
 <p align="center">
-  <a href="https://github.com/revanthlevaka/OpenYantra/actions/workflows/ci.yml"><img src="https://github.com/revanthlevaka/OpenYantra/actions/workflows/ci.yml/badge.svg" alt="OpenYantra CI" /></a>
-  <img src="https://img.shields.io/badge/Core%20Engine-v7.0.0-saffron?style=flat-square&color=FF9933" />
-  <img src="https://img.shields.io/badge/Desktop%20App-v7.0.0-blueviolet?style=flat-square" />
+  <a href="https://github.com/revanthlevaka/Oyantra/actions/workflows/ci.yml"><img src="https://github.com/revanthlevaka/Oyantra/actions/workflows/ci.yml/badge.svg" alt="Oyantra CI" /></a>
+  <img src="https://img.shields.io/badge/Core%20Engine-v1.0.0-saffron?style=flat-square&color=FF9933" />
+  <img src="https://img.shields.io/badge/Desktop%20App-v1.0.0-blueviolet?style=flat-square" />
   <img src="https://img.shields.io/badge/MCP-Claude%20%26%20Cursor-success?style=flat-square&color=10b981" />
   <img src="https://img.shields.io/badge/Obsidian-Bi--Directional%20Sync-purple?style=flat-square" />
   <img src="https://img.shields.io/badge/Tests-183%2F183%20Passing-brightgreen?style=flat-square" />
@@ -17,7 +17,7 @@
 </p>
 
 <p align="center">
-  <strong>Your personal AI agents remember nothing between sessions. OpenYantra fixes that permanently.</strong><br/>
+  <strong>Your personal AI agents remember nothing between sessions. Oyantra fixes that permanently.</strong><br/>
   One open-standard file. Zero cloud lock-in. Omnipresent Desktop HUD. 1-Click MCP. Local AI sleep consolidation.
 </p>
 
@@ -32,11 +32,11 @@
 ---
 
 <p align="center">
-  <img src="assets/brand/banner-github.svg" alt="OpenYantra Banner" width="100%"/>
+  <img src="assets/brand/banner-github.svg" alt="Oyantra Banner" width="100%"/>
 </p>
 
 <p align="center">
-  <img src="assets/demo_cross_app_memory.gif" alt="OpenYantra Cross-App Persistent Memory Demo" width="100%"/>
+  <img src="assets/demo_cross_app_memory.gif" alt="Oyantra Cross-App Persistent Memory Demo" width="100%"/>
   <br/>
   <em>Capture decisions in Cursor (<code>Cmd+Shift+Y</code>) & git commits → Instant recall in fresh Claude Desktop sessions with strict workspace isolation.</em>
 </p>
@@ -49,11 +49,11 @@ Every time you open a fresh window in **Claude Desktop**, **Cursor**, **ChatGPT*
 
 When conversation context windows fill up, the AI quietly compresses older messages -- and your active context vanishes mid-task.
 
-### How OpenYantra Compares
+### How Oyantra Compares
 
 Developers often try two extremes: hand-curating a `NOTES.md` file or piping everything to a hosted vector cloud. Here is why both fall short:
 
-| Capability | Hand-Kept `NOTES.md` | Cloud Vector DB (Pinecone / MemGPT SaaS) | **OpenYantra** |
+| Capability | Hand-Kept `NOTES.md` | Cloud Vector DB (Pinecone / MemGPT SaaS) | **Oyantra** |
 | :--- | :--- | :--- | :--- |
 | **Multi-Tool Sync** | ❌ Manual copy-paste; cannot live-sync across Claude Desktop & Cursor simultaneously | ⚠️ Requires proprietary API keys, network latency, and per-tool plugins | ✅ **Zero-effort live sync**: Desktop HUD (`Cmd+Shift+Y`), CLI, and MCP share the exact same local SQLite WAL |
 | **Revert / Undo Awareness** | ❌ Static notes ignore git history; stale decisions linger indefinitely | ❌ High risk of context regression (old vector matches resurrect discarded choices) | ✅ **Git Revert Tracking**: Commit reverts automatically tag decisions `[REVERTED / SUPERSEDED]`; Nidra excludes them from beliefs |
@@ -71,7 +71,7 @@ Developers often try two extremes: hand-curating a `NOTES.md` file or piping eve
 
 ### 1. 🏢 Multi-Repo Freelancer & Ambient Workspace Auto-Detection
 **The Problem:** Juggling multiple client repositories and personal open-source projects leads to dangerous context leaks (e.g. an AI agent attempting to apply Client A's AWS infrastructure rules inside Client B's GCP codebase).  
-**The OpenYantra Solution:** The Ambient OS Menu Bar (`yantra menubar`) monitors your frontmost code editor in real-time. As you `Cmd+Tab` between Cursor, VS Code, and terminal windows, OpenYantra automatically detects the active repository and re-binds ground truth to that project's isolated `chitrapat.ods`. Zero cross-repo context leaks.
+**The Oyantra Solution:** The Ambient OS Menu Bar (`yantra menubar`) monitors your frontmost code editor in real-time. As you `Cmd+Tab` between Cursor, VS Code, and terminal windows, Oyantra automatically detects the active repository and re-binds ground truth to that project's isolated `chitrapat.ods`. Zero cross-repo context leaks.
 
 <p align="center">
   <img src="assets/demo_usecase_multirepo.gif" alt="Multi-Repo Ambient Workspace Auto-Detection Demo" width="100%"/>
@@ -81,7 +81,7 @@ Developers often try two extremes: hand-curating a `NOTES.md` file or piping eve
 
 ### 2. 🛡️ Autonomous Coding Agent Loop Guard (Cursor & Claude Code)
 **The Problem:** When running autonomous coding tasks across long sessions (e.g. 1-2 hours of refactoring), conversations hit context window limits. Models compress earlier messages, forgetting foundational architectural constraints (e.g. *"Never use SQLite in multi-process mode without WAL"*) and rewriting forbidden files.  
-**The OpenYantra Solution:** Start the Transparent Memory Gateway (`yantra proxy`). Point your editor's OpenAI Base URL to `http://127.0.0.1:7332/v1`. OpenYantra uses VidyaKosha's sub-3ms centroid projection to JIT-inject only the exact architectural beliefs and active open loops pertinent to the prompt. During the session, new decisions made by the agent are passively harvested into your `Session Log` with zero model tool calls.
+**The Oyantra Solution:** Start the Transparent Memory Gateway (`yantra proxy`). Point your editor's OpenAI Base URL to `http://127.0.0.1:7332/v1`. Oyantra uses VidyaKosha's sub-3ms centroid projection to JIT-inject only the exact architectural beliefs and active open loops pertinent to the prompt. During the session, new decisions made by the agent are passively harvested into your `Session Log` with zero model tool calls.
 
 <p align="center">
   <img src="assets/demo_usecase_loop_guard.gif" alt="Autonomous Coding Agent Loop Guard Demo" width="100%"/>
@@ -91,7 +91,7 @@ Developers often try two extremes: hand-curating a `NOTES.md` file or piping eve
 
 ### 3. 🐙 Git-Native Team Memory Mesh & Rollback Guard
 **The Problem:** PR descriptions and commit messages get buried; new teammates repeatedly re-try discarded architectural experiments. Furthermore, when an experiment is rolled back via `git revert`, AI agents with stale embeddings keep suggesting the discarded code.  
-**The OpenYantra Solution:** OpenYantra's Git post-commit hook (`yantra hook install`) automatically ingests commits into your `Session Log`. When you run `git revert`, OpenYantra automatically detects the rollback and marks the prior decision `[REVERTED / SUPERSEDED]`. With **Mandala v7.0.0**, run `yantra mesh push` and `yantra mesh pull` to synchronize portable memory records (`.openyantra/mesh/mesh.jsonl`) with deterministic cryptographic reconciliation and conflict quarantine.
+**The Oyantra Solution:** Oyantra's Git post-commit hook (`yantra hook install`) automatically ingests commits into your `Session Log`. When you run `git revert`, Oyantra automatically detects the rollback and marks the prior decision `[REVERTED / SUPERSEDED]`. With **Mandala v1.0.0**, run `yantra mesh push` and `yantra mesh pull` to synchronize portable memory records (`.oyantra/mesh/mesh.jsonl`) with deterministic cryptographic reconciliation and conflict quarantine.
 
 <p align="center">
   <img src="assets/demo_usecase_git_revert.gif" alt="Git-Native Team Memory Mesh & Revert Guard Demo" width="100%"/>
@@ -101,7 +101,7 @@ Developers often try two extremes: hand-curating a `NOTES.md` file or piping eve
 
 ### 4. 🔒 Zero-Retention Offline Defense & Confidential IP
 **The Problem:** Cloud-hosted memory platforms (e.g. Pinecone, cloud SaaS vectors) expose proprietary algorithms, patient health data (HIPAA), or financial models to third-party data breaches and recurring subscription bills.  
-**The OpenYantra Solution:** OpenYantra operates 100% offline. All state lives inside your local `chitrapat.ods` (ISO/IEC 26300 standard) and SQLite cache. Raksha automatically strips API keys and credentials before disk writes. Nightly sleep memory consolidation (`yantra dream`) executes on-device using the Apple Silicon Neural Engine (`apple-fm` via `/usr/bin/fm` on macOS 15.1+) or local Ollama—with zero bytes ever sent over the network.
+**The Oyantra Solution:** Oyantra operates 100% offline. All state lives inside your local `chitrapat.ods` (ISO/IEC 26300 standard) and SQLite cache. Raksha automatically strips API keys and credentials before disk writes. Nightly sleep memory consolidation (`yantra dream`) executes on-device using the Apple Silicon Neural Engine (`apple-fm` via `/usr/bin/fm` on macOS 15.1+) or local Ollama—with zero bytes ever sent over the network.
 
 <p align="center">
   <img src="assets/demo_usecase_offline_defense.gif" alt="Zero-Retention Offline Defense Demo" width="100%"/>
@@ -109,11 +109,11 @@ Developers often try two extremes: hand-curating a `NOTES.md` file or piping eve
 
 ---
 
-## ⚡ What's New in v7.0 ("Mandala: Git-Native Team Memory Mesh & Swarm Soul Matrix")
+## ⚡ What's New in v1.0 ("Mandala: Git-Native Team Memory Mesh & Swarm Soul Matrix")
 
 ### 1. 🌐 Git-Native Team Memory Mesh (`yantra mesh` / `yantra push` / `yantra pull`)
 Decentralized, peer-to-peer architectural memory sharing directly through your Git repository with zero cloud SaaS lock-in.
-- **Repository Mesh Store:** Portable, line-delimited cryptographic records stored at `.openyantra/mesh/mesh.jsonl` and committed directly to Git.
+- **Repository Mesh Store:** Portable, line-delimited cryptographic records stored at `.oyantra/mesh/mesh.jsonl` and committed directly to Git.
 - **Deterministic Cryptographic Reconciliation:** Monotonically merges new non-conflicting team beliefs, tasks, and projects. When divergence occurs, conflicting records are never overwritten blindly -- they are quarantined and routed to `SHEET_CORRECTIONS` with status `Pending` for human review (`yantra corrections`).
 - **Cryptographic Mudra Hashes:** Every record carries an immutable SHA-256 digital signature (`mudra:<hash>`) linking content, topic, and author.
 
@@ -169,48 +169,48 @@ Continuous, non-intrusive workspace and repository sensing across **macOS, Linux
 Zero-friction persistent memory for **Cursor, Claude Code, Cline, Aider, and Windsurf**.
 - **No MCP Configuration Needed:** Run `yantra proxy` and set your editor's custom OpenAI Base URL to `http://127.0.0.1:7332/v1`.
 - **Just-In-Time (JIT) Context Injection:** Uses VidyaKosha's sub-millisecond zero-retention routing to project prompt centroids and inject only the pertinent architectural decisions, open loops, and tasks directly into the system prompt (< 3ms routing overhead).
-- **Passive Decision Harvesting:** OpenYantra listens to turn exchanges asynchronously in the background, automatically logging new architectural choices and tasks to your `Session Log` without model tool calls.
+- **Passive Decision Harvesting:** Oyantra listens to turn exchanges asynchronously in the background, automatically logging new architectural choices and tasks to your `Session Log` without model tool calls.
 - See full documentation in [docs/GATEWAY.md](docs/GATEWAY.md).
 
 ---
 
 ## ⚡ What's New in v6.1 & v6.2 (Desktop & Apple Foundation Model)
 
-### 1. 🖥️ OpenYantra Desktop & Floating HUD (`Cmd+Shift+Y`)
+### 1. 🖥️ Oyantra Desktop & Floating HUD (`Cmd+Shift+Y`)
 No more opening browser tabs. Run `yantra desktop` (or `yantra hud`) to launch an ultra-lightweight native OS HUD (< 15MB binary, zero Electron bloat). Press `Cmd+Shift+Y` to trigger a Raycast/Spotlight-style floating palette directly over Cursor, VS Code, or your terminal.
 - **Instant Capture:** Quick-dump notes with `#project`, `@person`, or `!urgent` tags.
 - **Instant Recall:** Live fuzzy & semantic search across your entire knowledge base.
 - **1-Click Sleep:** Trigger autonomous memory consolidation right from the HUD.
 
 ### 2. ⚡ 1-Click MCP Auto-Setup for Claude & Cursor (`yantra mcp setup`)
-Zero manual JSON editing. One command auto-detects Claude Desktop and Cursor configurations across macOS, Windows, and Linux, creates a backup, and installs the OpenYantra MCP server seamlessly.
+Zero manual JSON editing. One command auto-detects Claude Desktop and Cursor configurations across macOS, Windows, and Linux, creates a backup, and installs the Oyantra MCP server seamlessly.
 
 ### 3. 🌙 Autonomous Sleep & Memory Consolidation (Nidra)
 Mimics biological slow-wave sleep. Run `yantra dream` or `yantra consolidate`:
 - **Episodic Clustering:** Clusters recent session logs into macro-milestones and decisions.
 - **Open Loop Auto-Resolution:** Automatically identifies and closes loops resolved during work.
 - **Preference Promotion:** Promotes recurring user preferences (e.g., *"prefers dark mode"*, *"always use python 3.9"*) into foundational `Beliefs & Principles`.
-- **🍎 Native Apple Foundation Model (AFM) on macOS:** On Apple Silicon Macs running macOS Sequoia (15.1+), OpenYantra automatically detects and uses the built-in system Foundation Model (`/usr/bin/fm`) executing on the **Apple Neural Engine (ANE)**. Zero setup, zero downloads (0 MB extra disk), sub-50ms latency, and zero private RAM bloat.
-- **🎛️ User-Controlled Inference & Opt-Out:** Switch models or opt out anytime via CLI (`--provider apple-fm|ollama|heuristic`) or environment variable (`export OPENYANTRA_NIDRA_PROVIDER=ollama`).
+- **🍎 Native Apple Foundation Model (AFM) on macOS:** On Apple Silicon Macs running macOS Sequoia (15.1+), Oyantra automatically detects and uses the built-in system Foundation Model (`/usr/bin/fm`) executing on the **Apple Neural Engine (ANE)**. Zero setup, zero downloads (0 MB extra disk), sub-50ms latency, and zero private RAM bloat.
+- **🎛️ User-Controlled Inference & Opt-Out:** Switch models or opt out anytime via CLI (`--provider apple-fm|ollama|heuristic`) or environment variable (`export OYANTRA_NIDRA_PROVIDER=ollama`).
 - **🦙 Ollama & Heuristic Fallbacks:** On Linux/Windows or when AFM is unavailable/unlicensed, seamlessly cascades to local Ollama (`llama3`, `mistral`) or deterministic rule-based heuristics with zero cloud dependency.
 
 ### 4. 📓 Bi-Directional Obsidian Vault Sync (`yantra vault sync`)
 - **Export:** Translates your Chitrapat into clean Obsidian Markdown notes with YAML frontmatter, wikilinks (`[[Projects/X]]`), and task checklists.
-- **Import:** Check off an item (`- [x]`) in Obsidian, and OpenYantra resolves it in the ledger. Add notes in `Inbox.md`, and they are enqueued into your memory bank.
+- **Import:** Check off an item (`- [x]`) in Obsidian, and Oyantra resolves it in the ledger. Add notes in `Inbox.md`, and they are enqueued into your memory bank.
 
 ### 5. 🛡️ Raksha Credential & Secret Redactor Guard
 Pre-commit interceptor pattern-matches and redacts Anthropic, OpenAI, AWS, GitHub, Google API keys, Slack tokens, and private keys before committing any record to disk.
 
 ### 6. 🐙 Git Commit Auto-Ingest & Revert Detection (`yantra hook install`)
-Install a git post-commit hook in your repositories. Every time you commit code, OpenYantra automatically extracts the commit hash, branch, message, and modified files into your `Session Log`. If you revert a commit (`git revert`), OpenYantra automatically detects the rollback, tags the prior decision as `[REVERTED / SUPERSEDED]`, and ensures the Nidra sleep engine never promotes undone code experiments into your core architecture beliefs.
+Install a git post-commit hook in your repositories. Every time you commit code, Oyantra automatically extracts the commit hash, branch, message, and modified files into your `Session Log`. If you revert a commit (`git revert`), Oyantra automatically detects the rollback, tags the prior decision as `[REVERTED / SUPERSEDED]`, and ensures the Nidra sleep engine never promotes undone code experiments into your core architecture beliefs.
 
 ### 7. 📟 Cyberpunk Terminal TUI (`yantra tui`)
 For command-line purists and SSH workflows. An interactive terminal dashboard displaying live open loops, active projects, recent decisions, and quick-capture hotkeys.
 
 ### 8. 🔌 Drop-in Framework Adapters
 First-class Python bindings for:
-- **LangChain:** `OpenYantraChatMessageHistory`, `OpenYantraRetriever`
-- **CrewAI:** `OpenYantraCrewMemory` for multi-agent autonomous teams
+- **LangChain:** `OyantraChatMessageHistory`, `OyantraRetriever`
+- **CrewAI:** `OyantraCrewMemory` for multi-agent autonomous teams
 
 ### 9. ⚡ Sub-Millisecond Zero-Retention Routing (`yantra route`)
 Apical Arbor hierarchical routing layer. Projects single-turn prompt embeddings against precomputed sheet centroids to activate only the minimal memory subspace needed for the turn:
@@ -245,18 +245,18 @@ python -m benchmarks.benchmark_routing
 
 ### macOS / Linux:
 ```bash
-curl -sSL https://raw.githubusercontent.com/revanthlevaka/OpenYantra/main/install.sh | bash
+curl -sSL https://raw.githubusercontent.com/revanthlevaka/Oyantra/main/install.sh | bash
 ```
 
 ### Windows (PowerShell):
 ```powershell
-irm https://raw.githubusercontent.com/revanthlevaka/OpenYantra/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/revanthlevaka/Oyantra/main/install.ps1 | iex
 ```
 
 ### Python Package (Pip):
 ```bash
-git clone https://github.com/revanthlevaka/OpenYantra.git
-cd OpenYantra
+git clone https://github.com/revanthlevaka/Oyantra.git
+cd Oyantra
 pip install -e ".[full]"
 ```
 
@@ -324,7 +324,7 @@ yantra tui
 
 ```
 ┌────────────────────────────────────────────────────────────────────────┐
-│                        OPENYANTRA UNIFIED ARCHITECTURE                 │
+│                        OYANTRA UNIFIED ARCHITECTURE                 │
 └────────────────────────────────────────────────────────────────────────┘
 
   [Omnipresent Inputs]
@@ -362,7 +362,7 @@ yantra tui
 
 ## 📜 The 14 Sacred Memory Sheets
 
-OpenYantra stores your life context across 14 dedicated sheets in `chitrapat.ods`:
+Oyantra stores your life context across 14 dedicated sheets in `chitrapat.ods`:
 
 | Sheet | Sanskrit | What it Stores |
 |---|---|---|
@@ -385,7 +385,7 @@ OpenYantra stores your life context across 14 dedicated sheets in `chitrapat.ods
 
 ## 🧪 Verification & Test Suite
 
-OpenYantra maintains a rigorous test suite covering security, vector search, passkey authentication, MCP configuration, Nidra consolidation, and desktop HUD endpoints:
+Oyantra maintains a rigorous test suite covering security, vector search, passkey authentication, MCP configuration, Nidra consolidation, and desktop HUD endpoints:
 
 ```bash
 pytest tests/
@@ -393,7 +393,7 @@ pytest tests/
 ```
 ============================= test session starts ==============================
 platform darwin -- Python 3.9.6, pytest-8.4.2, pluggy-1.6.0
-rootdir: /Users/revanthlevaka/openyantra
+rootdir: /Users/revanthlevaka/oyantra
 configfile: pyproject.toml
 
 tests/test_adapters.py ...                                               [  4%]
@@ -419,17 +419,17 @@ tests/test_vault.py ...                                                  [100%]
 
 ## 📸 Screenshots & Visual Experience
 
-### ⚡ Core Ingestion & Transparent Memory Gateway (v7.0.0)
+### ⚡ Core Ingestion & Transparent Memory Gateway (v1.0.0)
 | Memory Gateway Proxy (:7332/v1) & JIT Routing | Ambient OS Menubar & Workspace Sensor |
 |:---:|:---:|
 | <img src="assets/screenshots/screenshot_gateway.svg" alt="Memory Gateway Proxy" width="100%"/> | <img src="assets/screenshots/screenshot_menubar.svg" alt="Ambient OS Menubar" width="100%"/> |
 
-### 🧬 Code Anchoring & Cognitive Drift Engine (v7.0.0)
+### 🧬 Code Anchoring & Cognitive Drift Engine (v1.0.0)
 | Code-Level Semantic Anchors (`@yantra`) | Cognitive Drift & Counterfactual Dreaming |
 |:---:|:---:|
 | <img src="assets/screenshots/screenshot_anchors.svg" alt="Code Anchors Inspector" width="100%"/> | <img src="assets/screenshots/screenshot_drift.svg" alt="Cognitive Drift Engine" width="100%"/> |
 
-### 🌐 Team Memory Mesh & Desktop HUD (v7.0.0)
+### 🌐 Team Memory Mesh & Desktop HUD (v1.0.0)
 | Team Memory Mesh & Soul Matrix Swarm | Floating HUD Palette (`Cmd+Shift+Y`) |
 |:---:|:---:|
 | <img src="assets/screenshots/screenshot_mesh.svg" alt="Team Memory Mesh & Soul Matrix" width="100%"/> | <img src="assets/screenshots/screenshot_desktop_hud.svg" alt="Desktop HUD Palette" width="100%"/> |
@@ -449,9 +449,9 @@ tests/test_vault.py ...                                                  [100%]
 
 ---
 
-## ⚖️ How OpenYantra Compares
+## ⚖️ How Oyantra Compares
 
-| Dimension / Capability | Living Brain (`livingbrain.com`) | Mem0 / Zep | **OpenYantra (v7.0)** |
+| Dimension / Capability | Living Brain (`livingbrain.com`) | Mem0 / Zep | **Oyantra (v1.0)** |
 | :--- | :---: | :---: | :---: |
 | **Hosting Model** | Proprietary Cloud SaaS | Cloud SaaS / Complex Self-Host | **100% Local-First / Zero Cloud** |
 | **Data Sovereignty & Privacy** | Third-party cloud servers | Third-party cloud servers | **Your device only (Offline SQLite & ODS)** |
@@ -479,9 +479,9 @@ The architecture mirrors this philosophy precisely:
 
 ---
 
-## 💛 Support OpenYantra
+## 💛 Support Oyantra
 
-OpenYantra is free, local-first and open source. If it saves you time, you can support its development through [GitHub Sponsors](https://github.com/sponsors/revanthlevaka) with monthly or one-time tiers. Sponsors are listed in [SPONSORS.md](SPONSORS.md).
+Oyantra is free, local-first and open source. If it saves you time, you can support its development through [GitHub Sponsors](https://github.com/sponsors/revanthlevaka) with monthly or one-time tiers. Sponsors are listed in [SPONSORS.md](SPONSORS.md).
 
 Prefer to support with compute credits (for example Claude or Cursor credits)? Reach out through the contact details on my [GitHub profile](https://github.com/revanthlevaka).
 
@@ -493,5 +493,5 @@ Prefer to support with compute credits (for example Claude or Cursor credits)? R
 
 ---
 <p align="center">
-  <em>OpenYantra -- Open formats only. Zero lock-in. Sovereign AI memory for everyone.</em>
+  <em>Oyantra -- Open formats only. Zero lock-in. Sovereign AI memory for everyone.</em>
 </p>

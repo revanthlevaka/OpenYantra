@@ -1,20 +1,20 @@
 """
-Unit tests for OpenYantra Dashboard FastAPI Endpoints (v6.0).
+Unit tests for Oyantra Dashboard FastAPI Endpoints (v6.0).
 """
 
 import pytest
 from starlette.testclient import TestClient
-from openyantra.core import OpenYantra
-from openyantra.yantra_ui import app, set_oy
+from oyantra.core import Oyantra
+from oyantra.yantra_ui import app, set_oy
 
 
 @pytest.fixture
 def mock_oy(tmp_path, monkeypatch):
     oy_file = tmp_path / "chitrapat.ods"
-    oy = OpenYantra(oy_file)
+    oy = Oyantra(oy_file)
     oy.bootstrap(user_name="UI Tester", occupation="Engineer")
     set_oy(oy)
-    monkeypatch.setenv("OPENYANTRA_FILE", str(oy_file))
+    monkeypatch.setenv("OYANTRA_FILE", str(oy_file))
     return oy
 
 
@@ -22,8 +22,8 @@ def test_ui_root(mock_oy):
     client = TestClient(app)
     res = client.get("/")
     assert res.status_code == 200
-    assert "OpenYantra" in res.text
-    assert "v7.0.0" in res.text
+    assert "Oyantra" in res.text
+    assert "v1.0.0" in res.text
 
 
 def test_ui_health_and_stats(mock_oy):
@@ -60,7 +60,7 @@ def test_ui_nidra_consolidate(mock_oy):
 
 def test_ui_vault_sync(mock_oy, tmp_path, monkeypatch):
     vault_dir = tmp_path / "ui_vault"
-    monkeypatch.setenv("OPENYANTRA_VAULT_DIR", str(vault_dir))
+    monkeypatch.setenv("OYANTRA_VAULT_DIR", str(vault_dir))
     client = TestClient(app)
     res = client.post("/api/vault/sync", json={"path": "/etc"})  # request path is ignored
     assert res.status_code == 200

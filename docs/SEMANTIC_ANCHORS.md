@@ -1,4 +1,4 @@
-# ⚓ OpenYantra Code-Level Semantic Anchoring (`@yantra`)
+# ⚓ Oyantra Code-Level Semantic Anchoring (`@yantra`)
 
 **Target Audience:** Developers and autonomous coding agents working on evolving codebases.  
 **Version:** v6.5.0 ("Sutra-Baddha" / सूत्र-बद्ध)  
@@ -17,7 +17,7 @@ flowchart TD
     Code["Source Code File\n(# @yantra:belief('SQLite WAL Mode')\ndef init_engine(): ...)"]
     -->|"1. Scanner (AST & Regex)"| AST["AnchorScanner\n(Resolves Symbol: 'init_engine')"]
     
-    AST -->|"2. Extract CodeAnchor"| Linker["AnchorLinker\n(openyantra/yantra_anchors.py)"]
+    AST -->|"2. Extract CodeAnchor"| Linker["AnchorLinker\n(oyantra/yantra_anchors.py)"]
     
     Linker <-->|"3. Cross-Reference Chitrapat Ground Truth"| ODS["Chitrapat (.ods)\n- Beliefs & Principles\n- Open Loops\n- Session Log Decisions\n- Tasks"]
     
@@ -99,15 +99,15 @@ yantra anchor scan
 **Example Output:**
 ```text
 ===========================================================================
-  ☸ OpenYantra Code-Level Semantic Anchoring (@yantra)
+  ☸ Oyantra Code-Level Semantic Anchoring (@yantra)
 ===========================================================================
   Scanned: 42 files, 8,920 lines | Total Anchors: 14
   Status:  11 Linked | 1 Orphan | 1 Superseded | 1 Stale/Resolved
 
   Location                           Symbol               Kind      Identifier             Status
   ---------------------------------- -------------------- --------- ---------------------- ----------
-  openyantra/proxy.py:12             -                    decision  zero-telemetry-guard   LINKED
-  openyantra/yantra_sqlite.py:45     SyncEngine.connect   belief    sqlite-wal-only        LINKED
+  oyantra/proxy.py:12             -                    decision  zero-telemetry-guard   LINKED
+  oyantra/yantra_sqlite.py:45     SyncEngine.connect   belief    sqlite-wal-only        LINKED
   services/cache.py:88               read_cache           loop      optimize-read-latency  RESOLVED
   services/auth.py:112               validate_bearer      belief    stateless-tokens       SUPERSEDED
   services/billing.py:14             init_gateway         loop      phantom-loop           ORPHAN
@@ -131,10 +131,10 @@ yantra anchor trace "sqlite-wal-only"
 **Example Output:**
 ```text
 ===========================================================================
-  ☸ OpenYantra Anchor Trace: 'SyncEngine'
+  ☸ Oyantra Anchor Trace: 'SyncEngine'
 ===========================================================================
 
-  • Location:   openyantra/yantra_sqlite.py:45
+  • Location:   oyantra/yantra_sqlite.py:45
     Symbol:     SyncEngine.connect
     Directive:  @yantra:belief(sqlite-wal-only)
     Status:     LINKED

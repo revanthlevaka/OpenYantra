@@ -4,8 +4,8 @@ from pathlib import Path
 import pytest
 from unittest.mock import patch
 
-from openyantra.core import OpenYantra
-from openyantra.yantra_sutra import SutraCompiler, estimate_tokens
+from oyantra.core import Oyantra
+from oyantra.yantra_sutra import SutraCompiler, estimate_tokens
 
 @pytest.fixture
 def temp_dir():
@@ -18,11 +18,11 @@ def test_oy(temp_dir):
     ods_path = temp_dir / "chitrapat.ods"
     
     # Copy template
-    template_src = Path(__file__).parent.parent / "openyantra" / "chitrapat_template.ods"
+    template_src = Path(__file__).parent.parent / "oyantra" / "chitrapat_template.ods"
     if template_src.exists():
         shutil.copy2(template_src, ods_path)
         
-    oy = OpenYantra(ods_path)
+    oy = Oyantra(ods_path)
     yield oy
 
 def test_sutra_compiler_presets(test_oy):

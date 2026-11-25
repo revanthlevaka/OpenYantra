@@ -1,4 +1,4 @@
-from openyantra.yantra_security import get_raksha
+from oyantra.yantra_security import get_raksha
 
 def test_redact_secrets_openai():
     raksha = get_raksha()

@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>OpenYantra -- Workflows, Installation, & MCP Server Documentation</title>
+<title>Oyantra -- Workflows, Installation, & MCP Server Documentation</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,500;0,600;1,300&family=IBM+Plex+Sans:wght@300;400;500&display=swap');
 
 /* ================================================================
-   DESIGN TOKENS (Shared from OpenYantra Brand Specs)
+   DESIGN TOKENS (Shared from Oyantra Brand Specs)
    ================================================================ */
 :root {
   --ink:       #0a0a0b;
@@ -366,8 +366,8 @@ body::before {
       <circle cx="4" cy="50" r="3.5" fill="#f5a000"/>
     </svg>
     <div>
-      <div class="sidebar-logo-name">OpenYantra</div>
-      <div class="sidebar-logo-sub">docs // v7.0.0</div>
+      <div class="sidebar-logo-name">Oyantra</div>
+      <div class="sidebar-logo-sub">docs // v1.0.0</div>
     </div>
   </div>
 
@@ -411,7 +411,7 @@ body::before {
     </div>
     <div style="font-size: 8px; line-height: 1.5; opacity: 0.6;">
       <a href="index.html">← Return Home</a><br>
-      © 2026 OpenYantra.
+      © 2026 Oyantra.
     </div>
   </div>
 </div>
@@ -430,7 +430,7 @@ body::before {
       <div class="chapter-eyebrow">Chapter 01</div>
       <h1 class="chapter-title grad-text">Core Architecture & Concepts</h1>
       <div class="chapter-desc">
-        OpenYantra bridges local storage and active AI agent memory. It uses Sanskrit terminology to define structural concepts designed for 100% data ownership, cryptographic tracking, and seamless cross-session recall.
+        Oyantra bridges local storage and active AI agent memory. It uses Sanskrit terminology to define structural concepts designed for 100% data ownership, cryptographic tracking, and seamless cross-session recall.
       </div>
 
       <div class="section-label">Sanskrit Terminology & Definitions</div>
@@ -529,7 +529,7 @@ body::before {
       <div class="chapter-eyebrow">Chapter 02</div>
       <h1 class="chapter-title grad-text">Quick Start & Installation</h1>
       <div class="chapter-desc">
-        Deploy OpenYantra to your local development workspace in seconds using the automated one-command script or a manual python pip setup.
+        Deploy Oyantra to your local development workspace in seconds using the automated one-command script or a manual python pip setup.
       </div>
 
       <div class="section-label">Automated Installation</div>
@@ -542,7 +542,7 @@ body::before {
           <button class="copy-btn" onclick="copyCode(this)">Copy</button>
         </div>
         <div class="terminal-body">
-          <pre><span class="cmd-prompt">$</span> <span class="cmd-bin">curl</span> <span class="cmd-arg">-sSL</span> https://raw.githubusercontent.com/revanthlevaka/OpenYantra/main/install.sh | <span class="cmd-bin">bash</span></pre>
+          <pre><span class="cmd-prompt">$</span> <span class="cmd-bin">curl</span> <span class="cmd-arg">-sSL</span> https://raw.githubusercontent.com/revanthlevaka/Oyantra/main/install.sh | <span class="cmd-bin">bash</span></pre>
         </div>
       </div>
 
@@ -554,7 +554,7 @@ body::before {
           <button class="copy-btn" onclick="copyCode(this)">Copy</button>
         </div>
         <div class="terminal-body">
-          <pre><span class="cmd-prompt">PS></span> <span class="cmd-bin">irm</span> https://raw.githubusercontent.com/revanthlevaka/OpenYantra/main/install.ps1 | <span class="cmd-bin">iex</span></pre>
+          <pre><span class="cmd-prompt">PS></span> <span class="cmd-bin">irm</span> https://raw.githubusercontent.com/revanthlevaka/Oyantra/main/install.ps1 | <span class="cmd-bin">iex</span></pre>
         </div>
       </div>
 
@@ -569,7 +569,7 @@ body::before {
           <button class="copy-btn" onclick="copyCode(this)">Copy</button>
         </div>
         <div class="terminal-body">
-          <pre><span class="cmd-prompt">$</span> <span class="cmd-bin">pip</span> install openyantra
+          <pre><span class="cmd-prompt">$</span> <span class="cmd-bin">pip</span> install oyantra
 <span class="cmd-prompt">$</span> <span class="cmd-bin">pip</span> install odfpy pandas scikit-learn faiss-cpu fastapi uvicorn portalocker</pre>
         </div>
       </div>
@@ -577,7 +577,7 @@ body::before {
       <div class="alert-box">
         <div class="alert-box-title">Initial Bootstrapping</div>
         <div class="alert-box-desc">
-          After installing OpenYantra, initialize your sacred memory files and build the default relational spreadsheet configuration by running:<br>
+          After installing Oyantra, initialize your sacred memory files and build the default relational spreadsheet configuration by running:<br>
           <strong style="color:var(--text); font-family:var(--mono);">yantra bootstrap</strong>
         </div>
       </div>
@@ -613,7 +613,7 @@ body::before {
           <pre><span class="cmd-prompt">$</span> <span class="cmd-bin">yantra</span> morning
 
 ========================================================
-  Good morning, User. OpenYantra v7.0.0
+  Good morning, User. Oyantra v1.0.0
   2026-05-21
 ========================================================
   🔓  Open Loops (3 total):
@@ -621,7 +621,7 @@ body::before {
      [Medium  ] resolve UI transition stutter on docs page
   
   🚀  Stale Projects:
-     openyantra-core -- no update in 9 days
+     oyantra-core -- no update in 9 days
        -> audit yantra_migrate schema constraints
   
   📥  Inbox: 5 items unrouted
@@ -644,7 +644,7 @@ body::before {
       <div class="chapter-eyebrow">Chapter 04</div>
       <h1 class="chapter-title grad-text">Model Context Protocol (MCP) Server</h1>
       <div class="chapter-desc">
-        Hook OpenYantra directly into your IDE (Cursor, Claude Desktop, Cline, and more) as a standard MCP Server. This allows models to autonomously retrieve context and log new loops.
+        Hook Oyantra directly into your IDE (Cursor, Claude Desktop, Cline, and more) as a standard MCP Server. This allows models to autonomously retrieve context and log new loops.
       </div>
 
       <div class="section-label">MCP Core Tools Exposed</div>
@@ -697,7 +697,7 @@ body::before {
         <div class="terminal-body">
           <pre>{
   <span class="cmd-comment">"mcpServers"</span>: {
-    <span class="cmd-comment">"openyantra"</span>: {
+    <span class="cmd-comment">"oyantra"</span>: {
       <span class="cmd-comment">"command"</span>: <span class="cmd-val">"yantra"</span>,
       <span class="cmd-comment">"args"</span>: [<span class="cmd-val">"mcp"</span>]
     }
@@ -711,7 +711,7 @@ body::before {
         <tbody>
           <tr>
             <td><strong>Name</strong></td>
-            <td><code>openyantra</code></td>
+            <td><code>oyantra</code></td>
           </tr>
           <tr>
             <td><strong>Type</strong></td>
@@ -719,7 +719,7 @@ body::before {
           </tr>
           <tr>
             <td><strong>Command</strong></td>
-            <td><code>yantra mcp</code> (or <code>npx -y openyantra@latest mcp</code>)</td>
+            <td><code>yantra mcp</code> (or <code>npx -y oyantra@latest mcp</code>)</td>
           </tr>
         </tbody>
       </table>
@@ -734,9 +734,9 @@ body::before {
         <div class="terminal-body">
           <pre>{
   <span class="cmd-comment">"mcpServers"</span>: {
-    <span class="cmd-comment">"openyantra"</span>: {
+    <span class="cmd-comment">"oyantra"</span>: {
       <span class="cmd-comment">"command"</span>: <span class="cmd-val">"uvx"</span>,
-      <span class="cmd-comment">"args"</span>: [<span class="cmd-val">"openyantra"</span>, <span class="cmd-val">"mcp"</span>],
+      <span class="cmd-comment">"args"</span>: [<span class="cmd-val">"oyantra"</span>, <span class="cmd-val">"mcp"</span>],
       <span class="cmd-comment">"disabled"</span>: <span class="cmd-blue">false</span>
     }
   }
@@ -755,7 +755,7 @@ body::before {
       <div class="chapter-eyebrow">Chapter 05</div>
       <h1 class="chapter-title grad-text">API & Framework Integration</h1>
       <div class="chapter-desc">
-        Integrate OpenYantra inside your custom Python agents, pipelines, and frameworks. This maintains persistent long-term memory sessions.
+        Integrate Oyantra inside your custom Python agents, pipelines, and frameworks. This maintains persistent long-term memory sessions.
       </div>
 
       <div class="section-label">Raw Anthropic/OpenAI SDK hookups</div>
@@ -767,9 +767,9 @@ body::before {
         </div>
         <div class="terminal-body">
           <pre><span class="cmd-comment"># Ingest memory reflections directly into messages context</span>
-<span class="cmd-blue">from</span> openyantra <span class="cmd-blue">import</span> OpenYantra
+<span class="cmd-blue">from</span> oyantra <span class="cmd-blue">import</span> Oyantra
 
-oy = OpenYantra(<span class="cmd-val">"~/openyantra/chitrapat.ods"</span>, agent_name=<span class="cmd-val">"CoreAssistant"</span>)
+oy = Oyantra(<span class="cmd-val">"~/oyantra/chitrapat.ods"</span>, agent_name=<span class="cmd-val">"CoreAssistant"</span>)
 oy.take_pratibimba()
 
 <span class="cmd-comment"># Build system instructions from Chitrapat config and preferences</span>
@@ -793,10 +793,10 @@ oy.release_pratibimba()</pre>
           <button class="copy-btn" onclick="copyCode(this)">Copy</button>
         </div>
         <div class="terminal-body">
-          <pre><span class="cmd-blue">from</span> openyantra.examples.langchain_adapter <span class="cmd-blue">import</span> OpenYantraChatMemory
+          <pre><span class="cmd-blue">from</span> oyantra.examples.langchain_adapter <span class="cmd-blue">import</span> OyantraChatMemory
 <span class="cmd-blue">from</span> langchain.agents <span class="cmd-blue">import</span> initialize_agent
 
-memory = OpenYantraChatMemory(path=<span class="cmd-val">"~/openyantra/chitrapat.ods"</span>, agent_name=<span class="cmd-val">"LangAgent"</span>)
+memory = OyantraChatMemory(path=<span class="cmd-val">"~/oyantra/chitrapat.ods"</span>, agent_name=<span class="cmd-val">"LangAgent"</span>)
 agent  = initialize_agent(tools=[], llm=llm, memory=memory)</pre>
         </div>
       </div>
@@ -812,7 +812,7 @@ agent  = initialize_agent(tools=[], llm=llm, memory=memory)</pre>
       <div class="chapter-eyebrow">Chapter 06</div>
       <h1 class="chapter-title grad-text">Security & Local Encryption</h1>
       <div class="chapter-desc">
-        OpenYantra takes a zero-compromise approach to lock authorization, security logging, and concurrent write safety.
+        Oyantra takes a zero-compromise approach to lock authorization, security logging, and concurrent write safety.
       </div>
 
       <div class="section-label">Local Biometric Passkey (v4.1.0+)</div>
@@ -827,7 +827,7 @@ agent  = initialize_agent(tools=[], llm=llm, memory=memory)</pre>
         </div>
         <div class="terminal-body">
           <pre><span class="cmd-comment"># Local biometric verification flow</span>
-<span class="cmd-blue">from</span> openyantra.yantra_passkey <span class="cmd-blue">import</span> PasskeyAuth
+<span class="cmd-blue">from</span> oyantra.yantra_passkey <span class="cmd-blue">import</span> PasskeyAuth
 
 <span class="cmd-comment"># Trigger biometric prompt window</span>
 auth_ok = PasskeyAuth.authenticate()
@@ -839,7 +839,7 @@ auth_ok = PasskeyAuth.authenticate()
 
       <div class="section-label">Concurrent Lock Control</div>
       <div class="chapter-desc">
-        Writing to spreadsheets from multiple parallel agent execution blocks frequently corrupts indices. OpenYantra employs a portalocker system block that intercepts writes, locks targets, processes transactional updates to SQLite WAL first, and then releases resources atomically.
+        Writing to spreadsheets from multiple parallel agent execution blocks frequently corrupts indices. Oyantra employs a portalocker system block that intercepts writes, locks targets, processes transactional updates to SQLite WAL first, and then releases resources atomically.
       </div>
     </div>
   </section>

@@ -1,17 +1,17 @@
-# 🚀 Getting Started with OpenYantra
+# 🚀 Getting Started with Oyantra
 
 **The Sovereign, Local-First AI Memory Machine**  
 *Inspired by Chitragupta (चित्रगुप्त), Hindu God of Data*
 
-Welcome to OpenYantra! This guide takes you from zero to full persistent memory across **Cursor, Claude Code, Claude Desktop, VS Code, and terminal coding swarms** in under five minutes.
+Welcome to Oyantra! This guide takes you from zero to full persistent memory across **Cursor, Claude Code, Claude Desktop, VS Code, and terminal coding swarms** in under five minutes.
 
 ---
 
-## 1. Mental Model: Why OpenYantra?
+## 1. Mental Model: Why Oyantra?
 
 Every time you open a new conversation in Claude, Cursor, or ChatGPT, your agent wakes up with **complete session amnesia**. It forgets yesterday's architectural decisions, project constraints, and what you were debugging before you shut your laptop. Hand-kept `NOTES.md` files grow unreadable, while cloud-hosted vector databases (Pinecone, SaaS memory platforms) compromise privacy, incur monthly subscription bills, and leak sensitive API keys to third parties.
 
-OpenYantra solves this with a **local-first, zero-cloud architecture**:
+Oyantra solves this with a **local-first, zero-cloud architecture**:
 - **Single Source of Truth (`chitrapat.ods`):** An open-standard ISO/IEC 26300 spreadsheet you can open, inspect, and edit directly in LibreOffice or Microsoft Excel.
 - **Sub-Millisecond Concurrency (SQLite WAL):** Setu syncs `.ods` into a local SQLite Write-Ahead Log cache for `< 3ms` read latency across editors.
 - **Zero-Retention Routing (VidyaKosha):** Uses semantic centroid projection to inject only the relevant beliefs, open loops, and project milestones into your prompt—cutting token bloat by up to 52%.
@@ -33,11 +33,11 @@ flowchart LR
         Tray["Ambient Menubar\n(yantra menubar)"]
     end
 
-    subgraph CoreEngine ["OpenYantra Engine"]
+    subgraph CoreEngine ["Oyantra Engine"]
         Chitra["Chitrapat (.ods)\nGround Truth"]
         SQLite["SQLite WAL\n(<3ms Read Cache)"]
         Nidra["Nidra Sleep Engine\n(Apple Silicon ANE / Ollama)"]
-        Mesh["Team Memory Mesh\n(.openyantra/mesh/)"]
+        Mesh["Team Memory Mesh\n(.oyantra/mesh/)"]
     end
 
     Cursor --> Proxy
@@ -56,7 +56,7 @@ flowchart LR
 
 ## 2. System Requirements & Prerequisites
 
-OpenYantra runs anywhere modern Python runs:
+Oyantra runs anywhere modern Python runs:
 
 | Component | Minimum Requirement | Recommended |
 | :--- | :--- | :--- |
@@ -71,15 +71,15 @@ OpenYantra runs anywhere modern Python runs:
 
 ### Method A: Recommended Installation (Pip)
 
-Install the full OpenYantra suite with all capabilities (MCP, Web UI, Obsidian sync, and desktop integration):
+Install the full Oyantra suite with all capabilities (MCP, Web UI, Obsidian sync, and desktop integration):
 
 ```bash
-pip install "openyantra[full]"
+pip install "oyantra[full]"
 ```
 
 For a minimal headless server or CI runner setup:
 ```bash
-pip install openyantra
+pip install oyantra
 ```
 
 ### Method B: Isolated Global CLI Installation (Pipx)
@@ -87,7 +87,7 @@ pip install openyantra
 If you prefer keeping CLI tools isolated from your system Python environment:
 
 ```bash
-pipx install "openyantra[full]"
+pipx install "oyantra[full]"
 ```
 
 ### Method C: Developer / Source Setup
@@ -95,8 +95,8 @@ pipx install "openyantra[full]"
 To contribute or run from the bleeding-edge source:
 
 ```bash
-git clone https://github.com/revanthlevaka/OpenYantra.git
-cd OpenYantra
+git clone https://github.com/revanthlevaka/Oyantra.git
+cd Oyantra
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -e ".[full]"
@@ -146,7 +146,7 @@ Whenever you have an idea, task, or realization during your day:
 yantra inbox "Evaluate migrating gateway proxy from uvicorn to hypercorn #infra"
 ```
 
-OpenYantra saves it to your `Inbox` sheet and automatically routes it to projects and tasks during sleep consolidation.
+Oyantra saves it to your `Inbox` sheet and automatically routes it to projects and tasks during sleep consolidation.
 
 ### Step 4: Inspect Unresolved Open Loops (Anishtha)
 
@@ -166,7 +166,7 @@ yantra stats
 
 ## 5. Connecting Your AI Coding Editors
 
-OpenYantra connects to your AI editors in four distinct ways:
+Oyantra connects to your AI editors in four distinct ways:
 
 ### 🌟 Mode 1: Transparent Memory Gateway (`yantra proxy`) — Recommended for Cursor, Claude Code, Cline & Aider
 
@@ -219,7 +219,7 @@ For automatic workspace detection across repositories:
 yantra menubar
 ```
 
-The ambient system tray watches your active editor window (VS Code, Cursor, Windsurf, terminal). When you switch between project folders, OpenYantra automatically detects and scopes memory to that repository's local `chitrapat.ods`.
+The ambient system tray watches your active editor window (VS Code, Cursor, Windsurf, terminal). When you switch between project folders, Oyantra automatically detects and scopes memory to that repository's local `chitrapat.ods`.
 
 ---
 
@@ -276,7 +276,7 @@ yantra resolve
 Share architectural decisions across distributed teams and subagent swarms via Git:
 
 ```bash
-# Export and commit team memory to .openyantra/mesh/
+# Export and commit team memory to .oyantra/mesh/
 yantra mesh push -m "chore(mesh): sync Q4 architectural decisions"
 
 # Pull and deterministically reconcile peer decisions
@@ -314,13 +314,13 @@ yantra soul --context
 ## 8. Troubleshooting & FAQs
 
 ### Q: Where is my data stored?
-Your ground-truth memory is stored in `chitrapat.ods` in your home directory or repository root. SQLite WAL caches and indexes are stored alongside it in `.openyantra/` or `.sqlite` files. No data is ever sent to external cloud servers.
+Your ground-truth memory is stored in `chitrapat.ods` in your home directory or repository root. SQLite WAL caches and indexes are stored alongside it in `.oyantra/` or `.sqlite` files. No data is ever sent to external cloud servers.
 
 ### Q: What if LibreOffice is not installed?
-OpenYantra creates standard OpenDocument Spreadsheets (`.ods`) using Python's pure-Python `odfpy` library. You do not need LibreOffice installed to run OpenYantra. However, LibreOffice Calc is recommended if you wish to visually inspect or edit the spreadsheet manually.
+Oyantra creates standard OpenDocument Spreadsheets (`.ods`) using Python's pure-Python `odfpy` library. You do not need LibreOffice installed to run Oyantra. However, LibreOffice Calc is recommended if you wish to visually inspect or edit the spreadsheet manually.
 
 ### Q: How do I backup or transfer my memory?
-Because OpenYantra is local-first, backing up your memory is as simple as copying `chitrapat.ods`. You can commit it to a private Git repository, store it in an encrypted USB drive, or sync it via Git Mesh (`yantra mesh push`).
+Because Oyantra is local-first, backing up your memory is as simple as copying `chitrapat.ods`. You can commit it to a private Git repository, store it in an encrypted USB drive, or sync it via Git Mesh (`yantra mesh push`).
 
 ---
 

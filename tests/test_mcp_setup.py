@@ -2,7 +2,7 @@ import json
 import tempfile
 from pathlib import Path
 
-from openyantra.mcp_setup import setup_mcp_config, detect_client_configs
+from oyantra.mcp_setup import setup_mcp_config, detect_client_configs
 
 def test_setup_mcp_config_creates_new():
     with tempfile.TemporaryDirectory() as tmpdir:
@@ -19,8 +19,8 @@ def test_setup_mcp_config_creates_new():
             data = json.load(f)
             
         assert "mcpServers" in data
-        assert "openyantra" in data["mcpServers"]
-        server = data["mcpServers"]["openyantra"]
+        assert "oyantra" in data["mcpServers"]
+        server = data["mcpServers"]["oyantra"]
         assert server["command"] == "/mock/bin/python"
         assert "--file" in server["args"]
         assert str(Path("/mock/chitrapat.ods").resolve()) in server["args"]
@@ -54,7 +54,7 @@ def test_setup_mcp_config_preserves_existing():
             data = json.load(f)
             
         assert "sqlite" in data["mcpServers"]
-        assert "openyantra" in data["mcpServers"]
+        assert "oyantra" in data["mcpServers"]
 
 def test_detect_client_configs():
     configs = detect_client_configs()

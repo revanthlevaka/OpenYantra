@@ -1,12 +1,12 @@
 """Tests for first-class decision lineage and Superseded_By tracking."""
 
 from pathlib import Path
-from openyantra.core import OpenYantra, WriteRequest, SHEET_BELIEFS
+from oyantra.core import Oyantra, WriteRequest, SHEET_BELIEFS
 
 
 def test_supersede_belief_lifecycle(tmp_path: Path):
     chitrapat = tmp_path / "chitrapat.ods"
-    oy = OpenYantra(chitrapat)
+    oy = Oyantra(chitrapat)
 
     # 1. Add an initial architectural decision / belief
     req1 = WriteRequest(

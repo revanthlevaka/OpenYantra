@@ -1,12 +1,12 @@
 """
-Unit tests for OpenYantra Git Auto-Ingest Hook (v6.1.0).
+Unit tests for Oyantra Git Auto-Ingest Hook (v6.1.0).
 """
 
 import os
 import subprocess
 import pytest
-from openyantra.core import OpenYantra
-from openyantra.yantra_git import find_git_root, install_git_hook, ingest_last_commit
+from oyantra.core import Oyantra
+from oyantra.yantra_git import find_git_root, install_git_hook, ingest_last_commit
 
 
 @pytest.fixture
@@ -28,7 +28,7 @@ def temp_git_repo(tmp_path):
 @pytest.fixture
 def mock_oy(tmp_path):
     oy_file = tmp_path / "chitrapat.ods"
-    oy = OpenYantra(oy_file)
+    oy = Oyantra(oy_file)
     oy.bootstrap(user_name="Dev Tester", occupation="Engineer")
     return oy
 

@@ -1,11 +1,11 @@
 """
 Tests verifying the fixes for defects uncovered by Simon Strandgaard's Agent Memory Atlas audit:
 1. Word-boundary noise admission filtering (prevents 'ensure' from being dropped by 'sure').
-2. WriteQueue acknowledgment on commit (prevents double-writes on OpenYantra instantiation).
+2. WriteQueue acknowledgment on commit (prevents double-writes on Oyantra instantiation).
 3. Long inbox item routing (> 50 chars) without truncation or orphan row generation.
 """
 
-from openyantra.core import OpenYantra, _is_worth_remembering, SHEET_TASKS
+from oyantra.core import Oyantra, _is_worth_remembering, SHEET_TASKS
 
 
 def test_noise_admission_word_boundary():
@@ -39,14 +39,14 @@ def test_noise_admission_word_boundary():
 
 def test_write_queue_acknowledgment_and_no_double_replay(tmp_path):
     oy_file = tmp_path / "chitrapat.ods"
-    oy = OpenYantra(oy_file)
+    oy = Oyantra(oy_file)
     oy.bootstrap(user_name="Audit Tester", occupation="Engineer")
 
     # Queue should be empty after bootstrap writes commit
     assert oy._queue.is_empty()
 
     # Add a task
-    oy.add_task(task="Ship atlas bugfixes", project="OpenYantra", priority="High")
+    oy.add_task(task="Ship atlas bugfixes", project="Oyantra", priority="High")
     
     # Verify queue is empty because write was acknowledged
     assert oy._queue.is_empty()
@@ -55,8 +55,8 @@ def test_write_queue_acknowledgment_and_no_double_replay(tmp_path):
     assert len(tasks_initial) == 1
     assert tasks_initial[0].get("Task") == "Ship atlas bugfixes"
 
-    # Instantiate a second OpenYantra on the same workbook (simulates process restart / CLI command)
-    oy2 = OpenYantra(oy_file)
+    # Instantiate a second Oyantra on the same workbook (simulates process restart / CLI command)
+    oy2 = Oyantra(oy_file)
     tasks_after_restart = oy2.get_sheet("tasks")
     
     # Must NOT have duplicated the task
@@ -66,7 +66,7 @@ def test_write_queue_acknowledgment_and_no_double_replay(tmp_path):
 
 def test_route_inbox_long_content(tmp_path):
     oy_file = tmp_path / "chitrapat.ods"
-    oy = OpenYantra(oy_file)
+    oy = Oyantra(oy_file)
     oy.bootstrap(user_name="Audit Tester", occupation="Engineer")
 
     long_content = "Need to conduct a comprehensive security review and architectural assessment of all microservices before Q4 launch"
@@ -89,7 +89,7 @@ def test_route_inbox_long_content(tmp_path):
 
 
 def test_cognitive_db_store_level_redaction(tmp_path):
-    from openyantra.cognitive_db import CognitiveMemoryStore
+    from oyantra.cognitive_db import CognitiveMemoryStore
     db_file = tmp_path / "cognitive_memories.json"
     store = CognitiveMemoryStore(db_file)
 
@@ -104,9 +104,9 @@ def test_cognitive_db_store_level_redaction(tmp_path):
 
 
 def test_write_queue_idempotency_skip_reapplying_committed(tmp_path):
-    from openyantra.core import WriteRequest, SHEET_TASKS
+    from oyantra.core import WriteRequest, SHEET_TASKS
     oy_file = tmp_path / "chitrapat.ods"
-    oy = OpenYantra(oy_file)
+    oy = Oyantra(oy_file)
     oy.bootstrap(user_name="Audit Tester", occupation="Engineer")
 
     req = WriteRequest(

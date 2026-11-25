@@ -3,14 +3,14 @@ tests/test_nidra_daemon.py -- Unit tests for NidraDaemon (Soul-Engine) and Routi
 """
 
 import time
-from openyantra.core import OpenYantra
-from openyantra.yantra_nidra import NidraDaemon
+from oyantra.core import Oyantra
+from oyantra.yantra_nidra import NidraDaemon
 from benchmarks.benchmark_routing import run_benchmark, format_benchmark_table
 
 
 def test_nidra_daemon_lifecycle(tmp_path):
     chitrapat = tmp_path / "chitrapat.ods"
-    oy = OpenYantra(chitrapat)
+    oy = Oyantra(chitrapat)
     oy.bootstrap(user_name="Soul Tester", occupation="Engineer")
 
     logs = []
