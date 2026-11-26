@@ -3,6 +3,7 @@ import 'screens/auth_screen.dart';
 import 'screens/briefing_screen.dart';
 import 'screens/capture_screen.dart';
 import 'screens/drain_screen.dart';
+import 'screens/settings_screen.dart';
 
 void main() => runApp(const OyantraMobileApp());
 
@@ -44,6 +45,7 @@ class _OyantraHomeState extends State<OyantraHome> {
     BriefingScreen(),
     DrainScreen(),
     AuthSyncScreen(),
+    SettingsScreen(),
   ];
 
   @override
@@ -71,6 +73,7 @@ class _OyantraHomeState extends State<OyantraHome> {
           NavigationDestination(icon: Icon(Icons.wb_sunny_outlined), label: 'Briefing'),
           NavigationDestination(icon: Icon(Icons.swipe_outlined), label: 'Drain'),
           NavigationDestination(icon: Icon(Icons.cloud_sync_outlined), label: 'Sync'),
+          NavigationDestination(icon: Icon(Icons.settings_outlined), label: 'Settings'),
         ],
       ),
     );
