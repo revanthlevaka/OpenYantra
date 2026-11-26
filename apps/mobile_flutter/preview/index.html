@@ -83,7 +83,7 @@ let aiModel = 'apple-fm';
 let biometricLock = true;
 let wifiOnly = false;
 let captureFolder = 'Inbox';
-let briefingTime = '08:00 AM';
+let briefingTime = '08:00';
 let relayUrl = 'http://127.0.0.1:7333';
 const captures = [
   'Use Apple Foundation Model (ANE) by default on 8GB macOS Air',
@@ -131,6 +131,15 @@ function drainItem(id, action) {
   }
 }
 
+function formatTime12(hhmm) {
+  const [hStr, mStr] = String(hhmm || '08:00').split(':');
+  const h24 = parseInt(hStr, 10);
+  if (Number.isNaN(h24)) return '8:00 AM';
+  const suffix = h24 >= 12 ? 'PM' : 'AM';
+  const h12 = h24 % 12 || 12;
+  return `${h12}:${mStr || '00'} ${suffix}`;
+}
+
 function esc(v) {
   return String(v)
     .replace(/&/g, '&amp;')
@@ -155,7 +164,7 @@ function render() {
   } else if (tab === 'briefing') {
     s.innerHTML = `
       <div class="card" style="border-left:3px solid var(--amber)">
-        <div class="card-title" style="color:var(--amber)">Morning Briefing</div>
+        <div class="card-title" style="color:var(--amber)">Morning Briefing &middot; ${esc(formatTime12(briefingTime))}</div>
         <div class="card-sub">Urgent Open Loops, overdue tasks, and Nidra-Vichara drift alerts synced E2EE from your desktop vault.</div>
       </div>
       <div class="card">
@@ -240,11 +249,7 @@ function render() {
         </div>
         <div class="setting-row">
           <span>Briefing Time</span>
-          <select onchange="briefingTime=this.value;showToast('Briefing set to '+this.value)">
-            <option ${briefingTime==='07:00 AM'?'selected':''}>07:00 AM</option>
-            <option ${briefingTime==='08:00 AM'?'selected':''}>08:00 AM</option>
-            <option ${briefingTime==='09:00 AM'?'selected':''}>09:00 AM</option>
-          </select>
+          <input type="time" class="s-inp" value="${esc(briefingTime)}" onchange="if(this.value){briefingTime=this.value;showToast('Briefing set to '+formatTime12(this.value));}" aria-label="Briefing Time"/>
         </div>
       </div>
     `;

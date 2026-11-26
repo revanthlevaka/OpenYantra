@@ -13,13 +13,23 @@ class _SettingsScreenState extends State<SettingsScreen> {
   bool _wifiOnlySync = false;
   bool _biometricLock = true;
   String _defaultFolder = 'Inbox';
-  String _briefingTime = '08:00 AM';
+  TimeOfDay _briefingTime = const TimeOfDay(hour: 8, minute: 0);
   final _relayCtrl = TextEditingController(text: 'http://127.0.0.1:7333');
 
   @override
   void initState() {
     super.initState();
     _selectedProvider = MobileAiProvider.detectDefault().id;
+  }
+
+  Future<void> _pickBriefingTime() async {
+    final picked = await showTimePicker(
+      context: context,
+      initialTime: _briefingTime,
+    );
+    if (picked != null && mounted) {
+      setState(() => _briefingTime = picked);
+    }
   }
 
   @override
@@ -95,12 +105,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
               ),
               ListTile(
                 title: const Text('Morning Briefing Time', style: TextStyle(fontSize: 13)),
-                trailing: DropdownButton<String>(
-                  value: _briefingTime,
-                  items: const ['07:00 AM', '08:00 AM', '09:00 AM']
-                      .map((t) => DropdownMenuItem(value: t, child: Text(t)))
-                      .toList(),
-                  onChanged: (v) => setState(() => _briefingTime = v!),
+                subtitle: const Text('Defaults to 8:00 AM · Tap to match availability', style: TextStyle(fontSize: 11)),
+                trailing: OutlinedButton(
+                  onPressed: _pickBriefingTime,
+                  child: Text(_briefingTime.format(context)),
                 ),
               ),
               Padding(
