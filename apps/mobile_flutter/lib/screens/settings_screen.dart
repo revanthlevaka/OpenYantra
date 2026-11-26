@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../services/ai_provider_service.dart';
+import '../services/ffi_bridge.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
@@ -10,6 +11,7 @@ class SettingsScreen extends StatefulWidget {
 
 class _SettingsScreenState extends State<SettingsScreen> {
   late String _selectedProvider;
+  OyantraFfiBridge? _bridge;
   bool _wifiOnlySync = false;
   bool _biometricLock = true;
   String _defaultFolder = 'Inbox';
@@ -20,6 +22,17 @@ class _SettingsScreenState extends State<SettingsScreen> {
   void initState() {
     super.initState();
     _selectedProvider = MobileAiProvider.detectDefault().id;
+    try {
+      final bridge = OyantraFfiBridge()..open('oyantra_mobile.db');
+      _bridge = bridge;
+      final status = bridge.detectAi();
+      final detected = status['provider']?.toString();
+      if (detected != null && detected.isNotEmpty) {
+        _selectedProvider = detected;
+      }
+    } catch (_) {
+      _bridge = null;
+    }
   }
 
   Future<void> _pickBriefingTime() async {
@@ -34,6 +47,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   @override
   void dispose() {
+    _bridge?.close();
     _relayCtrl.dispose();
     super.dispose();
   }

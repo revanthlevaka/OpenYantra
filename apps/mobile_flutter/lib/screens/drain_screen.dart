@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../services/ffi_bridge.dart';
 
 class DrainScreen extends StatefulWidget {
   const DrainScreen({super.key});
@@ -8,10 +9,57 @@ class DrainScreen extends StatefulWidget {
 }
 
 class _DrainScreenState extends State<DrainScreen> {
-  final List<Map<String, String>> _pending = [
-    {'topic': 'SQLite WAL Mode', 'detail': 'Always enable WAL mode for concurrent reads'},
-    {'topic': 'Local AI Default', 'detail': 'Default macOS Nidra to Apple Foundation Model (ANE)'},
+  OyantraFfiBridge? _bridge;
+  List<Map<String, String>> _pending = [
+    {'sheet': 'Corrections', 'topic': 'SQLite WAL Mode', 'detail': 'Always enable WAL mode for concurrent reads'},
+    {'sheet': 'Quarantine', 'topic': 'Local AI Default', 'detail': 'Default macOS Nidra to Apple Foundation Model (ANE)'},
   ];
+
+  @override
+  void initState() {
+    super.initState();
+    try {
+      final bridge = OyantraFfiBridge()..open('oyantra_mobile.db');
+      _bridge = bridge;
+      _loadPending();
+    } catch (_) {
+      _bridge = null;
+    }
+  }
+
+  void _loadPending() {
+    final bridge = _bridge;
+    if (bridge == null) return;
+    try {
+      final corrections = bridge.listSheet('Corrections', limit: 25);
+      final quarantine = bridge.listSheet('Quarantine', limit: 25);
+      final loaded = <Map<String, String>>[
+        for (final r in corrections)
+          {
+            'sheet': (r['sheet'] ?? 'Corrections').toString(),
+            'topic': (r['topic'] ?? 'Untitled').toString(),
+            'detail': (r['content'] ?? '').toString(),
+          },
+        for (final r in quarantine)
+          {
+            'sheet': (r['sheet'] ?? 'Quarantine').toString(),
+            'topic': (r['topic'] ?? 'Untitled').toString(),
+            'detail': (r['content'] ?? '').toString(),
+          },
+      ];
+      if (loaded.isNotEmpty) {
+        setState(() => _pending = loaded);
+      }
+    } catch (_) {
+      // Keep fallback items if FFI query fails.
+    }
+  }
+
+  @override
+  void dispose() {
+    _bridge?.close();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -26,12 +74,26 @@ class _DrainScreenState extends State<DrainScreen> {
       itemBuilder: (ctx, i) {
         final item = _pending[i];
         return Dismissible(
-          key: ValueKey(item['topic']!),
+          key: ValueKey('${item['sheet']}:${item['topic']}'),
           onDismissed: (dir) {
-            final action = dir == DismissDirection.startToEnd ? 'Approved' : 'Rejected';
+            final isApprove = dir == DismissDirection.startToEnd;
+            final action = isApprove ? 'Approved' : 'Rejected';
+            var tombstoned = 0;
+            if (!isApprove && _bridge != null) {
+              try {
+                tombstoned = _bridge!.tombstone(
+                  sheet: item['sheet'] ?? 'Corrections',
+                  topic: item['topic']!,
+                  author: 'mobile_flutter',
+                );
+              } catch (_) {
+                tombstoned = 0;
+              }
+            }
             setState(() => _pending.removeAt(i));
+            final suffix = tombstoned > 0 ? ' (tombstoned $tombstoned)' : '';
             ScaffoldMessenger.of(ctx).showSnackBar(
-              SnackBar(content: Text('$action: ${item['topic']}')),
+              SnackBar(content: Text('$action: ${item['topic']}$suffix')),
             );
           },
           background: Container(
