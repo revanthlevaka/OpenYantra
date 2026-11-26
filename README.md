@@ -408,34 +408,17 @@ Oyantra stores your life context across 14 dedicated sheets in `chitrapat.ods`:
 
 ## 🧪 Verification & Test Suite
 
-Oyantra maintains a rigorous test suite covering security, vector search, passkey authentication, MCP configuration, Nidra consolidation, and desktop HUD endpoints:
+Oyantra is powered by a 100% native Rust workspace (`oyantra-core`, `oyantra-cli`, `oyantra-ffi`, `oyantra-sync-core`, `oyantra-relay`, and `apps/desktop/src-tauri`) with Flutter + `dart:ffi` for mobile:
 
 ```bash
-pytest tests/
+cargo test -p oyantra-core -p oyantra-cli -p oyantra-ffi -p oyantra-sync-core -p oyantra-relay
 ```
 ```
-============================= test session starts ==============================
-platform darwin -- Python 3.9.6, pytest-8.4.2, pluggy-1.6.0
-rootdir: /Users/revanthlevaka/oyantra
-configfile: pyproject.toml
-
-tests/test_adapters.py ...                                               [  4%]
-tests/test_bootstrap.py ...                                              [  8%]
-tests/test_cognitive.py .......                                          [ 19%]
-tests/test_desktop.py ..                                                 [ 22%]
-tests/test_git_hook.py ...                                               [ 26%]
-tests/test_mcp_setup.py ...                                              [ 30%]
-tests/test_nidra.py ....                                                 [ 36%]
-tests/test_passkey.py .....                                              [ 44%]
-tests/test_security_sanitizer.py ......                                  [ 52%]
-tests/test_setu.py ....                                                  [ 58%]
-tests/test_sutra.py ....                                                 [ 64%]
-tests/test_sutradhar.py ...............                                  [ 86%]
-tests/test_tui.py .                                                      [ 88%]
-tests/test_ui_api.py .....                                               [ 95%]
-tests/test_vault.py ...                                                  [100%]
-
-================== 68 passed, 4 warnings in 96.69s (0:01:36) ===================
+oyantra-core      11 passed
+oyantra-cli        4 passed
+oyantra-ffi        3 passed
+oyantra-sync-core  3 passed
+oyantra-relay      1 passed
 ```
 
 ---

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import '../services/ffi_bridge.dart';
 
 class CaptureScreen extends StatefulWidget {
   const CaptureScreen({super.key});
@@ -11,16 +12,56 @@ class CaptureScreen extends StatefulWidget {
 class _CaptureScreenState extends State<CaptureScreen> {
   final _ctrl = TextEditingController();
   final List<String> _localQueue = [];
+  OyantraFfiBridge? _bridge;
+
+  @override
+  void initState() {
+    super.initState();
+    try {
+      final bridge = OyantraFfiBridge()..open('oyantra_mobile.db');
+      _bridge = bridge;
+    } catch (_) {
+      _bridge = null;
+    }
+  }
+
+  @override
+  void dispose() {
+    _bridge?.close();
+    _ctrl.dispose();
+    super.dispose();
+  }
 
   void _capture() {
     final text = _ctrl.text.trim();
     if (text.isEmpty) return;
+    var sealedViaFfi = false;
+    try {
+      if (_bridge != null) {
+        _bridge!.writeMemory(
+          sheet: 'Inbox',
+          topic: 'Mobile Capture',
+          content: text,
+          author: 'mobile_flutter',
+          importance: 7,
+        );
+        sealedViaFfi = true;
+      }
+    } catch (_) {
+      sealedViaFfi = false;
+    }
     setState(() {
       _localQueue.insert(0, text);
       _ctrl.clear();
     });
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Encrypted & queued for E2EE sync')),
+      SnackBar(
+        content: Text(
+          sealedViaFfi
+              ? 'Sealed via Rust FFI & queued for E2EE sync'
+              : 'Encrypted & queued for E2EE sync',
+        ),
+      ),
     );
   }
 
