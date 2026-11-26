@@ -5,6 +5,7 @@ members = [
     "crates/oyantra-sync-core",
     "crates/oyantra-cli",
     "crates/oyantra-relay",
+    "crates/oyantra-ffi",
     "apps/desktop/src-tauri",
 ]
 
