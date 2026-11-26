@@ -245,6 +245,111 @@ impl VaultEngine {
             vec!["daily-note".to_string()],
         )
     }
+
+    /// Export Obsidian Bases (`Oyantra.base`) and JSON Canvas 1.0 (`Knowledge Map.canvas`).
+    pub fn export_bases_and_canvas(&self, db: &OyantraDb) -> Result<Vec<PathBuf>> {
+        let mut exported = Vec::new();
+
+        let base_content = [
+            "filters:",
+            "  or:",
+            "    - 'sheet == \"Projects\"'",
+            "    - 'sheet == \"Beliefs\"'",
+            "    - 'sheet == \"Loops\"'",
+            "    - 'sheet == \"Inbox\"'",
+            "views:",
+            "  - type: table",
+            "    name: Active Projects & Memory",
+            "    order:",
+            "      - file.name",
+            "      - sheet",
+            "      - status",
+            "      - importance",
+            "",
+        ]
+        .join("\n");
+        let base_path = self.root.join("Oyantra.base");
+        fs::write(&base_path, base_content)?;
+        exported.push(base_path);
+
+        let mut nodes = vec![
+            serde_json::json!({"id":"oy-root","type":"text","text":"# Oyantra Cognitive Ledger","x":0,"y":0,"width":280,"height":90}),
+            serde_json::json!({"id":"oy-beliefs","type":"text","text":"Beliefs & Principles","x":-320,"y":160,"width":240,"height":90}),
+            serde_json::json!({"id":"oy-loops","type":"text","text":"Open Loops & Tasks","x":320,"y":160,"width":240,"height":90}),
+        ];
+        let mut edges = vec![
+            serde_json::json!({"id":"e-root-beliefs","fromNode":"oy-root","toNode":"oy-beliefs"}),
+            serde_json::json!({"id":"e-root-loops","fromNode":"oy-root","toNode":"oy-loops"}),
+        ];
+
+        let projects = db.list_sheet("Projects", 12)?;
+        for (idx, proj) in projects.iter().enumerate() {
+            let nid = format!("oy-proj-{idx}");
+            let safe = proj.topic.replace(['/', ':', '*', '?', '"', '<', '>', '|'], "_");
+            let x = ((idx as i32 % 3) - 1) * 290;
+            let y = 320 + (idx as i32 / 3) * 140;
+            nodes.push(serde_json::json!({
+                "id": nid,
+                "type": "file",
+                "file": format!("Projects/{safe}.md"),
+                "x": x,
+                "y": y,
+                "width": 250,
+                "height": 100
+            }));
+            edges.push(serde_json::json!({"id": format!("e-root-{nid}"), "fromNode": "oy-root", "toNode": nid}));
+        }
+
+        let canvas_path = self.root.join("Knowledge Map.canvas");
+        let canvas_json = serde_json::to_string_pretty(&serde_json::json!({
+            "nodes": nodes,
+            "edges": edges
+        }))?;
+        fs::write(&canvas_path, canvas_json)?;
+        exported.push(canvas_path);
+
+        Ok(exported)
+    }
+
+    /// Watch the Markdown vault for edits (e.g. from Obsidian connectors) and sync into SQLite WAL.
+    pub fn watch_vault(
+        &self,
+        db: &OyantraDb,
+        interval_secs: f64,
+        max_cycles: Option<usize>,
+    ) -> Result<usize> {
+        let mut snapshot = snapshot_md_mtimes(&self.root)?;
+        let mut sync_cycles = 0usize;
+        let mut cycles = 0usize;
+        let delay = std::time::Duration::from_secs_f64(interval_secs.max(0.01));
+
+        while max_cycles.map_or(true, |m| cycles < m) {
+            std::thread::sleep(delay);
+            cycles += 1;
+            let current = snapshot_md_mtimes(&self.root)?;
+            if current != snapshot {
+                self.sync_to_db(db)?;
+                snapshot = current;
+                sync_cycles += 1;
+            }
+        }
+        Ok(sync_cycles)
+    }
+}
+
+fn snapshot_md_mtimes(root: &Path) -> Result<Vec<(PathBuf, std::time::SystemTime)>> {
+    let mut files = Vec::new();
+    collect_md_files(root, &mut files)?;
+    files.sort();
+    let mut out = Vec::with_capacity(files.len());
+    for f in files {
+        if let Ok(meta) = fs::metadata(&f) {
+            if let Ok(mtime) = meta.modified() {
+                out.push((f, mtime));
+            }
+        }
+    }
+    Ok(out)
 }
 
 fn collect_md_files(dir: &Path, out: &mut Vec<PathBuf>) -> Result<()> {
@@ -305,6 +410,25 @@ mod tests {
         let graph = db.get_graph().unwrap();
         assert_eq!(graph.nodes.len(), 1);
         assert_eq!(graph.edges.len(), 1);
+
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn exports_bases_and_canvas_and_watches_vault() {
+        let dir = std::env::temp_dir().join(format!("oyantra_vault_watch_{}", uuid::Uuid::new_v4()));
+        let vault = VaultEngine::new(&dir).unwrap();
+        let db = OyantraDb::open(dir.join("oyantra.db")).unwrap();
+
+        db.write_memory("Projects", "Oyantra", "Rust core", "User", 9, true)
+            .unwrap();
+        let exported = vault.export_bases_and_canvas(&db).unwrap();
+        assert_eq!(exported.len(), 2);
+        assert!(dir.join("Oyantra.base").exists());
+        assert!(dir.join("Knowledge Map.canvas").exists());
+
+        let cycles = vault.watch_vault(&db, 0.01, Some(1)).unwrap();
+        assert_eq!(cycles, 0);
 
         let _ = fs::remove_dir_all(&dir);
     }
