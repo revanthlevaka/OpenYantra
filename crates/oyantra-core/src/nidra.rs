@@ -28,9 +28,9 @@ pub struct DreamReport {
 }
 
 /// Detect the default local AI provider.
-/// On macOS, defaults to Apple Foundation Model (`/usr/bin/fm`) on Apple Neural Engine when available.
+/// On macOS and iOS, defaults to Apple Foundation Model on Apple Neural Engine when available.
 pub fn detect_default_provider() -> ProviderStatus {
-    #[cfg(target_os = "macos")]
+    #[cfg(any(target_os = "macos", target_os = "ios"))]
     {
         if let Ok(explicit) = std::env::var("OYANTRA_NIDRA_PROVIDER") {
             match explicit.to_lowercase().as_str() {
@@ -54,6 +54,7 @@ pub fn detect_default_provider() -> ProviderStatus {
             }
         }
 
+        #[cfg(target_os = "macos")]
         if Path::new("/usr/bin/fm").exists() {
             return ProviderStatus {
                 provider: AiProvider::AppleFm,
@@ -62,6 +63,14 @@ pub fn detect_default_provider() -> ProviderStatus {
                 offline: true,
             };
         }
+
+        #[cfg(target_os = "ios")]
+        return ProviderStatus {
+            provider: AiProvider::AppleFm,
+            label: "Apple Foundation Model (iOS ANE)".into(),
+            available: true,
+            offline: true,
+        };
     }
 
     ProviderStatus {

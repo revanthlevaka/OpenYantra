@@ -28,7 +28,7 @@ button{cursor:pointer;font-family:var(--mono);font-size:12px;padding:10px 14px;b
 .drain-actions{display:flex;gap:8px;margin-top:6px}
 .btn-ok{flex:1;border-color:rgba(26,161,103,0.45);color:var(--green)}
 .btn-rej{flex:1;border-color:rgba(232,69,32,0.45);color:var(--coral)}
-.navbar{height:68px;background:var(--surface);border-top:1px solid var(--border);display:grid;grid-template-columns:repeat(3,1fr)}
+.navbar{height:68px;background:var(--surface);border-top:1px solid var(--border);display:grid;grid-template-columns:repeat(4,1fr)}
 .nav-item{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;color:var(--muted);font-family:var(--mono);font-size:10.5px;border:none;background:transparent}
 .nav-item.active{color:var(--blue)}
 .toast{margin:0 16px 8px;background:var(--surface2);border:1px solid var(--amber);padding:8px 12px;font-family:var(--mono);font-size:11px;border-radius:6px;display:none}
@@ -61,11 +61,17 @@ button{cursor:pointer;font-family:var(--mono);font-size:12px;padding:10px 14px;b
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
       <span>Drain</span>
     </button>
+    <button class="nav-item" onclick="setTab('sync', this)">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
+      <span>Sync</span>
+    </button>
   </div>
 </div>
 
 <script>
 let tab = 'capture';
+let signedIn = false;
+let vaultUnlocked = false;
 const captures = [
   'Use Apple Foundation Model (ANE) by default on 8GB macOS Air',
   'Sync [[SQLite WAL]] deltas via X25519 Team Vaults'
@@ -135,11 +141,11 @@ function render() {
         <div class="card-sub">Priority: High &middot; TTL: 3 days remaining</div>
       </div>
       <div class="card">
-        <div class="card-title">Local AI: Apple Foundation Model (ANE)</div>
-        <div class="card-sub">Offline ready &middot; 0 MB RAM bloat</div>
+        <div class="card-title">Local AI: Apple Foundation Model (iOS ANE)</div>
+        <div class="card-sub">Default on supported iOS devices &middot; Fallback on Android</div>
       </div>
     `;
-  } else {
+  } else if (tab === 'drain') {
     s.innerHTML = pending.length
       ? pending.map(p => `
         <div class="card">
@@ -152,6 +158,26 @@ function render() {
         </div>
       `).join('')
       : `<div class="card"><div class="card-title" style="color:var(--green)">Corrections &amp; Quarantine queue is clear.</div></div>`;
+  } else {
+    s.innerHTML = `
+      <div class="card">
+        <div class="card-title">1. Cloud Account (Subscription)</div>
+        <div class="card-sub">Passkey, Apple ID, or Magic Email Link authenticates with Oyantra Relay.</div>
+        <button style="margin-top:8px" class="${signedIn ? 'btn-ok' : 'btn-p'}" onclick="signedIn=true;showToast('Signed in via Passkey');render()">
+          ${signedIn ? 'Signed In (Cloud Tier Active)' : 'Sign In with Passkey / Apple ID'}
+        </button>
+      </div>
+      <div class="card">
+        <div class="card-title">2. Zero-Knowledge Vault Unlock</div>
+        <div class="card-sub">Key never leaves your phone (stored in iOS Keychain / Android Keystore).</div>
+        <button style="margin-top:8px" onclick="vaultUnlocked=true;showToast('Paired via Desktop X25519 QR');render()">
+          Pair via Desktop QR Code
+        </button>
+        <button style="margin-top:6px" class="${vaultUnlocked ? 'btn-ok' : ''}" onclick="vaultUnlocked=true;showToast('Derived DEK via Argon2id');render()">
+          ${vaultUnlocked ? 'Vault Unlocked (E2EE Syncing)' : 'Unlock with Vault Passphrase'}
+        </button>
+      </div>
+    `;
   }
 }
 

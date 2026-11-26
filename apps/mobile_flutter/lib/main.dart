@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'screens/auth_screen.dart';
 import 'screens/briefing_screen.dart';
 import 'screens/capture_screen.dart';
 import 'screens/drain_screen.dart';
@@ -42,6 +43,7 @@ class _OyantraHomeState extends State<OyantraHome> {
     CaptureScreen(),
     BriefingScreen(),
     DrainScreen(),
+    AuthSyncScreen(),
   ];
 
   @override
@@ -68,6 +70,7 @@ class _OyantraHomeState extends State<OyantraHome> {
           NavigationDestination(icon: Icon(Icons.add_circle_outline), label: 'Capture'),
           NavigationDestination(icon: Icon(Icons.wb_sunny_outlined), label: 'Briefing'),
           NavigationDestination(icon: Icon(Icons.swipe_outlined), label: 'Drain'),
+          NavigationDestination(icon: Icon(Icons.cloud_sync_outlined), label: 'Sync'),
         ],
       ),
     );
