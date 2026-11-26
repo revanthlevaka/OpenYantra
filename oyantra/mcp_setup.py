@@ -21,6 +21,9 @@ def detect_client_configs() -> dict[str, Optional[Path]]:
     configs: dict[str, Optional[Path]] = {
         "claude": None,
         "cursor": None,
+        "windsurf": home / ".codeium" / "windsurf" / "mcp_config.json",
+        "claude_code": home / ".claude.json",
+        "opencode": home / ".config" / "opencode" / "mcp.json",
     }
 
     if sys.platform == "darwin":
@@ -109,15 +112,37 @@ def auto_setup_clients(client_filter: Optional[str] = None, oy_file: Optional[st
     detected = detect_client_configs()
     results = []
 
-    target_clients = [client_filter.lower()] if client_filter and client_filter != "all" else ["claude", "cursor"]
+    if client_filter and client_filter != "all":
+        target_clients = [client_filter.lower()]
+    else:
+        target_clients = [
+            name for name, cfg in detected.items()
+            if name in ("claude", "cursor") or (cfg is not None and cfg.parent.exists())
+        ]
 
     for name in target_clients:
         cfg = detected.get(name)
         if cfg:
-            # Check if parent directory or client directory exists, or create if specified
             res = setup_mcp_config(config_path=cfg, oy_file=oy_file)
             res["client"] = name
             results.append(res)
 
     return results
+
+
+def install_agent_skill(target_dir: Optional[str | Path] = None) -> dict:
+    """Install the bundled Oyantra SKILL.md into an agent skills directory."""
+    repo_root = Path(__file__).resolve().parent.parent
+    src_skill = repo_root / "skills" / "oyantra" / "SKILL.md"
+    if not src_skill.exists():
+        raise FileNotFoundError(f"Bundled skill not found at {src_skill}")
+
+    dest_dir = Path(target_dir).expanduser().resolve() if target_dir else (Path.home() / ".claude" / "skills" / "oyantra")
+    dest_dir.mkdir(parents=True, exist_ok=True)
+    dest_file = dest_dir / "SKILL.md"
+    shutil.copy2(src_skill, dest_file)
+    return {
+        "status": "installed",
+        "skill_path": str(dest_file),
+    }
 

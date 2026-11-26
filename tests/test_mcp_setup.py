@@ -2,7 +2,7 @@ import json
 import tempfile
 from pathlib import Path
 
-from oyantra.mcp_setup import setup_mcp_config, detect_client_configs
+from oyantra.mcp_setup import setup_mcp_config, detect_client_configs, install_agent_skill
 
 def test_setup_mcp_config_creates_new():
     with tempfile.TemporaryDirectory() as tmpdir:
@@ -61,3 +61,16 @@ def test_detect_client_configs():
     assert isinstance(configs, dict)
     assert "claude" in configs
     assert "cursor" in configs
+    assert "windsurf" in configs
+    assert "claude_code" in configs
+    assert "opencode" in configs
+
+
+def test_install_agent_skill():
+    with tempfile.TemporaryDirectory() as tmpdir:
+        res = install_agent_skill(target_dir=tmpdir)
+        assert res["status"] == "installed"
+        skill_file = Path(res["skill_path"])
+        assert skill_file.exists()
+        text = skill_file.read_text(encoding="utf-8")
+        assert "name: oyantra" in text

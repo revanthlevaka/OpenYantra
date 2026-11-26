@@ -6,12 +6,14 @@ wikilinks, and task checklists; parses changes made in Obsidian and syncs them b
 
 from __future__ import annotations
 
+import json
 import os
 import re
 import tempfile
+import time
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Dict
+from typing import Any, Dict, Optional
 import logging as _oy_logging
 _oy_log = _oy_logging.getLogger("oyantra")
 
@@ -172,6 +174,59 @@ class VaultSync:
                 f.write("\n".join(p_lines) + "\n")
             exported_files.append(str(person_file))
 
+        # 6. Oyantra.base (Obsidian Bases view)
+        base_lines = [
+            "filters:",
+            "  or:",
+            "    - 'type == \"project\"'",
+            "    - 'type == \"open_loops\"'",
+            "    - 'type == \"beliefs\"'",
+            "views:",
+            "  - type: table",
+            "    name: Active Projects & Memory",
+            "    order:",
+            "      - file.name",
+            "      - type",
+            "      - status",
+            "      - domain",
+        ]
+        base_file = self._p("Oyantra.base")
+        with open(base_file, "w", encoding="utf-8") as f:
+            f.write("\n".join(base_lines) + "\n")
+        exported_files.append(str(base_file))
+
+        # 7. Knowledge Map.canvas (JSON Canvas 1.0)
+        nodes = [
+            {"id": "oy-id", "type": "file", "file": "Identity.md", "x": 0, "y": 0, "width": 260, "height": 120},
+            {"id": "oy-bel", "type": "file", "file": "Beliefs.md", "x": -340, "y": 180, "width": 260, "height": 120},
+            {"id": "oy-loops", "type": "file", "file": "Open Loops.md", "x": 340, "y": 180, "width": 260, "height": 120},
+        ]
+        edges = [
+            {"id": "e-id-bel", "fromNode": "oy-id", "toNode": "oy-bel"},
+            {"id": "e-id-loops", "fromNode": "oy-id", "toNode": "oy-loops"},
+        ]
+        for idx, proj in enumerate(proj_rows[:12]):
+            pname = str(proj.get("Project", "")).strip()
+            if not pname or pname.lower() == "nan":
+                continue
+            safe_name = re.sub(r'[\/:*?"<>|]', "_", pname)
+            nid = f"oy-proj-{idx}"
+            nodes.append({
+                "id": nid,
+                "type": "file",
+                "file": f"Projects/{safe_name}.md",
+                "x": (idx % 3 - 1) * 300,
+                "y": 360 + (idx // 3) * 160,
+                "width": 250,
+                "height": 110,
+            })
+            edges.append({"id": f"e-id-{nid}", "fromNode": "oy-id", "toNode": nid})
+
+        canvas_file = self._p("Knowledge Map.canvas")
+        with open(canvas_file, "w", encoding="utf-8") as f:
+            json.dump({"nodes": nodes, "edges": edges}, f, indent=2)
+        exported_files.append(str(canvas_file))
+
         return {
             "status": "success",
             "vault_dir": str(self.vault_dir),
@@ -251,4 +306,43 @@ class VaultSync:
             "loops_resolved": loops_resolved,
             "new_loops_created": new_loops_created,
             "inbox_items_imported": inbox_imported
+        }
+
+    def _snapshot_mtimes(self) -> Dict[str, float]:
+        """Collect modification times for watched Markdown files in the vault."""
+        watched = {}
+        for rel in ("Open Loops.md", "Inbox.md"):
+            p = self._p(rel)
+            if p.exists():
+                watched[rel] = p.stat().st_mtime
+        return watched
+
+    def watch_vault(self, interval_seconds: float = 2.0, max_cycles: Optional[int] = None) -> Dict[str, Any]:
+        """
+        Watch the Obsidian vault for edits made by the user or Obsidian connectors
+        and automatically import resolved loops and Inbox.md notes.
+        """
+        if not self._p().exists():
+            return {"status": "error", "message": f"Vault dir {self.vault_dir} not found"}
+
+        last_mtimes = self._snapshot_mtimes()
+        sync_count = 0
+        cycles = 0
+
+        try:
+            while max_cycles is None or cycles < max_cycles:
+                time.sleep(interval_seconds)
+                cycles += 1
+                current = self._snapshot_mtimes()
+                if current != last_mtimes:
+                    self.import_vault()
+                    last_mtimes = current
+                    sync_count += 1
+        except KeyboardInterrupt:
+            pass
+
+        return {
+            "status": "stopped",
+            "vault_dir": str(self.vault_dir),
+            "sync_cycles": sync_count,
         }

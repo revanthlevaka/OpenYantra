@@ -175,7 +175,8 @@ def main():
     # MCP
     mcp_parser = subparsers.add_parser("mcp", help="Start or configure MCP JSON-RPC server")
     mcp_parser.add_argument("subcommand", nargs="?", default="serve", choices=["serve", "setup"], help="Subcommand: serve (default) or setup")
-    mcp_parser.add_argument("--client", choices=["all", "claude", "cursor"], default="all", help="Target client for setup")
+    mcp_parser.add_argument("--client", choices=["all", "claude", "cursor", "windsurf", "claude_code", "opencode"], default="all", help="Target client for setup")
+    mcp_parser.add_argument("--with-skill", action="store_true", help="Also install the Oyantra Agent Skill (SKILL.md)")
 
     # Nidra / Sleep Consolidation (v6.0)
     dream_parser = subparsers.add_parser("dream", aliases=["consolidate", "nidra"], help="Autonomous Sleep & Memory Consolidation (Nidra)")
@@ -187,8 +188,9 @@ def main():
 
     # Obsidian Vault (v6.0)
     vault_parser = subparsers.add_parser("vault", help="Bi-directional Obsidian Markdown Vault Sync")
-    vault_parser.add_argument("action", choices=["export", "import", "sync"], help="Vault action: export, import, or sync")
+    vault_parser.add_argument("action", choices=["export", "import", "sync", "watch"], help="Vault action: export, import, sync, or watch")
     vault_parser.add_argument("path", nargs="?", default="~/oyantra_vault", help="Vault directory path")
+    vault_parser.add_argument("--interval", type=float, default=2.0, help="Polling interval in seconds for watch mode")
 
     # Desktop App & HUD (v1.0.0 / v6.1.0)
     desktop_parser = subparsers.add_parser("desktop", aliases=["app", "hud"], help="Launch native Desktop App or floating HUD palette")
@@ -505,12 +507,15 @@ def main():
         subprocess.run([sys.executable, str(script), "--file", oy_file])
     elif args.command == "mcp":
         if getattr(args, "subcommand", "serve") == "setup":
-            from oyantra.mcp_setup import auto_setup_clients
+            from oyantra.mcp_setup import auto_setup_clients, install_agent_skill
             results = auto_setup_clients(client_filter=args.client, oy_file=oy_file)
             print("\n  🚀 Oyantra MCP Client Configuration:")
             for r in results:
                 print(f"     • {r['client'].capitalize()}: {r['status']} at {r['config_path']}")
-            print("\n  Restart your MCP client (Claude Desktop / Cursor) to start using Oyantra memory tools!\n")
+            if getattr(args, "with_skill", False):
+                sk = install_agent_skill()
+                print(f"     • Agent Skill: {sk['status']} at {sk['skill_path']}")
+            print("\n  Restart your MCP client to start using Oyantra memory tools!\n")
         else:
             script = script_dir / "cognitive_mcp.py"
             subprocess.run([sys.executable, str(script), "--file", oy_file])
@@ -582,6 +587,12 @@ def main():
             print(f"\n  🔄 Obsidian Vault Synced: {sync.vault_dir}")
             print(f"     • Loops resolved from Obsidian: {len(res_imp['loops_resolved'])}")
             print(f"     • Total files re-exported: {res_exp['files_exported']}\n")
+        elif action == "watch":
+            interval = getattr(args, "interval", 2.0)
+            print(f"\n  👁️ Watching Obsidian Vault: {sync.vault_dir} (every {interval}s)")
+            print("     Press Ctrl+C to stop.")
+            res_watch = sync.watch_vault(interval_seconds=interval)
+            print(f"\n  🛑 Vault Watch Stopped ({res_watch['sync_cycles']} sync cycles)\n")
     elif args.command in ["desktop", "app", "hud"]:
         from oyantra.desktop import launch_desktop
         mode = "hud" if args.command == "hud" else getattr(args, "mode", "hud")

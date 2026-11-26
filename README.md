@@ -75,14 +75,14 @@ When conversation context windows fill up, the AI quietly compresses older messa
 
 Developers often try two extremes: hand-curating a `NOTES.md` file or piping everything to a hosted vector cloud. Here is why both fall short:
 
-| Capability | Hand-Kept `NOTES.md` | Cloud Vector DB (Pinecone / MemGPT SaaS) | **Oyantra** |
+| Capability | Markdown Vaults & Connectors (`obsidian-skills`) | Cloud Vector DB (Pinecone / MemGPT SaaS) | **Oyantra** |
 | :--- | :--- | :--- | :--- |
-| **Multi-Tool Sync** | ❌ Manual copy-paste; cannot live-sync across Claude Desktop & Cursor simultaneously | ⚠️ Requires proprietary API keys, network latency, and per-tool plugins | ✅ **Zero-effort live sync**: Desktop HUD (`Cmd+Shift+Y`), CLI, and MCP share the exact same local SQLite WAL |
+| **Multi-Tool Sync** | ⚠️ File-level vault access via connectors; no shared cognitive ledger or conflict-free belief state | ⚠️ Requires proprietary API keys, network latency, and per-tool plugins | ✅ **Zero-effort live sync**: Desktop HUD (`Cmd+Shift+Y`), CLI, MCP, and Obsidian Vault Watch share one local SQLite WAL |
 | **Revert / Undo Awareness** | ❌ Static notes ignore git history; stale decisions linger indefinitely | ❌ High risk of context regression (old vector matches resurrect discarded choices) | ✅ **Git Revert Tracking**: Commit reverts automatically tag decisions `[REVERTED / SUPERSEDED]`; Nidra excludes them from beliefs |
 | **Secret & Key Safety** | ❌ High risk of committing API tokens into plaintext notes | ❌ API keys and private code snippets stream to third-party cloud servers | ✅ **Raksha Redactor**: Pattern-matches and sanitizes OpenAI, Anthropic, AWS, GitHub tokens before saving |
-| **Storage & Data Ownership**| ✅ Local plain text | ❌ Cloud lock-in, recurring monthly SaaS fees, opaque embeddings | ✅ **100% Open & Local**: Standard `.ods` (LibreOffice ISO/IEC 26300), `.sqlite`, and `.md` |
-| **Capture Friction** | ❌ High friction -- requires manually switching tabs and updating files | ⚠️ Agent-dependent; no universal OS hotkey | ✅ **Frictionless**: Global hotkey HUD (`Cmd+Shift+Y`), Git post-commit hooks, and MCP tools |
-| **Consolidation & Pruning** | ❌ Notes file grows uncontrollably into unreadable clutter | ⚠️ Blind similarity search returns contradictory chunks | ✅ **Nidra Sleep Engine**: Clusters daily sessions, closes open loops, and promotes recurring preferences |
+| **Storage & Data Ownership**| ✅ Local plain text | ❌ Cloud lock-in, recurring monthly SaaS fees, opaque embeddings | ✅ **100% Open & Local**: Standard `.ods` (LibreOffice ISO/IEC 26300), `.sqlite`, `.md`, `.base`, and `.canvas` |
+| **Capture Friction** | ⚠️ Requires opening vault or prompting an agent | ⚠️ Agent-dependent; no universal OS hotkey | ✅ **Frictionless**: Global hotkey HUD (`Cmd+Shift+Y`), Git post-commit hooks, E2EE Mobile, and MCP tools |
+| **Consolidation & Pruning** | ❌ Manual curation required as notes grow | ⚠️ Blind similarity search returns contradictory chunks | ✅ **Nidra Sleep Engine**: Clusters daily sessions, closes open loops, and promotes recurring preferences |
 
 > **💡 Does the Desktop HUD write to the same store the MCP server reads?**  
 > **Yes, 100%.** Both the native Desktop HUD (`Cmd+Shift+Y`), the terminal CLI, and the Cognitive MCP Server (serving Cursor & Claude Desktop) connect directly to the same local SQLite database in WAL (Write-Ahead Logging) mode. When you capture a thought or task in the HUD, your next prompt in Cursor or Claude instantly sees it with sub-millisecond read latency.
@@ -204,8 +204,8 @@ No more opening browser tabs. Run `yantra desktop` (or `yantra hud`) to launch a
 - **Instant Recall:** Live fuzzy & semantic search across your entire knowledge base.
 - **1-Click Sleep:** Trigger autonomous memory consolidation right from the HUD.
 
-### 2. ⚡ 1-Click MCP Auto-Setup for Claude & Cursor (`yantra mcp setup`)
-Zero manual JSON editing. One command auto-detects Claude Desktop and Cursor configurations across macOS, Windows, and Linux, creates a backup, and installs the Oyantra MCP server seamlessly.
+### 2. ⚡ 1-Click MCP & Agent Skill Auto-Setup (`yantra mcp setup --with-skill`)
+Zero manual JSON editing. One command auto-detects Claude Desktop, Cursor, Windsurf, Claude Code, and OpenCode configurations across macOS, Windows, and Linux, creates a backup, installs the Oyantra MCP server, and optionally installs the bundled **`oyantra` Agent Skill** ([`skills/oyantra/SKILL.md`](skills/oyantra/SKILL.md)).
 
 ### 3. 🌙 Autonomous Sleep & Memory Consolidation (Nidra)
 Mimics biological slow-wave sleep. Run `yantra dream` or `yantra consolidate`:
@@ -216,9 +216,10 @@ Mimics biological slow-wave sleep. Run `yantra dream` or `yantra consolidate`:
 - **🎛️ User-Controlled Inference & Opt-Out:** Switch models or opt out anytime via CLI (`--provider apple-fm|ollama|heuristic`) or environment variable (`export OYANTRA_NIDRA_PROVIDER=ollama`).
 - **🦙 Ollama & Heuristic Fallbacks:** On Linux/Windows or when AFM is unavailable/unlicensed, seamlessly cascades to local Ollama (`llama3`, `mistral`) or deterministic rule-based heuristics with zero cloud dependency.
 
-### 4. 📓 Bi-Directional Obsidian Vault Sync (`yantra vault sync`)
-- **Export:** Translates your Chitrapat into clean Obsidian Markdown notes with YAML frontmatter, wikilinks (`[[Projects/X]]`), and task checklists.
-- **Import:** Check off an item (`- [x]`) in Obsidian, and Oyantra resolves it in the ledger. Add notes in `Inbox.md`, and they are enqueued into your memory bank.
+### 4. 📓 Complementary Obsidian Vault Sync (`yantra vault sync` & `watch`)
+Obsidian = your human-owned files & canvas; Oyantra = accountable cognitive memory, drift detection, and E2EE capture on top:
+- **Export:** Translates your Chitrapat into clean Obsidian Markdown notes with YAML frontmatter, wikilinks (`[[Projects/X]]`), task checklists, **`Oyantra.base`** (Obsidian Bases table view), and **`Knowledge Map.canvas`** (JSON Canvas 1.0).
+- **Import & Auto-Watch:** Check off an item (`- [x]`) in Obsidian or let Obsidian's official connectors edit `Inbox.md`; `yantra vault watch` automatically syncs updates into your ledger.
 
 ### 5. 🛡️ Raksha Credential & Secret Redactor Guard
 Pre-commit interceptor pattern-matches and redacts Anthropic, OpenAI, AWS, GitHub, Google API keys, Slack tokens, and private keys before committing any record to disk.
