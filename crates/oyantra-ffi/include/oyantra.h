@@ -30,6 +30,23 @@ char *oyantra_write_memory(
 /** Hybrid search across active memories; returns JSON string. Free with `oyantra_free_string`. */
 char *oyantra_search(OyantraHandle *handle, const char *query, size_t limit);
 
+/** List active memories in a sheet; returns JSON array of MemoryRecord. Free with `oyantra_free_string`. */
+char *oyantra_list_sheet(OyantraHandle *handle, const char *sheet, size_t limit);
+
+/** Soft-delete (tombstone) a topic in a sheet; returns JSON `{"tombstoned": count}`. Free with `oyantra_free_string`. */
+char *oyantra_tombstone(
+    OyantraHandle *handle,
+    const char *sheet,
+    const char *topic,
+    const char *author
+);
+
+/** Run Nidra dream consolidation; returns JSON DreamReport. Free with `oyantra_free_string`. */
+char *oyantra_dream(OyantraHandle *handle);
+
+/** Detect default AI provider; returns JSON ProviderStatus. Free with `oyantra_free_string`. */
+char *oyantra_detect_ai(void);
+
 /** Return database health summary as JSON string. Free with `oyantra_free_string`. */
 char *oyantra_health(OyantraHandle *handle);
 
