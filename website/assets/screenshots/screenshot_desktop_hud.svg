@@ -39,7 +39,7 @@
 <circle cx="60" cy="57" r="5" fill="#ff5f57"/>
 <circle cx="76" cy="57" r="5" fill="#febc2e"/>
 <circle cx="92" cy="57" r="5" fill="#28c840"/>
-<text x="640" y="62" text-anchor="middle" font-size="11" font-family="'IBM Plex Mono', monospace" fill="#524f58">Visual Studio Code -- openyantra (Desktop Workspace)</text>
+<text x="640" y="62" text-anchor="middle" font-size="11" font-family="'IBM Plex Mono', monospace" fill="#524f58">Visual Studio Code -- oyantra (Desktop Workspace)</text>
 
 <!-- Dim overlay behind floating HUD -->
 <rect x="40" y="74" width="1200" height="686" fill="rgba(10,10,11,0.65)"/>
@@ -56,9 +56,9 @@
   <g transform="translate(24, 20)">
     <circle cx="12" cy="12" r="10" stroke="url(#mG)" stroke-width="1.5" fill="none"/>
     <circle cx="12" cy="12" r="2.5" fill="#1c6fff"/>
-    <text x="32" y="16" font-size="13" font-family="'IBM Plex Mono', monospace" font-weight="600" fill="#e8e5de">OpenYantra</text>
+    <text x="32" y="16" font-size="13" font-family="'IBM Plex Mono', monospace" font-weight="600" fill="#e8e5de">Oyantra</text>
     <rect x="115" y="4" width="45" height="18" fill="rgba(245,160,0,0.15)" stroke="#f5a000" stroke-width="0.8"/>
-    <text x="137" y="16" text-anchor="middle" font-size="9" font-family="'IBM Plex Mono', monospace" fill="#f5a000" font-weight="600">v7.1.0</text>
+    <text x="137" y="16" text-anchor="middle" font-size="9" font-family="'IBM Plex Mono', monospace" fill="#f5a000" font-weight="600">v1.0.0</text>
 
     <!-- Tabs -->
     <g transform="translate(360, 2)" font-family="'IBM Plex Mono', monospace" font-size="11">
@@ -113,7 +113,7 @@
       <g transform="translate(14, 20)">
         <rect width="58" height="16" fill="rgba(245,160,0,0.2)" stroke="#f5a000" stroke-width="0.8"/>
         <text x="29" y="12" text-anchor="middle" font-size="8" fill="#f5a000" font-weight="600">ANCHOR</text>
-        <text x="70" y="12" font-size="9" fill="#524f58">openyantra/yantra_sqlite.py:8 · Living Code Link</text>
+        <text x="70" y="12" font-size="9" fill="#524f58">oyantra/yantra_sqlite.py:8 · Living Code Link</text>
         <text y="34" font-size="11" fill="#e8e5de">@yantra:decision("single-writer-chitragupta-only") attached to atomic_commit()</text>
       </g>
     </g>

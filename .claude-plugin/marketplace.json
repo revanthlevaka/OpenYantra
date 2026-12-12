@@ -1,0 +1,22 @@
+{
+  "name": "openyantra-skills",
+  "owner": {
+    "name": "Revanth Levaka",
+    "email": "revanth@revanthlevaka.com"
+  },
+  "metadata": {
+    "description": "Accountable local-first cognitive memory skill for coding and research agents.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "oyantra",
+      "description": "Accountable local-first cognitive memory for coding and research agents. Teaches agents when to query, record beliefs, track open loops, detect drift, and consolidate memory alongside Obsidian vaults.",
+      "source": "./skills/oyantra",
+      "strict": false,
+      "skills": [
+        "skills/oyantra/SKILL.md"
+      ]
+    }
+  ]
+}

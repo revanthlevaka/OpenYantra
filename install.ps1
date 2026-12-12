@@ -1,5 +1,5 @@
 ﻿# ═══════════════════════════════════════════════════════════════
-#  OpenYantra v7.1.0 Installer -- Windows (PowerShell)
+#  Oyantra v1.0.0 Installer -- Windows (PowerShell)
 #  The Sacred Memory Machine
 #  Inspired by Chitragupta, the Hindu God of Data
 #
@@ -8,22 +8,22 @@
 #
 #  Usage:
 #    Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
-#    irm https://raw.githubusercontent.com/revanthlevaka/OpenYantra/main/install.ps1 | iex
+#    irm https://raw.githubusercontent.com/revanthlevaka/Oyantra/main/install.ps1 | iex
 #  Or:
 #    .\install.ps1
 # ═══════════════════════════════════════════════════════════════
 
 $ErrorActionPreference = "Stop"
-$VERSION = "7.1.0"
-$INSTALL_DIR = "$env:USERPROFILE\openyantra"
+$VERSION = "6.2.0"
+$INSTALL_DIR = "$env:USERPROFILE\oyantra"
 $VENV_DIR    = "$INSTALL_DIR\.venv"
-$RAW         = "https://raw.githubusercontent.com/revanthlevaka/OpenYantra/main"
+$RAW         = "https://raw.githubusercontent.com/revanthlevaka/Oyantra/main"
 $PORT        = 7331
 
 function Write-Banner {
     Write-Host ""
     Write-Host "  ╔════════════════════════════════════════════════╗" -ForegroundColor DarkYellow
-    Write-Host "  ║  OpenYantra v$VERSION -- The Sacred Memory Machine    ║" -ForegroundColor Yellow
+    Write-Host "  ║  Oyantra v$VERSION -- The Sacred Memory Machine    ║" -ForegroundColor Yellow
     Write-Host "  ║  Inspired by Chitragupta, Hindu God of Data     ║" -ForegroundColor Yellow
     Write-Host "  ╚════════════════════════════════════════════════╝" -ForegroundColor DarkYellow
     Write-Host ""
@@ -31,7 +31,7 @@ function Write-Banner {
 
 function Write-Step  { param($m) Write-Host "`n  ▶ $m" -ForegroundColor Yellow }
 function Write-OK    { param($m) Write-Host "  ✓ $m" -ForegroundColor Green }
-function Write-Warn  { param($m) Write-Host "  ! $m" -ForegroundColor DarkYellow }
+function Write-Warn  { param($m) Write-Host "  ⚠ $m" -ForegroundColor DarkYellow }
 function Write-Info  { param($m) Write-Host "  $m" -ForegroundColor DarkGray }
 function Write-Err   { param($m) Write-Host "  ✗ $m" -ForegroundColor Red; exit 1 }
 
@@ -150,28 +150,28 @@ function Install-Deps {
 # ── Download files ────────────────────────────────────────────────────────────
 
 function Download-Files {
-    Write-Step "Downloading OpenYantra v$VERSION files"
+    Write-Step "Downloading Oyantra v$VERSION files"
 
-    $dirs = @("openyantra\adapters", "examples", "references", "docs", "assets", "UI\v4")
+    $dirs = @("oyantra\adapters", "examples", "references", "docs", "assets", "UI\v4")
     foreach ($d in $dirs) {
         New-Item -ItemType Directory -Path "$INSTALL_DIR\$d" -Force | Out-Null
     }
 
     $files = @(
-        "openyantra/__init__.py", "openyantra/core.py", "openyantra/cli.py",
-        "openyantra/vidyakosha.py", "openyantra/yantra_ui.py",
-        "openyantra/yantra_digest.py", "openyantra/telegram_bot.py",
-        "openyantra/ios_shortcut.py", "openyantra/yantra_mail.py",
-        "openyantra/yantra_migrate.py", "openyantra/yantra_security.py",
-        "openyantra/yantra_morning.py", "openyantra/yantra_context.py",
-        "openyantra/yantra_sqlite.py", "openyantra/yantra_passkey.py",
-        "openyantra/yantra_sutra.py", "openyantra/yantra_nidra.py",
-        "openyantra/yantra_vault.py", "openyantra/mcp_setup.py",
-        "openyantra/adapters/__init__.py", "openyantra/adapters/langchain.py",
-        "openyantra/adapters/crewai.py", "openyantra/adapters/openclaw.py",
-        "openyantra/yantra_git.py", "openyantra/yantra_tui.py",
-        "openyantra/desktop.py", "openyantra/cognitive_mcp.py",
-        "openyantra/cognitive_db.py", "openyantra/chitrapat_template.ods",
+        "oyantra/__init__.py", "oyantra/core.py", "oyantra/cli.py",
+        "oyantra/vidyakosha.py", "oyantra/yantra_ui.py",
+        "oyantra/yantra_digest.py", "oyantra/telegram_bot.py",
+        "oyantra/ios_shortcut.py", "oyantra/yantra_mail.py",
+        "oyantra/yantra_migrate.py", "oyantra/yantra_security.py",
+        "oyantra/yantra_morning.py", "oyantra/yantra_context.py",
+        "oyantra/yantra_sqlite.py", "oyantra/yantra_passkey.py",
+        "oyantra/yantra_sutra.py", "oyantra/yantra_nidra.py",
+        "oyantra/yantra_vault.py", "oyantra/mcp_setup.py",
+        "oyantra/adapters/__init__.py", "oyantra/adapters/langchain.py",
+        "oyantra/adapters/crewai.py", "oyantra/adapters/openclaw.py",
+        "oyantra/yantra_git.py", "oyantra/yantra_tui.py",
+        "oyantra/desktop.py", "oyantra/cognitive_mcp.py",
+        "oyantra/cognitive_db.py", "oyantra/chitrapat_template.ods",
         "examples/bootstrap.py", "examples/langchain_adapter.py",
         "examples/__init__.py", "references/controlled-vocab.md",
         "docs/DEPLOYMENT.md", "PROTOCOL.md", "SKILL.md",
@@ -199,14 +199,14 @@ function Create-CLI {
     Write-Step "Creating yantra CLI"
 
     $ps1 = @"
-# yantra.ps1 -- OpenYantra v$VERSION CLI for Windows
+# yantra.ps1 -- Oyantra v$VERSION CLI for Windows
 `$INSTALL_DIR = "$INSTALL_DIR"
 `$VENV = "$VENV_DIR"
 `$PYTHON = "`$VENV\Scripts\python.exe"
-`$OY_FILE = if (`$env:OPENYANTRA_FILE) { `$env:OPENYANTRA_FILE } else { "`$env:USERPROFILE\openyantra\chitrapat.ods" }
+`$OY_FILE = if (`$env:OYANTRA_FILE) { `$env:OYANTRA_FILE } else { "`$env:USERPROFILE\oyantra\chitrapat.ods" }
 
 # Pass all arguments to the Python CLI
-& `$PYTHON -m openyantra.cli `$args
+& `$PYTHON -m oyantra.cli `$args
 "@
 
     $ps1 | Out-File -FilePath "$INSTALL_DIR\yantra.ps1" -Encoding UTF8
@@ -226,11 +226,11 @@ function Create-Shortcut {
     Write-Step "Creating desktop shortcut"
 
     $WshShell   = New-Object -ComObject WScript.Shell
-    $Shortcut   = $WshShell.CreateShortcut("$env:USERPROFILE\Desktop\OpenYantra.lnk")
+    $Shortcut   = $WshShell.CreateShortcut("$env:USERPROFILE\Desktop\Oyantra.lnk")
     $Shortcut.TargetPath       = "cmd.exe"
     $Shortcut.Arguments        = "/c `"$INSTALL_DIR\yantra.bat`" ui"
     $Shortcut.WorkingDirectory = $INSTALL_DIR
-    $Shortcut.Description      = "OpenYantra -- The Sacred Memory Machine"
+    $Shortcut.Description      = "Oyantra -- The Sacred Memory Machine"
     try {
         $icon = "$INSTALL_DIR\assets\icon_512.png"
         if (Test-Path $icon) { $Shortcut.IconLocation = $icon }
@@ -245,16 +245,16 @@ function Setup-Path {
     Write-Step "Configuring PATH"
 
     $cur = [Environment]::GetEnvironmentVariable("PATH", "User")
-    if ($cur -notlike "*openyantra*") {
+    if ($cur -notlike "*oyantra*") {
         [Environment]::SetEnvironmentVariable("PATH", "$cur;$INSTALL_DIR", "User")
         $env:PATH = "$env:PATH;$INSTALL_DIR"
         Write-OK "Added $INSTALL_DIR to PATH"
     } else {
         Write-OK "PATH already configured"
     }
-    [Environment]::SetEnvironmentVariable("OPENYANTRA_FILE",
-        "$env:USERPROFILE\openyantra\chitrapat.ods", "User")
-    Write-OK "OPENYANTRA_FILE environment variable set"
+    [Environment]::SetEnvironmentVariable("OYANTRA_FILE",
+        "$env:USERPROFILE\oyantra\chitrapat.ods", "User")
+    Write-OK "OYANTRA_FILE environment variable set"
 }
 
 # ── Doctor ────────────────────────────────────────────────────────────────────
@@ -291,7 +291,7 @@ function Open-Dashboard {
 function Print-Summary {
     Write-Host ""
     Write-Host "  ══════════════════════════════════════════════" -ForegroundColor Green
-    Write-Host "  OpenYantra v$VERSION installed successfully!" -ForegroundColor Green
+    Write-Host "  Oyantra v$VERSION installed successfully!" -ForegroundColor Green
     Write-Host "  ══════════════════════════════════════════════" -ForegroundColor Green
     Write-Host ""
     Write-Host "  Commands:" -ForegroundColor Yellow
@@ -302,9 +302,9 @@ function Print-Summary {
     Write-Host "    yantra digest       ← daily summary"
     Write-Host ""
     Write-Host "  Note: Restart terminal for PATH changes to take effect" -ForegroundColor DarkGray
-    Write-Host "  Desktop shortcut: OpenYantra.lnk on your Desktop" -ForegroundColor DarkGray
+    Write-Host "  Desktop shortcut: Oyantra.lnk on your Desktop" -ForegroundColor DarkGray
     Write-Host ""
-    Write-Host "  GitHub: https://github.com/revanthlevaka/OpenYantra"
+    Write-Host "  GitHub: https://github.com/revanthlevaka/Oyantra"
     Write-Host ""
 }
 

@@ -15,5 +15,5 @@ RUN pip install --no-cache-dir -e .
 # Copy application source
 COPY . .
 
-# Run OpenYantra MCP Stdio Server
-CMD ["python", "-m", "openyantra.cognitive_mcp"]
+# Run Oyantra MCP Stdio Server
+CMD ["python", "-m", "oyantra.cognitive_mcp"]

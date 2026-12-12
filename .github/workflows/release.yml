@@ -7,27 +7,85 @@ on:
   workflow_dispatch:
 
 jobs:
-  release:
-    name: Build & Publish GitHub Release
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
+  build:
+    name: Build Release (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            archive_ext: tar.gz
+          - os: macos-latest
+            archive_ext: tar.gz
+          - os: windows-latest
+            archive_ext: zip
+
     steps:
       - name: Check out repository
         uses: actions/checkout@v7
 
-      - name: Set up Python
-        uses: actions/setup-python@v7
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Cargo dependencies
+        uses: Swatinem/rust-cache@v2
+
+      - name: Build release binaries and FFI libraries
+        run: cargo build --release -p oyantra-cli -p oyantra-ffi
+
+      - name: Package release artifacts
+        shell: bash
+        run: |
+          set -euo pipefail
+          PKG_NAME="oyantra-${{ runner.os }}-${{ runner.arch }}"
+          mkdir -p "dist/${PKG_NAME}"
+
+          for bin in target/release/yantra target/release/yantra.exe; do
+            if [ -f "$bin" ]; then
+              cp "$bin" "dist/${PKG_NAME}/"
+            fi
+          done
+
+          for lib in \
+            target/release/liboyantra_ffi.so \
+            target/release/liboyantra_ffi.dylib \
+            target/release/liboyantra_ffi.a \
+            target/release/oyantra_ffi.dll \
+            target/release/oyantra_ffi.dll.lib \
+            target/release/oyantra_ffi.lib; do
+            if [ -f "$lib" ]; then
+              cp "$lib" "dist/${PKG_NAME}/"
+            fi
+          done
+
+          cp crates/oyantra-ffi/include/oyantra.h "dist/${PKG_NAME}/"
+
+          mkdir -p artifacts
+          if [ "${{ matrix.archive_ext }}" = "zip" ]; then
+            (cd dist && 7z a "../artifacts/${PKG_NAME}.zip" "${PKG_NAME}")
+          else
+            tar -czf "artifacts/${PKG_NAME}.tar.gz" -C dist "${PKG_NAME}"
+          fi
+
+      - name: Upload release artifacts
+        uses: actions/upload-artifact@v4
         with:
-          python-version: "3.11"
+          name: release-${{ runner.os }}-${{ runner.arch }}
+          path: artifacts/*
 
-      - name: Install build tools
-        run: |
-          python -m pip install --upgrade pip build
-
-      - name: Build sdist and wheel
-        run: |
-          python -m build
+  release:
+    name: Publish GitHub Release
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download build artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v3

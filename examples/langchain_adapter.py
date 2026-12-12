@@ -3,20 +3,20 @@ examples/langchain_adapter.py -- LangChain memory backend v6.2.0
 """
 from pathlib import Path
 from typing import Any, Dict, List
-from openyantra import OpenYantra
+from oyantra import Oyantra
 
 try:
     from langchain.memory.chat_memory import BaseChatMemory
 except ImportError:
     raise ImportError("pip install langchain")
 
-class OpenYantraChatMemory(BaseChatMemory):
-    path: str = "~/openyantra/chitrapat.ods"
+class OyantraChatMemory(BaseChatMemory):
+    path: str = "~/oyantra/chitrapat.ods"
     agent_name: str = "LangChain"
     memory_key: str = "chat_history"
 
-    def _get_oy(self) -> OpenYantra:
-        return OpenYantra(self.path, agent_name=self.agent_name)
+    def _get_oy(self) -> Oyantra:
+        return Oyantra(self.path, agent_name=self.agent_name)
 
     @property
     def memory_variables(self) -> List[str]:
@@ -33,4 +33,4 @@ class OpenYantraChatMemory(BaseChatMemory):
         oy.log_session(topics=[inputs.get("input", "")[:80]] or ["(turn)"])
 
     def clear(self) -> None:
-        print("[OpenYantra] Chitrapat is persistent. Edit .ods directly to clear.")
+        print("[Oyantra] Chitrapat is persistent. Edit .ods directly to clear.")

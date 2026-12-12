@@ -1,16 +1,12 @@
 #!/usr/bin/env bash
-# yantra -- OpenYantra v7.1.0 CLI
+# yantra -- Oyantra v1.0.0 Native Rust CLI
+set -euo pipefail
 INSTALL_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-VENV="$INSTALL_DIR/.venv"
-OY_FILE="${OPENYANTRA_FILE:-$INSTALL_DIR/chitrapat.ods}"
 
-# Activate venv if it exists
-if [[ -f "$VENV/bin/activate" ]]; then
-  source "$VENV/bin/activate"
-  PYTHON="$VENV/bin/python"
+if [[ -x "$INSTALL_DIR/target/release/yantra" ]]; then
+  exec "$INSTALL_DIR/target/release/yantra" "$@"
+elif [[ -x "$INSTALL_DIR/target/debug/yantra" ]]; then
+  exec "$INSTALL_DIR/target/debug/yantra" "$@"
 else
-  PYTHON="python3"
+  exec cargo run --quiet --manifest-path "$INSTALL_DIR/Cargo.toml" -p oyantra-cli -- "$@"
 fi
-
-# Pass all arguments to the Python CLI with PYTHONPATH set to INSTALL_DIR
-PYTHONPATH="$INSTALL_DIR" "$PYTHON" -m openyantra.cli "$@"

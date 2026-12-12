@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>OpenYantra v7.1.0 -- Briefing Room</title>
+<title>OpenYantra v1.0.0 -- Briefing Room</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,500;0,600;1,300&family=IBM+Plex+Sans:wght@300;400;500&display=swap');
 
@@ -322,7 +322,7 @@ tr:hover td{background:var(--surface2);}
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
     </button>
     OpenYantra
-    <span class="hdr-badge">v7.1.0</span>
+    <span class="hdr-badge">v1.0.0</span>
   </div>
   <div class="hdr-r">
     <button id="nidraBtn" class="btn" style="font-size:9px; padding:3px 7px; border-color:var(--border2); align-items:center; gap:3px;" onclick="triggerNidra()" title="Run Nidra Sleep & Memory Consolidation">Dream</button>
@@ -330,17 +330,8 @@ tr:hover td{background:var(--surface2);}
     <button id="lockBtn" class="btn" style="display:none; font-size:9px; padding:3px 6px; border-color:var(--border2); margin-right:8px; align-items:center; gap:3px;" onclick="lockYantraManual()">Lock</button>
     <span style="display:flex;align-items:center;gap:5px;font-size:10px;color:var(--green)"><span class="status-dot"></span>Chitragupta active</span>
     <div class="theme-row" id="tr">
-      <button class="th-btn" data-mode="light">
-        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-        Light
-      </button>
-      <button class="th-btn" data-mode="dark">
-        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        Dark
-      </button>
-      <button class="th-btn" data-mode="auto">
-        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l4 4"/></svg>
-        Auto
+      <button id="themeToggleBtn" class="th-btn active" title="Theme: Auto" aria-label="Toggle theme" style="padding:5px 8px;display:inline-flex;align-items:center;justify-content:center">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l4 4"/></svg>
       </button>
     </div>
   </div>
@@ -664,11 +655,27 @@ async function triggerVaultSync() {
     if (btn) btn.textContent = 'Sync Vault';
   }
 }
+const stripEmoji = s => String(s || '').replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu, '').replace(/\s{2,}/g, ' ').trim();
+const sheetIcon = name => {
+  const n = stripEmoji(name).toLowerCase();
+  const icons = {
+    'projects': '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="flex:none"><circle cx="12" cy="12" r="10" stroke="#f5a000" stroke-width="1.3"/><rect x="7.5" y="8" width="9" height="8" stroke="#f5a000" stroke-width="1.1"/><path d="M7.5 11h9" stroke="#f5a000" stroke-width="1.1" stroke-linecap="round"/></svg>',
+    'tasks': '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="flex:none"><circle cx="12" cy="12" r="10" stroke="#1aa167" stroke-width="1.3"/><path d="M8 12.5l2.8 2.8L16.5 9.5" stroke="#1aa167" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    'open loops': '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="flex:none"><circle cx="12" cy="12" r="10" stroke="#e84520" stroke-width="1.3"/><path d="M12 8v4l2 2" stroke="#e84520" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    'session log': '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="flex:none"><circle cx="12" cy="12" r="10" stroke="#5535e0" stroke-width="1.3"/><path d="M9 7v10" stroke="#5535e0" stroke-width="1.1" stroke-linecap="round"/><path d="M12 8h4M12 12h3M12 16h4" stroke="#5535e0" stroke-width="1.1" stroke-linecap="round"/></svg>',
+    'inbox': '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="flex:none"><circle cx="12" cy="12" r="10" stroke="#e84520" stroke-width="1.3"/><path d="M8 12h8M12 8v8" stroke="#e84520" stroke-width="1.3" stroke-linecap="round"/></svg>',
+    'corrections': '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="flex:none"><circle cx="12" cy="12" r="10" stroke="#1c6fff" stroke-width="1.3"/><path d="M8.5 15.5l.8-2.8 5.4-5.4 2 2-5.4 5.4z" stroke="#1c6fff" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    'quarantine': '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="flex:none"><circle cx="12" cy="12" r="10" stroke="#e84520" stroke-width="1.3"/><rect x="8.5" y="11" width="7" height="5.5" stroke="#e84520" stroke-width="1.1"/><path d="M10 11V9a2 2 0 0 1 4 0v2" stroke="#e84520" stroke-width="1.1"/></svg>',
+    'security log': '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="flex:none"><circle cx="12" cy="12" r="10" stroke="#e84520" stroke-width="1.3"/><path d="M12 6.5l4.5 1.7v3.6c0 2.7-1.9 4.5-4.5 5.7-2.6-1.2-4.5-3-4.5-5.7V8.2z" stroke="#e84520" stroke-width="1.1" stroke-linejoin="round"/></svg>',
+    'agrasandhani': '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="flex:none"><circle cx="12" cy="12" r="10" stroke="#f5a000" stroke-width="1.3"/><rect x="8" y="7" width="8" height="10" stroke="#f5a000" stroke-width="1.1"/><path d="M10 10h4M10 12.5h4M10 15h2.5" stroke="#f5a000" stroke-width="1.1" stroke-linecap="round"/></svg>'
+  };
+  return icons[n] || '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="flex:none"><circle cx="12" cy="12" r="10" stroke="#8a8692" stroke-width="1.3"/><circle cx="12" cy="12" r="3" stroke="#8a8692" stroke-width="1.1"/></svg>';
+};
 const ptag = s=>{if(!s)return'';const m={'Active':'b-ok','Pending':'b-md','High':'b-hi','Critical':'b-hi','Medium':'b-md','Low':'b-lo','Done':'b-lo','written':'b-ok','confirmed':'b-hi','suspicious':'b-md','clean':'b-ok'};return`<span class="badge ${m[s]||''}">${s}</span>`;};
 const tbl = (rows,cols)=>{
   if(!rows||!rows.length)return'<div class="empty">No data yet.</div>';
   let h='<table><tr>'+cols.map(c=>`<th>${c}</th>`).join('')+'</tr>';
-  rows.forEach(r=>{h+='<tr>'+cols.map(c=>{const v=String(r[c]||'');if(['Status','Priority','Threat Level'].includes(c))return`<td>${ptag(v)}</td>`;return`<td title="${v}">${v.substring(0,55)}</td>`;}).join('')+'</tr>';});
+  rows.forEach(r=>{h+='<tr>'+cols.map(c=>{const v=stripEmoji(r[c]||'');if(['Status','Priority','Threat Level'].includes(c))return`<td>${ptag(v)}</td>`;return`<td title="${v}">${v.substring(0,55)}</td>`;}).join('')+'</tr>';});
   return h+'</table>';
 };
 
@@ -905,14 +912,14 @@ async function loadHealth(){
   ];
   let html='<div class="sh"><span>System Health</span></div><div class="hgrid">';
   html+=items.map(i=>`<div class="hi"><span class="hi-k">${i.k}</span><span class="hi-v ${i.ok?'ok':'warn'}">${i.v}</span></div>`).join('');
-  if(h.rows){html+='</div><div class="sh" style="margin-top:14px"><span>Row Counts</span></div><div class="hgrid">';html+=Object.entries(h.rows).map(([s,n])=>`<div class="hi"><span class="hi-k" style="font-size:8px">${s}</span><span class="hi-v">${n}</span></div>`).join('');}
+  if(h.rows){html+='</div><div class="sh" style="margin-top:14px"><span>Row Counts</span></div><div class="hgrid">';html+=Object.entries(h.rows).map(([s,n])=>{const clean=stripEmoji(s);return`<div class="hi"><span class="hi-k" style="font-size:9px;display:inline-flex;align-items:center;gap:6px">${sheetIcon(clean)}<span>${clean}</span></span><span class="hi-v">${n}</span></div>`;}).join('');}
   html+='</div>';
   document.getElementById('health').innerHTML=html;
 }
 
 async function loadGateway(){
   const g = await api('/api/gateway/stats');
-  let html = '<div class="sh"><span>Memory Gateway Proxy (:7332)</span><span class="sec-meta">v7.1.0 Prana Engine</span></div>';
+  let html = '<div class="sh"><span>Memory Gateway Proxy (:7332)</span><span class="sec-meta">v1.0.0 Prana Engine</span></div>';
   const online = g && g.status === 'online';
   html += `<div class="hgrid">
     <div class="hi"><span class="hi-k">Status</span><span class="hi-v ${online ? 'ok' : 'warn'}">${online ? 'ONLINE' : 'STANDBY'}</span></div>
@@ -933,7 +940,7 @@ async function loadGateway(){
 
 async function loadAnchors(){
   const a = await api('/api/anchors/list');
-  let html = '<div class="sh"><span>Code-Level Semantic Anchors (@yantra)</span><span class="sec-meta">v7.1.0 Sutra-Baddha</span></div>';
+  let html = '<div class="sh"><span>Code-Level Semantic Anchors (@yantra)</span><span class="sec-meta">v1.0.0 Sutra-Baddha</span></div>';
   html += `<div class="hgrid">
     <div class="hi"><span class="hi-k">Scanned Files</span><span class="hi-v">${a.scanned_files || 0}</span></div>
     <div class="hi"><span class="hi-k">Scanned Lines</span><span class="hi-v">${a.scanned_lines || 0}</span></div>
@@ -956,7 +963,7 @@ async function loadAnchors(){
 
 async function loadDrift(){
   const d = await api('/api/drift/status');
-  let html = '<div class="sh"><span>Cognitive Drift Engine (Nidra-Vichara)</span><span class="sec-meta">v7.1.0 Drift Matrix</span></div>';
+  let html = '<div class="sh"><span>Cognitive Drift Engine (Nidra-Vichara)</span><span class="sec-meta">v1.0.0 Drift Matrix</span></div>';
   const scorePercent = Math.round((d.drift_score || 0) * 100);
   const scoreColor = scorePercent > 50 ? 'alert' : (scorePercent > 20 ? 'warn' : 'ok');
   html += `<div class="hgrid">
@@ -994,22 +1001,24 @@ async function resolveDrift(index, action){
 
 async function loadMesh(){
   const m = await api('/api/mesh/status');
-  let html = '<div class="sh"><span>Team Memory Mesh & Soul Matrix Swarm</span><span class="sec-meta">v7.1.0 Mandala</span></div>';
+  let html = '<div class="sh"><span>Team Memory Mesh & Soul Matrix Swarm</span><span class="sec-meta">v1.0.0 Mandala</span></div>';
   html += `<div class="hgrid">
     <div class="hi"><span class="hi-k">Mesh Status</span><span class="hi-v ${m.mesh_enabled ? 'ok' : 'warn'}">${m.mesh_enabled ? 'ACTIVE' : 'INITIALIZED'}</span></div>
     <div class="hi"><span class="hi-k">Active Soul Persona</span><span class="hi-v ok">@${m.active_role || 'architect'}</span></div>
-    <div class="hi"><span class="hi-k">Storage Root</span><span class="hi-v" style="font-size:9px">${m.mesh_dir || ''}</span></div>
+    <div class="hi" style="min-width:0;gap:10px"><span class="hi-k" style="flex:none">Storage Root</span><span class="hi-v" style="font-size:9px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0" title="${m.mesh_dir || ''}">${m.mesh_dir || ''}</span></div>
   </div>`;
   html += `<div style="display:flex;gap:8px;margin:14px 0"><button class="btn-p" onclick="syncMesh()">Sync Mesh (Git Pull/Merge/Push)</button></div>`;
   html += '<div class="sh" style="margin-top:16px"><span>Soul Matrix Personas & Working Memory Partitions</span></div>';
-  html += '<div class="hgrid">';
+  html += '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px">';
   (m.roles || []).forEach(r => {
     const isAct = r.is_active;
-    html += `<div class="hi" style="cursor:pointer;border-left:${isAct ? '3px solid var(--amber)' : '1px solid var(--border)'}" onclick="switchSoulRole('${r.name}')">
-      <span class="hi-k">${r.tag} (${r.title})</span>
-      <span class="hi-v ${isAct ? 'ok' : ''}">${isAct ? 'ACTIVE' : 'SWITCH'}</span>
-      <div style="font-size:9px;color:var(--text-dim);margin-top:4px;">${r.description}</div>
-      <div style="font-size:9px;color:var(--amber);margin-top:2px;">Loops: ${r.open_loops_count || 0} · Tasks: ${r.tasks_count || 0}</div>
+    html += `<div style="background:var(--surface2);border:1px solid var(--border);border-left:${isAct ? '3px solid var(--amber)' : '1px solid var(--border)'};padding:14px 16px;cursor:pointer;display:flex;flex-direction:column;gap:8px;min-width:0" onclick="switchSoulRole('${r.name}')">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+        <span class="hi-k" style="color:var(--text);font-size:11px;font-weight:500">${r.tag} <span style="color:var(--muted);font-weight:400">(${r.title})</span></span>
+        <span class="hi-v ${isAct ? 'ok' : ''}" style="font-size:10px;letter-spacing:0.08em;flex:none">${isAct ? 'ACTIVE' : 'SWITCH'}</span>
+      </div>
+      <div style="font-size:11px;color:var(--text-dim);line-height:1.5">${r.description}</div>
+      <div style="font-size:10px;color:var(--amber);margin-top:auto;padding-top:4px;border-top:1px solid var(--border)">Loops: ${r.open_loops_count || 0} &middot; Tasks: ${r.tasks_count || 0}</div>
     </div>`;
   });
   html += '</div>';
@@ -1122,7 +1131,7 @@ const mcpClients = {
     format: "json",
     template: (paths) => JSON.stringify({
       "mcpServers": {
-        "openyantra": {
+        "oyantra": {
           "command": paths.python_executable,
           "args": [paths.mcp_script_path, "--file", paths.chitrapat_path]
         }
@@ -1147,7 +1156,7 @@ const mcpClients = {
     template: (paths) => JSON.stringify({
       "mcp": {
         "servers": {
-          "openyantra": {
+          "oyantra": {
             "command": paths.python_executable,
             "args": [paths.mcp_script_path, "--file", paths.chitrapat_path]
           }
@@ -1162,7 +1171,7 @@ const mcpClients = {
     format: "json",
     template: (paths) => JSON.stringify({
       "mcpServers": {
-        "openyantra": {
+        "oyantra": {
           "command": paths.python_executable,
           "args": [paths.mcp_script_path, "--file", paths.chitrapat_path]
         }
@@ -1176,7 +1185,7 @@ const mcpClients = {
     format: "json",
     template: (paths) => JSON.stringify({
       "mcpServers": {
-        "openyantra": {
+        "oyantra": {
           "command": paths.python_executable,
           "args": [paths.mcp_script_path, "--file", paths.chitrapat_path],
           "disabled": false
@@ -1191,7 +1200,7 @@ const mcpClients = {
     format: "json",
     template: (paths) => JSON.stringify({
       "mcpServers": {
-        "openyantra": {
+        "oyantra": {
           "command": paths.python_executable,
           "args": [paths.mcp_script_path, "--file", paths.chitrapat_path],
           "disabled": false
@@ -1208,7 +1217,7 @@ const mcpClients = {
       "experimental": {
         "modelContextProtocol": [
           {
-            "name": "openyantra",
+            "name": "oyantra",
             "command": paths.python_executable,
             "args": [paths.mcp_script_path, "--file", paths.chitrapat_path]
           }
@@ -1220,7 +1229,7 @@ const mcpClients = {
     name: "Goose (Block)",
     instructions: "Add the MCP server to Goose using the CLI:",
     format: "bash",
-    template: (paths) => `goose mcp register openyantra ${paths.python_executable} "${paths.mcp_script_path}" --file "${paths.chitrapat_path}"`
+    template: (paths) => `goose mcp register oyantra ${paths.python_executable} "${paths.mcp_script_path}" --file "${paths.chitrapat_path}"`
   },
   "boltai": {
     name: "BoltAI",
@@ -1236,7 +1245,7 @@ const mcpClients = {
     name: "Claude Code",
     instructions: "Run this command inside your terminal to add the OpenYantra MCP server to Claude Code:",
     format: "bash",
-    template: (paths) => `claude mcp add openyantra ${paths.python_executable} "${paths.mcp_script_path}" --file "${paths.chitrapat_path}"`
+    template: (paths) => `claude mcp add oyantra ${paths.python_executable} "${paths.mcp_script_path}" --file "${paths.chitrapat_path}"`
   },
   "chatframe": {
     name: "ChatFrame",
@@ -1251,7 +1260,7 @@ const mcpClients = {
     name: "Glama",
     instructions: "Glama uses local MCP connections via the Glama Gateway. Run this gateway command locally to bridge it:",
     format: "bash",
-    template: (paths) => `glama-gateway --server-name openyantra -- ${paths.python_executable} "${paths.mcp_script_path}" --file "${paths.chitrapat_path}"`
+    template: (paths) => `glama-gateway --server-name oyantra -- ${paths.python_executable} "${paths.mcp_script_path}" --file "${paths.chitrapat_path}"`
   },
   "postman": {
     name: "Postman",
@@ -1265,25 +1274,25 @@ const mcpClients = {
     name: "Firebase Genkit",
     instructions: "In your Node.js/TypeScript Genkit project, install `genkitx-mcp` and load the stdio server config:",
     format: "javascript",
-    template: (paths) => `import { mcpClient } from 'genkitx-mcp';\n\nconst openyantraClient = mcpClient({\n  name: 'openyantra',\n  command: '${paths.python_executable}',\n  args: ['${paths.mcp_script_path}', '--file', '${paths.chitrapat_path}'],\n});`
+    template: (paths) => `import { mcpClient } from 'genkitx-mcp';\n\nconst oyantraClient = mcpClient({\n  name: 'oyantra',\n  command: '${paths.python_executable}',\n  args: ['${paths.mcp_script_path}', '--file', '${paths.chitrapat_path}'],\n});`
   },
   "emacs": {
     name: "Emacs (emacs-mcp)",
     instructions: "Add this configuration to your Emacs init file (`init.el`):",
     format: "elisp",
-    template: (paths) => `(use-package mcp\n  :config\n  (mcp-register-server 'openyantra\n                       :command '("${paths.python_executable}" "${paths.mcp_script_path}" "--file" "${paths.chitrapat_path}")))`
+    template: (paths) => `(use-package mcp\n  :config\n  (mcp-register-server 'oyantra\n                       :command '("${paths.python_executable}" "${paths.mcp_script_path}" "--file" "${paths.chitrapat_path}")))`
   },
   "openclaw": {
     name: "OpenClaw",
     instructions: "OpenClaw interfaces natively with OpenYantra through plugins. Configure this MCP server in `config.yaml`:",
     format: "yaml",
-    template: (paths) => `mcp_servers:\n  openyantra:\n    command: "${paths.python_executable}"\n    args:\n      - "${paths.mcp_script_path}"\n      - "--file"\n      - "${paths.chitrapat_path}"`
+    template: (paths) => `mcp_servers:\n  oyantra:\n    command: "${paths.python_executable}"\n    args:\n      - "${paths.mcp_script_path}"\n      - "--file"\n      - "${paths.chitrapat_path}"`
   },
   "hermes": {
     name: "Hermes Agent",
     instructions: "Define OpenYantra as a local tool provider inside your Hermes configuration files:",
     format: "yaml",
-    template: (paths) => `tools:\n  - type: mcp\n    name: openyantra\n    command: "${paths.python_executable}"\n    args: ["${paths.mcp_script_path}", "--file", "${paths.chitrapat_path}"]`
+    template: (paths) => `tools:\n  - type: mcp\n    name: oyantra\n    command: "${paths.python_executable}"\n    args: ["${paths.mcp_script_path}", "--file", "${paths.chitrapat_path}"]`
   },
   "five_ire": {
     name: "5ire",
@@ -1299,7 +1308,7 @@ const mcpClients = {
     instructions: "In AIQL TUUI's local settings, add the following MCP tool registration:",
     format: "json",
     template: (paths) => JSON.stringify({
-      "name": "openyantra",
+      "name": "oyantra",
       "command": paths.python_executable,
       "args": [paths.mcp_script_path, "--file", paths.chitrapat_path]
     }, null, 2)
@@ -1321,8 +1330,8 @@ function renderMcpClientConfig() {
 
   const paths = window.resolvedMcpPaths || {
     python_executable: "/usr/bin/python3",
-    mcp_script_path: "/Users/revanthlevaka/openyantra/cognitive_mcp.py",
-    chitrapat_path: "/Users/revanthlevaka/openyantra/chitrapat.ods"
+    mcp_script_path: "/Users/revanthlevaka/oyantra/cognitive_mcp.py",
+    chitrapat_path: "/Users/revanthlevaka/oyantra/chitrapat.ods"
   };
 
   const instrContainer = document.getElementById('mcp-instructions-container');
@@ -1688,17 +1697,35 @@ async function saveSettings() {
 /* Theme & Sidebar */
 (function(){
   const root=document.documentElement,mq=window.matchMedia('(prefers-color-scheme:light)');
+  const themeIcons={
+    light:'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>',
+    dark:'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>',
+    auto:'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l4 4"/></svg>'
+  };
+  const order=['auto','light','dark'];
   function apply(m){
-    root.setAttribute('data-theme',m==='auto'?(mq.matches?'light':'dark'):m);
-    document.querySelectorAll('.th-btn').forEach(b=>b.classList.toggle('active',b.dataset.mode===m));
-    localStorage.setItem('oy-t',m);
+    const mode=order.includes(m)?m:'auto';
+    root.setAttribute('data-theme',mode==='auto'?(mq.matches?'light':'dark'):mode);
+    const btn=document.getElementById('themeToggleBtn');
+    if(btn){
+      btn.innerHTML=themeIcons[mode];
+      btn.title='Theme: '+mode.charAt(0).toUpperCase()+mode.slice(1)+' (click to switch)';
+    }
+    localStorage.setItem('oy-t',mode);
     if(typeof renderGraphCanvas === 'function' && cur === 'cognitive_graph') {
       renderGraphCanvas();
     }
   }
   apply(localStorage.getItem('oy-t')||'auto');
   mq.addEventListener('change',()=>{if((localStorage.getItem('oy-t')||'auto')==='auto')apply('auto');});
-  document.querySelectorAll('.th-btn').forEach(b=>b.addEventListener('click',()=>apply(b.dataset.mode)));
+  const themeBtn=document.getElementById('themeToggleBtn');
+  if(themeBtn){
+    themeBtn.addEventListener('click',()=>{
+      const curMode=localStorage.getItem('oy-t')||'auto';
+      const next=order[(order.indexOf(curMode)+1)%order.length];
+      apply(next);
+    });
+  }
 
   // Sidebar Toggling & Persistence
   const body = document.body;

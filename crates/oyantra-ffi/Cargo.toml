@@ -1,0 +1,15 @@
+[package]
+name = "oyantra-ffi"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+description = "C/C++ ABI bindings for Oyantra Core (Unreal Engine, legacy C++, Flutter FFI)"
+
+[lib]
+name = "oyantra_ffi"
+crate-type = ["cdylib", "staticlib", "rlib"]
+
+[dependencies]
+oyantra-core = { path = "../oyantra-core" }
+serde_json = "1.0"

@@ -1,7 +1,7 @@
-# OpenYantra Audit & Launch Readiness Report (v6.1 "Akasha & Sutra" & Desktop v1.0)
+# Oyantra Audit & Launch Readiness Report (v6.1 "Akasha & Sutra" & Desktop v1.0)
 
 **Date:** November 7, 2026  
-**Repository:** [revanthlevaka/OpenYantra](https://github.com/revanthlevaka/OpenYantra)  
+**Repository:** [revanthlevaka/Oyantra](https://github.com/revanthlevaka/Oyantra)  
 **Author:** Revanth Levaka  
 **Version:** 6.1.0 ("Akasha & Sutra") & Desktop v1.0.0 ("Yantra HUD")  
 **Status:** All Critical Bugs & UI Glitches Fixed — 100% Tests Passing (68/68)  
@@ -10,11 +10,11 @@
 
 ## 1. Executive Summary
 
-A comprehensive diagnostic audit and major feature expansion was executed across the OpenYantra repository ahead of today's Reddit community launch.
+A comprehensive diagnostic audit and major feature expansion was executed across the Oyantra repository ahead of today's Reddit community launch.
 
 Key achievements:
 1. **Zero-Defect Codebase:** All Python 3.9 runtime crashes, CLI attribute errors, installer script gaps, and silent import failures have been completely resolved.
-2. **OpenYantra Desktop App v1.0.0 (`yantra desktop` / `yantra hud`):** Ultra-lightweight native OS window launcher (< 15MB binary, zero Electron bloat) and Raycast/Spotlight-style floating palette (`Cmd+Shift+Y` / `Ctrl+Shift+Y`) for instant capture, recall, and sleep consolidation.
+2. **Oyantra Desktop App v1.0.0 (`yantra desktop` / `yantra hud`):** Ultra-lightweight native OS window launcher (< 15MB binary, zero Electron bloat) and Raycast/Spotlight-style floating palette (`Cmd+Shift+Y` / `Ctrl+Shift+Y`) for instant capture, recall, and sleep consolidation.
 3. **Git Commit Auto-Ingest (`yantra hook install`):** Automatically indexes git commit hashes, branches, messages, and diffs into the episodic Session Log.
 4. **Cyberpunk Terminal TUI (`yantra tui`):** Interactive terminal dashboard with live loop tracking and quick hotkeys.
 5. **v6.0 "Sutra & Nidra" Release:**
@@ -22,14 +22,14 @@ Key achievements:
    - **1-Click MCP Auto-Configurator (`yantra mcp setup`):** Automatically configures Claude Desktop and Cursor with zero JSON editing.
    - **Nidra Sleep Consolidation (`yantra dream`):** Clusters episodic session logs, prunes resolved open loops, and promotes preferences into Beliefs using local Ollama.
    - **Bi-Directional Obsidian Vault Sync (`yantra vault sync`):** Exports knowledge domains to Markdown; ingests checked boxes (`- [x]`) and inbox notes.
-   - **Drop-in Framework Adapters (`openyantra.adapters`):** LangChain and CrewAI connectors.
+   - **Drop-in Framework Adapters (`oyantra.adapters`):** LangChain and CrewAI connectors.
 6. **100% Test Coverage:** 68 test suites across 15 test files pass cleanly with zero failures.
 
 ---
 
 ## 2. Issues Discovered & Fixed
 
-### 1. Python 3.9 Type Evaluation Crash in FastAPI UI (`openyantra/yantra_ui.py`)
+### 1. Python 3.9 Type Evaluation Crash in FastAPI UI (`oyantra/yantra_ui.py`)
 - **Bug:** `/api/context/preview` used Python 3.10 PEP 604 pipe unions in FastAPI parameter annotations (`query: str | None = None`).
 - **Impact:** Crashed on Python 3.9 with `TypeError: Unable to evaluate type annotation 'str | None'`.
 - **Fix:** Refactored parameter annotations to use `Optional[str] = None`.
@@ -42,11 +42,11 @@ Key achievements:
 ### 3. Silent Disabling of Security (Raksha) & Semantic Search (VidyaKosha)
 - **Bug:** Intra-package imports used bare `from vidyakosha import ...` instead of package-qualified imports.
 - **Impact:** When imported as a package, `except ImportError` silently fell back to dummy objects, disabling vector search and security scanning.
-- **Fix:** Updated imports to try package-qualified `from openyantra.vidyakosha ...` before local module fallbacks across `core.py`, `cognitive_mcp.py`, `yantra_ui.py`, and `telegram_bot.py`.
+- **Fix:** Updated imports to try package-qualified `from oyantra.vidyakosha ...` before local module fallbacks across `core.py`, `cognitive_mcp.py`, `yantra_ui.py`, and `telegram_bot.py`.
 
-### 4. CLI AttributeErrors on Diagnostic Commands (`openyantra/cli.py`)
-- **Bug:** `yantra loops`, `yantra sync`, `yantra corrections`, and `yantra archive` threw `AttributeError` for missing helper methods on `OpenYantra`.
-- **Fix:** Added `get_sheet()`, `get_table()`, `sync_from_ods()`, and `archive_sessions()` to `OpenYantra`, and added clean terminal outputs for all commands.
+### 4. CLI AttributeErrors on Diagnostic Commands (`oyantra/cli.py`)
+- **Bug:** `yantra loops`, `yantra sync`, `yantra corrections`, and `yantra archive` threw `AttributeError` for missing helper methods on `Oyantra`.
+- **Fix:** Added `get_sheet()`, `get_table()`, `sync_from_ods()`, and `archive_sessions()` to `Oyantra`, and added clean terminal outputs for all commands.
 
 ### 5. UI Navigation and Rendering Glitches (`UI/v4/dashboard.html` & `yantra_ui.py`)
 - **Bug 1:** Clicking stat cards ("Open Loops", "Corrections", "Stale Projects") failed because alias tab names did not map to canonical tab identifiers.
@@ -57,9 +57,9 @@ Key achievements:
   - Added `tabAliases` dictionary in `goTo()` to canonicalize tab names (`open_loops` -> `loops`, `corrections` -> `review`, `stale_projects` -> `projects`).
   - Added `keydown` event listener for `Enter` key submission on `#ii`.
   - Added fallback dimensions (`width || 800`, `height || 550`) for hidden canvas initialization.
-  - Implemented automatic fallback initialization in `get_oy()` reading from `OPENYANTRA_FILE` and added `set_oy()` for test injection.
+  - Implemented automatic fallback initialization in `get_oy()` reading from `OYANTRA_FILE` and added `set_oy()` for test injection.
 
-### 6. Apple Silicon Metal Shader Sandbox Collision (`openyantra/vidyakosha.py`)
+### 6. Apple Silicon Metal Shader Sandbox Collision (`oyantra/vidyakosha.py`)
 - **Bug:** PyTorch SentenceTransformer initialized on `device='mps'` on Apple Silicon, triggering compilation of Metal shaders (`monolithic_metal.pcm`) into `/var/folders/`, which is blocked in sandboxed environments.
 - **Fix:** Explicitly configured `device="cpu"`, `TOKENIZERS_PARALLELISM="false"`, and `OMP_NUM_THREADS="1"` in `vidyakosha.py` and `tests/conftest.py`.
 
@@ -70,7 +70,7 @@ Key achievements:
 ```
 ============================= test session starts ==============================
 platform darwin -- Python 3.9.6, pytest-8.4.2, pluggy-1.6.0
-rootdir: /Users/revanthlevaka/openyantra
+rootdir: /Users/revanthlevaka/oyantra
 configfile: pyproject.toml
 
 tests/test_adapters.py ...                                               [  4%]

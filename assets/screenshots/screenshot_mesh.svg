@@ -38,7 +38,7 @@
 <circle cx="16" cy="19" r="5.5" fill="#ff5f57"/>
 <circle cx="32" cy="19" r="5.5" fill="#febc2e"/>
 <circle cx="48" cy="19" r="5.5" fill="#28c840"/>
-<text x="640" y="24" text-anchor="middle" font-size="11" font-family="'IBM Plex Mono', monospace" fill="#524f58" letter-spacing="1">localhost:7331 -- OpenYantra Team Memory Mesh &amp; Soul Matrix (Mandala) v7.1.0</text>
+<text x="640" y="24" text-anchor="middle" font-size="11" font-family="'IBM Plex Mono', monospace" fill="#524f58" letter-spacing="1">localhost:7331 -- Oyantra Team Memory Mesh &amp; Soul Matrix (Mandala) v1.0.0</text>
 <rect x="0" y="38" width="1280" height="2" fill="url(#grad)"/>
 
 <!-- Top Stats Header -->
@@ -80,7 +80,7 @@
     <rect width="632" height="74" fill="#111113" stroke="rgba(28,111,255,0.25)" stroke-width="1"/>
     <text x="18" y="28" font-size="11" font-weight="600" fill="#1c6fff">NODE 01: node-hyd-revanth-mac (LOCAL)</text>
     <text x="500" y="28" font-size="9" fill="#1aa167">COORDINATOR</text>
-    <text x="18" y="48" font-size="10" fill="#e8e5de">Sync: git@github.com:revanthlevaka/OpenYantra.git (docs/onboarding)</text>
+    <text x="18" y="48" font-size="10" fill="#e8e5de">Sync: git@github.com:revanthlevaka/Oyantra.git (docs/onboarding)</text>
     <text x="18" y="64" font-size="9" fill="#524f58">Last Commit: 7ab0f3c · Mudra signatures verified · 489 entries exported</text>
 
     <g transform="translate(0, 85)">
@@ -104,7 +104,7 @@
       <rect width="632" height="250" fill="#0d0d0f" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
       <text x="16" y="25" fill="#524f58" font-size="9">CLI TEAM MESH SYNCHRONIZATION</text>
       <text x="16" y="50" fill="#e84520">$</text><text x="32" y="50" fill="#f5a000">yantra</text><text x="85" y="50" fill="#1c6fff">mesh sync</text><text x="165" y="50" fill="#e8e5de">--origin origin --branch main</text>
-      <text x="16" y="75" fill="#1aa167">[Mesh] Reading team records from .openyantra/mesh/ ...</text>
+      <text x="16" y="75" fill="#1aa167">[Mesh] Reading team records from .oyantra/mesh/ ...</text>
       <text x="16" y="98" fill="#e8e5de">[Mesh] Pulled 12 records from remote peers</text>
       <text x="16" y="120" fill="#e8e5de">[Mesh] Mudra Signature Verification: 12/12 valid SHA-256 seals</text>
       <text x="16" y="142" fill="#1aa167">[Mesh] Atomic merge into local SQLite WAL: 3ms</text>
@@ -127,7 +127,7 @@
     <text x="390" y="24" font-size="9" fill="#1aa167">ACTIVE</text>
     <text x="16" y="44" font-size="9" fill="#e8e5de">Owns core invariants, schema migrations, and security gates.</text>
     <text x="16" y="64" font-size="9" fill="#524f58">Partitioned Working Context: 8 active loops · 3 critical tasks</text>
-    <text x="16" y="82" font-size="9" fill="#1c6fff">Current Focus: v7.1.0 Release Documentation &amp; Verification</text>
+    <text x="16" y="82" font-size="9" fill="#1c6fff">Current Focus: v1.0.0 Release Documentation &amp; Verification</text>
 
     <!-- Role 2: Tester -->
     <g transform="translate(0, 110)">

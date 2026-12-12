@@ -1,18 +1,18 @@
 name: Bug report
-description: Something in OpenYantra is broken or behaving unexpectedly
+description: Something in Oyantra is broken or behaving unexpectedly
 title: "[Bug]: "
 labels: ["bug", "triage"]
 body:
   - type: markdown
     attributes:
       value: |
-        Thanks for helping improve OpenYantra. Please search existing issues first.
+        Thanks for helping improve Oyantra. Please search existing issues first.
         **Privacy:** never paste your `chitrapat.ods`, `chitrapat.db`, `settings.json`, API keys or tokens. Redact personal memory content in logs.
   - type: input
     id: version
     attributes:
-      label: OpenYantra version
-      description: Output of `yantra --version` or `python -c "import openyantra; print(openyantra.__version__)"`
+      label: Oyantra version
+      description: Output of `yantra --version` or `python -c "import oyantra; print(oyantra.__version__)"`
       placeholder: "6.1.0"
     validations:
       required: true

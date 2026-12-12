@@ -1,7 +1,7 @@
-# OpenYantra Git-Native Team Memory Mesh & Swarm Soul Matrix (Mandala)
+# 🌐 Oyantra Git-Native Team Memory Mesh & Swarm Soul Matrix (Mandala)
 
 **Target Audience:** Distributed engineering teams, multi-agent swarms, tech leads, and autonomous AI agents.  
-**Version:** v7.1.0 ("Mandala" / मण्डल)  
+**Version:** v1.0.0 ("Mandala" / मण्डल)  
 **CLI Subcommands:** `yantra mesh [push|pull|sync|soul]`, `yantra push`, `yantra pull`, `yantra soul`  
 
 ---
@@ -10,8 +10,8 @@
 
 When multiple developers or specialized AI agents (e.g. architects, coders, testers, security auditors) collaborate on a repository, individual memory silos quickly diverge. Traditional approaches either force shared state through expensive centralized cloud vector DBs (violating privacy and offline-first principles) or leave developers pasting Markdown notes in PR comments.
 
-**Mandala (मण्डल / "Sacred Circle")** transforms OpenYantra into a **decentralized, peer-to-peer team memory mesh**:
-1. **Git-Native Memory Synchronization:** Stores portable, line-delimited cryptographic records in `.openyantra/mesh/mesh.jsonl` committed directly to the git repository.
+**Mandala (मण्डल / "Sacred Circle")** transforms Oyantra into a **decentralized, peer-to-peer team memory mesh**:
+1. **Git-Native Memory Synchronization:** Stores portable, line-delimited cryptographic records in `.oyantra/mesh/mesh.jsonl` committed directly to the git repository.
 2. **Deterministic Cryptographic Reconciliation:** Monotonically merges new non-conflicting team beliefs, tasks, and projects. When positions diverge, conflicting entries are quarantined and routed to `SHEET_CORRECTIONS` for human review rather than silently overwriting local state.
 3. **Subagent Soul Matrix (Namespace Partitioning):** Partitions agent memory into specialized operational personas (`@architect`, `@coder`, `@tester`, `@security`, `@devops`), isolating task queues and open loops while allowing global architectural beliefs to be shared.
 
@@ -24,14 +24,14 @@ flowchart TD
     end
 
     subgraph GitRepo ["Git Repository Mesh"]
-        MeshFile[".openyantra/mesh/mesh.jsonl\n(Deterministic mudra:hash signatures)"]
+        MeshFile[".oyantra/mesh/mesh.jsonl\n(Deterministic mudra:hash signatures)"]
     end
 
     subgraph LocalMachineB ["Developer / Agent B (or Swarm Worker)"]
         MeshFile --> EngineB["GitMeshEngine"]
         EngineB --> Recon["Reconciliation Engine"]
         Recon -->|"New Items"| OdsB["Chitrapat (.ods/.db)\nMonotonic Append"]
-        Recon -->|"Conflict"| CorrB["Corrections Sheet\nStatus=Pending"]
+        Recon -->|"Conflict"| CorrB["🧠 Corrections Sheet\nStatus=Pending"]
         SoulB["Soul Matrix\n(@coder, @tester)"]
     end
 
@@ -120,10 +120,10 @@ When an agent is initialized in a specific subagent role, calling `matrix.get_ro
 
 ## 4. CLI Cheatsheet
 
-OpenYantra provides both namespaced commands under `yantra mesh` and top-level shortcuts for daily developer speed:
+Oyantra provides both namespaced commands under `yantra mesh` and top-level shortcuts for daily developer speed:
 
 ```bash
-# Push local memories to .openyantra/mesh/mesh.jsonl and auto-commit to Git
+# Push local memories to .oyantra/mesh/mesh.jsonl and auto-commit to Git
 yantra mesh push
 yantra push -m "chore(mesh): sync architectural decisions"
 
@@ -148,10 +148,10 @@ yantra soul --context
 Here is how an orchestrator or CI worker partitions subagents using the Soul Matrix:
 
 ```python
-from openyantra.core import OpenYantra
-from openyantra.yantra_mesh import SoulMatrix, GitMeshEngine
+from oyantra.core import Oyantra
+from oyantra.yantra_mesh import SoulMatrix, GitMeshEngine
 
-oy = OpenYantra("chitrapat.ods")
+oy = Oyantra("chitrapat.ods")
 matrix = SoulMatrix()
 
 # 1. Activate Tester Persona
