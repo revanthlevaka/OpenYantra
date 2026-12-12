@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ═══════════════════════════════════════════════════════════════
-#  OpenYantra v7.1.0 Installer -- Mac + Linux
+#  Oyantra v1.0.0 Installer -- Mac + Linux
 #  The Sacred Memory Machine
 #  Inspired by Chitragupta, the Hindu God of Data
 #
@@ -8,17 +8,17 @@
 #  Python, LibreOffice, all deps, venv, CLI, desktop shortcut
 #
 #  Usage:
-#    curl -sSL https://raw.githubusercontent.com/revanthlevaka/OpenYantra/main/install.sh | bash
+#    curl -sSL https://raw.githubusercontent.com/revanthlevaka/Oyantra/main/install.sh | bash
 #  Or:
 #    chmod +x install.sh && ./install.sh
 # ═══════════════════════════════════════════════════════════════
 
 set -e
 
-VERSION="7.1.0"
-INSTALL_DIR="$HOME/openyantra"
+VERSION="6.2.0"
+INSTALL_DIR="$HOME/oyantra"
 VENV_DIR="$INSTALL_DIR/.venv"
-RAW="https://raw.githubusercontent.com/revanthlevaka/OpenYantra/main"
+RAW="https://raw.githubusercontent.com/revanthlevaka/Oyantra/main"
 PORT=7331
 
 # ── Colours ──────────────────────────────────────────────────────────────────
@@ -29,14 +29,14 @@ DIM='\033[0;90m';     RESET='\033[0m';    BOLD='\033[1m'
 banner() {
   echo ""
   echo -e "${SAFFRON}${BOLD}  ╔══════════════════════════════════════════════╗${RESET}"
-  echo -e "${SAFFRON}${BOLD}  ║  OpenYantra v${VERSION} -- The Sacred Memory Machine  ║${RESET}"
+  echo -e "${SAFFRON}${BOLD}  ║  Oyantra v${VERSION} -- The Sacred Memory Machine  ║${RESET}"
   echo -e "${SAFFRON}${BOLD}  ║  Inspired by Chitragupta, Hindu God of Data   ║${RESET}"
   echo -e "${SAFFRON}${BOLD}  ╚══════════════════════════════════════════════╝${RESET}"
   echo ""
 }
 
 log()  { echo -e "  ${GREEN}✓${RESET} $1"; }
-warn() { echo -e "  ${SAFFRON}!${RESET}  $1"; }
+warn() { echo -e "  ${SAFFRON}⚠${RESET}  $1"; }
 err()  { echo -e "  ${RED}✗${RESET} $1"; exit 1; }
 step() { echo -e "\n  ${SAFFRON}▶${RESET} ${BOLD}$1${RESET}"; }
 info() { echo -e "  ${DIM}$1${RESET}"; }
@@ -214,40 +214,40 @@ install_deps() {
 # ── Download project files ────────────────────────────────────────────────────
 
 download_files() {
-  step "Downloading OpenYantra v${VERSION} files"
+  step "Downloading Oyantra v${VERSION} files"
 
-  mkdir -p "$INSTALL_DIR"/{openyantra/adapters,examples,references,docs,UI/v4}
+  mkdir -p "$INSTALL_DIR"/{oyantra/adapters,examples,references,docs,UI/v4}
 
   FILES=(
-    "openyantra/__init__.py"
-    "openyantra/core.py"
-    "openyantra/cli.py"
-    "openyantra/vidyakosha.py"
-    "openyantra/yantra_ui.py"
-    "openyantra/yantra_digest.py"
-    "openyantra/telegram_bot.py"
-    "openyantra/ios_shortcut.py"
-    "openyantra/yantra_mail.py"
-    "openyantra/yantra_migrate.py"
-    "openyantra/yantra_security.py"
-    "openyantra/yantra_morning.py"
-    "openyantra/yantra_context.py"
-    "openyantra/yantra_sqlite.py"
-    "openyantra/yantra_passkey.py"
-    "openyantra/yantra_sutra.py"
-    "openyantra/yantra_nidra.py"
-    "openyantra/yantra_vault.py"
-    "openyantra/mcp_setup.py"
-    "openyantra/adapters/__init__.py"
-    "openyantra/adapters/langchain.py"
-    "openyantra/adapters/crewai.py"
-    "openyantra/adapters/openclaw.py"
-    "openyantra/yantra_git.py"
-    "openyantra/yantra_tui.py"
-    "openyantra/desktop.py"
-    "openyantra/cognitive_mcp.py"
-    "openyantra/cognitive_db.py"
-    "openyantra/chitrapat_template.ods"
+    "oyantra/__init__.py"
+    "oyantra/core.py"
+    "oyantra/cli.py"
+    "oyantra/vidyakosha.py"
+    "oyantra/yantra_ui.py"
+    "oyantra/yantra_digest.py"
+    "oyantra/telegram_bot.py"
+    "oyantra/ios_shortcut.py"
+    "oyantra/yantra_mail.py"
+    "oyantra/yantra_migrate.py"
+    "oyantra/yantra_security.py"
+    "oyantra/yantra_morning.py"
+    "oyantra/yantra_context.py"
+    "oyantra/yantra_sqlite.py"
+    "oyantra/yantra_passkey.py"
+    "oyantra/yantra_sutra.py"
+    "oyantra/yantra_nidra.py"
+    "oyantra/yantra_vault.py"
+    "oyantra/mcp_setup.py"
+    "oyantra/adapters/__init__.py"
+    "oyantra/adapters/langchain.py"
+    "oyantra/adapters/crewai.py"
+    "oyantra/adapters/openclaw.py"
+    "oyantra/yantra_git.py"
+    "oyantra/yantra_tui.py"
+    "oyantra/desktop.py"
+    "oyantra/cognitive_mcp.py"
+    "oyantra/cognitive_db.py"
+    "oyantra/chitrapat_template.ods"
     "examples/bootstrap.py"
     "examples/langchain_adapter.py"
     "examples/__init__.py"
@@ -282,10 +282,10 @@ create_cli() {
 
   cat > "$BIN" << SCRIPT
 #!/usr/bin/env bash
-# yantra -- OpenYantra v${VERSION} CLI
+# yantra -- Oyantra v${VERSION} CLI
 INSTALL_DIR="\$(cd "\$(dirname "\${BASH_SOURCE[0]}")" && pwd)"
 VENV="\$INSTALL_DIR/.venv"
-OY_FILE="\${OPENYANTRA_FILE:-\$INSTALL_DIR/chitrapat.ods}"
+OY_FILE="\${OYANTRA_FILE:-\$INSTALL_DIR/chitrapat.ods}"
 
 # Activate venv if it exists
 if [[ -f "\$VENV/bin/activate" ]]; then
@@ -296,7 +296,7 @@ else
 fi
 
 # Pass all arguments to the Python CLI with PYTHONPATH set to INSTALL_DIR
-PYTHONPATH="\$INSTALL_DIR" "\$PYTHON" -m openyantra.cli "\$@"
+PYTHONPATH="\$INSTALL_DIR" "\$PYTHON" -m oyantra.cli "\$@"
 SCRIPT
 
   chmod +x "$BIN"
@@ -310,7 +310,7 @@ create_desktop_shortcut() {
 
   if [[ "$OS" == "mac" ]]; then
     # Create .command file (double-clickable on Mac)
-    SHORTCUT="$HOME/Desktop/OpenYantra.command"
+    SHORTCUT="$HOME/Desktop/Oyantra.command"
     cat > "$SHORTCUT" << EOF
 #!/bin/bash
 source "$VENV_DIR/bin/activate"
@@ -321,16 +321,16 @@ EOF
     chmod +x "$SHORTCUT"
     # Remove quarantine flag so Mac doesn't block it
     xattr -d com.apple.quarantine "$SHORTCUT" 2>/dev/null || true
-    log "Desktop shortcut created: ~/Desktop/OpenYantra.command"
+    log "Desktop shortcut created: ~/Desktop/Oyantra.command"
 
   elif [[ "$OS" == "linux" ]]; then
     # Create .desktop file
-    SHORTCUT="$HOME/Desktop/OpenYantra.desktop"
+    SHORTCUT="$HOME/Desktop/Oyantra.desktop"
     APPS_DIR="$HOME/.local/share/applications"
     mkdir -p "$APPS_DIR"
 
     DESKTOP_CONTENT="[Desktop Entry]
-Name=OpenYantra
+Name=Oyantra
 Comment=The Sacred Memory Machine
 Exec=bash -c 'source $VENV_DIR/bin/activate && $INSTALL_DIR/yantra ui'
 Icon=$INSTALL_DIR/assets/icon_512.png
@@ -339,8 +339,8 @@ Type=Application
 Categories=Utility;Office;"
 
     echo "$DESKTOP_CONTENT" > "$SHORTCUT"
-    echo "$DESKTOP_CONTENT" > "$APPS_DIR/openyantra.desktop"
-    chmod +x "$SHORTCUT" "$APPS_DIR/openyantra.desktop"
+    echo "$DESKTOP_CONTENT" > "$APPS_DIR/oyantra.desktop"
+    chmod +x "$SHORTCUT" "$APPS_DIR/oyantra.desktop"
     log "Desktop shortcut created"
   fi
 }
@@ -359,12 +359,12 @@ setup_path() {
   fi
 
   PATH_LINE="export PATH=\"\$PATH:$INSTALL_DIR\""
-  OY_LINE="export OPENYANTRA_FILE=\"\$HOME/openyantra/chitrapat.ods\""
-  VENV_LINE="# OpenYantra venv -- auto-activated by yantra CLI"
+  OY_LINE="export OYANTRA_FILE=\"\$HOME/oyantra/chitrapat.ods\""
+  VENV_LINE="# Oyantra venv -- auto-activated by yantra CLI"
 
   if [[ -n "$SHELL_RC" ]]; then
-    if ! grep -q "OPENYANTRA_FILE" "$SHELL_RC" 2>/dev/null; then
-      { echo ""; echo "# OpenYantra v${VERSION}"; echo "$PATH_LINE"; echo "$OY_LINE"; } >> "$SHELL_RC"
+    if ! grep -q "OYANTRA_FILE" "$SHELL_RC" 2>/dev/null; then
+      { echo ""; echo "# Oyantra v${VERSION}"; echo "$PATH_LINE"; echo "$OY_LINE"; } >> "$SHELL_RC"
       log "Added to $SHELL_RC"
     else
       log "PATH already configured"
@@ -372,7 +372,7 @@ setup_path() {
   fi
 
   export PATH="$PATH:$INSTALL_DIR"
-  export OPENYANTRA_FILE="$HOME/openyantra/chitrapat.ods"
+  export OYANTRA_FILE="$HOME/oyantra/chitrapat.ods"
 }
 
 # ── Run yantra doctor ─────────────────────────────────────────────────────────
@@ -420,7 +420,7 @@ open_dashboard() {
 print_summary() {
   echo ""
   echo -e "${GREEN}${BOLD}  ════════════════════════════════════════════${RESET}"
-  echo -e "${GREEN}${BOLD}  OpenYantra v${VERSION} installed successfully!${RESET}"
+  echo -e "${GREEN}${BOLD}  Oyantra v${VERSION} installed successfully!${RESET}"
   echo -e "${GREEN}${BOLD}  ════════════════════════════════════════════${RESET}"
   echo ""
   echo -e "  ${SAFFRON}Commands:${RESET}"
@@ -432,9 +432,9 @@ print_summary() {
   echo "    yantra telegram      ← start Telegram bot"
   echo ""
   echo -e "  ${DIM}Restart terminal or run: source $([[ "$SHELL" == *zsh* ]] && echo ~/.zshrc || echo ~/.bashrc)${RESET}"
-  echo -e "  ${DIM}Desktop shortcut: ~/Desktop/OpenYantra.command${RESET}"
+  echo -e "  ${DIM}Desktop shortcut: ~/Desktop/Oyantra.command${RESET}"
   echo ""
-  echo -e "  GitHub: https://github.com/revanthlevaka/OpenYantra"
+  echo -e "  GitHub: https://github.com/revanthlevaka/Oyantra"
   echo ""
 }
 

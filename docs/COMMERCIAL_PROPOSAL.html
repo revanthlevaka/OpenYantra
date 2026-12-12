@@ -1,0 +1,561 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<title>Oyantra Commercial Proposal</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600;700&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap">
+<style>
+/* Layout: Oyantra design system (tokens.json v2), editorial pitch — mandala hero, number bands, comparison pair, edition rings, horizontal roadmap, icon tiles. 1080px canvas on a 40px grid field. */
+:root{
+  --ink:#0a0a0b; --surface:#111113; --surface2:#161618; --surface3:#1c1b1f;
+  --border:rgba(255,255,255,0.07); --border2:rgba(255,255,255,0.12); --dim:#242228;
+  --muted:#524f58; --subtle:#8a8692; --text:#e8e5de; --text-dim:rgba(232,229,222,0.64);
+  --grid-line:rgba(255,255,255,0.022); --glow:.30;
+  --blue:#1c6fff; --indigo:#5535e0; --coral:#e84520; --amber:#f5a000; --green:#1aa167;
+  --blue-t:#5b95ff; --indigo-t:#8f78ff; --coral-t:#ff7a57; --amber-t:#f5a000; --green-t:#2fc485;
+  --grad:linear-gradient(135deg,#1c6fff 0%,#5535e0 32%,#e84520 66%,#f5a000 100%);
+  --grad-h:linear-gradient(90deg,#1c6fff 0%,#5535e0 32%,#e84520 66%,#f5a000 100%);
+  --mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --sans:'IBM Plex Sans',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){
+  --ink:#f3f1ec; --surface:#ffffff; --surface2:#ece9e2; --surface3:#e4e0d8;
+  --border:rgba(0,0,0,0.09); --border2:rgba(0,0,0,0.16); --dim:#d0ccc4;
+  --muted:#888380; --subtle:#555250; --text:#1a1820; --text-dim:rgba(26,24,32,0.68);
+  --grid-line:rgba(0,0,0,0.04); --glow:.18;
+  --blue-t:#1558d6; --indigo-t:#4a2bc9; --coral-t:#c6361a; --amber-t:#a86e00; --green-t:#12804f;
+  color-scheme:light}}
+:root[data-theme="light"]{
+  --ink:#f3f1ec; --surface:#ffffff; --surface2:#ece9e2; --surface3:#e4e0d8;
+  --border:rgba(0,0,0,0.09); --border2:rgba(0,0,0,0.16); --dim:#d0ccc4;
+  --muted:#888380; --subtle:#555250; --text:#1a1820; --text-dim:rgba(26,24,32,0.68);
+  --grid-line:rgba(0,0,0,0.04); --glow:.18;
+  --blue-t:#1558d6; --indigo-t:#4a2bc9; --coral-t:#c6361a; --amber-t:#a86e00; --green-t:#12804f;
+  color-scheme:light}
+
+*,*::before,*::after{box-sizing:border-box}
+body{background:var(--ink);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 72px;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:linear-gradient(var(--grid-line) 1px,transparent 1px),linear-gradient(90deg,var(--grid-line) 1px,transparent 1px);background-size:40px 40px}
+.wrap{max-width:1080px;margin:0 auto;position:relative;z-index:1}
+.ico{width:20px;height:20px;flex:none;display:inline-block}
+.ico-lg{width:36px;height:36px}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes spinr{to{transform:rotate(-360deg)}}
+@media (prefers-reduced-motion: reduce){.spin,.spin-r,.logo svg{animation:none!important}}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:var(--coral)}
+
+/* Masthead */
+.mast{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:22px;border-bottom:1px solid var(--border)}
+.logo{display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:20px;letter-spacing:-.01em}
+.logo svg{width:32px;height:32px;animation:spin 90s linear infinite}
+.logo .o{font-weight:300}.logo .yy{font-weight:700}
+.tags{display:flex;gap:8px;flex-wrap:wrap}
+.tag{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;padding:5px 10px;border:1px solid var(--dim);color:var(--subtle)}
+.tag.conf{border-color:color-mix(in srgb,var(--amber) 55%,transparent);color:var(--amber-t)}
+
+/* Hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px;align-items:center;padding-block:64px 48px}
+.eyebrow{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--subtle)}
+.eyebrow::before{content:"";width:22px;height:1px;background:var(--subtle)}
+h1{font-family:var(--mono);font-weight:300;font-size:clamp(38px,6.2vw,70px);line-height:1.04;letter-spacing:-.035em;margin:18px 0 22px;text-wrap:balance}
+h1 em{font-style:normal;font-weight:600}
+.lede{font-weight:300;font-size:18px;line-height:1.7;color:var(--text-dim);margin:0;max-width:46ch}
+.byline{margin-top:22px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--subtle)}
+.hero-art{position:relative;aspect-ratio:1;max-width:440px;width:100%;justify-self:center}
+.hero-art::before{content:"";position:absolute;inset:8%;border-radius:50%;background:var(--grad);filter:blur(60px);opacity:var(--glow)}
+.hero-art svg{position:relative;width:100%;height:100%}
+.spin{animation:spin 120s linear infinite;transform-origin:center;transform-box:fill-box}
+.spin-r{animation:spinr 60s linear infinite;transform-origin:center;transform-box:fill-box}
+@media (max-width:820px){.hero{grid-template-columns:1fr;padding-block:40px 32px}.hero-art{max-width:260px;order:-1}}
+
+/* Number band */
+.band{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--border);background:var(--surface);position:relative}
+.band::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:var(--grad-h)}
+.band > div{padding:26px 22px 22px;display:grid;gap:8px;border-right:1px solid var(--border);min-width:0}
+.band > div:last-child{border-right:0}
+.num{font-family:var(--mono);font-size:clamp(30px,4.2vw,46px);font-weight:300;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.num-l{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--subtle)}
+@media (max-width:680px){.band{grid-template-columns:repeat(2,minmax(0,1fr))}.band > div:nth-child(2){border-right:0}.band > div:nth-child(-n+2){border-bottom:1px solid var(--border)}}
+
+/* Sections */
+section{padding-block:96px 0;display:grid;gap:28px}
+.sec-label{display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--subtle)}
+.sec-label::after{content:"";flex:1;height:1px;background:var(--border)}
+h2{font-family:var(--mono);font-weight:300;font-size:clamp(28px,4.4vw,48px);line-height:1.08;letter-spacing:-.03em;margin:0;text-wrap:balance}
+h2 em{font-style:normal;font-weight:600}
+h3{font-family:var(--mono);font-weight:500;font-size:15px;margin:0}
+p{margin:0}
+.note{font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;color:var(--subtle)}
+
+/* Offer */
+.offer{background:var(--surface);border:1px solid var(--border);padding:40px clamp(20px,4vw,48px);display:grid;gap:22px;position:relative;overflow:hidden}
+.offer::before{content:"";position:absolute;inset:0;background:var(--grad);opacity:.07}
+.offer > *{position:relative}
+.offer .big{font-family:var(--mono);font-weight:300;font-size:clamp(26px,3.6vw,40px);line-height:1.15;letter-spacing:-.02em;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{font-family:var(--mono);font-size:12px;letter-spacing:.04em;padding:9px 14px;border:1px solid var(--border2);background:var(--ink);display:inline-flex;align-items:center;gap:10px}
+.chip .ico{width:18px;height:18px}
+
+/* Tiles */
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--border);border:1px solid var(--border)}
+.tile{background:var(--surface);padding:26px 22px;display:grid;gap:10px;align-content:start;min-width:0}
+.tile .t{font-family:var(--mono);font-weight:500;font-size:15px}
+.tile .d{font-size:14.5px;color:var(--text-dim);line-height:1.5}
+@media (max-width:760px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.tiles{grid-template-columns:1fr}}
+.strip{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;font-family:var(--mono);font-size:12.5px;color:var(--text-dim)}
+.strip b{color:var(--text);font-weight:500}
+
+/* Fork vs acquire */
+.vs{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:0;align-items:stretch}
+.side{padding:30px 26px;display:grid;gap:16px;align-content:start;min-width:0;border:1px solid var(--border)}
+.side.fork{background:var(--surface2)}
+.side.own{background:var(--surface);position:relative;border-color:transparent;box-shadow:0 0 0 1px color-mix(in srgb,var(--amber) 35%,transparent),0 24px 60px -30px color-mix(in srgb,var(--coral) 60%,transparent)}
+.side.own::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--grad-h)}
+.side .hd{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--subtle)}
+.side .ttl{font-family:var(--mono);font-size:24px;font-weight:300;letter-spacing:-.02em}
+.side.own .ttl{font-weight:600}
+.side ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.side li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;font-size:15px;line-height:1.45}
+.side li .m{font-family:var(--mono);font-size:15px;line-height:1.45}
+.side.fork li{color:var(--text-dim)} .side.fork li .m{color:var(--coral-t)}
+.side.own li .m{color:var(--green-t)}
+.vs .or{align-self:center;font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--subtle);padding:0 16px}
+@media (max-width:760px){.vs{grid-template-columns:1fr}.vs .or{padding:12px 0;text-align:center}}
+
+.proof{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:32px;align-items:center;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding-block:32px}
+.proof .q{font-family:var(--mono);font-weight:300;font-size:clamp(20px,2.6vw,28px);line-height:1.3;letter-spacing:-.02em;margin:0}
+.proof .nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.proof .nums > div{display:grid;gap:6px;min-width:0}
+.proof .sub{grid-column:1/-1;color:var(--text-dim);font-size:15px;max-width:72ch}
+@media (max-width:760px){.proof{grid-template-columns:1fr}.proof .nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Editions rings */
+.editions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.rings{width:100%;max-width:500px;justify-self:center}
+.rings .rl{font-family:var(--mono);font-size:12px;letter-spacing:.22em;fill:var(--text)}
+.rings .rs{font-family:var(--mono);font-size:10px;letter-spacing:.08em;fill:var(--subtle)}
+.ed-list{display:grid;gap:10px}
+.ed{display:grid;grid-template-columns:4px minmax(0,1fr) auto;gap:16px;align-items:center;background:var(--surface);border:1px solid var(--border);padding:16px 18px 16px 0}
+.ed .sw{height:100%;min-height:52px}
+.ed .n{font-family:var(--mono);font-weight:500;font-size:15px}
+.ed .f{font-size:13.5px;color:var(--text-dim);line-height:1.45}
+.ed .p{font-family:var(--mono);font-size:13px;text-align:right;white-space:nowrap}
+.ed .p small{display:block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--subtle)}
+@media (max-width:820px){.editions{grid-template-columns:1fr}}
+@media (max-width:420px){.ed{grid-template-columns:4px minmax(0,1fr)}.ed .p{grid-column:2;text-align:left}}
+
+details{border:1px solid var(--border);background:var(--surface)}
+summary{cursor:pointer;padding:14px 18px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--subtle);list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"▶";transition:transform .2s}
+details[open] summary::after{transform:rotate(90deg)}
+summary:focus-visible{outline:2px solid var(--amber);outline-offset:-2px}
+.tbl{overflow-x:auto;border-top:1px solid var(--border)}
+table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:560px}
+th,td{text-align:left;vertical-align:top;padding:10px 18px;border-bottom:1px solid var(--border)}
+tr:last-child td{border-bottom:0}
+th{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--subtle);font-weight:400;background:var(--surface2)}
+td code{font-family:var(--mono);font-size:12px;color:var(--text-dim)}
+
+/* Pills */
+.pill{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;padding:3px 8px;border-radius:2px;white-space:nowrap;border:1px solid}
+.pill::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor}
+.p-green{color:var(--green-t);border-color:color-mix(in srgb,var(--green) 40%,transparent);background:color-mix(in srgb,var(--green) 8%,transparent)}
+.p-amber{color:var(--amber-t);border-color:color-mix(in srgb,var(--amber) 40%,transparent);background:color-mix(in srgb,var(--amber) 8%,transparent)}
+.p-blue{color:var(--blue-t);border-color:color-mix(in srgb,var(--blue) 40%,transparent);background:color-mix(in srgb,var(--blue) 8%,transparent)}
+.p-indigo{color:var(--indigo-t);border-color:color-mix(in srgb,var(--indigo) 45%,transparent);background:color-mix(in srgb,var(--indigo) 9%,transparent)}
+.p-coral{color:var(--coral-t);border-color:color-mix(in srgb,var(--coral) 40%,transparent);background:color-mix(in srgb,var(--coral) 8%,transparent)}
+
+/* Markets */
+.markets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.mk{background:var(--surface);border:1px solid var(--border);padding:30px 26px;display:grid;gap:18px;align-content:start;position:relative;min-width:0}
+.mk::before{content:"";position:absolute;top:0;left:0;right:0;height:3px}
+.mk.sme::before{background:var(--amber)} .mk.ent::before{background:var(--coral)}
+.mk .head{display:flex;align-items:center;gap:12px}
+.mk .head h3{font-size:18px}
+.mk .kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;border-block:1px solid var(--border);padding-block:16px}
+.mk .kpis .num{font-size:clamp(24px,3vw,32px)}
+.mk.sme .num{color:var(--amber-t)} .mk.ent .num{color:var(--coral-t)}
+.mk dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 16px}
+.mk dt{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--subtle);padding-top:3px}
+.mk dd{margin:0;font-size:14.5px;line-height:1.5}
+@media (max-width:760px){.markets{grid-template-columns:1fr}}
+.why{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;background:var(--surface);border:1px solid var(--border);padding:22px 24px;position:relative}
+.why::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,#e84520,#f5a000)}
+.why p{font-family:var(--mono);font-weight:300;font-size:clamp(16px,2vw,20px);line-height:1.45}
+
+.badges{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.badge{border:1px solid var(--border2);padding:16px;display:grid;gap:6px;background:var(--surface);min-width:0}
+.badge .b{font-family:var(--mono);font-weight:500;font-size:14px}
+.badge .w{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--coral-t)}
+@media (max-width:760px){.badges{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Roadmap */
+.road{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;position:relative;padding-top:30px}
+.road::before{content:"";position:absolute;top:8px;left:0;right:0;height:2px;background:var(--grad-h);opacity:.8}
+.stage{position:relative;display:grid;gap:10px;align-content:start;min-width:0}
+.stage::before{content:"";position:absolute;top:-30px;left:0;width:16px;height:16px;border-radius:50%;background:var(--ink);border:1.5px solid var(--amber)}
+.stage.e::before{border-color:var(--coral)}
+.stage .w{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--amber-t)}
+.stage.e .w{color:var(--coral-t)}
+.stage .t{font-family:var(--mono);font-weight:500;font-size:16px;line-height:1.3}
+.stage .d{font-size:13.5px;color:var(--text-dim);line-height:1.5}
+.stage .g{font-family:var(--mono);font-size:11.5px;border:1px solid var(--border2);background:var(--surface);padding:8px 10px;line-height:1.4}
+.stage .g span{display:block;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--subtle);margin-bottom:2px}
+@media (max-width:860px){
+  .road{grid-template-columns:1fr;padding-top:0;padding-left:30px;gap:26px}
+  .road::before{top:0;bottom:0;left:7px;right:auto;width:2px;height:auto;background:linear-gradient(180deg,#1c6fff,#5535e0,#e84520,#f5a000)}
+  .stage::before{top:2px;left:-30px}}
+
+/* Ownership grid */
+.own-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--border);border:1px solid var(--border)}
+.own-grid > div{background:var(--surface);padding:20px;display:grid;gap:8px;align-content:start;min-width:0}
+.own-grid .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--subtle)}
+.own-grid .v{font-size:15px;line-height:1.4}
+@media (max-width:760px){.own-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.own-grid{grid-template-columns:1fr}}
+
+/* Risks */
+.risks{display:grid;gap:1px;background:var(--border);border:1px solid var(--border)}
+.risk{display:grid;grid-template-columns:minmax(0,1fr) 32px minmax(0,1.3fr);gap:12px;align-items:center;background:var(--surface);padding:18px 22px}
+.risk .r{font-family:var(--mono);font-size:14px;color:var(--text-dim)}
+.risk .a{font-size:15px}
+.risk .arr{font-family:var(--mono);color:var(--amber-t);text-align:center}
+@media (max-width:640px){.risk{grid-template-columns:1fr}.risk .arr{display:none}.risk .a{padding-left:14px;border-left:2px solid var(--amber)}}
+
+/* Next steps */
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;border:1px solid var(--border);background:var(--surface);position:relative;overflow:hidden}
+.steps::before{content:"";position:absolute;inset:0;background:var(--grad);opacity:.06}
+.step{position:relative;padding:26px 18px;display:grid;gap:10px;border-right:1px solid var(--border);min-width:0}
+.step:last-child{border-right:0}
+.step .i{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--amber-t)}
+.step .t{font-family:var(--mono);font-size:16px;font-weight:500;line-height:1.3}
+@media (max-width:760px){.steps{grid-template-columns:1fr}.step{border-right:0;border-bottom:1px solid var(--border)}.step:last-child{border-bottom:0}}
+
+footer{margin-top:96px;padding-top:22px;border-top:1px solid var(--border);font-family:var(--mono);font-size:11px;letter-spacing:.04em;color:var(--subtle);display:grid;gap:8px}
+footer .bar{height:2px;background:var(--grad-h);width:140px}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="mG" x1="-50" y1="-50" x2="50" y2="50" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#1c6fff"/><stop offset="33%" stop-color="#5535e0"/><stop offset="66%" stop-color="#e84520"/><stop offset="100%" stop-color="#f5a000"/></linearGradient>
+    <g id="mark">
+      <circle r="47" stroke="url(#mG)" stroke-width="2" fill="none"/>
+      <circle r="33" stroke="url(#mG)" stroke-width="1.2" fill="none" opacity=".6"/>
+      <circle r="18" stroke="url(#mG)" stroke-width=".9" fill="none" opacity=".4"/>
+      <circle r="4.5" fill="url(#mG)"/>
+      <line x1="0" y1="-47" x2="0" y2="47" stroke="url(#mG)" stroke-width=".8" opacity=".25"/>
+      <line x1="-47" y1="0" x2="47" y2="0" stroke="url(#mG)" stroke-width=".8" opacity=".25"/>
+      <circle cx="0" cy="-47" r="3.5" fill="#1c6fff"/><circle cx="47" cy="0" r="3.5" fill="#5535e0"/>
+      <circle cx="0" cy="47" r="3.5" fill="#e84520"/><circle cx="-47" cy="0" r="3.5" fill="#f5a000"/>
+      <path d="M0 -47 Q16 -24 0 0 Q-16 -24 0 -47" stroke="url(#mG)" stroke-width="1.1" fill="none" opacity=".5"/>
+      <path d="M47 0 Q24 16 0 0 Q24 -16 47 0" stroke="url(#mG)" stroke-width="1.1" fill="none" opacity=".5"/>
+      <path d="M0 47 Q-16 24 0 0 Q16 24 0 47" stroke="url(#mG)" stroke-width="1.1" fill="none" opacity=".5"/>
+      <path d="M-47 0 Q-24 -16 0 0 Q-24 16 -47 0" stroke="url(#mG)" stroke-width="1.1" fill="none" opacity=".5"/>
+    </g>
+    <symbol id="i-brand" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" stroke="#f5a000" stroke-width="1.2"/><path stroke="#f5a000" stroke-width="1" d="M12 5.5l5.5 9.5h-11zM12 18.5L6.5 9h11z"/><circle stroke="#f5a000" stroke-width="1" cx="12" cy="12" r="1"/></symbol>
+    <symbol id="i-memories" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" stroke="#1c6fff" stroke-width="1.2"/><ellipse stroke="#1c6fff" stroke-width="1" cx="12" cy="9" rx="4" ry="1.6"/><path stroke="#1c6fff" stroke-width="1" d="M8 9v6c0 .9 1.8 1.6 4 1.6s4-.7 4-1.6V9M8 12c0 .9 1.8 1.6 4 1.6s4-.7 4-1.6"/></symbol>
+    <symbol id="i-license" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" stroke="#1c6fff" stroke-width="1.2"/><rect stroke="#1c6fff" stroke-width="1" x="7" y="8" width="10" height="8"/><path stroke="#1c6fff" stroke-width="1" d="M9.5 11h5M9.5 13.5h3"/></symbol>
+    <symbol id="i-people" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" stroke="#5535e0" stroke-width="1.2"/><circle stroke="#5535e0" stroke-width="1" cx="9" cy="9" r="2"/><circle stroke="#5535e0" stroke-width="1" cx="15" cy="9" r="2"/><path stroke="#5535e0" stroke-width="1" d="M7 15c1-1.5 3-2 5-2s4 .5 5 2"/></symbol>
+    <symbol id="i-pack" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" stroke="#f5a000" stroke-width="1.2"/><path stroke="#f5a000" stroke-width="1" d="M7 8.5l5-2 5 2v7l-5 2-5-2zM7 8.5l5 2 5-2M12 10.5v7"/></symbol>
+    <symbol id="i-hierarchy" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" stroke="#5535e0" stroke-width="1.2"/><circle stroke="#5535e0" stroke-width="1" cx="12" cy="8" r="1.6"/><circle stroke="#5535e0" stroke-width="1" cx="8.5" cy="16" r="1.6"/><circle stroke="#5535e0" stroke-width="1" cx="15.5" cy="16" r="1.6"/><path stroke="#5535e0" stroke-width="1" d="M12 9.6v2.2M12 11.8H8.5v2.6M12 11.8h3.5v2.6"/></symbol>
+    <symbol id="i-security" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" stroke="#e84520" stroke-width="1.2"/><path stroke="#e84520" stroke-width="1" d="M12 6.5l4.5 1.7v3.6c0 2.7-1.9 4.5-4.5 5.7-2.6-1.2-4.5-3-4.5-5.7V8.2z"/></symbol>
+    <symbol id="i-graph" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" stroke="#e84520" stroke-width="1.2"/><circle stroke="#e84520" stroke-width="1" cx="12" cy="8" r="1.6"/><circle stroke="#e84520" stroke-width="1" cx="8" cy="15.5" r="1.6"/><circle stroke="#e84520" stroke-width="1" cx="16" cy="15.5" r="1.6"/><path stroke="#e84520" stroke-width="1" d="M11.2 9.4L8.8 14M12.8 9.4L15.2 14M9.6 15.5h4.8"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" stroke="#f5a000" stroke-width="1.2"/><circle stroke="#f5a000" stroke-width="1" cx="9.5" cy="12" r="2.5"/><path stroke="#f5a000" stroke-width="1" d="M12 12h5.5M15 12v2M17.5 12v1.5"/></symbol>
+    <symbol id="i-timeline" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" stroke="#5535e0" stroke-width="1.2"/><path stroke="#5535e0" stroke-width="1" d="M9 7v10"/><circle stroke="#5535e0" stroke-width="1" cx="9" cy="8" r="1"/><circle stroke="#5535e0" stroke-width="1" cx="9" cy="12" r="1"/><circle stroke="#5535e0" stroke-width="1" cx="9" cy="16" r="1"/><path stroke="#5535e0" stroke-width="1" d="M12 8h4M12 12h3M12 16h4"/></symbol>
+    <symbol id="i-support" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" stroke="#f5a000" stroke-width="1.2"/><path stroke="#f5a000" stroke-width="1" d="M12 17c-4-2.5-5.5-4.5-5.5-6.5A2.7 2.7 0 0 1 12 9a2.7 2.7 0 0 1 5.5 1.5c0 2-1.5 4-5.5 6.5z"/></symbol>
+    <symbol id="i-compare" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" stroke="#5535e0" stroke-width="1.2"/><path stroke="#5535e0" stroke-width="1" d="M12 6.5v11M8 17.5h8M7 9.5h10M7 9.5l-1.5 4h3zM17 9.5l-1.5 4h3z"/></symbol>
+    <symbol id="i-vault" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" stroke="#5535e0" stroke-width="1.2"/><path stroke="#5535e0" stroke-width="1" d="M8 7.5h7a1 1 0 0 1 1 1V17H9a1 1 0 0 1-1-1zM8 15.5h8"/></symbol>
+    <symbol id="i-review" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" stroke="#1c6fff" stroke-width="1.2"/><path stroke="#1c6fff" stroke-width="1" d="M8.5 15.5l.8-2.8 5.4-5.4 2 2-5.4 5.4zM13.7 8.3l2 2"/></symbol>
+    <symbol id="i-warn" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" stroke="#f5a000" stroke-width="1.2"/><path stroke="#f5a000" stroke-width="1" d="M12 7.5v5.5"/><circle stroke="#f5a000" stroke-width="1" cx="12" cy="16" r=".6"/></symbol>
+    <symbol id="i-ok" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" stroke="#1aa167" stroke-width="1.2"/><path stroke="#1aa167" stroke-width="1" d="M8 12.5l2.8 2.8L16.5 9.5"/></symbol>
+    <symbol id="i-ledger" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" stroke="#f5a000" stroke-width="1.2"/><rect stroke="#f5a000" stroke-width="1" x="8" y="7" width="8" height="10"/><path stroke="#f5a000" stroke-width="1" d="M10 10h4M10 12.5h4M10 15h2.5"/></symbol>
+    <symbol id="i-mesh" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" stroke="#5535e0" stroke-width="1.2"/><circle stroke="#5535e0" stroke-width="1" cx="12" cy="12" r="5"/><path stroke="#5535e0" stroke-width="1" d="M7 12h10M12 7c1.8 1.4 1.8 8.6 0 10M12 7c-1.8 1.4-1.8 8.6 0 10"/></symbol>
+    <symbol id="i-gateway" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" stroke="#f5a000" stroke-width="1.2"/><path stroke="#f5a000" stroke-width="1" d="M13 6.5L8.5 12.5H12l-1 5 4.5-6H12z"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" stroke="#e84520" stroke-width="1.2"/><rect stroke="#e84520" stroke-width="1" x="8" y="11" width="8" height="6"/><path stroke="#e84520" stroke-width="1" d="M9.5 11V9a2.5 2.5 0 0 1 5 0v2"/></symbol>
+    <symbol id="i-sync" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" stroke="#1c6fff" stroke-width="1.2"/><path stroke="#1c6fff" stroke-width="1" d="M7 11a5 5 0 0 1 9-2M17 13a5 5 0 0 1-9 2M16.5 6.5V9H14M7.5 17.5V15H10"/></symbol>
+    <symbol id="i-tests" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" stroke="#1aa167" stroke-width="1.2"/><path stroke="#1aa167" stroke-width="1" d="M10.5 7h3M11 7v3.5L8 16.5c-.3.8.2 1.3 1 1.3h6c.8 0 1.3-.5 1-1.3L13 10.5V7"/></symbol>
+    <symbol id="i-install" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" stroke="#1aa167" stroke-width="1.2"/><path stroke="#1aa167" stroke-width="1" d="M12 7v7M9 11.5l3 3 3-3M8 17h8"/></symbol>
+    <symbol id="i-docs" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" stroke="#1c6fff" stroke-width="1.2"/><path stroke="#1c6fff" stroke-width="1" d="M8.5 7h5l2.5 2.5V17h-7.5zM13.5 7v2.5H16M10.5 12h3M10.5 14.5h3"/></symbol>
+  </defs>
+</svg>
+
+<div class="wrap">
+
+<div class="mast">
+  <div class="logo" aria-label="Oyantra">
+    <svg viewBox="-50 -50 100 100" aria-hidden="true"><use href="#mark"/></svg>
+    <span><span class="o">O</span><span class="yy grad-text">yantra</span></span>
+  </div>
+  <div class="tags"><span class="tag conf">Confidential</span><span class="tag">Commercial &amp; Acquisition Proposal · Nov 2026</span></div>
+</div>
+
+<header class="hero">
+  <div>
+    <div class="eyebrow">Local-First Knowledge + Governed AI Memory</div>
+    <h1>A Markdown workspace with <em class="grad-text">accountable AI memory</em></h1>
+    <p class="lede">Obsidian-grade Markdown notes, wikilinks, and knowledge graphs paired with a governed AI memory ledger—free on desktop, end-to-end encrypted across every device via Cloud Sync.</p>
+    <div class="byline">Revanth Levaka · author and sole copyright holder</div>
+  </div>
+  <div class="hero-art" aria-hidden="true">
+    <svg viewBox="-60 -60 120 120">
+      <circle class="spin-r" r="57" fill="none" stroke="url(#mG)" stroke-width=".35" stroke-dasharray="1 2.4" opacity=".7"/>
+      <g class="spin"><use href="#mark"/></g>
+    </svg>
+  </div>
+</header>
+
+<div class="band" role="list">
+  <div role="listitem"><div class="num">v1.0</div><div class="num-l">Engine baseline</div></div>
+  <div role="listitem"><div class="num">16.1k</div><div class="num-l">Lines of Python</div></div>
+  <div role="listitem"><div class="num">192</div><div class="num-l">Tests · 3 OSes</div></div>
+  <div role="listitem"><div class="num">1</div><div class="num-l">Copyright holder</div></div>
+</div>
+
+<section>
+  <div class="sec-label">The offer</div>
+  <div class="offer">
+    <p class="big">Full acquisition or commercial launch of <span class="grad-text" style="font-weight:600">Oyantra</span>.</p>
+    <div class="chips">
+      <span class="chip"><svg class="ico"><use href="#i-key"/></svg>Exclusive rights to v1.0.0+</span>
+      <span class="chip"><svg class="ico"><use href="#i-brand"/></svg>Oyantra name, brand &amp; trademark</span>
+      <span class="chip"><svg class="ico"><use href="#i-docs"/></svg>Design system, whitepaper &amp; docs</span>
+      <span class="chip"><svg class="ico"><use href="#i-support"/></svg>Structured handover, non-compete</span>
+    </div>
+    <p class="note">Free local desktop app · Paid zero-knowledge E2EE Cloud Sync across Desktop, iOS &amp; Android.</p>
+  </div>
+</section>
+
+<section>
+  <div class="sec-label">The product</div>
+  <h2>Obsidian UX meets <em class="grad-text">governed AI memory</em></h2>
+  <div class="tiles">
+    <div class="tile"><svg class="ico ico-lg"><use href="#i-vault"/></svg><div class="t">Markdown Vault + SQLite WAL</div><div class="d">Plain .md files with YAML frontmatter, live preview, wikilinks &amp; backlinks—plus 1-click .ods ledger export</div></div>
+    <div class="tile"><svg class="ico ico-lg"><use href="#i-graph"/></svg><div class="t">Sutradhar Knowledge Graph</div><div class="d">Interactive graph &amp; Daily Notes auto-linked with Morning Briefing and Open Loops</div></div>
+    <div class="tile"><svg class="ico ico-lg"><use href="#i-ledger"/></svg><div class="t">Audit ledger &amp; supersession</div><div class="d">Every AI write signed, logged, and outdated facts retired without ghost resurrections</div></div>
+    <div class="tile"><svg class="ico ico-lg"><use href="#i-lock"/></svg><div class="t">Raksha secret redaction</div><div class="d">Keys and tokens stripped before disk persistence; suspicious writes held in quarantine</div></div>
+    <div class="tile"><svg class="ico ico-lg"><use href="#i-gateway"/></svg><div class="t">Prana Memory Gateway &amp; MCP</div><div class="d">Just-in-time context into Cursor, Claude Desktop, and ChatGPT-compatible tools</div></div>
+    <div class="tile"><svg class="ico ico-lg"><use href="#i-sync"/></svg><div class="t">Zero-Knowledge E2EE Sync</div><div class="d">Optional paid Cloud Sync connecting Tauri Desktop with Flutter iOS &amp; Android</div></div>
+  </div>
+  <div class="strip"><svg class="ico"><use href="#i-review"/></svg><span><b>Independently reviewed five times</b> by the Agent Memory Atlas, Nov 2026 (available under NDA)</span><span>·</span><span>Works with Claude Desktop, Cursor, ChatGPT-compatible tools, LangChain, CrewAI</span></div>
+</section>
+
+<section>
+  <div class="sec-label"><svg class="ico"><use href="#i-compare"/></svg>Acquire or fork</div>
+  <h2>Old snapshot, or <em class="grad-text">own Oyantra</em></h2>
+  <div class="vs">
+    <div class="side fork">
+      <div class="hd">Legacy snapshot</div>
+      <div class="ttl">Prior v1.0.0 MIT copy</div>
+      <ul>
+        <li><span class="m">✗</span><span>Repository taken private 25 Nov 2026</span></li>
+        <li><span class="m">✗</span><span>Frozen at v1.0.0 under legacy name</span></li>
+        <li><span class="m">✗</span><span>Missing v1.0.0+ Atlas hardening &amp; live sync</span></li>
+        <li><span class="m">✗</span><span>No Markdown PKM workspace or Tauri/Flutter clients</span></li>
+        <li><span class="m">✗</span><span>No exclusivity: MIT snapshot only</span></li>
+        <li><span class="m">✗</span><span>No Oyantra brand, trademark, or warranties</span></li>
+        <li><span class="m">✗</span><span>No commitment from the author</span></li>
+      </ul>
+    </div>
+    <div class="or">OR</div>
+    <div class="side own">
+      <div class="hd">Acquire</div>
+      <div class="ttl">Oyantra v1.0.0+</div>
+      <ul>
+        <li><span class="m">✓</span><span>v1.0.0 and all later work (never released publicly)</span></li>
+        <li><span class="m">✓</span><span>Atlas hardening, live SQLite sync, strict concurrency</span></li>
+        <li><span class="m">✓</span><span>192/192 passing tests &amp; closed review gaps</span></li>
+        <li><span class="m">✓</span><span>Exclusive rights &amp; clean single-author IP assignment</span></li>
+        <li><span class="m">✓</span><span>Oyantra name, Mandala design system &amp; trademark</span></li>
+        <li><span class="m">✓</span><span>Non-compete and structured 2–4 week handover</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="proof">
+    <p class="q">Built with AI coding tools. <span class="grad-text" style="font-weight:600">It still took</span></p>
+    <div class="nums">
+      <div><div class="num">104+</div><div class="num-l">Commits</div></div>
+      <div><div class="num">46</div><div class="num-l">Reviewed PRs</div></div>
+      <div><div class="num">304+</div><div class="num-l">CI runs</div></div>
+      <div><div class="num">5</div><div class="num-l">Independent reviews</div></div>
+      <p class="sub">Faster code generation doesn't shorten design decisions, bug discovery, testing or trust. The distance to v1.0.0—and the Oyantra E2EE sync &amp; Obsidian-class workspace—is what an acquisition saves.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-label"><svg class="ico"><use href="#i-pack"/></svg>Product editions</div>
+  <h2>Free desktop, <em class="grad-text">paid cloud sync</em></h2>
+  <div class="editions">
+    <svg class="rings" viewBox="0 0 520 520" role="img" aria-label="Four concentric rings: Free Desktop at the centre, then Cloud Sync, Team &amp; Business, and Enterprise on the outside">
+      <circle class="spin-r" cx="260" cy="260" r="252" fill="none" stroke="#e84520" stroke-width=".8" stroke-dasharray="2 6" opacity=".6"/>
+      <circle cx="260" cy="260" r="240" fill="#e84520" fill-opacity=".07" stroke="#e84520" stroke-width="1.2"/>
+      <circle cx="260" cy="260" r="180" fill="#f5a000" fill-opacity=".08" stroke="#f5a000" stroke-width="1.2"/>
+      <circle cx="260" cy="260" r="120" fill="#5535e0" fill-opacity=".12" stroke="#5535e0" stroke-width="1.2"/>
+      <circle cx="260" cy="260" r="62" fill="#1c6fff" fill-opacity=".18" stroke="#1c6fff" stroke-width="1.4"/>
+      <line x1="260" y1="20" x2="260" y2="500" stroke="url(#mG)" stroke-width=".6" opacity=".25"/>
+      <line x1="20" y1="260" x2="500" y2="260" stroke="url(#mG)" stroke-width=".6" opacity=".25"/>
+      <circle cx="260" cy="20" r="5" fill="#1c6fff"/><circle cx="500" cy="260" r="5" fill="#5535e0"/>
+      <circle cx="260" cy="500" r="5" fill="#e84520"/><circle cx="20" cy="260" r="5" fill="#f5a000"/>
+      <text class="rl" x="260" y="256" text-anchor="middle">DESKTOP</text>
+      <text class="rs" x="260" y="274" text-anchor="middle">free local-first</text>
+      <text class="rl" x="260" y="166" text-anchor="middle">CLOUD SYNC</text>
+      <text class="rl" x="260" y="106" text-anchor="middle">TEAM</text>
+      <text class="rl" x="260" y="50" text-anchor="middle">ENTERPRISE</text>
+      <text class="rs" x="260" y="368" text-anchor="middle">E2EE · Desktop · iOS · Android</text>
+      <text class="rs" x="260" y="428" text-anchor="middle">shared E2EE vaults · admin</text>
+      <text class="rs" x="260" y="486" text-anchor="middle">on-prem · air-gapped</text>
+    </svg>
+    <div class="ed-list">
+      <div class="ed"><div class="sw" style="background:#1c6fff"></div><div><div class="n">Oyantra Desktop (Free)</div><div class="f">Full Tauri app: Markdown vault, wikilinks, graph, daily notes, MCP, Gateway &amp; Nidra</div></div><div class="p">Free<small>Local-only</small></div></div>
+      <div class="ed"><div class="sw" style="background:#5535e0"></div><div><div class="n">Cloud Sync (Personal)</div><div class="f">Zero-knowledge E2EE sync across Desktop, Flutter iOS &amp; Android</div></div><div class="p">Cloud Tier<small>TBD / month</small></div></div>
+      <div class="ed"><div class="sw" style="background:#f5a000"></div><div><div class="n">Cloud Team &amp; Business</div><div class="f">Shared E2EE team vaults, SoulMatrix personas, onboarding &amp; priority support</div></div><div class="p">Team Tier<small>TBD / seat</small></div></div>
+      <div class="ed"><div class="sw" style="background:#e84520"></div><div><div class="n">Enterprise</div><div class="f">SSO and SCIM, air-gapped, SIEM, customer-managed keys</div></div><div class="p">Annual<small>per contract</small></div></div>
+      <p class="note">Cloud tier pricing to be finalized prior to public launch.</p>
+    </div>
+  </div>
+  <details>
+    <summary>Module map</summary>
+    <div class="tbl"><table>
+      <thead><tr><th>Area</th><th>Modules today &amp; planned</th><th>Tier</th></tr></thead>
+      <tbody>
+        <tr><td>Memory engine and ledger</td><td><code>core</code> <code>yantra_security</code> <code>yantra_migrate</code></td><td><span class="pill p-blue">Free Desktop</span></td></tr>
+        <tr><td>Search, graph &amp; anchors</td><td><code>vidyakosha</code> <code>yantra_context</code> <code>yantra_sutra</code> <code>yantra_anchors</code></td><td><span class="pill p-blue">Free Desktop</span></td></tr>
+        <tr><td>AI tool access &amp; gateway</td><td><code>cognitive_mcp</code> <code>mcp_setup</code> <code>adapters</code> <code>proxy</code></td><td><span class="pill p-blue">Free Desktop</span></td></tr>
+        <tr><td>PKM Vault, Desktop &amp; CLI</td><td><code>yantra_vault</code> <code>desktop</code> <code>yantra_ui</code> <code>cli</code> <code>yantra_tui</code> <code>yantra_morning</code> + <em>Tauri PKM</em></td><td><span class="pill p-blue">Free Desktop</span></td></tr>
+        <tr><td>Consolidation &amp; Drift</td><td><code>yantra_nidra</code> <code>yantra_drift</code> <code>yantra_digest</code> <code>yantra_git</code> <code>menubar</code></td><td><span class="pill p-blue">Free Desktop</span></td></tr>
+        <tr><td>E2EE Cloud Sync &amp; Mobile</td><td><em>Rust E2EE Sync Core</em> + <em>Flutter iOS &amp; Android</em> + <code>yantra_passkey</code></td><td><span class="pill p-indigo">Cloud Sync</span></td></tr>
+        <tr><td>Team vaults &amp; connectors</td><td><code>yantra_mesh</code> <code>yantra_sqlite</code> <code>yantra_mail</code> <code>telegram_bot</code> <code>ios_shortcut</code></td><td><span class="pill p-amber">Cloud Team</span></td></tr>
+        <tr><td>PostgreSQL, SSO, SIEM, air-gapped</td><td>New</td><td><span class="pill p-coral">Enterprise</span></td></tr>
+      </tbody>
+    </table></div>
+  </details>
+</section>
+
+<section>
+  <div class="sec-label"><svg class="ico"><use href="#i-people"/></svg>Markets</div>
+  <h2>Two markets, <em class="grad-text">one funnel</em></h2>
+  <div class="markets">
+    <div class="mk sme">
+      <div class="head"><svg class="ico ico-lg"><use href="#i-people"/></svg><h3>Prosumers &amp; SMBs</h3></div>
+      <div class="kpis"><div><div class="num">Free App</div><div class="num-l">Bottom-up adoption</div></div><div><div class="num">0–6 mo</div><div class="num-l">To Cloud Sync revenue</div></div></div>
+      <dl>
+        <dt>Who</dt><dd>Knowledge workers, developers, founders, and 5–100 staff teams</dd>
+        <dt>Pain</dt><dd>Notes trapped in Obsidian while AI agents forget context across devices</dd>
+        <dt>Role</dt><dd>Free Tauri desktop drives adoption; mobile &amp; multi-device E2EE converts to Cloud Tier</dd>
+      </dl>
+    </div>
+    <div class="mk ent">
+      <div class="head"><svg class="ico ico-lg"><use href="#i-security"/></svg><h3>Enterprises</h3></div>
+      <div class="kpis"><div><div class="num">6–18 mo</div><div class="num-l">Sales cycle</div></div><div><div class="num">Annual</div><div class="num-l">Large contracts</div></div></div>
+      <dl>
+        <dt>Who</dt><dd>Banking, insurance, healthcare, legal, government</dd>
+        <dt>Pain</dt><dd>AI rolling out with no governed memory, and data that can't leave</dd>
+        <dt>Role</dt><dd>The main driver of long-term enterprise contract value</dd>
+      </dl>
+    </div>
+  </div>
+  <div class="why"><svg class="ico ico-lg"><use href="#i-ledger"/></svg><p>Local-first Markdown, zero-knowledge E2EE, one gated writer, an append-only ledger: what security teams ask for first, and the hardest part to retrofit.</p></div>
+  <div class="badges">
+    <div class="badge"><div class="b">Penetration test</div><div class="w">Before Cloud launch</div></div>
+    <div class="badge"><div class="b">DPDP and GDPR</div><div class="w">Month 9</div></div>
+    <div class="badge"><div class="b">SOC 2 Type I</div><div class="w">Month 12</div></div>
+    <div class="badge"><div class="b">Air-gapped install</div><div class="w">Month 12</div></div>
+    <div class="badge"><div class="b">EU AI Act · ISO 42001 map</div><div class="w">Month 12</div></div>
+    <div class="badge"><div class="b">SOC 2 Type II</div><div class="w">Month 18–24</div></div>
+    <div class="badge"><div class="b">ISO/IEC 27001</div><div class="w">Month 18–24</div></div>
+    <div class="badge"><div class="b">Uptime SLAs</div><div class="w">At launch</div></div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-label"><svg class="ico"><use href="#i-timeline"/></svg>Roadmap</div>
+  <h2>24 months to <em class="grad-text">enterprise</em></h2>
+  <div class="road">
+    <div class="stage"><div class="w">Month 0–1</div><div class="t">Rebrand &amp; Core</div><div class="d">Oyantra rebrand, Markdown + SQLite WAL primary store, shared Rust E2EE sync core</div><div class="g"><span>Gate</span>Clean brand &amp; title</div></div>
+    <div class="stage"><div class="w">Month 1–3</div><div class="t">Tauri Desktop &amp; Sync</div><div class="d">Free Tauri v2 Desktop (Obsidian PKM + Oyantra AI), Zero-Knowledge Cloud Sync relay</div><div class="g"><span>Gate</span>Public Desktop + Beta Sync</div></div>
+    <div class="stage"><div class="w">Month 3–6</div><div class="t">Flutter Mobile &amp; Cloud</div><div class="d">Flutter iOS &amp; Android companion, paid Cloud Sync billing, Team E2EE vaults</div><div class="g"><span>Gate</span>Paid Cloud subscribers</div></div>
+    <div class="stage e"><div class="w">Month 6–12</div><div class="t">Canvas &amp; Enterprise</div><div class="d">Canvas whiteboard, plugin API, PostgreSQL, SAML/SCIM, SOC 2 Type I</div><div class="g"><span>Gate</span>First enterprise pilot</div></div>
+    <div class="stage e"><div class="w">Month 12–24</div><div class="t">Enterprise Scale</div><div class="d">Air-gapped, SIEM, customer keys, ISO 27001</div><div class="g"><span>Gate</span>First enterprise contracts</div></div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-label"><svg class="ico"><use href="#i-license"/></svg>Ownership</div>
+  <h2>Clear <em class="grad-text">title</em></h2>
+  <div class="own-grid">
+    <div><div class="k">Copyright</div><div class="v">Sole author, no other contributors</div><span class="pill p-green">Clean</span></div>
+    <div><div class="k">v1.0.0 and later</div><div class="v">Never publicly released</div><span class="pill p-green">Exclusive</span></div>
+    <div><div class="k">Repository</div><div class="v">Private, one owner (made private 25 Nov 2026)</div><span class="pill p-green">Private</span></div>
+    <div><div class="k">Prior v1.0.0</div><div class="v">Previously public under MIT (no exclusivity on old snapshot)</div><span class="pill p-amber">Prior MIT</span></div>
+    <div><div class="k">Oyantra Product</div><div class="v">v1.0.0+, E2EE Sync, Tauri &amp; Flutter proprietary</div><span class="pill p-green">Commercial</span></div>
+    <div><div class="k">Name and brand</div><div class="v">Oyantra trademark application being filed</div><span class="pill p-amber">Filing</span></div>
+    <div><div class="k">Spec and formats</div><div class="v">CC0 / Open Markdown &amp; .ods standards</div><span class="pill p-indigo">Open format</span></div>
+    <div><div class="k">AI-assisted code</div><div class="v">Disclosed in commit &amp; review history</div><span class="pill p-blue">Disclosed</span></div>
+    <div><div class="k">Dependencies</div><div class="v">Permissive; 2 optional LGPL add-ons</div><span class="pill p-green">Commercial-safe</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-label"><svg class="ico"><use href="#i-ok"/></svg>Seller assurances</div>
+  <h2>A clean <em class="grad-text">handover</em></h2>
+  <div class="tiles">
+    <div class="tile"><svg class="ico ico-lg"><use href="#i-vault"/></svg><div class="t">Full transfer</div><div class="d">Code, Oyantra name, trademark, website, domains, design, docs</div></div>
+    <div class="tile"><svg class="ico ico-lg"><use href="#i-security"/></svg><div class="t">No competing product</div><div class="d">For an agreed period</div></div>
+    <div class="tile"><svg class="ico ico-lg"><use href="#i-lock"/></svg><div class="t">No retained copies</div><div class="d">Nothing kept after transfer</div></div>
+    <div class="tile"><svg class="ico ico-lg"><use href="#i-license"/></svg><div class="t">Written warranties</div><div class="d">Authorship, AI-assisted commits, licences</div></div>
+    <div class="tile"><svg class="ico ico-lg"><use href="#i-support"/></svg><div class="t">Knowledge handover</div><div class="d">Structured 2–4 week walkthroughs, docs &amp; Q&amp;A</div></div>
+    <div class="tile"><svg class="ico ico-lg"><use href="#i-ok"/></svg><div class="t">No public releases</div><div class="d">No public releases after v1.0.0; repo private</div></div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-label"><svg class="ico"><use href="#i-vault"/></svg>In the box</div>
+  <h2>What you <em class="grad-text">receive</em></h2>
+  <div class="tiles">
+    <div class="tile"><svg class="ico ico-lg"><use href="#i-memories"/></svg><div class="t">Source code</div><div class="d">v1.0.0+ with full history</div></div>
+    <div class="tile"><svg class="ico ico-lg"><use href="#i-tests"/></svg><div class="t">Tests and CI</div><div class="d">192 cross-platform tests, security scanning, releases</div></div>
+    <div class="tile"><svg class="ico ico-lg"><use href="#i-docs"/></svg><div class="t">Docs and spec</div><div class="d">Whitepaper, protocol, guides, E2EE sync spec</div></div>
+    <div class="tile"><svg class="ico ico-lg"><use href="#i-brand"/></svg><div class="t">Brand and design</div><div class="d">65-icon system, tokens, website</div></div>
+    <div class="tile"><svg class="ico ico-lg"><use href="#i-review"/></svg><div class="t">Independent review</div><div class="d">Five-round third-party report, under NDA</div></div>
+    <div class="tile"><svg class="ico ico-lg"><use href="#i-install"/></svg><div class="t">Diligence pack</div><div class="d">Chain of title, licence register, access audit, live demo, under NDA</div></div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-label"><svg class="ico"><use href="#i-warn"/></svg>Risks</div>
+  <h2>Risks, <em class="grad-text">answered</em></h2>
+  <div class="risks">
+    <div class="risk"><div class="r">Old v1.0.0 was public</div><div class="arr">→</div><div class="a">Oyantra is a fresh brand with v1.0.0+, Obsidian PKM UX, E2EE Cloud Sync &amp; mobile apps</div></div>
+    <div class="risk"><div class="r">AI makes rebuilding fast</div><div class="arr">→</div><div class="a">Paid value runs as E2EE sync service; mobile/desktop clients, certifications &amp; trust take years</div></div>
+    <div class="risk"><div class="r">Long enterprise sales</div><div class="arr">→</div><div class="a">Free Desktop + Paid Cloud Sync funds the wait; partners shorten the cycle</div></div>
+    <div class="risk"><div class="r">Storage at enterprise scale</div><div class="arr">→</div><div class="a">Markdown + SQLite WAL locally; PostgreSQL layer planned for Enterprise</div></div>
+    <div class="risk"><div class="r">Author moves on</div><div class="arr">→</div><div class="a">192 tests, documented spec &amp; architecture, plus a 2–4 week handover</div></div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-label"><svg class="ico"><use href="#i-graph"/></svg>Next steps</div>
+  <div class="steps">
+    <div class="step"><div class="i">STEP 1</div><div class="t">Mutual NDA</div></div>
+    <div class="step"><div class="i">STEP 2</div><div class="t">Live demo</div></div>
+    <div class="step"><div class="i">STEP 3</div><div class="t">Price and terms</div></div>
+    <div class="step"><div class="i">STEP 4</div><div class="t">Data room</div></div>
+    <div class="step"><div class="i">STEP 5</div><div class="t">Term sheet</div></div>
+  </div>
+</section>
+
+<footer>
+  <div class="bar"></div>
+  <div>Oyantra · Revanth Levaka · November 2026 · Confidential</div>
+  <div>Pricing, market and timing figures are hypotheses to be validated. Not legal or financial advice; terms subject to agreement and professional review.</div>
+</footer>
+
+</div>
+
+</body></html>

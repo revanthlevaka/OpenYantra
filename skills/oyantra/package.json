@@ -1,0 +1,19 @@
+{
+  "name": "openyantra-skills",
+  "version": "1.0.0",
+  "description": "Accountable local-first cognitive memory skill for coding and research agents.",
+  "license": "MIT",
+  "author": "Revanth Levaka <revanth@revanthlevaka.com>",
+  "files": [
+    "SKILL.md"
+  ],
+  "keywords": [
+    "openyantra",
+    "oyantra",
+    "skills",
+    "agent-skills",
+    "cognitive-memory",
+    "mcp",
+    "obsidian"
+  ]
+}

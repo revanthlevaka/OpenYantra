@@ -1,6 +1,6 @@
 # Security Policy
 
-OpenYantra keeps personal memory on your own machine. Security reports are taken seriously.
+Oyantra keeps personal memory on your own machine. Security reports are taken seriously.
 
 ## Supported versions
 
@@ -14,8 +14,8 @@ OpenYantra keeps personal memory on your own machine. Security reports are taken
 **Do not open a public issue for a security problem.**
 
 Use GitHub's private reporting: go to the **Security** tab of this repository and choose **Report a vulnerability**
-(https://github.com/revanthlevaka/OpenYantra/security/advisories/new).
-If you cannot use that, email revanth@revanthlevaka.com with "OpenYantra security" in the subject.
+(https://github.com/revanthlevaka/Oyantra/security/advisories/new).
+If you cannot use that, email revanth@revanthlevaka.com with "Oyantra security" in the subject.
 
 Please include:
 
@@ -39,7 +39,7 @@ Please include:
 ## Out of scope
 
 - Attacks that need prior full access to your machine or your Chitrapat file
-- Findings in third-party packages with no OpenYantra-specific impact (report those upstream)
+- Findings in third-party packages with no Oyantra-specific impact (report those upstream)
 - Denial of service against a local-only service on your own machine
 
 ## Automated checks on this repository

@@ -34,8 +34,8 @@
   <path d="M180 435 Q144 375 180 315 Q216 375 180 435" stroke="url(#g)" stroke-width="2" fill="none" opacity="0.4"/>
   <path d="M60 315 Q120 279 180 315 Q120 351 60 315"  stroke="url(#g)" stroke-width="2" fill="none" opacity="0.4"/>
   <!-- Wordmark -->
-  <text x="360" y="295" font-family="'IBM Plex Mono',monospace" font-size="72" font-weight="600" fill="url(#g)" letter-spacing="2">Open</text>
-  <text x="552" y="295" font-family="'IBM Plex Mono',monospace" font-size="72" font-weight="300" fill="#e8e5de" letter-spacing="2">Yantra</text>
+  <text x="360" y="295" font-family="'IBM Plex Mono',monospace" font-size="72" font-weight="600" fill="url(#g)" letter-spacing="2">O</text>
+  <text x="406" y="295" font-family="'IBM Plex Mono',monospace" font-size="72" font-weight="300" fill="#e8e5de" letter-spacing="2">yantra</text>
   <!-- Tagline -->
   <text x="362" y="345" font-family="'IBM Plex Sans',sans-serif" font-size="22" font-weight="300" fill="rgba(232,229,222,0.5)" letter-spacing="1">Local-first personal AI memory. One file. Full control.</text>
   <!-- Badges -->
@@ -46,6 +46,6 @@
   <rect x="634" y="380" width="80" height="28" rx="2" fill="rgba(26,161,103,0.1)" stroke="rgba(26,161,103,0.3)" stroke-width="1"/>
   <text x="674" y="399" font-family="'IBM Plex Mono',monospace" font-size="12" text-anchor="middle" fill="#1aa167" letter-spacing="1">MIT</text>
   <!-- Footer -->
-  <text x="362" y="570" font-family="'IBM Plex Mono',monospace" font-size="14" fill="rgba(232,229,222,0.3)" letter-spacing="1">github.com/revanthlevaka/OpenYantra</text>
-  <text x="1140" y="570" font-family="'IBM Plex Mono',monospace" font-size="14" fill="rgba(232,229,222,0.45)" text-anchor="end">v7.1.0</text>
+  <text x="362" y="570" font-family="'IBM Plex Mono',monospace" font-size="14" fill="rgba(232,229,222,0.3)" letter-spacing="1">github.com/revanthlevaka/Oyantra</text>
+  <text x="1140" y="570" font-family="'IBM Plex Mono',monospace" font-size="14" fill="rgba(232,229,222,0.45)" text-anchor="end">v1.0.0</text>
 </svg>

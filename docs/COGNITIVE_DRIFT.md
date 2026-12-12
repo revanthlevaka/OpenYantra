@@ -1,4 +1,4 @@
-# OpenYantra Counterfactual Dreaming & Cognitive Drift Engine (Nidra-Vichara)
+# 💭 Oyantra Counterfactual Dreaming & Cognitive Drift Engine (Nidra-Vichara)
 
 **Target Audience:** Autonomous AI agents, engineering leads, and developers managing evolving long-lived software systems.  
 **Version:** v6.6.0 ("Nidra-Vichara" / निद्रा-विचार)  
@@ -13,18 +13,18 @@ As AI coding agents and development teams work over weeks or months, new session
 - An optimization task introduces full table scans, breaching a `<5ms` latency budget SLA.
 - A quick PR enables cloud telemetry in a system founded on strict *local-first zero-retention* privacy invariants.
 
-In human cognitive psychology, **slow-wave and REM sleep dreaming** allows the brain to replay episodic memories, test counterfactual scenarios, and prune contradictory pathways. **Nidra-Vichara ("Dream Deliberation")** brings this cognitive safeguard to OpenYantra.
+In human cognitive psychology, **slow-wave and REM sleep dreaming** allows the brain to replay episodic memories, test counterfactual scenarios, and prune contradictory pathways. **Nidra-Vichara ("Dream Deliberation")** brings this cognitive safeguard to Oyantra.
 
 ```mermaid
 flowchart TD
     subgraph Inputs ["Memory Inputs"]
-        Decisions["Recent Session Decisions\n(Session Log)"]
-        Tasks["Active In-Progress Tasks\n(Tasks)"]
+        Decisions["Recent Session Decisions\n(📅 Session Log)"]
+        Tasks["Active In-Progress Tasks\n(✅ Tasks)"]
         Anchors["Code Anchors\n(@yantra AST Directives)"]
     end
 
     subgraph GroundTruth ["Ground Truth Invariants"]
-        Beliefs["Active Foundational Beliefs\n(Beliefs)"]
+        Beliefs["Active Foundational Beliefs\n(🧠 Beliefs)"]
         Invariants["Architectural Invariants\n(Local-First, SLA Budgets)"]
     end
 
@@ -51,10 +51,10 @@ flowchart TD
 ```
 
 ### Core Capabilities:
-1. **Contradiction Matrix (`openyantra/yantra_drift.py`)**:
+1. **Contradiction Matrix (`oyantra/yantra_drift.py`)**:
    - **Direct Polarity Negation:** Evaluates opposing linguistic keywords (`always` vs `never`, `enable` vs `disable`, `local` vs `cloud`, `sync` vs `async`) sharing common technical topics.
    - **Numerical & Latency Budget Violations:** Parses concrete metric constraints (e.g. `sub-5ms`, `<100ms`, `10000 rows`) and flags recent decisions reporting higher latency or unbounded scans.
-   - **Architectural Invariant Enforcement:** Defends core OpenYantra principles (local-first storage, Chitrapat `.ods` ground truth primacy, zero unauthorized cloud retention).
+   - **Architectural Invariant Enforcement:** Defends core Oyantra principles (local-first storage, Chitrapat `.ods` ground truth primacy, zero unauthorized cloud retention).
 2. **Counterfactual Dreaming (Simulation)**:
    - Evaluates *what breaks at runtime* if both the established belief and the new decision are enforced simultaneously.
    - Executes via local Apple Foundation Model (`/usr/bin/fm respond`), Ollama (`llama3.2`), or deterministic heuristic fallbacks.
@@ -64,7 +64,7 @@ flowchart TD
    - Provides four deterministic resolution pathways:
      - `[1] Supersede Belief`: Accept the newer decision and mark the old belief as superseded in `.chitrapat.ods`.
      - `[2] Revert Decision`: Record an explicit revert entry in the Session Log.
-     - `[3] Quarantine Decision`: Move the conflicting decision to `Corrections` for review.
+     - `[3] Quarantine Decision`: Move the conflicting decision to `✏️ Corrections` for review.
      - `[4] Dismiss`: Acknowledge and accept coexistence as an intentional exception.
 
 ---
@@ -91,7 +91,7 @@ yantra drift scan --strict
 #### Example Output:
 ```text
 ===========================================================================
-  OpenYantra Cognitive Drift & Contradiction Matrix (Nidra-Vichara)
+  ☸ Oyantra Cognitive Drift & Contradiction Matrix (Nidra-Vichara)
 ===========================================================================
   Scanned: 14 Beliefs | 28 Decisions | 6 Tasks | 18 Anchors
   Drift Score: 0.65 (Critical Contradiction)
@@ -112,7 +112,7 @@ yantra drift scan --strict
     • Resolve 1 high-severity architectural contradiction(s) immediately using `yantra resolve`.
     • Audit 1 budget or task misalignment(s) before closing open loops.
 
-  Run `yantra resolve` to reconcile contradictions interactively.
+  💡 Run `yantra resolve` to reconcile contradictions interactively.
 ```
 
 ---
@@ -153,7 +153,7 @@ yantra resolve --action dismiss
 #### Interactive Terminal Session:
 ```text
 ===========================================================================
-  OpenYantra Cognitive Drift Resolver (Nidra-Vichara)
+  ☸ Oyantra Cognitive Drift Resolver (Nidra-Vichara)
 ===========================================================================
   Found 1 contradiction(s) requiring resolution:
 
@@ -171,29 +171,29 @@ yantra resolve --action dismiss
       Select option [1-4/q]: 1
       -> Action executed: supersede_belief (success)
 
-  All selected resolutions applied. Run `yantra drift scan` to verify.
+  ✨ All selected resolutions applied. Run `yantra drift scan` to verify.
 ```
 
 ---
 
 ## 3. Morning Briefing Integration (`yantra morning`)
 
-Every morning or on your first terminal interaction, OpenYantra checks for cognitive drift and displays clear alerts if recent work diverged from foundational principles:
+Every morning or on your first terminal interaction, Oyantra checks for cognitive drift and displays clear alerts if recent work diverged from foundational principles:
 
 ```text
 ========================================================
-  Good morning, Alice. OpenYantra v7.1.0
+  Good morning, Alice. Oyantra v1.0.0
   2026-11-23
 ========================================================
 
-  [!] Cognitive Drift Alerts (Score: 0.65, 2 items):
+  ⚠️   Cognitive Drift Alerts (Score: 0.65, 2 items):
      [HIGH] Decision 'Session-#52' vs Belief 'SQLite Concurrency'
        -> Direct polarity opposition detected regarding 'sqlite, wal'
      [MEDIUM] Decision 'Session-#52' vs Belief 'Write Latency SLA'
        -> Numerical budget violation: Statement reports 25.0ms, exceeds 5.0ms
      Action: Run `yantra resolve` to reconcile contradictions.
 
-  Open Loops (3 total):
+  🔓  Open Loops (3 total):
      [Critical] Optimize database cache write path
 ...
 ```
@@ -203,10 +203,10 @@ Every morning or on your first terminal interaction, OpenYantra checks for cogni
 ## 4. Python API Reference
 
 ```python
-from openyantra import OpenYantra
-from openyantra.yantra_drift import DriftEngine, ContradictionMatrix
+from oyantra import Oyantra
+from oyantra.yantra_drift import DriftEngine, ContradictionMatrix
 
-oy = OpenYantra("~/openyantra/chitrapat.ods")
+oy = Oyantra("~/oyantra/chitrapat.ods")
 
 # 1. Initialize Drift Engine
 engine = DriftEngine(oy, provider="auto")

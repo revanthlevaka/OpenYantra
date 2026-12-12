@@ -1,0 +1,23 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/oyantra-core",
+    "crates/oyantra-sync-core",
+    "crates/oyantra-cli",
+    "crates/oyantra-relay",
+    "crates/oyantra-ffi",
+    "apps/desktop/src-tauri",
+]
+
+[workspace.package]
+version = "1.0.0"
+edition = "2021"
+authors = ["Revanth Levaka <revanth@revanthlevaka.com>"]
+license = "MIT"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

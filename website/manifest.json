@@ -1,6 +1,6 @@
 {
-  "name": "OpenYantra - The Sacred Memory Machine",
-  "short_name": "OpenYantra",
+  "name": "Oyantra - The Sacred Memory Machine",
+  "short_name": "Oyantra",
   "description": "An open-source, local-first framework combining ancient Indian mnemonic structures with AI context processing to create a 'second brain' powered by LibreOffice Calc and Python.",
   "start_url": "/",
   "display": "standalone",

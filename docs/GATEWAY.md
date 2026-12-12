@@ -1,4 +1,4 @@
-# OpenYantra Transparent Memory Gateway (`yantra proxy`)
+# ⚡ Oyantra Transparent Memory Gateway (`yantra proxy`)
 
 **Target Audience:** Developers using Cursor, Claude Code, Cline, Aider, Windsurf, or custom LLM scripts.  
 **Version:** v6.3.0 ("Prana")  
@@ -10,12 +10,12 @@
 
 Autonomous agents and LLMs suffer from **agent amnesia** because traditional memory systems require models to explicitly invoke memory search tools or require humans to manually copy-paste prompt context.
 
-The **OpenYantra Transparent Memory Gateway** solves this by acting as a zero-latency local reverse proxy between your editor/IDE and your upstream LLM provider:
+The **Oyantra Transparent Memory Gateway** solves this by acting as a zero-latency local reverse proxy between your editor/IDE and your upstream LLM provider:
 
 ```mermaid
 flowchart LR
     IDE["AI Editor / Client\n(Cursor / Claude Code / Cline / Aider)"]
-    -->|"POST /v1/chat/completions"| Proxy["OpenYantra Gateway\n(:7332)"]
+    -->|"POST /v1/chat/completions"| Proxy["⚡ Oyantra Gateway\n(:7332)"]
     
     Proxy -->|"1. Sub-5ms Centroid Routing"| VK["VidyaKosha / Sutra\n(Prunes Irrelevant Sheets)"]
     VK -->|"2. Return Top Context"| Proxy
@@ -30,7 +30,7 @@ flowchart LR
 * **Zero User Friction:** Point your editor's base URL to `http://127.0.0.1:7332/v1` once. No MCP configuration required.
 * **Zero Model Blindness:** Context is injected *Just-In-Time* directly into the system prompt; the model doesn't need to remember to call tools.
 * **Zero User Latency:** Memory centroid routing completes in $< 3\text{ms}$. Streamed tokens pass through directly without buffering.
-* **Passive Harvesting:** As you converse, OpenYantra automatically detects architectural choices and logs them into your memory ledger.
+* **Passive Harvesting:** As you converse, Oyantra automatically detects architectural choices and logs them into your memory ledger.
 
 ---
 
@@ -102,11 +102,11 @@ print(response.choices[0].message.content)
 
 | Flag | Env Variable | Default | Description |
 | :--- | :--- | :---: | :--- |
-| `--port`, `-p` | `OPENYANTRA_GATEWAY_PORT` | `7332` | Local port for gateway server |
-| `--host` | `OPENYANTRA_GATEWAY_HOST` | `127.0.0.1` | Local host IP binding |
-| `--upstream`, `-u` | `OPENYANTRA_UPSTREAM_URL` | `https://api.openai.com/v1` | Upstream LLM provider base URL |
-| `--budget`, `-b` | `OPENYANTRA_GATEWAY_BUDGET` | `512` | Token budget ceiling for injected memory context |
-| `--no-harvest` | `OPENYANTRA_GATEWAY_NO_HARVEST` | `False` | Disable passive turn harvesting |
+| `--port`, `-p` | `OYANTRA_GATEWAY_PORT` | `7332` | Local port for gateway server |
+| `--host` | `OYANTRA_GATEWAY_HOST` | `127.0.0.1` | Local host IP binding |
+| `--upstream`, `-u` | `OYANTRA_UPSTREAM_URL` | `https://api.openai.com/v1` | Upstream LLM provider base URL |
+| `--budget`, `-b` | `OYANTRA_GATEWAY_BUDGET` | `512` | Token budget ceiling for injected memory context |
+| `--no-harvest` | `OYANTRA_GATEWAY_NO_HARVEST` | `False` | Disable passive turn harvesting |
 
 ### Example: Proxying to Local Ollama
 ```bash
@@ -122,7 +122,7 @@ yantra proxy --upstream https://openrouter.ai/api/v1
 
 ## 4. Advanced Request Headers
 
-You can control OpenYantra Gateway per-request via HTTP headers:
+You can control Oyantra Gateway per-request via HTTP headers:
 
 * **`X-Yantra-Bypass: true`**: Completely bypasses memory injection for that request (pure passthrough).
 * **`X-Yantra-Budget: 1024`**: Dynamically overrides the memory token budget for large reasoning contexts.

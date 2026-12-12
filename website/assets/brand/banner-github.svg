@@ -56,9 +56,9 @@
   </g>
 
   <!-- Main text -->
-  <text x="140" y="170" font-family="'IBM Plex Mono', monospace" font-size="52" font-weight="300" letter-spacing="-1.5" fill="#e8e5de">Open</text>
-  <text x="285" y="170" font-family="'IBM Plex Mono', monospace" font-size="52" font-weight="600" letter-spacing="-1.5" fill="url(#grad)">Yantra</text>
-  <text x="140" y="200" font-family="'IBM Plex Mono', monospace" font-size="13" letter-spacing="3" fill="rgba(232,229,222,0.45)">v7.1.0</text>
+  <text x="140" y="170" font-family="'IBM Plex Mono', monospace" font-size="52" font-weight="300" letter-spacing="-1.5" fill="#e8e5de">O</text>
+  <text x="174" y="170" font-family="'IBM Plex Mono', monospace" font-size="52" font-weight="600" letter-spacing="-1.5" fill="url(#grad)">yantra</text>
+  <text x="140" y="200" font-family="'IBM Plex Mono', monospace" font-size="13" letter-spacing="3" fill="rgba(232,229,222,0.45)">v1.0.0</text>
 
   <text x="140" y="242" font-family="'IBM Plex Sans', sans-serif" font-size="15" font-weight="300" fill="rgba(232,229,222,0.45)">Local-first personal memory for AI agents.</text>
   <text x="140" y="264" font-family="'IBM Plex Sans', sans-serif" font-size="15" font-weight="300" fill="rgba(232,229,222,0.35)">One file. One trusted writer. Any agent. Zero cloud.</text>
@@ -91,5 +91,5 @@
 
   <!-- Footer line -->
   <line x1="0" y1="399" x2="1280" y2="399" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
-  <text x="640" y="389" font-family="'IBM Plex Mono', monospace" font-size="9" letter-spacing="1" fill="rgba(232,229,222,0.2)" text-anchor="middle">github.com/revanthlevaka/OpenYantra -- Conceived in Hyderabad, India</text>
+  <text x="640" y="389" font-family="'IBM Plex Mono', monospace" font-size="9" letter-spacing="1" fill="rgba(232,229,222,0.2)" text-anchor="middle">github.com/revanthlevaka/Oyantra -- Conceived in Hyderabad, India</text>
 </svg>

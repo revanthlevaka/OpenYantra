@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://openyantra.revanthlevaka.com/sitemap.xml
+Sitemap: https://oyantra.revanthlevaka.com/sitemap.xml

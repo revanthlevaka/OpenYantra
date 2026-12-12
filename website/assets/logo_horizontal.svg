@@ -20,6 +20,6 @@
   <path d="M30 57 Q20 43 30 30 Q40 43 30 57" stroke="url(#grd)" stroke-width="0.8" fill="none" opacity="0.42"/>
   <path d="M3 30 Q17 20 30 30 Q17 40 3 30"   stroke="url(#grd)" stroke-width="0.8" fill="none" opacity="0.42"/>
   <!-- Wordmark -->
-  <text x="72" y="38" font-family="'IBM Plex Mono',monospace" font-size="22" font-weight="500" letter-spacing="0.03em" fill="url(#grd)">Open</text>
-  <text x="133" y="38" font-family="'IBM Plex Mono',monospace" font-size="22" font-weight="300" letter-spacing="0.03em" fill="#e8e5de">Yantra</text>
+  <text x="72" y="38" font-family="'IBM Plex Mono',monospace" font-size="22" font-weight="500" letter-spacing="0.03em" fill="url(#grd)">O</text>
+  <text x="87" y="38" font-family="'IBM Plex Mono',monospace" font-size="22" font-weight="300" letter-spacing="0.03em" fill="#e8e5de">yantra</text>
 </svg>

@@ -1,5 +1,5 @@
 name: Question / help
-description: Ask how to use or set up OpenYantra
+description: Ask how to use or set up Oyantra
 title: "[Question]: "
 labels: ["question"]
 body:
@@ -17,4 +17,4 @@ body:
     id: env
     attributes:
       label: Version, OS and Python
-      placeholder: "OpenYantra 6.1.0, macOS 14, Python 3.11"
+      placeholder: "Oyantra 6.1.0, macOS 14, Python 3.11"

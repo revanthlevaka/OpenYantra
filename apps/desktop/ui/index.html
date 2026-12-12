@@ -1,0 +1,2941 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>OpenYantra v1.0.0 -- Briefing Room</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,500;0,600;1,300&family=IBM+Plex+Sans:wght@300;400;500&display=swap');
+
+:root, [data-theme="dark"] {
+  --ink:        #0a0a0b;
+  --surface:    #111113;
+  --surface2:   #161618;
+  --surface3:   #1c1b1f;
+  --border:     rgba(255,255,255,0.07);
+  --border2:    rgba(255,255,255,0.12);
+  --dim:        #242228;
+  --muted:      #524f58;
+  --subtle:     #7a7682;
+  --text:       #e8e5de;
+  --text-dim:   rgba(232,229,222,0.55);
+  --grid-line:  rgba(255,255,255,0.018);
+  --nav-bg:     rgba(10,10,11,0.9);
+  --term-bg:    #080809;
+  --term-body:  #060607;
+  --card-item:  rgba(255,255,255,0.03);
+  --hover-row:  rgba(255,255,255,0.02);
+  --scrollbar:  #242228;
+}
+[data-theme="light"] {
+  --ink:        #f3f1ec;
+  --surface:    #ffffff;
+  --surface2:   #ece9e2;
+  --surface3:   #e4e0d8;
+  --border:     rgba(0,0,0,0.09);
+  --border2:    rgba(0,0,0,0.16);
+  --dim:        #d0ccc4;
+  --muted:      #888380;
+  --subtle:     #555250;
+  --text:       #1a1820;
+  --text-dim:   rgba(26,24,32,0.56);
+  --grid-line:  rgba(0,0,0,0.04);
+  --nav-bg:     rgba(243,241,236,0.93);
+  --term-bg:    #1a1820;
+  --term-body:  #141218;
+  --card-item:  rgba(0,0,0,0.025);
+  --hover-row:  rgba(0,0,0,0.018);
+  --scrollbar:  #d0ccc4;
+}
+:root {
+  --blue:    #1c6fff;
+  --indigo:  #5535e0;
+  --coral:   #e84520;
+  --amber:   #f5a000;
+  --green:   #1aa167;
+  --grad:    linear-gradient(135deg,#1c6fff 0%,#5535e0 32%,#e84520 66%,#f5a000 100%);
+  --grad-h:  linear-gradient(90deg,#1c6fff 0%,#5535e0 32%,#e84520 66%,#f5a000 100%);
+  --grad-t:  linear-gradient(135deg,#1c6fff,#5535e0 40%,#e84520 70%,#f5a000);
+  --mono:    'IBM Plex Mono', monospace;
+  --sans:    'IBM Plex Sans', sans-serif;
+  --ease:    cubic-bezier(0.16,1,0.3,1);
+  --tr:      background 0.28s,color 0.28s,border-color 0.28s,box-shadow 0.28s;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{
+  background:var(--ink);color:var(--text);
+  font-family:var(--mono);font-size:13px;line-height:1.6;
+  transition:var(--tr);
+}
+body::before{
+  content:'';position:fixed;inset:0;z-index:0;
+  background-image:linear-gradient(var(--grid-line) 1px,transparent 1px),
+    linear-gradient(90deg,var(--grid-line) 1px,transparent 1px);
+  background-size:40px 40px;pointer-events:none;transition:var(--tr);
+}
+a{color:inherit;text-decoration:none;}
+button{font-family:var(--mono);cursor:pointer;transition:var(--tr);}
+input, select, textarea { transition:var(--tr); }
+::-webkit-scrollbar{width:3px;}::-webkit-scrollbar-track{background:var(--ink);}::-webkit-scrollbar-thumb{background:var(--scrollbar);}
+.grad-text{background:var(--grad-t);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+
+header{position:fixed;top:0;left:0;right:0;z-index:100;height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;background:var(--nav-bg);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);transition:var(--tr);}
+header::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--grad-h);}
+.hdr-l{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:500;letter-spacing:0.06em;}
+.hdr-mark{width:22px;height:22px;animation:spin 90s linear infinite;flex-shrink:0;transform-origin:center;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.hdr-badge{font-size:9px;letter-spacing:0.12em;text-transform:uppercase;padding:3px 8px;border:1px solid var(--border2);color:var(--muted);margin-left:6px;transition:var(--tr);}
+.hdr-r{display:flex;align-items:center;gap:10px;}
+.status-dot{width:6px;height:6px;border-radius:50%;background:var(--green);animation:pulse 2.4s ease-in-out infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.3;}}
+.theme-row{display:flex;background:var(--surface);border:1px solid var(--border);padding:2px;gap:1px;transition:var(--tr);}
+.th-btn{font-family:var(--mono);font-size:8px;letter-spacing:0.1em;text-transform:uppercase;padding:4px 8px;background:transparent;border:none;color:var(--muted);cursor:pointer;transition:var(--tr);display:inline-flex;align-items:center;gap:3px;}
+.th-btn:hover{color:var(--text);}
+.th-btn.active{background:var(--dim);color:var(--text);}
+
+nav{position:fixed;top:52px;left:0;bottom:0;width:200px;z-index:99;background:var(--surface);border-right:1px solid var(--border);border-bottom:none;display:flex;flex-direction:column;gap:0;overflow-y:auto;overflow-x:hidden;transition:var(--tr), width 0.28s var(--ease);}
+nav::-webkit-scrollbar{width:2px;}
+.ntab{font-family:var(--mono);font-size:10px;letter-spacing:0.12em;text-transform:uppercase;padding:14px 20px;background:transparent;border:none;border-bottom:1px solid var(--border);border-right:none;color:var(--muted);cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:12px;width:100%;text-align:left;transition:var(--tr);}
+.ntab span{transition:opacity 0.28s var(--ease), width 0.28s var(--ease);}
+.ntab .ni{flex:none;opacity:0.8;transition:opacity 0.28s;}
+.ntab:hover .ni,.ntab.active .ni{opacity:1;}
+.ntab .nc{margin-left:auto;font-weight:400;font-size:9px;letter-spacing:0.04em;line-height:1;padding:3px 6px;min-width:20px;text-align:center;color:var(--text-dim);border:1px solid var(--border2);}
+.ntab .nc:empty{display:none;}
+.ntab .nc.hot{color:var(--amber);border-color:var(--amber);}
+.ntab .nc.alert{color:var(--coral);border-color:var(--coral);}
+
+.ntab:hover{color:var(--text);background:var(--surface2);}
+.ntab.active{color:var(--text);border-left:3px solid var(--amber);background:var(--surface2);padding-left:17px;}
+
+main{margin-top:52px;padding:24px;margin-left:200px;padding-bottom:80px;position:relative;z-index:1;transition:margin-left 0.28s var(--ease);}
+
+/* Collapsed Sidebar overrides */
+body.sidebar-collapsed nav{width:60px;}
+body.sidebar-collapsed .ntab span,body.sidebar-collapsed .ntab .nc{opacity:0;pointer-events:none;width:0;display:none;}
+body.sidebar-collapsed .ntab{padding:14px 0;justify-content:center;}
+body.sidebar-collapsed .ntab.active{padding-left:0;border-left:3px solid var(--amber);}
+body.sidebar-collapsed main{margin-left:60px;}
+
+/* Responsive adjustments */
+@media(max-width:768px){
+  nav{width:60px;}
+  main{margin-left:60px;padding:16px;}
+  body.sidebar-collapsed nav{width:0;border-right:none;}
+  body.sidebar-collapsed main{margin-left:0;}
+}
+.pane{display:none;}
+.pane.active{display:block;}
+
+/* Cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:18px;}
+.card{background:var(--surface2);border:1px solid var(--border);padding:13px;cursor:pointer;transition:var(--tr), border-color 0.15s;}
+.card:hover{border-color:rgba(255,153,51,0.4);}
+.card.warn{border-color:rgba(245,160,0,0.35);}
+.card.alert{border-color:rgba(232,69,32,0.35);}
+.cn{font-size:1.8rem;font-weight:300;line-height:1;margin-bottom:4px;}
+.ck{font-size:8px;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);}
+
+/* Section header */
+.sh{font-size:9px;letter-spacing:0.22em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:12px;margin:16px 0 10px;}
+.sh::after{content:'';flex:1;height:1px;background:var(--border);transition:var(--tr);}
+
+/* Table */
+table{width:100%;border-collapse:collapse;font-size:11px;}
+th{background:var(--surface2);color:var(--muted);padding:7px 10px;text-align:left;font-weight:400;border-bottom:1px solid var(--border);font-size:9px;letter-spacing:0.1em;text-transform:uppercase;transition:var(--tr);}
+td{padding:6px 10px;border-bottom:1px solid var(--border);max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;transition:var(--tr);}
+tr:hover td{background:var(--surface2);}
+.badge{display:inline-block;font-size:8px;letter-spacing:0.08em;padding:2px 7px;border:1px solid;transition:var(--tr);}
+.b-ok{border-color:rgba(26,161,103,0.35);color:var(--green);}
+.b-hi{border-color:rgba(232,69,32,0.35);color:var(--coral);}
+.b-md{border-color:rgba(245,160,0,0.35);color:var(--amber);}
+.b-lo{border-color:rgba(28,111,255,0.35);color:var(--blue);}
+
+/* Ts-card (Today) */
+.ts-card{background:var(--surface2);border:1px solid var(--border);padding:13px;margin-bottom:10px;position:relative;overflow:hidden;transition:var(--tr);}
+.ts-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--grad);}
+.ts-card h3{font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--amber);margin-bottom:10px;}
+.ti{display:flex;align-items:flex-start;gap:10px;padding:7px 0;border-bottom:1px solid var(--border);transition:var(--tr);}
+.ti:last-child{border-bottom:none;}
+.ti-pri{min-width:52px;font-size:8px;text-align:center;letter-spacing:0.08em;}
+.ti-con{flex:1;font-size:11px;}
+.ti-con small{color:var(--muted);font-size:10px;display:block;margin-top:2px;}
+.ti-act button{background:transparent;border:1px solid var(--border);color:var(--muted);padding:3px 8px;font-family:var(--mono);font-size:9px;cursor:pointer;transition:var(--tr);}
+.ti-act button:hover{border-color:var(--amber);color:var(--amber);}
+
+/* Oracle card */
+.oracle-card{background:var(--surface2);border:1px solid var(--border2);border-left:2px solid var(--blue);padding:14px 18px;margin-bottom:12px;transition:var(--tr);}
+.oracle-card-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
+.oracle-card-title{font-size:11px;font-weight:500;color:var(--blue);letter-spacing:0.04em;}
+.oracle-item{padding:7px 0;border-bottom:1px solid rgba(255,255,255,0.04);transition:var(--tr);}
+.oracle-item:last-child{border-bottom:none;}
+.oracle-type{font-size:8px;letter-spacing:0.12em;text-transform:uppercase;margin-bottom:2px;}
+.oracle-detail{font-size:10px;color:var(--text-dim);}
+.oracle-action{font-size:9px;color:var(--blue);margin-top:2px;}
+
+/* Insight card (morning brief) */
+.insight-card{background:var(--surface2);border:1px solid var(--border2);border-left:2px solid var(--amber);padding:14px 18px;margin-bottom:12px;}
+
+/* Inbox */
+.ibf{display:flex;gap:8px;margin-bottom:12px;}
+.ibf input{flex:1;background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:8px 12px;font-family:var(--mono);font-size:12px;outline:none;}
+.ibf input:focus{border-color:var(--amber);}
+.btn-p{background:var(--grad);color:#fff;border:none;padding:8px 18px;font-family:var(--mono);font-size:10px;letter-spacing:0.12em;text-transform:uppercase;cursor:pointer;}
+.btn-p:hover{opacity:0.88;}
+.btn{background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:8px 14px;font-family:var(--mono);font-size:10px;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;}
+.btn:hover{border-color:var(--amber);}
+.btn-ok{border-color:rgba(26,161,103,0.4);color:var(--green);}
+.btn-x{border-color:rgba(232,69,32,0.4);color:var(--coral);}
+
+/* Timeline */
+.tl{position:relative;padding-left:20px;}
+.tl::before{content:'';position:absolute;left:6px;top:0;bottom:0;width:2px;background:var(--border);}
+.tli{position:relative;margin-bottom:10px;}
+.tli::before{content:'';position:absolute;left:-16px;top:5px;width:7px;height:7px;border-radius:50%;background:var(--amber);border:2px solid var(--ink);}
+.tl-ts{font-size:9px;color:var(--muted);margin-bottom:2px;}
+.tl-body{background:var(--surface2);border:1px solid var(--border);padding:7px 11px;font-size:11px;}
+.tl-ag{color:var(--amber);font-size:9px;margin-bottom:2px;}
+
+/* Health grid */
+.hgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;}
+.hi{background:var(--surface2);border:1px solid var(--border);padding:10px 14px;display:flex;justify-content:space-between;align-items:center;}
+.hi-k{font-size:9px;letter-spacing:0.08em;color:var(--muted);}
+.hi-v{font-size:13px;font-weight:500;}
+.hi-v.ok{color:var(--green);}.hi-v.warn{color:var(--amber);}
+
+/* Security */
+.sec-clean{background:rgba(26,161,103,0.07);border:1px solid rgba(26,161,103,0.25);padding:12px 16px;margin-bottom:14px;font-size:11px;color:var(--green);}
+.q-item{background:var(--surface2);border:1px solid rgba(232,69,32,0.25);padding:10px 14px;margin-bottom:8px;}
+.q-type{font-size:9px;letter-spacing:0.1em;text-transform:uppercase;color:var(--coral);margin-bottom:4px;}
+
+/* Copy context */
+.ctx-btn{display:flex;align-items:center;gap:12px;margin-bottom:14px;}
+.ctx-hint{font-size:10px;color:var(--muted);}
+
+/* Float capture */
+#fcap{position:fixed;bottom:20px;right:20px;z-index:200;}
+#fbtn{background:var(--amber);color:var(--ink);border:none;width:48px;height:48px;border-radius:50%;font-size:1.4rem;font-weight:700;box-shadow:0 4px 16px rgba(245,160,0,0.4);}
+#fbtn:hover{transform:scale(1.08);}
+#fform{display:none;position:absolute;bottom:56px;right:0;background:var(--surface);border:1px solid var(--amber);padding:12px;width:260px;box-shadow:0 8px 24px rgba(0,0,0,0.5);}
+#fform.open{display:block;}
+#fform p{font-size:9px;color:var(--muted);margin-bottom:6px;letter-spacing:0.1em;}
+#finput{width:100%;background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:7px;font-family:var(--mono);font-size:11px;margin-bottom:7px;resize:none;height:54px;outline:none;}
+#finput:focus{border-color:var(--amber);}
+.fbrow{display:flex;gap:6px;}
+
+/* Toast */
+#toast{position:fixed;bottom:76px;right:22px;background:var(--surface);border:1px solid var(--green);color:var(--green);padding:8px 14px;font-size:10px;display:none;z-index:300;}
+
+.empty{color:var(--muted);text-align:center;padding:24px;font-size:11px;}
+
+@media(max-width:600px){nav{gap:0;}main{padding:12px;}.cards{grid-template-columns:repeat(2,1fr);}}
+
+/* Modal Styles */
+.modal-overlay {
+  position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.85); z-index: 1000;
+  display: none; align-items: center; justify-content: center;
+  backdrop-filter: blur(4px);
+}
+.modal-overlay.open { display: flex; }
+.modal-card {
+  background: var(--surface); border: 1px solid var(--border2);
+  width: 500px; max-width: 95vw; padding: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.8); position: relative;
+}
+.modal-card::before {
+  content: ''; position: absolute; top:0; left:0; right:0; height:2px; background: var(--grad);
+}
+
+/* Lock Overlay */
+.lock-overlay {
+  position: fixed; inset: 0;
+  background: var(--ink); z-index: 10000;
+  display: none; align-items: center; justify-content: center;
+  backdrop-filter: blur(12px);
+  transition: var(--tr);
+}
+.lock-overlay.open { display: flex; }
+.lock-card {
+  background: var(--surface2); border: 1px solid var(--border);
+  width: 380px; padding: 30px; text-align: center;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.8); position: relative;
+}
+.lock-card::before {
+  content: ''; position: absolute; top:0; left:0; right:0; height:2px; background: var(--grad);
+}
+.modal-card h3 {
+  font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--amber); margin-bottom: 15px;
+}
+.form-group { margin-bottom: 12px; }
+.form-group label {
+  display: block; font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px;
+}
+.form-group input, .form-group select, .form-group textarea {
+  width: 100%; background: var(--surface2); border: 1px solid var(--border); color: var(--text); padding: 8px; font-family: var(--mono); font-size: 11px; outline: none;
+}
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--amber); }
+
+/* Hierarchy & Graph Node Styles */
+.level-row {
+  display: flex; justify-content: space-around; align-items: center; width: 100%; min-height: 80px;
+}
+.agent-node {
+  background: var(--surface2); border: 1px solid var(--border); padding: 10px 16px; cursor: pointer; text-align: center; min-width: 130px; z-index: 2; position: relative; transition: border-color 0.2s;
+}
+.agent-node:hover {
+  border-color: var(--blue);
+}
+.agent-node.selected {
+  border-color: var(--amber);
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hdr-l">
+    <svg class="hdr-mark" width="22" height="22" viewBox="0 0 100 100" fill="none">
+      <defs>
+        <linearGradient id="hG" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#1c6fff"/>
+          <stop offset="33%" stop-color="#5535e0"/>
+          <stop offset="66%" stop-color="#e84520"/>
+          <stop offset="100%" stop-color="#f5a000"/>
+        </linearGradient>
+      </defs>
+      <circle cx="50" cy="50" r="47" stroke="url(#hG)" stroke-width="1.5" fill="none"/>
+      <circle cx="50" cy="50" r="33" stroke="url(#hG)" stroke-width="1" fill="none" opacity="0.5"/>
+      <circle cx="50" cy="50" r="18" stroke="url(#hG)" stroke-width="0.8" fill="none" opacity="0.3"/>
+      <circle cx="50" cy="50" r="4" fill="url(#hG)"/>
+      <line x1="50" y1="3" x2="50" y2="97" stroke="url(#hG)" stroke-width="0.6" opacity="0.18"/>
+      <line x1="3" y1="50" x2="97" y2="50" stroke="url(#hG)" stroke-width="0.6" opacity="0.18"/>
+      <circle cx="50" cy="3" r="3" fill="#1c6fff"/>
+      <circle cx="97" cy="50" r="3" fill="#5535e0"/>
+      <circle cx="50" cy="97" r="3" fill="#e84520"/>
+      <circle cx="3" cy="50" r="3" fill="#f5a000"/>
+      <path d="M50 3 Q68 26 50 50 Q32 26 50 3" stroke="url(#hG)" stroke-width="0.9" fill="none" opacity="0.42"/>
+      <path d="M97 50 Q74 68 50 50 Q74 32 97 50" stroke="url(#hG)" stroke-width="0.9" fill="none" opacity="0.42"/>
+      <path d="M50 97 Q32 74 50 50 Q68 74 50 97" stroke="url(#hG)" stroke-width="0.9" fill="none" opacity="0.42"/>
+      <path d="M3 50 Q26 32 50 50 Q26 68 3 50" stroke="url(#hG)" stroke-width="0.9" fill="none" opacity="0.42"/>
+    </svg>
+    <button id="sidebarToggle" style="background:none; border:none; color:var(--muted); cursor:pointer; padding:4px; display:inline-flex; align-items:center; transition:var(--tr); margin-left: 2px;" title="Toggle Sidebar">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+    </button>
+    OpenYantra
+    <span class="hdr-badge">v1.0.0</span>
+  </div>
+  <div class="hdr-r">
+    <button id="nidraBtn" class="btn" style="font-size:9px; padding:3px 7px; border-color:var(--border2); align-items:center; gap:3px;" onclick="triggerNidra()" title="Run Nidra Sleep & Memory Consolidation">Dream</button>
+    <button id="vaultBtn" class="btn" style="font-size:9px; padding:3px 7px; border-color:var(--border2); align-items:center; gap:3px;" onclick="triggerVaultSync()" title="Sync with Obsidian Vault">Sync Vault</button>
+    <button id="lockBtn" class="btn" style="display:none; font-size:9px; padding:3px 6px; border-color:var(--border2); margin-right:8px; align-items:center; gap:3px;" onclick="lockYantraManual()">Lock</button>
+    <span style="display:flex;align-items:center;gap:5px;font-size:10px;color:var(--green)"><span class="status-dot"></span>Chitragupta active</span>
+    <div class="theme-row" id="tr">
+      <button id="themeToggleBtn" class="th-btn active" title="Theme: Auto" aria-label="Toggle theme" style="padding:5px 8px;display:inline-flex;align-items:center;justify-content:center">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l4 4"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div id="lockOverlay" class="lock-overlay">
+  <div class="lock-card">
+    <svg class="hdr-mark" width="48" height="48" viewBox="0 0 100 100" fill="none" style="margin: 0 auto 20px auto; display: block; animation: spin 90s linear infinite;">
+      <defs>
+        <linearGradient id="lockG" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#1c6fff"/>
+          <stop offset="33%" stop-color="#5535e0"/>
+          <stop offset="66%" stop-color="#e84520"/>
+          <stop offset="100%" stop-color="#f5a000"/>
+        </linearGradient>
+      </defs>
+      <circle cx="50" cy="50" r="47" stroke="url(#lockG)" stroke-width="1.5" fill="none"/>
+      <circle cx="50" cy="50" r="33" stroke="url(#lockG)" stroke-width="1" fill="none" opacity="0.5"/>
+      <circle cx="50" cy="50" r="4" fill="url(#lockG)"/>
+    </svg>
+    <h2 style="font-size: 14px; font-weight: 500; margin-bottom: 8px; font-family: monospace; color: var(--text);">OpenYantra Locked</h2>
+    <p style="font-size: 10px; color: var(--muted); margin-bottom: 24px; font-family: monospace; line-height: 1.5; padding: 0 10px;">Please authenticate with Google or Apple Passkey to access your personal AI memory vault.</p>
+    <button class="btn-p" onclick="unlockYantra()" style="width: 100%; padding: 10px; font-family: monospace; font-size: 10px;">Unlock with Passkey</button>
+  </div>
+</div>
+
+<nav>
+  <button class="ntab active" onclick="go('today',this)" title="Today"><svg class="ni" width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#1c6fff" stroke-width="1.2"/><path d="M7.5 15a4.5 4.5 0 0 1 9 0" stroke="#1c6fff" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 15h12" stroke="#1c6fff" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 7.5v1.5M8 9l1 1M16 9l-1 1" stroke="#1c6fff" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Today</span><b class="nc" id="nc-today"></b></button>
+  <button class="ntab" onclick="go('inbox',this)" title="Inbox"><svg class="ni" width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#e84520" stroke-width="1.2"/><path d="M8 12h8M12 8v8" stroke="#e84520" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Inbox</span><b class="nc" id="nc-inbox"></b></button>
+  <button class="ntab" onclick="go('loops',this)" title="Loops"><svg class="ni" width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#e84520" stroke-width="1.2"/><path d="M12 8v4l2 2" stroke="#e84520" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Loops</span><b class="nc" id="nc-loops"></b></button>
+  <button class="ntab" onclick="go('projects',this)" title="Projects"><svg class="ni" width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#f5a000" stroke-width="1.2"/><rect x="7.5" y="8" width="9" height="8" stroke="#f5a000" stroke-width="1"/><path d="M7.5 11h9" stroke="#f5a000" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Projects</span><b class="nc" id="nc-projects"></b></button>
+  <button class="ntab" onclick="go('oracle',this)" title="Oracle"><svg class="ni" width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#5535e0" stroke-width="1.2"/><path d="M5.5 12s2.6-4 6.5-4 6.5 4 6.5 4-2.6 4-6.5 4-6.5-4-6.5-4z" stroke="#5535e0" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="1.6" stroke="#5535e0" stroke-width="1"/></svg><span>Oracle</span><b class="nc" id="nc-oracle"></b></button>
+  <button class="ntab" onclick="go('review',this)" title="Review"><svg class="ni" width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#1c6fff" stroke-width="1.2"/><path d="M8.5 15.5l.8-2.8 5.4-5.4 2 2-5.4 5.4z" stroke="#1c6fff" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M13.7 8.3l2 2" stroke="#1c6fff" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Review</span><b class="nc" id="nc-review"></b></button>
+  <button class="ntab" onclick="go('timeline',this)" title="Timeline"><svg class="ni" width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#5535e0" stroke-width="1.2"/><path d="M9 7v10" stroke="#5535e0" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="8" r="1" stroke="#5535e0" stroke-width="1"/><circle cx="9" cy="12" r="1" stroke="#5535e0" stroke-width="1"/><circle cx="9" cy="16" r="1" stroke="#5535e0" stroke-width="1"/><path d="M12 8h4M12 12h3M12 16h4" stroke="#5535e0" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Timeline</span><b class="nc" id="nc-timeline"></b></button>
+  <button class="ntab" onclick="go('security',this)" title="Security"><svg class="ni" width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#e84520" stroke-width="1.2"/><path d="M12 6.5l4.5 1.7v3.6c0 2.7-1.9 4.5-4.5 5.7-2.6-1.2-4.5-3-4.5-5.7V8.2z" stroke="#e84520" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Security</span><b class="nc" id="nc-security"></b></button>
+  <button class="ntab" onclick="go('ledger',this)" title="Ledger"><svg class="ni" width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#f5a000" stroke-width="1.2"/><rect x="8" y="7" width="8" height="10" stroke="#f5a000" stroke-width="1"/><path d="M10 10h4M10 12.5h4M10 15h2.5" stroke="#f5a000" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Ledger</span><b class="nc" id="nc-ledger"></b></button>
+  <button class="ntab" onclick="go('health',this)" title="Health"><svg class="ni" width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#1aa167" stroke-width="1.2"/><path d="M6 12h3l1.8-3.6 2.4 7.2 1.8-3.6H18" stroke="#1aa167" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Health</span><b class="nc" id="nc-health"></b></button>
+  <button class="ntab" onclick="go('cognitive_memories',this)" title="Memories"><svg class="ni" width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#1c6fff" stroke-width="1.2"/><ellipse cx="12" cy="9" rx="4" ry="1.6" stroke="#1c6fff" stroke-width="1"/><path d="M8 9v6c0 .9 1.8 1.6 4 1.6s4-.7 4-1.6V9" stroke="#1c6fff" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 12c0 .9 1.8 1.6 4 1.6s4-.7 4-1.6" stroke="#1c6fff" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Memories</span><b class="nc" id="nc-cognitive_memories"></b></button>
+  <button class="ntab" onclick="go('cognitive_hierarchy',this)" title="Hierarchy"><svg class="ni" width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#5535e0" stroke-width="1.2"/><circle cx="12" cy="8" r="1.6" stroke="#5535e0" stroke-width="1"/><circle cx="8.5" cy="16" r="1.6" stroke="#5535e0" stroke-width="1"/><circle cx="15.5" cy="16" r="1.6" stroke="#5535e0" stroke-width="1"/><path d="M12 9.6v2.2M12 11.8H8.5v2.6M12 11.8h3.5v2.6" stroke="#5535e0" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Hierarchy</span><b class="nc" id="nc-cognitive_hierarchy"></b></button>
+  <button class="ntab" onclick="go('cognitive_graph',this)" title="Graph"><svg class="ni" width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#e84520" stroke-width="1.2"/><circle cx="12" cy="8" r="1.6" stroke="#e84520" stroke-width="1"/><circle cx="8" cy="15.5" r="1.6" stroke="#e84520" stroke-width="1"/><circle cx="16" cy="15.5" r="1.6" stroke="#e84520" stroke-width="1"/><path d="M11.2 9.4L8.8 14M12.8 9.4L15.2 14M9.6 15.5h4.8" stroke="#e84520" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Graph</span><b class="nc" id="nc-cognitive_graph"></b></button>
+  <button class="ntab" onclick="go('context_compile',this)" title="Context"><svg class="ni" width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#f5a000" stroke-width="1.2"/><path d="M10 8.5L6.8 12l3.2 3.5M14 8.5l3.2 3.5-3.2 3.5" stroke="#f5a000" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Context</span><b class="nc" id="nc-context_compile"></b></button>
+  <button class="ntab" onclick="go('gateway',this)" title="Gateway"><svg class="ni" width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#1c6fff" stroke-width="1.2"/><path d="M12 7v10M7 12h10" stroke="#1c6fff" stroke-width="1.2" stroke-linecap="round"/><circle cx="12" cy="12" r="2.5" fill="#1c6fff"/></svg><span>Gateway</span><b class="nc" id="nc-gateway"></b></button>
+  <button class="ntab" onclick="go('anchors',this)" title="Anchors"><svg class="ni" width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#5535e0" stroke-width="1.2"/><circle cx="12" cy="8" r="2" stroke="#5535e0" stroke-width="1"/><path d="M12 10v7M9 14l3 3 3-3M8 17h8" stroke="#5535e0" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Anchors</span><b class="nc" id="nc-anchors"></b></button>
+  <button class="ntab" onclick="go('drift',this)" title="Drift"><svg class="ni" width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#e84520" stroke-width="1.2"/><path d="M8 9l8 6M8 15l8-6" stroke="#e84520" stroke-width="1.2" stroke-linecap="round"/><circle cx="8" cy="9" r="1.5" fill="#e84520"/><circle cx="16" cy="15" r="1.5" fill="#e84520"/></svg><span>Drift</span><b class="nc" id="nc-drift"></b></button>
+  <button class="ntab" onclick="go('mesh',this)" title="Mesh"><svg class="ni" width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#f5a000" stroke-width="1.2"/><polygon points="12,7 16.5,15 7.5,15" stroke="#f5a000" stroke-width="1" fill="none"/><circle cx="12" cy="7" r="1.5" fill="#f5a000"/><circle cx="16.5" cy="15" r="1.5" fill="#f5a000"/><circle cx="7.5" cy="15" r="1.5" fill="#f5a000"/></svg><span>Mesh</span><b class="nc" id="nc-mesh"></b></button>
+  <button class="ntab" onclick="go('config_settings',this)" title="Settings"><svg class="ni" width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#1aa167" stroke-width="1.2"/><path d="M7 9h10M7 15h10" stroke="#1aa167" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="9" r="1.6" stroke="#1aa167" stroke-width="1"/><circle cx="14" cy="15" r="1.6" stroke="#1aa167" stroke-width="1"/></svg><span>Settings</span><b class="nc" id="nc-config_settings"></b></button>
+</nav>
+
+<main>
+  <div id="today" class="pane active"></div>
+  <div id="inbox" class="pane"></div>
+  <div id="loops" class="pane"></div>
+  <div id="projects" class="pane"></div>
+  <div id="oracle" class="pane"></div>
+  <div id="review" class="pane"></div>
+  <div id="timeline" class="pane"></div>
+  <div id="security" class="pane"></div>
+  <div id="ledger" class="pane"></div>
+  <div id="health" class="pane"></div>
+  <div id="cognitive_memories" class="pane"></div>
+  <div id="cognitive_hierarchy" class="pane"></div>
+  <div id="cognitive_graph" class="pane"></div>
+  <div id="context_compile" class="pane"></div>
+  <div id="gateway" class="pane"></div>
+  <div id="anchors" class="pane"></div>
+  <div id="drift" class="pane"></div>
+  <div id="mesh" class="pane"></div>
+  <div id="config_settings" class="pane"></div>
+</main>
+
+<div id="fcap">
+  <div id="fform">
+    <p>QUICK CAPTURE -- INBOX</p>
+    <textarea id="finput" placeholder="Capture anything..."></textarea>
+    <div class="fbrow">
+      <button class="btn-p" onclick="floatSave()" style="flex:1">Save</button>
+      <button class="btn" onclick="floatClose()">X</button>
+    </div>
+  </div>
+  <button id="fbtn" onclick="floatToggle()" title="Quick capture (i)">+</button>
+</div>
+<div id="toast"></div>
+
+<script>
+const api = async(url,opts={})=>{
+  try {
+    const r = await fetch(url,opts);
+    if (r.status === 401) {
+      showLockScreen();
+      return { error: 'Unauthorized' };
+    }
+    return await r.json();
+  } catch(e) {
+    return {};
+  }
+};
+const toast = (m,ok=true)=>{const t=document.getElementById('toast');t.textContent=m;t.style.borderColor=ok?'var(--green)':'var(--coral)';t.style.color=ok?'var(--green)':'var(--coral)';t.style.display='block';setTimeout(()=>t.style.display='none',2500);};
+
+function base64urlToBuffer(base64url) {
+  let base64 = base64url.replace(/-/g, '+').replace(/_/g, '/');
+  const pad = base64.length % 4;
+  if (pad) {
+    base64 += '='.repeat(4 - pad);
+  }
+  const binary = atob(base64);
+  const buffer = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i++) {
+    buffer[i] = binary.charCodeAt(i);
+  }
+  return buffer.buffer;
+}
+
+function bufferToBase64url(buffer) {
+  const bytes = new Uint8Array(buffer);
+  let binary = '';
+  for (let i = 0; i < bytes.byteLength; i++) {
+    binary += String.fromCharCode(bytes[i]);
+  }
+  const base64 = btoa(binary);
+  return base64.replace(/\+/g, '-').replace(/\//g, '_').replace(/=/g, '');
+}
+
+function showLockScreen() {
+  document.getElementById('lockOverlay').classList.add('open');
+}
+
+function hideLockScreen() {
+  document.getElementById('lockOverlay').classList.remove('open');
+}
+
+async function unlockYantra() {
+  try {
+    const resOptions = await fetch('/api/passkey/login/options', { method: 'POST' });
+    if (!resOptions.ok) {
+      const errText = await resOptions.text();
+      toast('Failed to get login options: ' + errText, false);
+      return;
+    }
+    const data = await resOptions.json();
+    const stateId = data.state_id;
+    const options = data.options;
+
+    options.publicKey.challenge = base64urlToBuffer(options.publicKey.challenge);
+    if (options.publicKey.allowCredentials) {
+      options.publicKey.allowCredentials.forEach(cred => {
+        cred.id = base64urlToBuffer(cred.id);
+      });
+    }
+
+    const assertion = await navigator.credentials.get({
+      publicKey: options.publicKey
+    });
+
+    const credential = {
+      id: assertion.id,
+      rawId: bufferToBase64url(assertion.rawId),
+      type: assertion.type,
+      response: {
+        authenticatorData: bufferToBase64url(assertion.response.authenticatorData),
+        clientDataJSON: bufferToBase64url(assertion.response.clientDataJSON),
+        signature: bufferToBase64url(assertion.response.signature),
+        userHandle: assertion.response.userHandle ? bufferToBase64url(assertion.response.userHandle) : null
+      }
+    };
+
+    const resVerify = await fetch('/api/passkey/login/verify', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ state_id: stateId, credential })
+    });
+
+    if (resVerify.ok) {
+      toast('Access unlocked');
+      hideLockScreen();
+      const status = await api('/api/passkey/status');
+      const lockBtn = document.getElementById('lockBtn');
+      if (status.passkeyEnabled) {
+        if (lockBtn) lockBtn.style.display = 'inline-flex';
+      }
+      load(cur);
+    } else {
+      const errText = await resVerify.text();
+      toast('Verification failed: ' + errText, false);
+    }
+  } catch (err) {
+    console.error(err);
+    toast('Authentication error: ' + err.message, false);
+  }
+}
+
+async function registerPasskey() {
+  const label = prompt('Enter a label for this passkey (e.g. MacBook, YubiKey):');
+  if (!label) return;
+
+  try {
+    const resOptions = await fetch('/api/passkey/register/options', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ label })
+    });
+    if (!resOptions.ok) {
+      const errText = await resOptions.text();
+      toast('Failed to get registration options: ' + errText, false);
+      return;
+    }
+    const data = await resOptions.json();
+    const stateId = data.state_id;
+    const options = data.options;
+
+    options.publicKey.challenge = base64urlToBuffer(options.publicKey.challenge);
+    options.publicKey.user.id = base64urlToBuffer(options.publicKey.user.id);
+    if (options.publicKey.excludeCredentials) {
+      options.publicKey.excludeCredentials.forEach(cred => {
+        cred.id = base64urlToBuffer(cred.id);
+      });
+    }
+
+    const credential = await navigator.credentials.create({
+      publicKey: options.publicKey
+    });
+
+    const credentialData = {
+      id: credential.id,
+      rawId: bufferToBase64url(credential.rawId),
+      type: credential.type,
+      response: {
+        attestationObject: bufferToBase64url(credential.response.attestationObject),
+        clientDataJSON: bufferToBase64url(credential.response.clientDataJSON),
+        transports: credential.response.getTransports ? credential.response.getTransports() : []
+      }
+    };
+
+    const resVerify = await fetch('/api/passkey/register/verify', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ state_id: stateId, credential: credentialData, label })
+    });
+
+    if (resVerify.ok) {
+      toast('Passkey registered successfully!');
+      const lockBtn = document.getElementById('lockBtn');
+      if (lockBtn) lockBtn.style.display = 'inline-flex';
+      loadConfigSettings();
+    } else {
+      const errText = await resVerify.text();
+      toast('Registration failed: ' + errText, false);
+    }
+  } catch (err) {
+    console.error(err);
+    toast('Registration error: ' + err.message, false);
+  }
+}
+
+async function deletePasskey(credId) {
+  if (!confirm('Are you sure you want to delete this passkey? If you delete all passkeys, Passkey Security will be disabled.')) return;
+  const res = await api('/api/passkey/delete', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ credential_id: credId })
+  });
+  if (res && res.status === 'ok') {
+    toast('Passkey deleted');
+    const status = await api('/api/passkey/status');
+    const lockBtn = document.getElementById('lockBtn');
+    if (!status.passkeyEnabled) {
+      if (lockBtn) lockBtn.style.display = 'none';
+    }
+    loadConfigSettings();
+  } else {
+    toast('Failed to delete passkey', false);
+  }
+}
+
+async function lockYantraManual() {
+  const r = await api('/api/passkey/logout', { method: 'POST' });
+  if (r && r.status === 'ok') {
+    toast('System locked');
+    showLockScreen();
+  } else {
+    toast('Logout failed', false);
+  }
+}
+
+async function triggerNidra() {
+  const btn = document.getElementById('nidraBtn');
+  if (btn) btn.textContent = 'Dreaming...';
+  toast('Starting Nidra sleep consolidation pass...');
+  try {
+    const res = await api('/api/nidra/consolidate', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({ dry_run: false, provider: 'auto' }) });
+    if (res && res.sessions_clustered !== undefined) {
+      toast(`Nidra Complete: Clustered ${res.sessions_clustered} sessions, resolved ${res.loops_resolved ? res.loops_resolved.length : 0} loops!`);
+      if (cur === 'today') await loadToday();
+    } else {
+      toast('Consolidation finished');
+    }
+  } catch(e) {
+    toast('Error during consolidation', false);
+  } finally {
+    if (btn) btn.textContent = 'Dream';
+  }
+}
+
+async function triggerVaultSync() {
+  const btn = document.getElementById('vaultBtn');
+  if (btn) btn.textContent = 'Syncing...';
+  toast('Syncing Obsidian Vault...');
+  try {
+    const res = await api('/api/vault/sync', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({}) });
+    if (res && res.status === 'success') {
+      const imp = res.imported || {};
+      const exp = res.exported || {};
+      toast(`Vault Synced: ${imp.loops_resolved ? imp.loops_resolved.length : 0} loops resolved, ${exp.files_exported || 0} files updated!`);
+      if (cur === 'today') await loadToday();
+      if (cur === 'loops') await loadLoops();
+    } else {
+      toast('Vault sync finished');
+    }
+  } catch(e) {
+    toast('Error syncing vault', false);
+  } finally {
+    if (btn) btn.textContent = 'Sync Vault';
+  }
+}
+const stripEmoji = s => String(s || '').replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu, '').replace(/\s{2,}/g, ' ').trim();
+const sheetIcon = name => {
+  const n = stripEmoji(name).toLowerCase();
+  const icons = {
+    'projects': '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="flex:none"><circle cx="12" cy="12" r="10" stroke="#f5a000" stroke-width="1.3"/><rect x="7.5" y="8" width="9" height="8" stroke="#f5a000" stroke-width="1.1"/><path d="M7.5 11h9" stroke="#f5a000" stroke-width="1.1" stroke-linecap="round"/></svg>',
+    'tasks': '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="flex:none"><circle cx="12" cy="12" r="10" stroke="#1aa167" stroke-width="1.3"/><path d="M8 12.5l2.8 2.8L16.5 9.5" stroke="#1aa167" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    'open loops': '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="flex:none"><circle cx="12" cy="12" r="10" stroke="#e84520" stroke-width="1.3"/><path d="M12 8v4l2 2" stroke="#e84520" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    'session log': '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="flex:none"><circle cx="12" cy="12" r="10" stroke="#5535e0" stroke-width="1.3"/><path d="M9 7v10" stroke="#5535e0" stroke-width="1.1" stroke-linecap="round"/><path d="M12 8h4M12 12h3M12 16h4" stroke="#5535e0" stroke-width="1.1" stroke-linecap="round"/></svg>',
+    'inbox': '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="flex:none"><circle cx="12" cy="12" r="10" stroke="#e84520" stroke-width="1.3"/><path d="M8 12h8M12 8v8" stroke="#e84520" stroke-width="1.3" stroke-linecap="round"/></svg>',
+    'corrections': '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="flex:none"><circle cx="12" cy="12" r="10" stroke="#1c6fff" stroke-width="1.3"/><path d="M8.5 15.5l.8-2.8 5.4-5.4 2 2-5.4 5.4z" stroke="#1c6fff" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    'quarantine': '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="flex:none"><circle cx="12" cy="12" r="10" stroke="#e84520" stroke-width="1.3"/><rect x="8.5" y="11" width="7" height="5.5" stroke="#e84520" stroke-width="1.1"/><path d="M10 11V9a2 2 0 0 1 4 0v2" stroke="#e84520" stroke-width="1.1"/></svg>',
+    'security log': '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="flex:none"><circle cx="12" cy="12" r="10" stroke="#e84520" stroke-width="1.3"/><path d="M12 6.5l4.5 1.7v3.6c0 2.7-1.9 4.5-4.5 5.7-2.6-1.2-4.5-3-4.5-5.7V8.2z" stroke="#e84520" stroke-width="1.1" stroke-linejoin="round"/></svg>',
+    'agrasandhani': '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="flex:none"><circle cx="12" cy="12" r="10" stroke="#f5a000" stroke-width="1.3"/><rect x="8" y="7" width="8" height="10" stroke="#f5a000" stroke-width="1.1"/><path d="M10 10h4M10 12.5h4M10 15h2.5" stroke="#f5a000" stroke-width="1.1" stroke-linecap="round"/></svg>'
+  };
+  return icons[n] || '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="flex:none"><circle cx="12" cy="12" r="10" stroke="#8a8692" stroke-width="1.3"/><circle cx="12" cy="12" r="3" stroke="#8a8692" stroke-width="1.1"/></svg>';
+};
+const ptag = s=>{if(!s)return'';const m={'Active':'b-ok','Pending':'b-md','High':'b-hi','Critical':'b-hi','Medium':'b-md','Low':'b-lo','Done':'b-lo','written':'b-ok','confirmed':'b-hi','suspicious':'b-md','clean':'b-ok'};return`<span class="badge ${m[s]||''}">${s}</span>`;};
+const tbl = (rows,cols)=>{
+  if(!rows||!rows.length)return'<div class="empty">No data yet.</div>';
+  let h='<table><tr>'+cols.map(c=>`<th>${c}</th>`).join('')+'</tr>';
+  rows.forEach(r=>{h+='<tr>'+cols.map(c=>{const v=stripEmoji(r[c]||'');if(['Status','Priority','Threat Level'].includes(c))return`<td>${ptag(v)}</td>`;return`<td title="${v}">${v.substring(0,55)}</td>`;}).join('')+'</tr>';});
+  return h+'</table>';
+};
+
+
+// Menu tab counts
+function setNc(k,n,cls){
+  const el=document.getElementById('nc-'+k); if(!el)return;
+  el.className='nc'+(cls&&n>0?' '+cls:'');
+  el.textContent=(n===null||n===undefined)?'':String(n);
+}
+async function refreshNavCounts(){
+  try{
+    const [h,pr,od,lg,qr,cm]=await Promise.all([
+      api('/api/health'),api('/api/sheet/projects'),api('/api/oracle'),
+      api('/api/sheet/ledger'),api('/api/sheet/quarantine'),api('/api/cognitive/memories')
+    ]);
+    if(h&&!h.error){setNc('inbox',h.inbox_pending||0,'hot');setNc('loops',h.open_loops||0,'hot');setNc('review',h.corrections_pending||0,'hot');}
+    if(pr&&pr.rows)setNc('projects',pr.rows.filter(r=>String(r['Status']||'Active').toLowerCase()==='active'&&r['Project']).length);
+    if(od&&typeof od.count==='number')setNc('oracle',od.count,'hot');
+    if(lg&&lg.rows){const w=lg.rows.filter(r=>r['Status']==='written').length;setNc('timeline',w);setNc('ledger',lg.rows.length);}
+    if(qr&&qr.rows)setNc('security',qr.rows.filter(r=>r['Status']==='Quarantined').length,'alert');
+    if(cm&&cm.memories)setNc('cognitive_memories',cm.memories.length);
+    try {
+      const [gw, anc, drf, msh] = await Promise.all([
+        api('/api/gateway/stats'), api('/api/anchors/list'),
+        api('/api/drift/status'), api('/api/mesh/status')
+      ]);
+      if(gw&&gw.status==='online') setNc('gateway', gw.port);
+      if(anc&&anc.total_anchors) setNc('anchors', anc.total_anchors);
+      if(drf&&drf.total_contradictions) setNc('drift', drf.total_contradictions, 'alert');
+      if(msh&&msh.active_role) setNc('mesh', msh.active_role);
+    } catch(err){}
+  }catch(e){console.warn('nav counts',e);}
+}
+
+let cur='today';
+function go(name,btn){
+  document.querySelectorAll('.pane').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.ntab').forEach(b=>b.classList.remove('active'));
+  document.getElementById(name).classList.add('active');
+  if(btn)btn.classList.add('active');
+  cur=name; load(name).then(refreshNavCounts);
+}
+
+async function load(name){
+  const L={today:loadToday,inbox:loadInbox,loops:loadLoops,
+    projects:()=>loadTable('projects',['Project','Domain','Status','Priority','Next Step'],'projects'),
+    oracle:loadOracle,review:loadReview,timeline:loadTimeline,
+    security:loadSecurity,ledger:()=>loadTable('ledger',['Timestamp','Agent','Sheet','Operation','Status'],'ledger'),
+    health:loadHealth,
+    cognitive_memories:loadCognitiveMemories,
+    cognitive_hierarchy:loadCognitiveHierarchy,
+    cognitive_graph:loadCognitiveGraph,
+    context_compile:loadContextCompile,
+    gateway:loadGateway,
+    anchors:loadAnchors,
+    drift:loadDrift,
+    mesh:loadMesh,
+    config_settings:loadConfigSettings};
+  if(L[name])await L[name]();
+}
+
+async function loadToday(){
+  const [h,ld,pd,td,id,od]=await Promise.all([
+    api('/api/health'),api('/api/sheet/open_loops'),api('/api/sheet/projects'),
+    api('/api/sheet/tasks'),api('/api/sheet/inbox'),api('/api/oracle')
+  ]);
+  const cards=[
+    {n:h.open_loops||0,k:'Open Loops',t:'loops',c:(h.open_loops||0)>10?'warn':''},
+    {n:h.inbox_pending||0,k:'Inbox',t:'inbox',c:(h.inbox_pending||0)>0?'warn':''},
+    {n:h.corrections_pending||0,k:'Corrections',t:'review',c:(h.corrections_pending||0)>0?'warn':''},
+    {n:h.stale_projects||0,k:'Stale Projects',t:'projects',c:(h.stale_projects||0)>0?'alert':''},
+  ].map(c=>`<div class="card ${c.c}" onclick="goTo('${c.t}')"><div class="cn" style="color:var(--amber)">${c.n}</div><div class="ck">${c.k}</div></div>`).join('');
+
+  // Copy context button
+  const ctxBtn=`<div class="ctx-btn"><button class="btn-p" onclick="copyCtx()">Copy Context</button><span class="ctx-hint">Paste into Claude.ai, ChatGPT, or any AI chat</span></div>`;
+
+  // Morning brief card
+  const brief=await api('/api/morning');
+  let briefCard='';
+  if(brief&&brief.brief){
+    const bHtml=brief.brief.replace(/\*\*(.*?)\*\*/g,'<strong style="color:var(--amber)">$1</strong>').replace(/\*(.*?)\*/g,'<em style="color:var(--muted)">$1</em>').replace(/^##.*$/gm,'').split('\n').filter(l=>l.trim()).join('<br>');
+    briefCard=`<div class="insight-card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><span style="color:var(--amber);font-size:11px;font-weight:500">Morning Brief</span>${brief.streak>0?`<span style="color:var(--coral);font-size:10px">${brief.streak}d streak</span>`:''}</div><div style="color:var(--text-dim);font-family:var(--sans);font-size:12px;line-height:1.7">${bHtml}</div></div>`;
+  }
+
+  // Oracle card
+  let oCard='';
+  if(od&&od.count>0){
+    let oItems=od.insights.slice(0,3).map(ins=>{
+      const tc={'inbox_loop_match':'var(--amber)','task_loop_block':'var(--coral)','belief_conflict':'var(--amber)','stale_project':'var(--blue)','person_missing':'var(--green)','loop_aging':'var(--coral)','orphan_task':'var(--muted)'}[ins.type]||'var(--muted)';
+      return`<div class="oracle-item"><div class="oracle-type" style="color:${tc}">${ins.type}</div><div class="oracle-detail">${ins.detail.substring(0,90)}</div><div class="oracle-action">-- ${ins.action.substring(0,65)}</div></div>`;
+    }).join('');
+    oCard=`<div class="oracle-card" id="oracle-card"><div class="oracle-card-head"><span class="oracle-card-title">Oracle -- ${od.count} insight${od.count!==1?'s':''}</span><button class="btn" style="font-size:9px;padding:4px 10px" onclick="goTo('oracle')">All</button></div>${oItems}</div>`;
+  }
+
+  // Urgent items
+  const cutoff=new Date(Date.now()-7*86400000).toISOString().slice(0,10);
+  const loops=(ld.rows||[]).filter(r=>r['Resolved?']==='No').sort((a,b)=>(b['Importance']||5)-(a['Importance']||5)).slice(0,4);
+  const stale=(pd.rows||[]).filter(r=>r['Status']==='Active'&&(r['Last Updated']||'')<cutoff).slice(0,3);
+  const uTasks=(td.rows||[]).filter(r=>r['Status']==='Pending'&&r['Priority']==='High').slice(0,3);
+  const inbox=(id.rows||[]).filter(r=>r['Routed?']==='No').slice(0,3);
+
+  let body='';
+  if(loops.length){
+    body+='<div class="ts-card"><h3>Open Loops -- Needing Attention</h3>';
+    loops.forEach(l=>{body+=`<div class="ti"><div class="ti-pri">${ptag(l['Priority']||'?')}</div><div class="ti-con">${(l['Topic']||'').substring(0,60)}<small>${(l["Context / What's Unresolved"]||'').substring(0,70)}</small></div><div class="ti-act"><button onclick="resolveLoop('${(l['Topic']||'').replace(/'/g,"\\'")}')">Resolve</button></div></div>`;});
+    body+='</div>';
+  }
+  if(stale.length){
+    body+='<div class="ts-card"><h3>Stale Projects -- No Update 7+ Days</h3>';
+    stale.forEach(p=>{body+=`<div class="ti"><div class="ti-pri">${ptag(p['Priority']||'?')}</div><div class="ti-con">${(p['Project']||'').substring(0,55)}<small>Next: ${(p['Next Step']||'not set').substring(0,60)}</small></div><div class="ti-act"><button onclick="goTo('projects')">View</button></div></div>`;});
+    body+='</div>';
+  }
+  if(uTasks.length){
+    body+='<div class="ts-card"><h3>High Priority Tasks</h3>';
+    uTasks.forEach(t=>{body+=`<div class="ti"><div class="ti-pri">${ptag('High')}</div><div class="ti-con">${(t['Task']||'').substring(0,60)}<small>${t['Project']||''}</small></div><div class="ti-act"><button onclick="doneTask('${(t['Task']||'').replace(/'/g,"\\'")}')">Done</button></div></div>`;});
+    body+='</div>';
+  }
+  if(inbox.length){
+    body+=`<div class="ts-card"><h3>Inbox -- ${inbox.length} Items Need Routing</h3>`;
+    inbox.forEach(i=>{body+=`<div class="ti"><div class="ti-pri" style="color:var(--muted);font-size:9px">Inbox</div><div class="ti-con">${(i['Content']||'').substring(0,75)}</div><div class="ti-act"><button onclick="routeAll()">Route All</button></div></div>`;});
+    body+='</div>';
+  }
+  if(!body)body='<div class="ts-card"><h3 style="color:var(--green)">All clear -- nothing urgent today</h3></div>';
+
+  document.getElementById('today').innerHTML='<div class="cards">'+cards+'</div>'+briefCard+oCard+ctxBtn+body;
+}
+
+async function loadOracle(){
+  const od=await api('/api/oracle');
+  const el=document.getElementById('oracle');
+  if(!od||od.count===0){el.innerHTML='<div class="sh"><span>Oracle</span></div><div class="empty">Nothing to surface today -- all memory connections look healthy.</div>';return;}
+  const typeColor={'inbox_loop_match':'var(--amber)','task_loop_block':'var(--coral)','belief_conflict':'var(--amber)','stale_project':'var(--blue)','person_missing':'var(--green)','loop_aging':'var(--coral)','orphan_task':'var(--muted)'};
+  let html=`<div class="sh"><span>Oracle -- ${od.count} Insight${od.count!==1?'s':''}</span></div>`;
+  html+='<p style="font-family:var(--sans);font-size:12px;color:var(--text-dim);margin-bottom:16px">Cross-reference engine -- read-only, never writes. Surfaces non-obvious connections across all sheets.</p>';
+  od.insights.forEach((ins,i)=>{
+    const tc=typeColor[ins.type]||'var(--muted)';
+    html+=`<div style="background:var(--surface2);border:1px solid var(--border);border-left:3px solid ${tc};padding:12px 16px;margin-bottom:8px">
+      <div style="font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:${tc};margin-bottom:5px">${i+1}. ${ins.type}</div>
+      <div style="font-size:12px;font-weight:500;margin-bottom:4px">${ins.title}</div>
+      <div style="font-size:11px;color:var(--text-dim);margin-bottom:6px">${ins.detail}</div>
+      <div style="font-size:10px;color:var(--blue)">Action: ${ins.action}</div>
+    </div>`;
+  });
+  el.innerHTML=html;
+}
+
+async function loadInbox(){
+  const d=await api('/api/sheet/inbox');
+  const rows=(d.rows||[]).filter(r=>r['Routed?']==='No');
+  let html=`<div class="sh"><span>Inbox -- Quick Capture</span></div>`;
+  html+=`<div class="ibf"><input id="ii" placeholder="Capture a thought..." onkeydown="if(event.key==='Enter')saveInbox()"/><button class="btn-p" onclick="saveInbox()">Save</button></div>`;
+  html+=tbl(rows,['Content','Captured','Importance','Source']);
+  if(rows.length)html+=`<br><button class="btn btn-ok" onclick="routeAll()">Route All (${rows.length} items)</button>`;
+  document.getElementById('inbox').innerHTML=html;
+}
+
+async function loadLoops(){
+  const d=await api('/api/sheet/open_loops');
+  const open=(d.rows||[]).filter(r=>r['Resolved?']==='No');
+  document.getElementById('loops').innerHTML='<div class="sh"><span>Open Loops (Anishtha)</span></div>'+tbl(open,['Topic',"Context / What's Unresolved",'Priority','Importance','Opened','TTL_Days']);
+}
+
+async function loadTable(sheet,cols,elId){
+  const d=await api(`/api/sheet/${sheet}`);
+  document.getElementById(elId).innerHTML='<div class="sh"><span>'+sheet+'</span></div>'+tbl(d.rows||[],cols);
+}
+
+async function loadReview(){
+  const d=await api('/api/sheet/corrections');
+  const pending=(d.rows||[]).filter(r=>r['Status']==='Pending');
+  const el=document.getElementById('review');
+  if(!pending.length){el.innerHTML='<div class="sh"><span>Review (Corrections + Conflicts)</span></div><div class="empty">Nothing pending approval.</div>';return;}
+  let html='<div class="sh"><span>Corrections Pending Approval</span></div>';
+  html+='<p style="font-family:var(--sans);font-size:12px;color:var(--text-dim);margin-bottom:14px">Your choice is Dharma-Adesh -- it always wins.</p>';
+  pending.forEach((c,i)=>{
+    html+=`<div style="background:var(--surface2);border:1px solid rgba(245,160,0,0.25);padding:13px;margin-bottom:10px">
+      <div style="font-size:10px;color:var(--amber);margin-bottom:8px">${c['Target Sheet']||'?'} -- ${c['Row Identifier']||'?'} -- ${c['Field']||'?'}</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px">
+        <div style="background:rgba(245,160,0,0.07);border:1px solid rgba(245,160,0,0.2);padding:10px"><div style="font-size:9px;color:var(--amber);margin-bottom:3px">Agent proposes</div><div style="font-size:12px">${c['Proposed Value']||'?'}</div></div>
+        <div style="background:rgba(26,161,103,0.07);border:1px solid rgba(26,161,103,0.2);padding:10px"><div style="font-size:9px;color:var(--green);margin-bottom:3px">Your version (current)</div><div style="font-size:12px;color:var(--muted)">--</div></div>
+      </div>
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-ok" onclick="revC(${i},'Approved')">Accept change</button>
+        <button class="btn btn-x" onclick="revC(${i},'Rejected')">Keep mine</button>
+      </div>
+    </div>`;
+  });
+  el.innerHTML=html;
+}
+
+async function loadTimeline(){
+  const d=await api('/api/sheet/ledger');
+  const rows=(d.rows||[]).filter(r=>r['Status']==='written').slice(-50).reverse();
+    if(!rows.length){document.getElementById('timeline').innerHTML='<div class="sh"><span>Timeline</span></div><div class="empty">No activity yet.</div>';return;}
+  let html='<div class="sh"><span>Activity Timeline</span></div><div class="tl">';
+  rows.forEach(r=>{
+    const sh=r['Sheet']||'';
+    const ts=(r['Timestamp']||'').substring(0,16).replace('T',' ');
+    const rid=r['Row Identifier']||'';
+    html+=`<div class="tli"><div class="tl-ts">${ts}</div><div class="tl-body"><div class="tl-ag">${r['Agent']||'?'} -- ${r['Operation']||'?'}</div><div>${sh.replace(/^[^\s]+\s*/,'').substring(0,40)}${rid?' -- '+rid.substring(0,40):''}</div></div></div>`;
+  });
+  html+='</div>';
+  document.getElementById('timeline').innerHTML=html;
+}
+
+async function loadSecurity(){
+  const [q,sl]=await Promise.all([api('/api/sheet/quarantine'),api('/api/sheet/security_log')]);
+  const qr=(q.rows||[]).filter(r=>r['Status']==='Quarantined');
+  let html='<div class="sh"><span>Security (Raksha)</span></div>';
+  html+=`<div style="display:flex;gap:8px;margin-bottom:14px"><button class="btn-p" onclick="scanSec()">Run Full Scan</button><button class="btn" onclick="load('security')">Refresh</button></div>`;
+  html+='<div id="scanres" style="margin-bottom:12px"></div>';
+  if(!qr.length){html+='<div class="sec-clean">No quarantined writes -- Chitrapat is clean.</div>';}
+  else{
+    html+='<div class="sh"><span>Quarantined Writes</span></div>';
+    qr.forEach(r=>{html+=`<div class="q-item"><div class="q-type">${r['Threat Level']||''} -- ${r['Threat Type']||''}</div><div style="font-size:11px;margin-bottom:6px">${(r['Threats Found']||'').substring(0,80)}</div><div style="display:flex;gap:8px"><button class="btn btn-ok" onclick="releaseQ('${r['Request ID']||''}')">Release (Dharma-Adesh)</button></div></div>`;});
+  }
+  html+='<div class="sh" style="margin-top:14px"><span>Security Log</span></div>';
+  html+=tbl((sl.rows||[]).slice(-15).reverse(),['Timestamp','Agent','Sheet','Threat Level','Status']);
+  document.getElementById('security').innerHTML=html;
+}
+
+async function loadHealth(){
+  const h=await api('/api/health');
+  const items=[
+    {k:'Status',v:h.status,ok:h.status==='healthy'},
+    {k:'Chitragupta',v:h.chitragupta_alive?'alive':'silent',ok:h.chitragupta_alive},
+    {k:'VidyaKosha',v:h.vidyakosha,ok:h.vidyakosha==='available'},
+    {k:'File Size',v:(h.chitrapat_size_kb||0)+' KB',ok:true},
+    {k:'Open Loops',v:h.open_loops||0,ok:(h.open_loops||0)<20},
+    {k:'Inbox Pending',v:h.inbox_pending||0,ok:(h.inbox_pending||0)===0},
+    {k:'Corrections',v:h.corrections_pending||0,ok:(h.corrections_pending||0)===0},
+    {k:'Stale Projects',v:h.stale_projects||0,ok:(h.stale_projects||0)===0},
+  ];
+  let html='<div class="sh"><span>System Health</span></div><div class="hgrid">';
+  html+=items.map(i=>`<div class="hi"><span class="hi-k">${i.k}</span><span class="hi-v ${i.ok?'ok':'warn'}">${i.v}</span></div>`).join('');
+  if(h.rows){html+='</div><div class="sh" style="margin-top:14px"><span>Row Counts</span></div><div class="hgrid">';html+=Object.entries(h.rows).map(([s,n])=>{const clean=stripEmoji(s);return`<div class="hi"><span class="hi-k" style="font-size:9px;display:inline-flex;align-items:center;gap:6px">${sheetIcon(clean)}<span>${clean}</span></span><span class="hi-v">${n}</span></div>`;}).join('');}
+  html+='</div>';
+  document.getElementById('health').innerHTML=html;
+}
+
+async function loadGateway(){
+  const g = await api('/api/gateway/stats');
+  let html = '<div class="sh"><span>Memory Gateway Proxy (:7332)</span><span class="sec-meta">v1.0.0 Prana Engine</span></div>';
+  const online = g && g.status === 'online';
+  html += `<div class="hgrid">
+    <div class="hi"><span class="hi-k">Status</span><span class="hi-v ${online ? 'ok' : 'warn'}">${online ? 'ONLINE' : 'STANDBY'}</span></div>
+    <div class="hi"><span class="hi-k">Port</span><span class="hi-v ok">${g.port || 7332}</span></div>
+    <div class="hi"><span class="hi-k">JIT Centroid Routing</span><span class="hi-v ok">&lt; 3ms</span></div>
+    <div class="hi"><span class="hi-k">Default Budget</span><span class="hi-v">${g.default_budget || 512} tokens</span></div>
+    <div class="hi"><span class="hi-k">Passive Harvesting</span><span class="hi-v ok">ACTIVE</span></div>
+    <div class="hi"><span class="hi-k">Upstream Endpoint</span><span class="hi-v" style="font-size:10px">${g.upstream || 'https://api.openai.com/v1'}</span></div>
+  </div>`;
+  html += `<div class="sh" style="margin-top:16px"><span>Transparent AI Client Configuration</span></div>
+  <div style="background:var(--surface2);border:1px solid var(--border);padding:14px;font-size:11px;line-height:1.7;">
+    <div>Point any OpenAI-compatible AI client or CLI (Cursor, Claude Code, Aider, OpenCodeInterpreter) to:</div>
+    <div style="color:var(--amber);margin:6px 0;font-weight:600;font-family:var(--mono);">OPENAI_BASE_URL="http://127.0.0.1:${g.port || 7332}/v1"</div>
+    <div style="color:var(--text-dim);font-size:10px;">OpenYantra intercepts requests, extracts prompt embeddings, dynamically injects relevant beliefs, loops, and projects, and passively captures decisions.</div>
+  </div>`;
+  document.getElementById('gateway').innerHTML = html;
+}
+
+async function loadAnchors(){
+  const a = await api('/api/anchors/list');
+  let html = '<div class="sh"><span>Code-Level Semantic Anchors (@yantra)</span><span class="sec-meta">v1.0.0 Sutra-Baddha</span></div>';
+  html += `<div class="hgrid">
+    <div class="hi"><span class="hi-k">Scanned Files</span><span class="hi-v">${a.scanned_files || 0}</span></div>
+    <div class="hi"><span class="hi-k">Scanned Lines</span><span class="hi-v">${a.scanned_lines || 0}</span></div>
+    <div class="hi"><span class="hi-k">Total Anchors</span><span class="hi-v ok">${a.total_anchors || 0}</span></div>
+    <div class="hi"><span class="hi-k">Linked</span><span class="hi-v ok">${a.linked_count || 0}</span></div>
+    <div class="hi"><span class="hi-k">Orphans</span><span class="hi-v ${a.orphan_count ? 'warn' : 'ok'}">${a.orphan_count || 0}</span></div>
+    <div class="hi"><span class="hi-k">Superseded</span><span class="hi-v ${a.superseded_count ? 'warn' : 'ok'}">${a.superseded_count || 0}</span></div>
+  </div>`;
+  html += '<div class="sh" style="margin-top:16px"><span>Discovered Living Anchors</span></div>';
+  const rows = (a.anchors || []).map(item => ({
+    'File': `${item.file_path}:${item.line_number}`,
+    'Kind': item.kind || item.directive || 'anchor',
+    'Identifier': item.identifier || item.memory_id || '',
+    'Status': item.status || 'active',
+    'Enclosing Scope': item.enclosing_symbol || item.raw_line || ''
+  }));
+  html += tbl(rows, ['File', 'Kind', 'Identifier', 'Status', 'Enclosing Scope']);
+  document.getElementById('anchors').innerHTML = html;
+}
+
+async function loadDrift(){
+  const d = await api('/api/drift/status');
+  let html = '<div class="sh"><span>Cognitive Drift Engine (Nidra-Vichara)</span><span class="sec-meta">v1.0.0 Drift Matrix</span></div>';
+  const scorePercent = Math.round((d.drift_score || 0) * 100);
+  const scoreColor = scorePercent > 50 ? 'alert' : (scorePercent > 20 ? 'warn' : 'ok');
+  html += `<div class="hgrid">
+    <div class="hi"><span class="hi-k">Drift Divergence</span><span class="hi-v ${scoreColor}">${scorePercent}%</span></div>
+    <div class="hi"><span class="hi-k">Contradictions</span><span class="hi-v ${d.total_contradictions ? 'alert' : 'ok'}">${d.total_contradictions || 0}</span></div>
+    <div class="hi"><span class="hi-k">Scanned Beliefs</span><span class="hi-v">${d.scanned_beliefs || 0}</span></div>
+    <div class="hi"><span class="hi-k">Scanned Tasks</span><span class="hi-v">${d.scanned_tasks || 0}</span></div>
+    <div class="hi"><span class="hi-k">Scanned Anchors</span><span class="hi-v">${d.scanned_anchors || 0}</span></div>
+  </div>`;
+  if(d.contradictions && d.contradictions.length){
+    html += '<div class="sh" style="margin-top:16px"><span>Active Contradictions Matrix</span></div>';
+    d.contradictions.forEach((c, idx) => {
+      html += `<div class="q-item" style="border-left:3px solid var(--coral);margin-bottom:8px;">
+        <div class="q-type" style="color:var(--coral)">[${c.severity || 'HIGH'}] ${c.contradiction_type || 'Belief Conflict'}</div>
+        <div style="font-size:11px;margin:4px 0;"><b>A:</b> ${c.item_a_summary || c.item_a || ''}</div>
+        <div style="font-size:11px;margin:4px 0;"><b>B:</b> ${c.item_b_summary || c.item_b || ''}</div>
+        <div style="font-size:10px;color:var(--text-dim);margin-bottom:6px;">${c.explanation || ''}</div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-ok" onclick="resolveDrift(${idx}, 'accept_a')">Accept A (Supersede B)</button>
+          <button class="btn btn-p" onclick="resolveDrift(${idx}, 'accept_b')">Accept B (Supersede A)</button>
+        </div>
+      </div>`;
+    });
+  } else {
+    html += '<div class="sec-clean" style="margin-top:14px">No cognitive drift detected. Knowledge graph & codebase are in full alignment.</div>';
+  }
+  document.getElementById('drift').innerHTML = html;
+}
+
+async function resolveDrift(index, action){
+  await api('/api/drift/resolve', { method:'POST', body: JSON.stringify({ index, action }) });
+  showToast('Contradiction resolved');
+  loadDrift();
+}
+
+async function loadMesh(){
+  const m = await api('/api/mesh/status');
+  let html = '<div class="sh"><span>Team Memory Mesh & Soul Matrix Swarm</span><span class="sec-meta">v1.0.0 Mandala</span></div>';
+  html += `<div class="hgrid">
+    <div class="hi"><span class="hi-k">Mesh Status</span><span class="hi-v ${m.mesh_enabled ? 'ok' : 'warn'}">${m.mesh_enabled ? 'ACTIVE' : 'INITIALIZED'}</span></div>
+    <div class="hi"><span class="hi-k">Active Soul Persona</span><span class="hi-v ok">@${m.active_role || 'architect'}</span></div>
+    <div class="hi" style="min-width:0;gap:10px"><span class="hi-k" style="flex:none">Storage Root</span><span class="hi-v" style="font-size:9px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0" title="${m.mesh_dir || ''}">${m.mesh_dir || ''}</span></div>
+  </div>`;
+  html += `<div style="display:flex;gap:8px;margin:14px 0"><button class="btn-p" onclick="syncMesh()">Sync Mesh (Git Pull/Merge/Push)</button></div>`;
+  html += '<div class="sh" style="margin-top:16px"><span>Soul Matrix Personas & Working Memory Partitions</span></div>';
+  html += '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px">';
+  (m.roles || []).forEach(r => {
+    const isAct = r.is_active;
+    html += `<div style="background:var(--surface2);border:1px solid var(--border);border-left:${isAct ? '3px solid var(--amber)' : '1px solid var(--border)'};padding:14px 16px;cursor:pointer;display:flex;flex-direction:column;gap:8px;min-width:0" onclick="switchSoulRole('${r.name}')">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+        <span class="hi-k" style="color:var(--text);font-size:11px;font-weight:500">${r.tag} <span style="color:var(--muted);font-weight:400">(${r.title})</span></span>
+        <span class="hi-v ${isAct ? 'ok' : ''}" style="font-size:10px;letter-spacing:0.08em;flex:none">${isAct ? 'ACTIVE' : 'SWITCH'}</span>
+      </div>
+      <div style="font-size:11px;color:var(--text-dim);line-height:1.5">${r.description}</div>
+      <div style="font-size:10px;color:var(--amber);margin-top:auto;padding-top:4px;border-top:1px solid var(--border)">Loops: ${r.open_loops_count || 0} &middot; Tasks: ${r.tasks_count || 0}</div>
+    </div>`;
+  });
+  html += '</div>';
+  document.getElementById('mesh').innerHTML = html;
+}
+
+async function syncMesh(){
+  const res = await api('/api/mesh/sync', { method: 'POST' });
+  showToast(`Mesh synced: +${res.imported_records||0} imported, +${res.exported_records||0} exported`);
+  loadMesh();
+}
+
+async function switchSoulRole(role){
+  await api('/api/soul/role', { method: 'POST', body: JSON.stringify({ role }) });
+  showToast(`Switched persona to @${role}`);
+  loadMesh();
+}
+
+/* Actions */
+function goTo(name){
+  const tabAliases = {
+    'openloops': 'loops',
+    'open_loops': 'loops',
+    'corrections': 'review',
+    'staleprojects': 'projects',
+    'stale_projects': 'projects',
+    'graph': 'cognitive_graph',
+    'memories': 'cognitive_memories',
+    'hierarchy': 'cognitive_hierarchy',
+    'settings': 'config_settings',
+    'compile': 'context_compile',
+    'proxy': 'gateway',
+    'code': 'anchors',
+    'contradictions': 'drift',
+    'soul': 'mesh',
+  };
+  const target = tabAliases[name] || name;
+  const tabs=['today','inbox','loops','projects','oracle','review','timeline','security','ledger','health','cognitive_memories','cognitive_hierarchy','cognitive_graph','context_compile','gateway','anchors','drift','mesh','config_settings'];
+  const idx=tabs.indexOf(target);
+  if(idx>=0)go(target,document.querySelectorAll('.ntab')[idx]);
+}
+
+async function saveInbox(){
+  const el=document.getElementById('ii');const t=el.value.trim();if(!t)return;
+  const r=await api('/api/inbox',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:t})});
+  if(r.status==='written'){toast('Captured to Inbox');el.value='';await loadInbox();}else toast(r.reason||r.status,false);
+}
+
+async function routeAll(){
+  const r=await api('/api/inbox/route',{method:'POST'});
+  toast(`Routed ${r.routed||0} items`);await loadInbox();if(cur==='today')await loadToday();
+}
+
+async function resolveLoop(topic){
+  const r=await api(`/api/loops/${encodeURIComponent(topic)}/resolve`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({resolution:'Resolved via Today view'})});
+  toast(r.status==='written'?'Loop resolved':'Status: '+r.status);await loadToday();if(cur==='loops')await loadLoops();
+}
+
+async function doneTask(task){
+  const r=await api('/api/tasks/complete',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({task})});
+  toast(r.status==='written'?'Task marked done':'Status: '+r.status);if(cur==='today')await loadToday();
+}
+
+async function revC(idx,decision){
+  await api('/api/corrections/review',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({index:idx,decision})});
+  toast(decision==='Approved'?'Change applied':'Your version kept');await loadReview();
+}
+
+async function scanSec(){
+  const el=document.getElementById('scanres');el.innerHTML='<span style="color:var(--muted)">Scanning...</span>';
+  const r=await api('/api/security/scan',{method:'POST'});
+  const t=r.total_findings||0;
+  const col=t===0?'var(--green)':(r.confirmed||0)>0?'var(--coral)':'var(--amber)';
+  el.innerHTML=`<div style="color:${col};padding:9px;border:1px solid ${col};font-size:11px">${t===0?'Clean -- no threats detected':`${t} findings: ${r.critical||0} critical, ${r.confirmed||0} confirmed, ${r.suspicious||0} suspicious`}</div>`;
+  await loadSecurity();
+}
+
+async function releaseQ(id){
+  const r=await api('/api/security/quarantine/release',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({request_id:id})});
+  toast(r.status==='released'?'Released':'Status: '+r.status);await loadSecurity();
+}
+
+async function copyCtx(){
+  const r=await api('/api/context/copy',{method:'POST'});
+  if(r.markdown){try{await navigator.clipboard.writeText(r.markdown);toast('Context copied to clipboard');}catch(e){toast('Context ready (clipboard unavailable)',false);}}
+}
+
+/* Float capture */
+function floatToggle(){const f=document.getElementById('fform');f.classList.toggle('open');if(f.classList.contains('open'))setTimeout(()=>document.getElementById('finput').focus(),80);}
+function floatClose(){document.getElementById('fform').classList.remove('open');}
+async function floatSave(){
+  const el=document.getElementById('finput');const t=el.value.trim();if(!t)return;
+  const r=await api('/api/inbox',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:t})});
+  if(r.status==='written'){toast('Captured');el.value='';floatClose();}else toast('Failed',false);
+}
+
+/* Keyboard shortcuts */
+document.addEventListener('keydown',e=>{
+  if(document.activeElement.tagName==='INPUT'||document.activeElement.tagName==='TEXTAREA')return;
+  if(e.key==='i')floatToggle();
+  if(e.key==='Escape')floatClose();
+});
+
+/* Configuration & Settings & MCP Clients */
+const mcpClients = {
+  "claude_desktop": {
+    name: "Claude Desktop",
+    instructions: "Add this configuration to your local Claude Desktop config file.",
+    file_path: "~/Library/Application Support/Claude/claude_desktop_config.json",
+    format: "json",
+    template: (paths) => JSON.stringify({
+      "mcpServers": {
+        "oyantra": {
+          "command": paths.python_executable,
+          "args": [paths.mcp_script_path, "--file", paths.chitrapat_path]
+        }
+      }
+    }, null, 2)
+  },
+  "cursor": {
+    name: "Cursor",
+    instructions: "Navigate to **Cursor Settings -> Features -> MCP**. Click **+ Add New MCP Server**. Fill in the fields:",
+    fields: [
+      { label: "Name", value: "OpenYantra" },
+      { label: "Type", value: "stdio" },
+      { label: "Command", value: (paths) => paths.python_executable },
+      { label: "Arguments", value: (paths) => `"${paths.mcp_script_path}" --file "${paths.chitrapat_path}"` }
+    ]
+  },
+  "zed": {
+    name: "Zed Editor",
+    instructions: "Open your Zed settings (~/.config/zed/settings.json) and add the following config inside the root object:",
+    file_path: "~/.config/zed/settings.json",
+    format: "json",
+    template: (paths) => JSON.stringify({
+      "mcp": {
+        "servers": {
+          "oyantra": {
+            "command": paths.python_executable,
+            "args": [paths.mcp_script_path, "--file", paths.chitrapat_path]
+          }
+        }
+      }
+    }, null, 2)
+  },
+  "windsurf": {
+    name: "Windsurf IDE",
+    instructions: "Add the following configuration block to your Windsurf MCP settings file:",
+    file_path: "~/.codeium/windsurf/mcp_config.json",
+    format: "json",
+    template: (paths) => JSON.stringify({
+      "mcpServers": {
+        "oyantra": {
+          "command": paths.python_executable,
+          "args": [paths.mcp_script_path, "--file", paths.chitrapat_path]
+        }
+      }
+    }, null, 2)
+  },
+  "cline": {
+    name: "Cline (VS Code)",
+    instructions: "Cline loads MCP servers from a settings file. Put this content in the Cline MCP settings file:",
+    file_path: "~/Library/Application Support/Code/User/globalStorage/saoudrizwan.claude-dev/settings/cline_mcp_settings.json",
+    format: "json",
+    template: (paths) => JSON.stringify({
+      "mcpServers": {
+        "oyantra": {
+          "command": paths.python_executable,
+          "args": [paths.mcp_script_path, "--file", paths.chitrapat_path],
+          "disabled": false
+        }
+      }
+    }, null, 2)
+  },
+  "roo_code": {
+    name: "Roo Code (VS Code)",
+    instructions: "Put this content in the Roo Code MCP settings file:",
+    file_path: "~/Library/Application Support/Code/User/globalStorage/rooveterinaryinc.roo-cline/settings/cline_mcp_settings.json",
+    format: "json",
+    template: (paths) => JSON.stringify({
+      "mcpServers": {
+        "oyantra": {
+          "command": paths.python_executable,
+          "args": [paths.mcp_script_path, "--file", paths.chitrapat_path],
+          "disabled": false
+        }
+      }
+    }, null, 2)
+  },
+  "continue": {
+    name: "Continue (VS Code & JetBrains)",
+    instructions: "Open your Continue config (~/.continue/config.json) and add the server to your `contextProviders` or `experimental.mcp` section:",
+    file_path: "~/.continue/config.json",
+    format: "json",
+    template: (paths) => JSON.stringify({
+      "experimental": {
+        "modelContextProtocol": [
+          {
+            "name": "oyantra",
+            "command": paths.python_executable,
+            "args": [paths.mcp_script_path, "--file", paths.chitrapat_path]
+          }
+        ]
+      }
+    }, null, 2)
+  },
+  "goose": {
+    name: "Goose (Block)",
+    instructions: "Add the MCP server to Goose using the CLI:",
+    format: "bash",
+    template: (paths) => `goose mcp register oyantra ${paths.python_executable} "${paths.mcp_script_path}" --file "${paths.chitrapat_path}"`
+  },
+  "boltai": {
+    name: "BoltAI",
+    instructions: "Open BoltAI **Preferences -> MCP Servers**. Click **Add Server** and set:",
+    fields: [
+      { label: "Name", value: "OpenYantra" },
+      { label: "Connection Type", value: "Stdio (Command)" },
+      { label: "Command / Path", value: (paths) => paths.python_executable },
+      { label: "Arguments", value: (paths) => `"${paths.mcp_script_path}" --file "${paths.chitrapat_path}"` }
+    ]
+  },
+  "claude_code": {
+    name: "Claude Code",
+    instructions: "Run this command inside your terminal to add the OpenYantra MCP server to Claude Code:",
+    format: "bash",
+    template: (paths) => `claude mcp add oyantra ${paths.python_executable} "${paths.mcp_script_path}" --file "${paths.chitrapat_path}"`
+  },
+  "chatframe": {
+    name: "ChatFrame",
+    instructions: "In ChatFrame, open **Settings -> MCP**, add a new server with command and arguments:",
+    fields: [
+      { label: "Name", value: "OpenYantra" },
+      { label: "Command", value: (paths) => paths.python_executable },
+      { label: "Arguments", value: (paths) => `"${paths.mcp_script_path}" --file "${paths.chitrapat_path}"` }
+    ]
+  },
+  "glama": {
+    name: "Glama",
+    instructions: "Glama uses local MCP connections via the Glama Gateway. Run this gateway command locally to bridge it:",
+    format: "bash",
+    template: (paths) => `glama-gateway --server-name oyantra -- ${paths.python_executable} "${paths.mcp_script_path}" --file "${paths.chitrapat_path}"`
+  },
+  "postman": {
+    name: "Postman",
+    instructions: "Configure the Postman Agent for MCP testing. Set up a Stdio Client execution task in Postman pointing to:",
+    fields: [
+      { label: "Command", value: (paths) => paths.python_executable },
+      { label: "Args", value: (paths) => `["${paths.mcp_script_path}", "--file", "${paths.chitrapat_path}"]` }
+    ]
+  },
+  "genkit": {
+    name: "Firebase Genkit",
+    instructions: "In your Node.js/TypeScript Genkit project, install `genkitx-mcp` and load the stdio server config:",
+    format: "javascript",
+    template: (paths) => `import { mcpClient } from 'genkitx-mcp';\n\nconst oyantraClient = mcpClient({\n  name: 'oyantra',\n  command: '${paths.python_executable}',\n  args: ['${paths.mcp_script_path}', '--file', '${paths.chitrapat_path}'],\n});`
+  },
+  "emacs": {
+    name: "Emacs (emacs-mcp)",
+    instructions: "Add this configuration to your Emacs init file (`init.el`):",
+    format: "elisp",
+    template: (paths) => `(use-package mcp\n  :config\n  (mcp-register-server 'oyantra\n                       :command '("${paths.python_executable}" "${paths.mcp_script_path}" "--file" "${paths.chitrapat_path}")))`
+  },
+  "openclaw": {
+    name: "OpenClaw",
+    instructions: "OpenClaw interfaces natively with OpenYantra through plugins. Configure this MCP server in `config.yaml`:",
+    format: "yaml",
+    template: (paths) => `mcp_servers:\n  oyantra:\n    command: "${paths.python_executable}"\n    args:\n      - "${paths.mcp_script_path}"\n      - "--file"\n      - "${paths.chitrapat_path}"`
+  },
+  "hermes": {
+    name: "Hermes Agent",
+    instructions: "Define OpenYantra as a local tool provider inside your Hermes configuration files:",
+    format: "yaml",
+    template: (paths) => `tools:\n  - type: mcp\n    name: oyantra\n    command: "${paths.python_executable}"\n    args: ["${paths.mcp_script_path}", "--file", "${paths.chitrapat_path}"]`
+  },
+  "five_ire": {
+    name: "5ire",
+    instructions: "In the 5ire Desktop application settings, configure the custom tools provider path:",
+    fields: [
+      { label: "Provider Type", value: "stdio" },
+      { label: "Exec Path", value: (paths) => paths.python_executable },
+      { label: "Args List", value: (paths) => `["${paths.mcp_script_path}", "--file", "${paths.chitrapat_path}"]` }
+    ]
+  },
+  "aiql_tuui": {
+    name: "AIQL TUUI",
+    instructions: "In AIQL TUUI's local settings, add the following MCP tool registration:",
+    format: "json",
+    template: (paths) => JSON.stringify({
+      "name": "oyantra",
+      "command": paths.python_executable,
+      "args": [paths.mcp_script_path, "--file", paths.chitrapat_path]
+    }, null, 2)
+  },
+  "gemini_spark": {
+    name: "Google Gemini Spark",
+    instructions: "Gemini Spark communicates with local networks via secure tunnels. To connect it:\n1. Expose your local MCP server over HTTP using a bridge like `mcp-bridge` or `ngrok`.\n2. In your Google Cloud/Vertex AI Console, create a new Tool/Extension for your Gemini Spark agent using the tunnel endpoint.",
+    format: "bash",
+    template: (paths) => `# Run mcp-bridge to convert stdio to an HTTP server:\nnpm install -g @modelcontextprotocol/mcp-bridge\nmcp-bridge --command "${paths.python_executable}" --args "${paths.mcp_script_path},--file,${paths.chitrapat_path}" --port 8000\n\n# Then use ngrok to create a secure tunnel:\nngrok http 8000`
+  }
+};
+
+function renderMcpClientConfig() {
+  const select = document.getElementById('mcp-app-selector');
+  if (!select) return;
+  const key = select.value;
+  const client = mcpClients[key];
+  if (!client) return;
+
+  const paths = window.resolvedMcpPaths || {
+    python_executable: "/usr/bin/python3",
+    mcp_script_path: "/Users/revanthlevaka/oyantra/cognitive_mcp.py",
+    chitrapat_path: "/Users/revanthlevaka/oyantra/chitrapat.ods"
+  };
+
+  const instrContainer = document.getElementById('mcp-instructions-container');
+  if (instrContainer) {
+    instrContainer.innerHTML = client.instructions;
+  }
+
+  const pathContainer = document.getElementById('mcp-file-path-container');
+  const pathCode = document.getElementById('mcp-file-path');
+  if (pathContainer && pathCode) {
+    if (client.file_path) {
+      pathCode.textContent = client.file_path;
+      pathContainer.style.display = 'block';
+    } else {
+      pathContainer.style.display = 'none';
+    }
+  }
+
+  const codeBlock = document.getElementById('mcp-code-block');
+  if (codeBlock) {
+    if (client.template) {
+      codeBlock.textContent = client.template(paths);
+    } else if (client.fields) {
+      const renderedFields = client.fields.map(f => {
+        const val = typeof f.value === 'function' ? f.value(paths) : f.value;
+        return `${f.label}:\n${val}`;
+      }).join('\n\n');
+      codeBlock.textContent = renderedFields;
+    }
+  }
+}
+
+function copyMcpConfig() {
+  const codeBlock = document.getElementById('mcp-code-block');
+  if (!codeBlock) return;
+  navigator.clipboard.writeText(codeBlock.textContent).then(() => {
+    toast('MCP configuration copied to clipboard');
+  }).catch(err => {
+    console.error('Failed to copy text: ', err);
+    toast('Failed to copy config', false);
+  });
+}
+
+let currentSettings = {};
+
+async function loadConfigSettings() {
+  let settings = {
+    fontSize: '13px',
+    aiProvider: 'local',
+    aiModelName: 'llama3',
+    localEndpoint: 'http://localhost:11434/v1',
+    openaiKey: '',
+    anthropicKey: '',
+    geminiKey: '',
+    oauthClientId: '',
+    oauthClientSecret: '',
+    embedder: 'auto'
+  };
+  try {
+    const s = await api('/api/settings');
+    if (s && !s.error) {
+      settings = s;
+    }
+  } catch (err) {
+    console.error('Failed to load settings from API:', err);
+  }
+  
+  currentSettings = settings;
+
+  // Load MCP Config Paths
+  try {
+    const mcpConf = await api('/api/mcp-config');
+    if (mcpConf && !mcpConf.error) {
+      window.resolvedMcpPaths = mcpConf;
+    }
+  } catch (err) {
+    console.error('Failed to load MCP config:', err);
+  }
+
+  const pane = document.getElementById('config_settings');
+  if (pane) {
+    pane.innerHTML = `
+      <div class="sh"><span>System Configuration & Settings</span></div>
+      <div style="max-width:600px;background:var(--surface2);border:1px solid var(--border);padding:20px;margin-bottom:20px;">
+        <div style="font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--amber);margin-bottom:15px;">Interface Customization</div>
+        
+        <div style="margin-bottom:15px;">
+          <label style="display:block;font-size:9px;color:var(--muted);margin-bottom:4px;text-transform:uppercase;">UI Base Font Size</label>
+          <select id="cfg-fontSize" style="width:100%;background:var(--surface);border:1px solid var(--border2);color:var(--text);padding:8px;font-family:var(--mono);font-size:11px;outline:none;">
+            <option value="11px" ${settings.fontSize==='11px'?'selected':''}>11px (Compact)</option>
+            <option value="12px" ${settings.fontSize==='12px'?'selected':''}>12px (Small)</option>
+            <option value="13px" ${settings.fontSize==='13px'?'selected':''}>13px (Default)</option>
+            <option value="14px" ${settings.fontSize==='14px'?'selected':''}>14px (Medium)</option>
+            <option value="15px" ${settings.fontSize==='15px'?'selected':''}>15px (Large)</option>
+            <option value="16px" ${settings.fontSize==='16px'?'selected':''}>16px (Extra Large)</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="max-width:600px;background:var(--surface2);border:1px solid var(--border);padding:20px;margin-bottom:20px;">
+        <div style="font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--indigo);margin-bottom:15px;">Cognitive Memory & Embeddings</div>
+        <div style="margin-bottom:15px;">
+          <label style="display:block;font-size:9px;color:var(--muted);margin-bottom:4px;text-transform:uppercase;">Dense Embeddings Model (VidyaKosha)</label>
+          <select id="cfg-embedder" style="width:100%;background:var(--surface);border:1px solid var(--border2);color:var(--text);padding:8px;font-family:var(--mono);font-size:11px;outline:none;">
+            <option value="auto" ${settings.embedder==='auto'?'selected':''}>Auto (sentence-transformers if installed, else BM25)</option>
+            <option value="sentence-transformers" ${settings.embedder==='sentence-transformers'?'selected':''}>Force Dense (sentence-transformers)</option>
+            <option value="bm25" ${settings.embedder==='bm25'?'selected':''}>Force Sparse (BM25 Only)</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="max-width:600px;background:var(--surface2);border:1px solid var(--border);padding:20px;margin-bottom:20px;">
+        <div style="font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--blue);margin-bottom:15px;">Chitragupta Agent -- AI Model Configuration</div>
+        
+        <div style="margin-bottom:15px;">
+          <label style="display:block;font-size:9px;color:var(--muted);margin-bottom:4px;text-transform:uppercase;">AI Model Provider</label>
+          <select id="cfg-aiProvider" style="width:100%;background:var(--surface);border:1px solid var(--border2);color:var(--text);padding:8px;font-family:var(--mono);font-size:11px;outline:none;" onchange="toggleProviderFields()">
+            <option value="local" ${settings.aiProvider==='local'?'selected':''}>Local Model / Ollama (Offline)</option>
+            <option value="openai" ${settings.aiProvider==='openai'?'selected':''}>OpenAI (Cloud)</option>
+            <option value="anthropic" ${settings.aiProvider==='anthropic'?'selected':''}>Anthropic (Cloud)</option>
+            <option value="gemini" ${settings.aiProvider==='gemini'?'selected':''}>Google Gemini (Cloud)</option>
+          </select>
+        </div>
+
+        <div id="div-local" style="margin-bottom:15px; display: ${settings.aiProvider==='local'?'block':'none'};">
+          <label style="display:block;font-size:9px;color:var(--muted);margin-bottom:4px;text-transform:uppercase;">Local API Endpoint</label>
+          <input id="cfg-localEndpoint" type="text" style="width:100%;background:var(--surface);border:1px solid var(--border2);color:var(--text);padding:8px;font-family:var(--mono);font-size:11px;outline:none;" placeholder="e.g. http://localhost:11434/v1" value="${settings.localEndpoint || ''}">
+        </div>
+
+        <div style="margin-bottom:15px;">
+          <label style="display:block;font-size:9px;color:var(--muted);margin-bottom:4px;text-transform:uppercase;">Model Name</label>
+          <input id="cfg-aiModelName" type="text" style="width:100%;background:var(--surface);border:1px solid var(--border2);color:var(--text);padding:8px;font-family:var(--mono);font-size:11px;outline:none;" placeholder="e.g. llama3, gpt-4o, claude-3-5-sonnet" value="${settings.aiModelName || ''}">
+        </div>
+      </div>
+
+      <div style="max-width:600px;background:var(--surface2);border:1px solid var(--border);padding:20px;margin-bottom:20px;">
+        <div style="font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--coral);margin-bottom:15px;">API Keys & Credentials</div>
+        
+        <div style="margin-bottom:15px;">
+          <label style="display:block;font-size:9px;color:var(--muted);margin-bottom:4px;text-transform:uppercase;">OpenAI API Key</label>
+          <input id="cfg-openaiKey" type="password" style="width:100%;background:var(--surface);border:1px solid var(--border2);color:var(--text);padding:8px;font-family:var(--mono);font-size:11px;outline:none;" placeholder="sk-..." value="${settings.openaiKey || ''}">
+        </div>
+
+        <div style="margin-bottom:15px;">
+          <label style="display:block;font-size:9px;color:var(--muted);margin-bottom:4px;text-transform:uppercase;">Anthropic API Key</label>
+          <input id="cfg-anthropicKey" type="password" style="width:100%;background:var(--surface);border:1px solid var(--border2);color:var(--text);padding:8px;font-family:var(--mono);font-size:11px;outline:none;" placeholder="sk-ant-..." value="${settings.anthropicKey || ''}">
+        </div>
+
+        <div style="margin-bottom:15px;">
+          <label style="display:block;font-size:9px;color:var(--muted);margin-bottom:4px;text-transform:uppercase;">Gemini API Key</label>
+          <input id="cfg-geminiKey" type="password" style="width:100%;background:var(--surface);border:1px solid var(--border2);color:var(--text);padding:8px;font-family:var(--mono);font-size:11px;outline:none;" placeholder="AIzaSy..." value="${settings.geminiKey || ''}">
+        </div>
+      </div>
+
+      <div style="max-width:600px;background:var(--surface2);border:1px solid var(--border);padding:20px;margin-bottom:20px;">
+        <div style="font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--indigo);margin-bottom:15px;">OAuth Authorization (Optional)</div>
+        
+        <div style="margin-bottom:15px;">
+          <label style="display:block;font-size:9px;color:var(--muted);margin-bottom:4px;text-transform:uppercase;">OAuth Client ID</label>
+          <input id="cfg-oauthClientId" type="text" style="width:100%;background:var(--surface);border:1px solid var(--border2);color:var(--text);padding:8px;font-family:var(--mono);font-size:11px;outline:none;" placeholder="Client ID" value="${settings.oauthClientId || ''}">
+        </div>
+
+        <div style="margin-bottom:15px;">
+          <label style="display:block;font-size:9px;color:var(--muted);margin-bottom:4px;text-transform:uppercase;">OAuth Client Secret</label>
+          <input id="cfg-oauthClientSecret" type="password" style="width:100%;background:var(--surface);border:1px solid var(--border2);color:var(--text);padding:8px;font-family:var(--mono);font-size:11px;outline:none;" placeholder="Client Secret" value="${settings.oauthClientSecret || ''}">
+        </div>
+
+        <div style="margin-bottom:5px;">
+          <label style="display:block;font-size:9px;color:var(--muted);margin-bottom:4px;text-transform:uppercase;">Redirect URI</label>
+          <input type="text" readonly style="width:100%;background:var(--surface3);border:1px solid var(--border);color:var(--muted);padding:8px;font-family:var(--mono);font-size:10px;outline:none;cursor:not-allowed;" value="http://localhost:7331/oauth/callback">
+        </div>
+      </div>
+
+      <div style="max-width:600px;background:var(--surface2);border:1px solid var(--border);padding:20px;margin-bottom:20px;">
+        <div style="font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--amber);margin-bottom:15px;">Security & Passkeys</div>
+        <p style="font-size:11px;color:var(--muted);margin-bottom:15px;line-height:1.5;">
+          Protect your AI memory database with Apple, Google, or hardware passkeys. Once registered, OpenYantra will require verification to load.
+        </p>
+        <div id="passkeys-list" style="margin-bottom:15px;"></div>
+        <button class="btn-p" onclick="registerPasskey()" style="font-size:10px;padding:6px 12px;font-family:var(--mono);">Register New Passkey</button>
+      </div>
+
+      <div style="max-width:600px;display:flex;gap:10px;margin-bottom:30px;">
+        <button class="btn-p" onclick="saveSettings()" style="flex:1;">Save Configuration</button>
+        <button class="btn" onclick="loadConfigSettings()">Reset Fields</button>
+      </div>
+
+      <div style="max-width:600px;background:var(--surface2);border:1px solid var(--border);padding:20px;margin-bottom:20px;">
+        <div style="font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--amber);margin-bottom:15px;">Local MCP Server Connection</div>
+        <p style="font-size:11px;color:var(--muted);margin-bottom:15px;line-height:1.5;">
+          Connect your OpenYantra system locally to any AI client or IDE that supports the Model Context Protocol (MCP).
+        </p>
+
+        <div style="margin-bottom:15px;">
+          <label style="display:block;font-size:9px;color:var(--muted);margin-bottom:4px;text-transform:uppercase;">Select AI Client App / IDE</label>
+          <select id="mcp-app-selector" onchange="renderMcpClientConfig()" style="width:100%;background:var(--surface);border:1px solid var(--border2);color:var(--text);padding:8px;font-family:var(--mono);font-size:11px;outline:none;">
+            <!-- Options populated dynamically -->
+          </select>
+        </div>
+
+        <div id="mcp-instructions-container" style="font-size:11px;color:var(--text);margin-bottom:12px;line-height:1.5;"></div>
+        
+        <div id="mcp-file-path-container" style="display:none;margin-bottom:10px;">
+          <div style="font-size:9px;color:var(--muted);text-transform:uppercase;margin-bottom:4px;">Configuration File Path</div>
+          <code id="mcp-file-path" style="background:var(--surface3);padding:4px 8px;font-family:var(--mono);font-size:10px;color:var(--amber);border:1px solid var(--border);display:block;word-break:break-all;"></code>
+        </div>
+
+        <div style="font-size:9px;color:var(--muted);text-transform:uppercase;margin-bottom:4px;">Connection Command / Configuration Block</div>
+        <pre id="mcp-code-block" style="background:var(--surface);padding:12px;font-family:var(--mono);font-size:10px;color:var(--text);border:1px solid var(--border2);overflow-x:auto;margin-bottom:12px;max-height:250px;line-height:1.4;white-space:pre-wrap;word-break:break-all;"></pre>
+
+        <button class="btn-p" style="font-size:10px;padding:6px 12px;" onclick="copyMcpConfig()">Copy Configuration</button>
+      </div>
+    `;
+
+    // Populate select options and render first selection
+    const select = document.getElementById('mcp-app-selector');
+    if (select) {
+      select.innerHTML = Object.keys(mcpClients).map(key => {
+        return `<option value="${key}">${mcpClients[key].name}</option>`;
+      }).join('');
+      renderMcpClientConfig();
+    }
+
+    // Populate passkeys list
+    const pkList = document.getElementById('passkeys-list');
+    if (pkList) {
+      const pks = settings.passkeys || [];
+      if (pks.length === 0) {
+        pkList.innerHTML = `<div style="color:var(--muted);font-size:10px;margin-bottom:10px;">No passkeys registered. Register a passkey below to enable local protection.</div>`;
+      } else {
+        pkList.innerHTML = pks.map(pk => {
+          const added = pk.added_at ? new Date(pk.added_at).toLocaleString() : 'Unknown';
+          const escLabel = (pk.label || 'Unnamed Passkey').replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+          return `
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);gap:10px;">
+              <div style="flex:1;">
+                <div style="font-weight:500;color:var(--text);font-size:11px;font-family:var(--mono);">${escLabel}</div>
+                <div style="font-size:9px;color:var(--muted);margin-top:2px;font-family:var(--mono);">Added: ${added} · Count: ${pk.sign_count || 0}</div>
+              </div>
+              <button class="btn btn-x" style="padding:4px 8px;font-size:9px;font-family:var(--mono);" onclick="deletePasskey('${pk.credential_id}')">Delete</button>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+  }
+}
+
+function toggleProviderFields() {
+  const provider = document.getElementById('cfg-aiProvider').value;
+  const localDiv = document.getElementById('div-local');
+  if (localDiv) {
+    localDiv.style.display = provider === 'local' ? 'block' : 'none';
+  }
+}
+
+function applyFontSize(size) {
+  let styleEl = document.getElementById('oy-dynamic-font');
+  if (!styleEl) {
+    styleEl = document.createElement('style');
+    styleEl.id = 'oy-dynamic-font';
+    document.head.appendChild(styleEl);
+  }
+  const sizeNum = parseInt(size, 10) || 13;
+  const s_body = sizeNum;
+  const s_m1 = Math.max(9, sizeNum - 1);
+  const s_m2 = Math.max(9, sizeNum - 2);
+  const s_m3 = Math.max(8, sizeNum - 3);
+  const s_m4 = Math.max(8, sizeNum - 4);
+  const s_m5 = Math.max(8, sizeNum - 5);
+  const s_cn = Math.round(sizeNum * 2.2);
+
+  styleEl.innerHTML = `
+    body { font-size: ${s_body}px !important; }
+    
+    /* Headers & Navigation */
+    .hdr-l { font-size: ${s_m1}px !important; }
+    .hdr-badge { font-size: ${s_m4}px !important; }
+    .ntab { font-size: ${s_m3}px !important; }
+    .sh { font-size: ${s_m4}px !important; }
+    
+    /* Cards & Stats */
+    .card .cn { font-size: ${s_cn}px !important; }
+    .card .ck { font-size: ${s_m5}px !important; }
+    .insight-card span { font-size: ${s_m2}px !important; }
+    .insight-card div { font-size: ${s_m1}px !important; }
+    
+    /* Tables & Lists */
+    table, td { font-size: ${s_m2}px !important; }
+    th { font-size: ${s_m4}px !important; }
+    .badge { font-size: ${s_m5}px !important; }
+    
+    /* Item Lists */
+    .ts-card h3 { font-size: ${s_m3}px !important; }
+    .ti-con { font-size: ${s_m2}px !important; }
+    .ti-con small { font-size: ${s_m3}px !important; }
+    .ti-pri { font-size: ${s_m5}px !important; }
+    .ti-act button { font-size: ${s_m4}px !important; }
+    
+    /* Oracle */
+    .oracle-card-title { font-size: ${s_m2}px !important; }
+    .oracle-type { font-size: ${s_m5}px !important; }
+    .oracle-detail { font-size: ${s_m3}px !important; }
+    .oracle-action { font-size: ${s_m4}px !important; }
+    
+    /* Buttons & Form controls */
+    .btn, .btn-p { font-size: ${s_m3}px !important; }
+    input, textarea, select { font-size: ${s_m1}px !important; }
+    #finput { font-size: ${s_m2}px !important; }
+    #fform p { font-size: ${s_m4}px !important; }
+    #fbtn { font-size: ${Math.round(sizeNum * 1.7)}px !important; }
+    #toast { font-size: ${s_m3}px !important; }
+    
+    /* Timeline & Health */
+    .tl-ts { font-size: ${s_m4}px !important; }
+    .tl-body { font-size: ${s_m2}px !important; }
+    .tl-ag { font-size: ${s_m4}px !important; }
+    .hi-k { font-size: ${s_m4}px !important; }
+    .hi-v { font-size: ${s_body}px !important; }
+    .sec-clean { font-size: ${s_m2}px !important; }
+    .empty { font-size: ${s_m2}px !important; }
+    .ctx-hint { font-size: ${s_m3}px !important; }
+    .q-type { font-size: ${s_m4}px !important; }
+    
+    /* Catch-all for inline font-sizes in template scripts */
+    [style*="font-size:12px"], [style*="font-size: 12px"] { font-size: ${s_m1}px !important; }
+    [style*="font-size:11px"], [style*="font-size: 11px"] { font-size: ${s_m2}px !important; }
+    [style*="font-size:10px"], [style*="font-size: 10px"] { font-size: ${s_m3}px !important; }
+    [style*="font-size:9px"], [style*="font-size: 9px"] { font-size: ${s_m4}px !important; }
+    [style*="font-size:8px"], [style*="font-size: 8px"] { font-size: ${s_m5}px !important; }
+  `;
+}
+
+async function saveSettings() {
+  const d = {
+    fontSize: document.getElementById('cfg-fontSize').value,
+    aiProvider: document.getElementById('cfg-aiProvider').value,
+    aiModelName: document.getElementById('cfg-aiModelName').value,
+    localEndpoint: document.getElementById('cfg-localEndpoint').value,
+    openaiKey: document.getElementById('cfg-openaiKey').value,
+    anthropicKey: document.getElementById('cfg-anthropicKey').value,
+    geminiKey: document.getElementById('cfg-geminiKey').value,
+    oauthClientId: document.getElementById('cfg-oauthClientId').value,
+    oauthClientSecret: document.getElementById('cfg-oauthClientSecret').value,
+    embedder: document.getElementById('cfg-embedder').value
+  };
+
+  const r = await api('/api/settings', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(d)
+  });
+
+  if (r && r.status === 'ok') {
+    toast('Settings saved successfully');
+    applyFontSize(d.fontSize);
+    currentSettings = r.settings;
+  } else {
+    toast('Failed to save settings', false);
+  }
+}
+
+/* Theme & Sidebar */
+(function(){
+  const root=document.documentElement,mq=window.matchMedia('(prefers-color-scheme:light)');
+  const themeIcons={
+    light:'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>',
+    dark:'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>',
+    auto:'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l4 4"/></svg>'
+  };
+  const order=['auto','light','dark'];
+  function apply(m){
+    const mode=order.includes(m)?m:'auto';
+    root.setAttribute('data-theme',mode==='auto'?(mq.matches?'light':'dark'):mode);
+    const btn=document.getElementById('themeToggleBtn');
+    if(btn){
+      btn.innerHTML=themeIcons[mode];
+      btn.title='Theme: '+mode.charAt(0).toUpperCase()+mode.slice(1)+' (click to switch)';
+    }
+    localStorage.setItem('oy-t',mode);
+    if(typeof renderGraphCanvas === 'function' && cur === 'cognitive_graph') {
+      renderGraphCanvas();
+    }
+  }
+  apply(localStorage.getItem('oy-t')||'auto');
+  mq.addEventListener('change',()=>{if((localStorage.getItem('oy-t')||'auto')==='auto')apply('auto');});
+  const themeBtn=document.getElementById('themeToggleBtn');
+  if(themeBtn){
+    themeBtn.addEventListener('click',()=>{
+      const curMode=localStorage.getItem('oy-t')||'auto';
+      const next=order[(order.indexOf(curMode)+1)%order.length];
+      apply(next);
+    });
+  }
+
+  // Sidebar Toggling & Persistence
+  const body = document.body;
+  const isCollapsed = localStorage.getItem('oy-sb-collapsed') === 'true';
+  if (isCollapsed) body.classList.add('sidebar-collapsed');
+
+  const toggleBtn = document.getElementById('sidebarToggle');
+  if (toggleBtn) {
+    toggleBtn.addEventListener('click', () => {
+      body.classList.toggle('sidebar-collapsed');
+      localStorage.setItem('oy-sb-collapsed', body.classList.contains('sidebar-collapsed'));
+      // Redraw cognitive graph if resizing sidebar
+      setTimeout(() => {
+        if (typeof renderGraphCanvas === 'function' && cur === 'cognitive_graph') {
+          renderGraphCanvas();
+        }
+      }, 300);
+    });
+  }
+
+  // Load and apply base font size on startup
+  api('/api/settings').then(s => {
+    if (s && s.fontSize) applyFontSize(s.fontSize);
+  }).catch(err => console.error('Failed to pre-load settings:', err));
+})();
+
+</script>
+
+<!-- Memory Add/Edit Modal -->
+<div id="memoryModal" class="modal-overlay">
+  <div class="modal-card">
+    <h3 id="memoryModalTitle">Add Memory</h3>
+    <input type="hidden" id="memModalIsEdit" value="false" />
+    <div class="form-group">
+      <label>Memory Key</label>
+      <input type="text" id="memModalKey" placeholder="e.g. cto-agent-profile" />
+    </div>
+    <div class="form-group">
+      <label>Type</label>
+      <select id="memModalType">
+        <option value="decision">Decision</option>
+        <option value="fact">Fact</option>
+        <option value="context">Context</option>
+        <option value="observation">Observation</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Agent (Author)</label>
+      <input type="text" id="memModalAgent" placeholder="e.g. System, CEO, CTO" />
+    </div>
+    <div class="form-group">
+      <label>Tags (Comma separated)</label>
+      <input type="text" id="memModalTags" placeholder="e.g. profile, specs" />
+    </div>
+    <div class="form-group">
+      <label>Content</label>
+      <textarea id="memModalContent" rows="6" placeholder="Details..."></textarea>
+    </div>
+    <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:15px;">
+      <button class="btn" onclick="closeMemoryModal()">Cancel</button>
+      <button class="btn-p" onclick="saveMemoryFromModal()">Save Memory</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add Agent Modal -->
+<div id="agentModal" class="modal-overlay">
+  <div class="modal-card">
+    <h3>Add Agent Node</h3>
+    <div class="form-group">
+      <label>Agent Name</label>
+      <input type="text" id="agentModalName" placeholder="e.g. Designer, QA" />
+    </div>
+    <div class="form-group">
+      <label>Reports To (Parent)</label>
+      <select id="agentModalParent"></select>
+    </div>
+    <div class="form-group">
+      <label>System Prompt (Agent Profile)</label>
+      <textarea id="agentModalPrompt" rows="6" placeholder="You are a specialized agent..."></textarea>
+    </div>
+    <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:15px;">
+      <button class="btn" onclick="closeAgentModal()">Cancel</button>
+      <button class="btn-p" onclick="saveNewAgent()">Create Agent</button>
+    </div>
+  </div>
+</div>
+
+<!-- Agent Sidebar Editor -->
+<div id="agentSidebar" style="position:fixed; top:52px; right:-360px; bottom:0; width:360px; background:var(--surface); border-left:1px solid var(--border2); padding:20px; z-index:150; transition:right 0.3s ease; display:flex; flex-direction:column; box-shadow:-5px 0 20px rgba(0,0,0,0.5);">
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px; border-bottom:1px solid var(--border); padding-bottom:10px;">
+    <h3 id="sidebarAgentTitle" style="font-size:11px; letter-spacing:0.12em; text-transform:uppercase; color:var(--amber); margin:0;">Agent Profile</h3>
+    <button class="btn" style="padding:2px 8px; font-size:9px;" onclick="closeAgentSidebar()">X</button>
+  </div>
+  <div style="flex:1; overflow-y:auto; padding-right:5px;">
+    <div class="form-group">
+      <label>Reports To (Parent)</label>
+      <select id="sidebarAgentParentSelect" onchange="updateAgentParent()"></select>
+    </div>
+    <div class="form-group" style="display:flex; flex-direction:column; height:calc(100% - 100px);">
+      <label>System Prompt (Agent Profile)</label>
+      <textarea id="sidebarAgentPrompt" style="flex:1; min-height:280px; resize:vertical;"></textarea>
+    </div>
+  </div>
+  <div style="margin-top:15px; display:flex; gap:10px; border-top:1px solid var(--border); padding-top:10px;">
+    <button class="btn-p" style="flex:1;" onclick="saveAgentProfile()">Save Profile</button>
+  </div>
+</div>
+
+<script>
+// ── Cognitive Memory Explorer ────────────────────────────────────────────────
+
+let allMemories = [];
+
+async function loadCognitiveMemories() {
+  const d = await api('/api/cognitive/memories');
+  allMemories = d.memories || [];
+  
+  const pane = document.getElementById('cognitive_memories');
+  pane.innerHTML = `
+    <div class="sh"><span>Memory Explorer</span></div>
+    <div style="display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap; align-items: stretch;">
+      <input id="memSearchQuery" placeholder="Search key or content..." style="flex:2; min-width:160px; background:var(--surface2); border:1px solid var(--border); color:var(--text); padding:8px 12px; font-family:var(--mono); font-size:12px; outline:none;" oninput="filterMemories()"/>
+      <select id="memSearchType" style="flex:1; min-width:110px; background:var(--surface2); border:1px solid var(--border); color:var(--text); padding:8px 12px; font-family:var(--mono); font-size:12px; outline:none;" onchange="filterMemories()">
+        <option value="">All Types</option>
+        <option value="decision">Decision</option>
+        <option value="fact">Fact</option>
+        <option value="context">Context</option>
+        <option value="observation">Observation</option>
+      </select>
+      <input id="memSearchTags" placeholder="Tags..." style="flex:1; min-width:90px; background:var(--surface2); border:1px solid var(--border); color:var(--text); padding:8px 12px; font-family:var(--mono); font-size:12px; outline:none;" oninput="filterMemories()"/>
+      <div style="display:flex; align-items:center; gap:6px; background:var(--surface2); border:1px solid var(--border); padding:0 8px;">
+        <span style="font-size:9px; color:var(--muted); text-transform:uppercase; font-family:var(--mono);">From</span>
+        <input id="memSearchStartDate" type="date" style="background:transparent; border:none; color:var(--text); padding:4px 0; font-family:var(--mono); font-size:11px; outline:none; color-scheme:dark;" onchange="filterMemories()"/>
+      </div>
+      <div style="display:flex; align-items:center; gap:6px; background:var(--surface2); border:1px solid var(--border); padding:0 8px;">
+        <span style="font-size:9px; color:var(--muted); text-transform:uppercase; font-family:var(--mono);">To</span>
+        <input id="memSearchEndDate" type="date" style="background:transparent; border:none; color:var(--text); padding:4px 0; font-family:var(--mono); font-size:11px; outline:none; color-scheme:dark;" onchange="filterMemories()"/>
+      </div>
+      <button class="btn btn-ok" onclick="openAddMemoryModal()" style="height: auto;">+ Add Memory</button>
+    </div>
+    <div id="memoriesTableContainer"></div>
+  `;
+  renderMemoriesTable(allMemories);
+}
+
+function renderMemoriesTable(memories) {
+  const container = document.getElementById('memoriesTableContainer');
+  if (!container) return;
+  if (!memories || !memories.length) {
+    container.innerHTML = '<div class="empty">No memories found.</div>';
+    return;
+  }
+  
+  let html = '<table>';
+  html += '<tr><th>Key</th><th>Type</th><th>Agent</th><th>Content</th><th>Tags</th><th>Timestamp</th><th>Actions</th></tr>';
+  
+  memories.forEach(m => {
+    const key = m.key || '';
+    const type = m.type || '';
+    const agent = m.agent || '';
+    const content = m.content || '';
+    const tags = (m.tags || []).map(t => `<span class="badge b-lo" style="margin-right:2px; font-size:8px; padding:1px 4px;">${t}</span>`).join('');
+    const ts = (m.timestamp || '').substring(0,16).replace('T',' ');
+    const keyEsc = key.replace(/'/g, "\\'");
+    
+    html += `<tr>
+      <td style="font-weight:600; color:var(--amber); max-width:180px; overflow:hidden; text-overflow:ellipsis;" title="${key}">${key}</td>
+      <td>${ptag(type)}</td>
+      <td>${agent}</td>
+      <td title="${content}" style="font-family:var(--sans); font-size:11px; max-width:300px; overflow:hidden; text-overflow:ellipsis;">${content}</td>
+      <td>${tags}</td>
+      <td style="color:var(--muted); font-size:9px;">${ts}</td>
+      <td>
+        <button class="btn" style="padding:2px 6px; font-size:8px; margin-right:4px;" onclick="editMemory('${keyEsc}')">Edit</button>
+        <button class="btn btn-x" style="padding:2px 6px; font-size:8px;" onclick="deleteMemory('${keyEsc}')">Delete</button>
+      </td>
+    </tr>`;
+  });
+  
+  html += '</table>';
+  container.innerHTML = html;
+}
+
+async function filterMemories() {
+  const query = document.getElementById('memSearchQuery').value.trim();
+  const type = document.getElementById('memSearchType').value;
+  const tagsInput = document.getElementById('memSearchTags').value.trim();
+  const startDate = document.getElementById('memSearchStartDate').value;
+  const endDate = document.getElementById('memSearchEndDate').value;
+  
+  let url = `/api/cognitive/memories?1=1`;
+  if (query) url += `&query=${encodeURIComponent(query)}`;
+  if (type) url += `&type=${encodeURIComponent(type)}`;
+  if (tagsInput) url += `&tags=${encodeURIComponent(tagsInput)}`;
+  if (startDate) url += `&start_date=${encodeURIComponent(startDate)}`;
+  if (endDate) url += `&end_date=${encodeURIComponent(endDate)}`;
+  
+  const d = await api(url);
+  renderMemoriesTable(d.memories || []);
+}
+
+function openAddMemoryModal() {
+  document.getElementById('memoryModalTitle').textContent = 'Add Memory';
+  document.getElementById('memModalIsEdit').value = 'false';
+  document.getElementById('memModalKey').value = '';
+  document.getElementById('memModalKey').disabled = false;
+  document.getElementById('memModalType').value = 'decision';
+  document.getElementById('memModalAgent').value = '';
+  document.getElementById('memModalTags').value = '';
+  document.getElementById('memModalContent').value = '';
+  document.getElementById('memoryModal').classList.add('open');
+}
+
+function closeMemoryModal() {
+  document.getElementById('memoryModal').classList.remove('open');
+}
+
+async function saveMemoryFromModal() {
+  const isEdit = document.getElementById('memModalIsEdit').value === 'true';
+  const key = document.getElementById('memModalKey').value.trim();
+  const type = document.getElementById('memModalType').value;
+  const agent = document.getElementById('memModalAgent').value.trim();
+  const tagsStr = document.getElementById('memModalTags').value.trim();
+  const content = document.getElementById('memModalContent').value;
+  
+  if (!key || !agent) {
+    toast('Key and Agent are required', false);
+    return;
+  }
+  
+  const tags = tagsStr ? tagsStr.split(',').map(t => t.trim()).filter(t => t) : [];
+  
+  const res = await api('/api/cognitive/write', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ key, type, agent, content, tags })
+  });
+  
+  if (res.key) {
+    toast(isEdit ? 'Memory updated' : 'Memory created');
+    closeMemoryModal();
+    await loadCognitiveMemories();
+  } else {
+    toast('Failed to save memory', false);
+  }
+}
+
+function editMemory(key) {
+  const m = allMemories.find(item => item.key.toLowerCase() === key.toLowerCase());
+  if (!m) return;
+  
+  document.getElementById('memoryModalTitle').textContent = 'Edit Memory';
+  document.getElementById('memModalIsEdit').value = 'true';
+  document.getElementById('memModalKey').value = m.key;
+  document.getElementById('memModalKey').disabled = true;
+  document.getElementById('memModalType').value = m.type;
+  document.getElementById('memModalAgent').value = m.agent;
+  document.getElementById('memModalTags').value = (m.tags || []).join(', ');
+  document.getElementById('memModalContent').value = m.content || '';
+  
+  document.getElementById('memoryModal').classList.add('open');
+}
+
+async function deleteMemory(key) {
+  if (!confirm(`Are you sure you want to delete memory '${key}'?`)) return;
+  const res = await api('/api/cognitive/delete', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ key })
+  });
+  if (res.success) {
+    toast('Memory deleted');
+    await loadCognitiveMemories();
+  } else {
+    toast('Delete failed', false);
+  }
+}
+
+// ── Agent Hierarchy & BFS solver ─────────────────────────────────────────────
+
+let hierarchyData = { agents: [], levels: {}, connections: [] };
+let selectedAgent = null;
+
+async function loadCognitiveHierarchy() {
+  const res = await api('/api/cognitive/hierarchy');
+  hierarchyData = res;
+  renderHierarchyMap();
+}
+
+function renderHierarchyMap() {
+  const container = document.getElementById('cognitive_hierarchy');
+  
+  let html = `
+    <div class="sh" style="display:flex; justify-content:space-between; align-items:center;">
+      <span>Reporting Hierarchy (BFS Solved)</span>
+      <button class="btn btn-ok" style="font-size:9px; padding:4px 10px;" onclick="openAgentModal()">+ Add Agent</button>
+    </div>
+    <div style="position:relative; width:100%; min-height:450px; background:var(--surface); border:1px solid var(--border); overflow:hidden; padding: 20px;">
+      <svg id="hierarchySvg" style="position:absolute; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:1;"></svg>
+      <div id="hierarchyLevelsContainer" style="display:flex; flex-direction:column; gap:65px; position:relative; z-index:2;"></div>
+    </div>
+  `;
+  container.innerHTML = html;
+  
+  const levelsContainer = document.getElementById('hierarchyLevelsContainer');
+  const levels = hierarchyData.levels || {};
+  const agents = hierarchyData.agents || [];
+  
+  const maxLevel = Math.max(-1, ...Object.values(levels));
+  if (maxLevel === -1) {
+    levelsContainer.innerHTML = '<div class="empty">No agents in reporting structure yet.</div>';
+    return;
+  }
+  
+  for (let l = 0; l <= maxLevel; l++) {
+    const levelAgents = agents.filter(a => levels[a] === l);
+    if (!levelAgents.length) continue;
+    
+    const row = document.createElement('div');
+    row.className = 'level-row';
+    
+    levelAgents.forEach(a => {
+      const node = document.createElement('div');
+      node.className = `agent-node ${selectedAgent === a ? 'selected' : ''}`;
+      node.setAttribute('data-agent-name', a);
+      
+      const parentConn = (hierarchyData.connections || []).find(c => c.to === a);
+      const parentName = parentConn ? parentConn.from : 'None (Root)';
+      
+      node.innerHTML = `
+        <div style="font-weight:600; color:var(--text); font-size:12px;">${a}</div>
+        <div style="font-size:9px; color:var(--muted); margin-top:2px;">Parent: ${parentName}</div>
+      `;
+      node.onclick = (e) => {
+        e.stopPropagation();
+        openAgentSidebar(a);
+      };
+      row.appendChild(node);
+    });
+    
+    levelsContainer.appendChild(row);
+  }
+  
+  setTimeout(drawHierarchyCurves, 80);
+}
+
+function drawHierarchyCurves() {
+  const svg = document.getElementById('hierarchySvg');
+  if (!svg) return;
+  svg.innerHTML = '';
+  
+  const container = document.getElementById('hierarchyLevelsContainer');
+  if (!container) return;
+  const containerRect = container.getBoundingClientRect();
+  
+  svg.style.width = containerRect.width + 'px';
+  svg.style.height = containerRect.height + 'px';
+  
+  const connections = hierarchyData.connections || [];
+  connections.forEach(conn => {
+    const parentNode = container.querySelector(`.agent-node[data-agent-name="${conn.from}"]`);
+    const childNode = container.querySelector(`.agent-node[data-agent-name="${conn.to}"]`);
+    if (parentNode && childNode) {
+      const pRect = parentNode.getBoundingClientRect();
+      const cRect = childNode.getBoundingClientRect();
+      
+      const x1 = (pRect.left + pRect.right) / 2 - containerRect.left;
+      const y1 = pRect.bottom - containerRect.top;
+      const x2 = (cRect.left + cRect.right) / 2 - containerRect.left;
+      const y2 = cRect.top - containerRect.top;
+      
+      const controlY = y1 + (y2 - y1) * 0.55;
+      const d = `M ${x1} ${y1} C ${x1} ${controlY}, ${x2} ${controlY}, ${x2} ${y2}`;
+      
+      const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      path.setAttribute('d', d);
+      path.setAttribute('stroke', 'var(--blue)');
+      path.setAttribute('stroke-width', '1.5');
+      path.setAttribute('fill', 'none');
+      path.setAttribute('opacity', '0.4');
+      svg.appendChild(path);
+    }
+  });
+}
+
+window.addEventListener('resize', () => {
+  if (cur === 'cognitive_hierarchy') {
+    drawHierarchyCurves();
+  }
+});
+
+function openAgentModal() {
+  const select = document.getElementById('agentModalParent');
+  select.innerHTML = '<option value="">None (Root)</option>' + 
+    hierarchyData.agents.map(a => `<option value="${a}">${a}</option>`).join('');
+  
+  document.getElementById('agentModalName').value = '';
+  document.getElementById('agentModalPrompt').value = '';
+  document.getElementById('agentModal').classList.add('open');
+}
+
+function closeAgentModal() {
+  document.getElementById('agentModal').classList.remove('open');
+}
+
+async function saveNewAgent() {
+  const name = document.getElementById('agentModalName').value.trim();
+  const parent = document.getElementById('agentModalParent').value;
+  const system_prompt = document.getElementById('agentModalPrompt').value;
+  
+  if (!name) {
+    toast('Agent Name is required', false);
+    return;
+  }
+  
+  const res = await api('/api/cognitive/agent/add', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ name, parent, system_prompt })
+  });
+  
+  if (res.status === 'ok') {
+    toast('Agent created successfully');
+    closeAgentModal();
+    await loadCognitiveHierarchy();
+  } else {
+    toast('Failed to create agent', false);
+  }
+}
+
+async function openAgentSidebar(agent) {
+  selectedAgent = agent;
+  
+  document.querySelectorAll('.agent-node').forEach(n => {
+    n.classList.toggle('selected', n.getAttribute('data-agent-name') === agent);
+  });
+  
+  document.getElementById('sidebarAgentTitle').textContent = `${agent} Agent Profile`;
+  
+  const select = document.getElementById('sidebarAgentParentSelect');
+  const currentParentConn = (hierarchyData.connections || []).find(c => c.to === agent);
+  const currentParent = currentParentConn ? currentParentConn.from : '';
+  
+  select.innerHTML = '<option value="">None (Root)</option>' +
+    hierarchyData.agents.filter(a => a !== agent).map(a => `<option value="${a}" ${a === currentParent ? 'selected' : ''}>${a}</option>`).join('');
+    
+  const key = `${agent}-agent-profile`;
+  const memoriesRes = await api(`/api/cognitive/memories?query=${encodeURIComponent(key)}`);
+  const profileMemory = (memoriesRes.memories || []).find(m => m.key.toLowerCase() === key.toLowerCase());
+  
+  document.getElementById('sidebarAgentPrompt').value = profileMemory ? profileMemory.content : '';
+  
+  document.getElementById('agentSidebar').style.right = '0';
+}
+
+function closeAgentSidebar() {
+  selectedAgent = null;
+  document.querySelectorAll('.agent-node').forEach(n => n.classList.remove('selected'));
+  document.getElementById('agentSidebar').style.right = '-360px';
+}
+
+async function updateAgentParent() {
+  if (!selectedAgent) return;
+  const parent = document.getElementById('sidebarAgentParentSelect').value;
+  
+  const res = await api('/api/cognitive/hierarchy/set-parent', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ agent: selectedAgent, parent })
+  });
+  
+  if (res.status === 'ok') {
+    toast('Hierarchy updated');
+    await loadCognitiveHierarchy();
+  } else {
+    toast('Failed to update hierarchy', false);
+  }
+}
+
+async function saveAgentProfile() {
+  if (!selectedAgent) return;
+  const content = document.getElementById('sidebarAgentPrompt').value;
+  const key = `${selectedAgent}-agent-profile`;
+  
+  const res = await api('/api/cognitive/write', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      key,
+      type: 'context',
+      agent: selectedAgent,
+      content,
+      tags: ['agent-profile']
+    })
+  });
+  
+  if (res.key) {
+    toast('System prompt saved');
+    closeAgentSidebar();
+    await loadCognitiveHierarchy();
+  } else {
+    toast('Failed to save prompt', false);
+  }
+}
+
+// ── Cognitive Force-Directed Graph ───────────────────────────────────────────
+
+let graphCanvas = null;
+let graphCtx = null;
+let graphNodes = [];
+let graphEdges = [];
+let graphAnimationId = null;
+let draggedNode = null;
+
+async function loadCognitiveGraph() {
+  const container = document.getElementById('cognitive_graph');
+  
+  container.innerHTML = `
+    <div class="sh"><span>Sutradhar Relationship Graph</span></div>
+    <p style="font-family:var(--sans); font-size:12px; color:var(--text-dim); margin-bottom:12px;">Force-directed graph of your memory relationships. <strong style="color:var(--indigo);">&#9679;</strong> Agents &nbsp; <strong style="color:var(--coral);">&#9679;</strong> Memories and people &nbsp; <strong style="color:var(--amber);">&#9679;</strong> Tags and loops &nbsp; <strong style="color:var(--blue);">&#9679;</strong> Projects &nbsp; <strong style="color:var(--green);">&#9679;</strong> Tasks and goals &nbsp; <strong style="color:var(--subtle);">&#9679;</strong> Other entities. Drag nodes to interact.</p>
+    <div style="display:flex; gap:10px; margin-bottom:12px; flex-wrap: wrap;">
+      <button onclick="addEdgePrompt()" style="background:var(--surface2); border:1px solid var(--border2); color:var(--text); padding:6px 14px; font-family:var(--mono); font-size:10px; cursor:pointer; letter-spacing:0.05em;">+ Add Edge</button>
+      <button onclick="loadCognitiveGraph()" style="background:var(--surface2); border:1px solid var(--border2); color:var(--text); padding:6px 14px; font-family:var(--mono); font-size:10px; cursor:pointer; letter-spacing:0.05em;">↻ Refresh</button>
+      <span id="graphEdgeCount" style="font-family:var(--mono); font-size:10px; color:var(--muted); align-self:center;"></span>
+    </div>
+    <div style="background:var(--surface); border:1px solid var(--border); width:100%; height:550px; position:relative; overflow:hidden;">
+      <canvas id="graphCanvas" style="display:block; width:100%; height:100%;"></canvas>
+    </div>
+  `;
+  
+  graphCanvas = document.getElementById('graphCanvas');
+  graphCtx = graphCanvas.getContext('2d');
+  
+  const rect = graphCanvas.parentElement.getBoundingClientRect();
+  graphCanvas.width = rect.width || 800;
+  graphCanvas.height = rect.height || 550;
+  
+  // Fetch all data sources in parallel
+  const [memoriesRes, hierarchyRes, sutradharRes] = await Promise.all([
+    api('/api/cognitive/memories'),
+    api('/api/cognitive/hierarchy'),
+    api('/api/graph/edges')
+  ]);
+  
+  const memories = memoriesRes.memories || [];
+  const agents = hierarchyRes.agents || [];
+  const sutradharEdges = sutradharRes.edges || [];
+  
+  buildGraphElements(memories, agents, sutradharEdges);
+  setupGraphEvents();
+  
+  const countEl = document.getElementById('graphEdgeCount');
+  if (countEl) countEl.textContent = `${graphNodes.length} nodes · ${graphEdges.length} edges`;
+  
+  if (graphAnimationId) cancelAnimationFrame(graphAnimationId);
+  graphAnimationId = requestAnimationFrame(simulateGraphPhysics);
+}
+
+function getNodeColor(type) {
+  const colors = {
+    agent: '#5535e0',
+    doc: '#e84520',
+    tag: '#f5a000',
+    projects: '#1c6fff',
+    tasks: '#1aa167',
+    people: '#e84520',
+    open_loops: '#f5a000',
+    goals: '#1aa167',
+  };
+  return colors[type] || '#7a7682';
+}
+
+function getNodeRadius(type) {
+  if (type === 'agent') return 25;
+  if (type === 'doc') return 16;
+  if (type === 'projects' || type === 'goals') return 20;
+  if (type === 'tasks') return 14;
+  if (type === 'people') return 18;
+  if (type === 'tag') return 12;
+  return 14;
+}
+
+function buildGraphElements(memories, agents, sutradharEdges) {
+  graphNodes = [];
+  graphEdges = [];
+  
+  const width = graphCanvas.width;
+  const height = graphCanvas.height;
+  const addedNodes = new Set();
+  
+  // Helper to add a node if not already added
+  function ensureNode(id, label, type) {
+    if (addedNodes.has(id)) return;
+    graphNodes.push({
+      id,
+      label: label || id.split(':').pop(),
+      type,
+      x: width/2 + (Math.random() - 0.5) * 250,
+      y: height/2 + (Math.random() - 0.5) * 250,
+      vx: 0,
+      vy: 0,
+      radius: getNodeRadius(type)
+    });
+    addedNodes.add(id);
+  }
+  
+  // Add agent nodes
+  agents.forEach(a => {
+    ensureNode(`agent:${a}`, a, 'agent');
+  });
+  
+  // Add cognitive memory nodes + edges
+  memories.forEach(m => {
+    if (m.key === 'agent-hierarchy-connections') return;
+    const docId = `doc:${m.key}`;
+    ensureNode(docId, m.key, 'doc');
+    
+    const authorId = `agent:${m.agent}`;
+    if (addedNodes.has(authorId)) {
+      graphEdges.push({ from: docId, to: authorId, type: 'authored_by' });
+    }
+    
+    (m.tags || []).forEach(t => {
+      const tagId = `tag:${t}`;
+      ensureNode(tagId, t, 'tag');
+      graphEdges.push({ from: docId, to: tagId, type: 'tagged' });
+    });
+  });
+  
+  // Add Sutradhar relationship edges
+  sutradharEdges.forEach(e => {
+    const srcId = `${e.source_type}:${e.source_id}`;
+    const tgtId = `${e.target_type}:${e.target_id}`;
+    ensureNode(srcId, e.source_id, e.source_type);
+    ensureNode(tgtId, e.target_id, e.target_type);
+    graphEdges.push({ from: srcId, to: tgtId, type: e.edge_type || 'related_to' });
+  });
+}
+
+async function addEdgePrompt() {
+  const src_type = prompt('Source type (e.g. projects, tasks, people):');
+  if (!src_type) return;
+  const src_id = prompt('Source ID (name):');
+  if (!src_id) return;
+  const tgt_type = prompt('Target type:');
+  if (!tgt_type) return;
+  const tgt_id = prompt('Target ID (name):');
+  if (!tgt_id) return;
+  const edge_type = prompt('Edge type (e.g. related_to, belongs_to, mentions):', 'related_to');
+  if (!edge_type) return;
+  
+  await fetch('/api/graph/edge', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({source_type: src_type, source_id: src_id, target_type: tgt_type, target_id: tgt_id, edge_type: edge_type})
+  });
+  loadCognitiveGraph();
+}
+
+function setupGraphEvents() {
+  graphCanvas.addEventListener('mousedown', e => {
+    const rect = graphCanvas.getBoundingClientRect();
+    const mx = e.clientX - rect.left;
+    const my = e.clientY - rect.top;
+    
+    draggedNode = graphNodes.find(n => {
+      const dx = n.x - mx;
+      const dy = n.y - my;
+      return Math.sqrt(dx*dx + dy*dy) < n.radius + 5;
+    });
+  });
+  
+  graphCanvas.addEventListener('mousemove', e => {
+    if (draggedNode) {
+      const rect = graphCanvas.getBoundingClientRect();
+      draggedNode.x = e.clientX - rect.left;
+      draggedNode.y = e.clientY - rect.top;
+    }
+  });
+  
+  const endDrag = () => { draggedNode = null; };
+  graphCanvas.addEventListener('mouseup', endDrag);
+  graphCanvas.addEventListener('mouseleave', endDrag);
+}
+
+function simulateGraphPhysics() {
+  if (cur !== 'cognitive_graph') return;
+  
+  const width = graphCanvas.width;
+  const height = graphCanvas.height;
+  
+  const kRep = 500;
+  const kAtt = 0.035;
+  const restLength = 85;
+  const gravity = 0.015;
+  const friction = 0.85;
+  
+  for (let i = 0; i < graphNodes.length; i++) {
+    const u = graphNodes[i];
+    for (let j = i + 1; j < graphNodes.length; j++) {
+      const v = graphNodes[j];
+      const dx = v.x - u.x;
+      const dy = v.y - u.y;
+      const dist = Math.sqrt(dx * dx + dy * dy) || 1;
+      
+      if (dist < 350) {
+        const force = kRep / (dist * dist);
+        const fx = (dx / dist) * force;
+        const fy = (dy / dist) * force;
+        
+        u.vx -= fx;
+        u.vy -= fy;
+        v.vx += fx;
+        v.vy += fy;
+      }
+    }
+  }
+  
+  graphEdges.forEach(edge => {
+    const u = graphNodes.find(n => n.id === edge.from);
+    const v = graphNodes.find(n => n.id === edge.to);
+    if (u && v) {
+      const dx = v.x - u.x;
+      const dy = v.y - u.y;
+      const dist = Math.sqrt(dx * dx + dy * dy) || 1;
+      const delta = dist - restLength;
+      const force = delta * kAtt;
+      const fx = (dx / dist) * force;
+      const fy = (dy / dist) * force;
+      
+      u.vx += fx;
+      u.vy += fy;
+      v.vx -= fx;
+      v.vy -= fy;
+    }
+  });
+  
+  const cx = width / 2;
+  const cy = height / 2;
+  
+  graphNodes.forEach(node => {
+    if (node === draggedNode) {
+      node.vx = 0;
+      node.vy = 0;
+      return;
+    }
+    
+    node.vx += (cx - node.x) * gravity;
+    node.vy += (cy - node.y) * gravity;
+    
+    node.x += node.vx;
+    node.y += node.vy;
+    
+    node.vx *= friction;
+    node.vy *= friction;
+    
+    node.x = Math.max(node.radius, Math.min(width - node.radius, node.x));
+    node.y = Math.max(node.radius, Math.min(height - node.radius, node.y));
+  });
+  
+  for (let i = 0; i < graphNodes.length; i++) {
+    const u = graphNodes[i];
+    for (let j = i + 1; j < graphNodes.length; j++) {
+      const v = graphNodes[j];
+      const dx = v.x - u.x;
+      const dy = v.y - u.y;
+      const dist = Math.sqrt(dx * dx + dy * dy) || 1;
+      const minDist = u.radius + v.radius + 15;
+      
+      if (dist < minDist) {
+        const push = (minDist - dist) * 0.5;
+        const px = (dx / dist) * push;
+        const py = (dy / dist) * push;
+        
+        if (u !== draggedNode) {
+          u.x -= px;
+          u.y -= py;
+        }
+        if (v !== draggedNode) {
+          v.x += px;
+          v.y += py;
+        }
+      }
+    }
+  }
+  
+  renderGraphCanvas();
+  graphAnimationId = requestAnimationFrame(simulateGraphPhysics);
+}
+
+function renderGraphCanvas() {
+  const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+  graphCtx.clearRect(0, 0, graphCanvas.width, graphCanvas.height);
+  
+  // Draw edges with subtle glow
+  graphEdges.forEach(edge => {
+    const u = graphNodes.find(n => n.id === edge.from);
+    const v = graphNodes.find(n => n.id === edge.to);
+    if (u && v) {
+      graphCtx.beginPath();
+      graphCtx.moveTo(u.x, u.y);
+      graphCtx.lineTo(v.x, v.y);
+      graphCtx.strokeStyle = isLight ? 'rgba(0,0,0,0.1)' : 'rgba(255,255,255,0.07)';
+      graphCtx.lineWidth = edge.type === 'belongs_to' ? 2 : 1.2;
+      graphCtx.stroke();
+    }
+  });
+  
+  // Draw nodes with glow
+  graphNodes.forEach(node => {
+    const color = getNodeColor(node.type);
+    
+    // Outer glow
+    graphCtx.beginPath();
+    graphCtx.arc(node.x, node.y, node.radius + 4, 0, Math.PI * 2);
+    graphCtx.fillStyle = color + '18';
+    graphCtx.fill();
+    
+    // Node fill
+    graphCtx.beginPath();
+    graphCtx.arc(node.x, node.y, node.radius, 0, Math.PI * 2);
+    graphCtx.fillStyle = color;
+    graphCtx.strokeStyle = isLight ? 'rgba(0,0,0,0.2)' : 'rgba(255,255,255,0.2)';
+    graphCtx.lineWidth = 1.5;
+    graphCtx.fill();
+    graphCtx.stroke();
+    
+    // Label
+    graphCtx.fillStyle = '#ffffff';
+    graphCtx.font = node.radius >= 20 ? 'bold 9px monospace' : '8px monospace';
+    graphCtx.textAlign = 'center';
+    graphCtx.textBaseline = 'middle';
+    
+    const labelLimit = node.radius >= 20 ? 9 : 6;
+    let text = node.label;
+    if (text.length > labelLimit) {
+      text = text.substring(0, labelLimit) + '..';
+    }
+    graphCtx.fillText(text, node.x, node.y);
+  });
+}
+
+
+/* --- Context Pruning Engine (Sutra) --- */
+let lastCtxQuery = "";
+let lastCtxBudget = 4096;
+let lastCtxMode = "default";
+let lastCtxSections = ["identity", "instructions", "goals", "projects", "loops", "tasks", "preferences", "beliefs", "people"];
+let ctxDebounceTimeout = null;
+
+function debouncedPreview() {
+  clearTimeout(ctxDebounceTimeout);
+  ctxDebounceTimeout = setTimeout(previewContext, 300);
+}
+
+async function loadContextCompile() {
+  const pane = document.getElementById('context_compile');
+  if (!pane) return;
+  
+  pane.innerHTML = `
+    <div class="sh"><span>Context Pruning Engine (Sutra)</span></div>
+    
+    <div style="display: flex; gap: 20px; flex-wrap: wrap; margin-bottom: 20px;">
+      <!-- Left panel: configuration inputs -->
+      <div style="flex: 1.2; min-width: 320px; background: var(--surface2); border: 1px solid var(--border); padding: 20px;">
+        <div style="font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--amber); margin-bottom: 15px; font-weight: bold;">Configuration</div>
+        
+        <div style="margin-bottom: 15px;">
+          <label style="display: block; font-size: 9px; color: var(--muted); margin-bottom: 4px; text-transform: uppercase;">Search Query (Semantic Similarity)</label>
+          <input id="ctxQuery" type="text" placeholder="Enter topic/query to score context semantically..." style="width: 100%; background: var(--surface); border: 1px solid var(--border2); color: var(--text); padding: 8px; font-family: var(--mono); font-size: 11px; outline: none;" oninput="debouncedPreview()" />
+        </div>
+
+        <div style="display: flex; gap: 12px; margin-bottom: 15px;">
+          <div style="flex: 1;">
+            <label style="display: block; font-size: 9px; color: var(--muted); margin-bottom: 4px; text-transform: uppercase;">Token Budget</label>
+            <input id="ctxBudget" type="number" min="256" max="100000" style="width: 100%; background: var(--surface); border: 1px solid var(--border2); color: var(--text); padding: 8px; font-family: var(--mono); font-size: 11px; outline: none;" onchange="previewContext()" />
+          </div>
+          <div style="flex: 1;">
+            <label style="display: block; font-size: 9px; color: var(--muted); margin-bottom: 4px; text-transform: uppercase;">Pruning Preset Mode</label>
+            <select id="ctxMode" style="width: 100%; background: var(--surface); border: 1px solid var(--border2); color: var(--text); padding: 8px; font-family: var(--mono); font-size: 11px; outline: none;" onchange="previewContext()">
+              <option value="default">Default (Balanced)</option>
+              <option value="conversational">Conversational (Recency heavy)</option>
+              <option value="analytical">Analytical (Semantic & Importance)</option>
+              <option value="creative">Creative (Relation & Random)</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 5px;">
+          <label style="display: block; font-size: 9px; color: var(--muted); margin-bottom: 6px; text-transform: uppercase;">Active Sections</label>
+          <div id="ctxSections" style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+            <label style="display: flex; align-items: center; gap: 8px; font-size: 11px; cursor: pointer; color: var(--text);">
+              <input type="checkbox" value="identity" onchange="previewContext()" /> Identity
+            </label>
+            <label style="display: flex; align-items: center; gap: 8px; font-size: 11px; cursor: pointer; color: var(--text);">
+              <input type="checkbox" value="instructions" onchange="previewContext()" /> Instructions
+            </label>
+            <label style="display: flex; align-items: center; gap: 8px; font-size: 11px; cursor: pointer; color: var(--text);">
+              <input type="checkbox" value="goals" onchange="previewContext()" /> Goals
+            </label>
+            <label style="display: flex; align-items: center; gap: 8px; font-size: 11px; cursor: pointer; color: var(--text);">
+              <input type="checkbox" value="projects" onchange="previewContext()" /> Projects
+            </label>
+            <label style="display: flex; align-items: center; gap: 8px; font-size: 11px; cursor: pointer; color: var(--text);">
+              <input type="checkbox" value="loops" onchange="previewContext()" /> Loops
+            </label>
+            <label style="display: flex; align-items: center; gap: 8px; font-size: 11px; cursor: pointer; color: var(--text);">
+              <input type="checkbox" value="tasks" onchange="previewContext()" /> Tasks
+            </label>
+            <label style="display: flex; align-items: center; gap: 8px; font-size: 11px; cursor: pointer; color: var(--text);">
+              <input type="checkbox" value="preferences" onchange="previewContext()" /> Preferences
+            </label>
+            <label style="display: flex; align-items: center; gap: 8px; font-size: 11px; cursor: pointer; color: var(--text);">
+              <input type="checkbox" value="beliefs" onchange="previewContext()" /> Beliefs
+            </label>
+            <label style="display: flex; align-items: center; gap: 8px; font-size: 11px; cursor: pointer; color: var(--text);">
+              <input type="checkbox" value="people" onchange="previewContext()" /> People
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right panel: Token budget statistics, status & primary actions -->
+      <div style="flex: 1; min-width: 320px; background: var(--surface2); border: 1px solid var(--border); padding: 20px; display: flex; flex-direction: column; justify-content: space-between;">
+        <div>
+          <div style="font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--blue); margin-bottom: 15px; font-weight: bold;">Budget Summary</div>
+          
+          <div style="margin-bottom: 15px;">
+            <div style="display: flex; justify-content: space-between; font-size: 9px; color: var(--muted); margin-bottom: 4px; text-transform: uppercase;">
+              <span>Token Utilization</span>
+              <span id="ctxUtilizationLabel">0 / 4096 (0%)</span>
+            </div>
+            <div style="display: flex; background: var(--surface3); border: 1px solid var(--border); height: 24px; width: 100%; overflow: hidden; position: relative; align-items: stretch;">
+              <div id="pb-static" style="background: var(--amber); width: 0%; transition: width 0.3s;" title="Static context (Identity, Instructions)"></div>
+              <div id="pb-dynamic" style="background: var(--blue); width: 0%; transition: width 0.3s;" title="Dynamic context (Projects, Goals, etc)"></div>
+              <div id="pb-text" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: bold; color: var(--text); text-shadow: 0 1px 2px rgba(0,0,0,0.8); pointer-events: none;">0% used</div>
+            </div>
+            <div style="display: flex; gap: 12px; margin-top: 6px; font-size: 9px; color: var(--muted); flex-wrap: wrap;">
+              <div style="display: flex; align-items: center; gap: 4px;">
+                <div style="width: 8px; height: 8px; background: var(--amber); "></div>
+                <span>Static: <span id="ctxStaticTokens">0</span> t</span>
+              </div>
+              <div style="display: flex; align-items: center; gap: 4px;">
+                <div style="width: 8px; height: 8px; background: var(--blue); "></div>
+                <span>Dynamic: <span id="ctxDynamicTokens">0</span> t</span>
+              </div>
+              <div style="display: flex; align-items: center; gap: 4px;">
+                <div style="width: 8px; height: 8px; background: var(--surface3); border: 1px solid var(--border); "></div>
+                <span>Remaining: <span id="ctxRemainingTokens">4096</span> t</span>
+              </div>
+            </div>
+          </div>
+          
+          <div style="display: flex; gap: 8px; margin-top: 15px; font-size: 11px;">
+            <div style="flex: 1; background: var(--surface); border: 1px solid var(--border); padding: 8px; text-align: center;">
+              <div style="font-size: 16px; font-weight: bold; color: var(--green);" id="ctxPackedCount">0</div>
+              <div style="font-size: 8px; text-transform: uppercase; color: var(--muted); margin-top: 2px;">Packed Items</div>
+            </div>
+            <div style="flex: 1; background: var(--surface); border: 1px solid var(--border); padding: 8px; text-align: center;">
+              <div style="font-size: 16px; font-weight: bold; color: var(--coral);" id="ctxDiscardedCount">0</div>
+              <div style="font-size: 8px; text-transform: uppercase; color: var(--muted); margin-top: 2px;">Pruned Items</div>
+            </div>
+          </div>
+        </div>
+        
+        <div style="display: flex; gap: 10px; margin-top: 20px;">
+          <button class="btn-p" onclick="compileAndCopyCtx()" style="flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 10px;">
+            Compile & Copy
+          </button>
+          <button class="btn" onclick="previewContext()" style="padding: 8px 16px; font-size: 10px;">
+            Refresh
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tabs for Preview / Packed / Discarded -->
+    <div style="margin-bottom: 12px; border-bottom: 1px solid var(--border); display: flex; gap: 4px;">
+      <button class="th-btn active" id="btn-tab-preview" onclick="switchSubTab('preview')">Preview Markdown</button>
+      <button class="th-btn" id="btn-tab-packed" onclick="switchSubTab('packed')">Packed Items (<span id="tab-packed-cnt">0</span>)</button>
+      <button class="th-btn" id="btn-tab-discarded" onclick="switchSubTab('discarded')">Pruned Items (<span id="tab-discarded-cnt">0</span>)</button>
+    </div>
+
+    <div id="subtab-preview" class="subtab-content" style="display: block;">
+      <textarea id="ctxCompiledMarkdown" style="width: 100%; height: 400px; background: var(--term-bg); color: var(--text); border: 1px solid var(--border); padding: 12px; font-family: var(--mono); font-size: 11px; resize: vertical; outline: none; white-space: pre; line-height: 1.5;" readonly placeholder="Compiled context markdown will appear here..."></textarea>
+    </div>
+
+    <div id="subtab-packed" class="subtab-content" style="display: none; max-height: 400px; overflow-y: auto; border: 1px solid var(--border);">
+      <table id="tblPackedItems">
+        <thead>
+          <tr>
+            <th style="width: 120px;">Section</th>
+            <th>Primary Item</th>
+            <th style="width: 80px;">Tokens</th>
+            <th style="width: 80px;">Score</th>
+            <th>Score Breakdown</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- filled dynamically -->
+        </tbody>
+      </table>
+    </div>
+
+    <div id="subtab-discarded" class="subtab-content" style="display: none; max-height: 400px; overflow-y: auto; border: 1px solid var(--border);">
+      <table id="tblDiscardedItems">
+        <thead>
+          <tr>
+            <th style="width: 120px;">Section</th>
+            <th>Primary Item</th>
+            <th style="width: 80px;">Tokens</th>
+            <th style="width: 80px;">Score</th>
+            <th>Score Breakdown</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- filled dynamically -->
+        </tbody>
+      </table>
+    </div>
+  `;
+  
+  // Restore form states
+  document.getElementById('ctxQuery').value = lastCtxQuery;
+  document.getElementById('ctxBudget').value = lastCtxBudget;
+  document.getElementById('ctxMode').value = lastCtxMode;
+  
+  // Set checkboxes
+  const checkboxes = document.querySelectorAll('#ctxSections input[type="checkbox"]');
+  checkboxes.forEach(cb => {
+    cb.checked = lastCtxSections.includes(cb.value);
+  });
+  
+  await previewContext();
+}
+
+async function previewContext() {
+  const queryEl = document.getElementById('ctxQuery');
+  const budgetEl = document.getElementById('ctxBudget');
+  const modeEl = document.getElementById('ctxMode');
+  if (!queryEl || !budgetEl || !modeEl) return;
+  
+  lastCtxQuery = queryEl.value.trim();
+  lastCtxBudget = parseInt(budgetEl.value) || 4096;
+  lastCtxMode = modeEl.value;
+  
+  const sections = [];
+  lastCtxSections = [];
+  document.querySelectorAll('#ctxSections input[type="checkbox"]:checked').forEach(cb => {
+    sections.push(cb.value);
+    lastCtxSections.push(cb.value);
+  });
+  
+  const queryParam = lastCtxQuery ? `&query=${encodeURIComponent(lastCtxQuery)}` : '';
+  const url = `/api/context/preview?budget=${lastCtxBudget}&mode=${lastCtxMode}&sections=${encodeURIComponent(sections.join(','))}${queryParam}`;
+  
+  try {
+    const res = await api(url);
+    if (!res || res.error) {
+      toast('Failed to preview context: ' + (res?.error || 'unknown error'), false);
+      return;
+    }
+    
+    // Update markdown preview
+    document.getElementById('ctxCompiledMarkdown').value = res.markdown || '';
+    
+    // Calculate token allocation
+    const dynamicTokens = (res.packed || []).reduce((acc, item) => acc + (item.tokens || 0), 0);
+    const staticTokens = Math.max(0, (res.tokens || 0) - dynamicTokens);
+    const remainingTokens = Math.max(0, lastCtxBudget - (res.tokens || 0));
+    
+    const staticPct = Math.min(100, (staticTokens / lastCtxBudget) * 100);
+    const dynamicPct = Math.min(100 - staticPct, (dynamicTokens / lastCtxBudget) * 100);
+    const usedPct = Math.round(((res.tokens || 0) / lastCtxBudget) * 100);
+    
+    // Update progress bar
+    document.getElementById('pb-static').style.width = `${staticPct}%`;
+    document.getElementById('pb-dynamic').style.width = `${dynamicPct}%`;
+    document.getElementById('pb-text').innerText = `${res.tokens || 0} / ${lastCtxBudget} tokens (${usedPct}%)`;
+    document.getElementById('ctxUtilizationLabel').innerText = `${res.tokens || 0} / ${lastCtxBudget} (${usedPct}%)`;
+    
+    document.getElementById('ctxStaticTokens').innerText = staticTokens;
+    document.getElementById('ctxDynamicTokens').innerText = dynamicTokens;
+    document.getElementById('ctxRemainingTokens').innerText = remainingTokens;
+    
+    // Update counters
+    const packedCount = (res.packed || []).length;
+    const discardedCount = (res.discarded || []).length;
+    document.getElementById('ctxPackedCount').innerText = packedCount;
+    document.getElementById('ctxDiscardedCount').innerText = discardedCount;
+    document.getElementById('tab-packed-cnt').innerText = packedCount;
+    document.getElementById('tab-discarded-cnt').innerText = discardedCount;
+    
+    // Populate tables
+    renderContextItemsTable('tblPackedItems', res.packed || []);
+    renderContextItemsTable('tblDiscardedItems', res.discarded || []);
+  } catch (err) {
+    console.error('Failed to preview context:', err);
+    toast('Error loading context preview', false);
+  }
+}
+
+function switchSubTab(name) {
+  document.querySelectorAll('.subtab-content').forEach(el => el.style.display = 'none');
+  document.querySelectorAll('[id^="btn-tab-"]').forEach(el => el.classList.remove('active'));
+  
+  const activeContent = document.getElementById('subtab-' + name);
+  const activeBtn = document.getElementById('btn-tab-' + name);
+  if (activeContent) activeContent.style.display = 'block';
+  if (activeBtn) activeBtn.classList.add('active');
+}
+
+function renderContextItemsTable(tableId, items) {
+  const tbody = document.querySelector(`#${tableId} tbody`);
+  if (!tbody) return;
+  
+  if (!items || !items.length) {
+    tbody.innerHTML = '<tr><td colspan="5" class="empty" style="text-align:center; padding: 20px; color: var(--muted);">No items in this category.</td></tr>';
+    return;
+  }
+  
+  let html = '';
+  items.forEach(item => {
+    const sheet = item.sheet_emoji || item.sheet || '';
+    const primary = item.primary_value || '';
+    const tokens = item.tokens || 0;
+    const score = item.scores?.total || 0;
+    
+    const scores = item.scores || {};
+    const breakdown = `Semantic: ${scores.semantic || 0} | Recency: ${scores.recency || 0} | Importance: ${scores.importance || 0} | Relation: ${scores.relation || 0}`;
+    
+    html += `<tr>
+      <td style="font-weight:600; font-size:10px; color:var(--muted);">${sheet}</td>
+      <td title="${primary}" style="max-width:240px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${primary}</td>
+      <td>${tokens} t</td>
+      <td><span class="badge ${score >= 0.5 ? 'b-ok' : score >= 0.3 ? 'b-md' : 'b-lo'}">${score}</span></td>
+      <td style="font-size:9px; color:var(--muted); font-family:var(--mono);" title="${breakdown}">${breakdown}</td>
+    </tr>`;
+  });
+  
+  tbody.innerHTML = html;
+}
+
+async function compileAndCopyCtx() {
+  const queryEl = document.getElementById('ctxQuery');
+  const budgetEl = document.getElementById('ctxBudget');
+  const modeEl = document.getElementById('ctxMode');
+  if (!queryEl || !budgetEl || !modeEl) return;
+  
+  const query = queryEl.value.trim();
+  const budget = parseInt(budgetEl.value) || 4096;
+  const mode = modeEl.value;
+  
+  const sections = [];
+  document.querySelectorAll('#ctxSections input[type="checkbox"]:checked').forEach(cb => {
+    sections.push(cb.value);
+  });
+  
+  try {
+    const res = await api('/api/context/compile', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ query, budget, mode, sections })
+    });
+    
+    if (res && res.markdown) {
+      if (navigator.clipboard) {
+        await navigator.clipboard.writeText(res.markdown);
+      } else {
+        const textarea = document.createElement('textarea');
+        textarea.value = res.markdown;
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+      }
+      toast('Compiled context copied to clipboard!');
+    } else {
+      toast('Failed to compile context: ' + (res?.error || 'unknown error'), false);
+    }
+  } catch (err) {
+    console.error('Failed to compile and copy context:', err);
+    toast('Error copying context', false);
+  }
+}
+
+/* Auto refresh Today */
+setInterval(()=>{if(cur==='today')loadToday();refreshNavCounts();},30000);
+refreshNavCounts();
+
+async function initApp() {
+  try {
+    const status = await api('/api/passkey/status');
+    const lockBtn = document.getElementById('lockBtn');
+    if (status.passkeyEnabled) {
+      if (lockBtn) lockBtn.style.display = 'inline-flex';
+      if (!status.authenticated) {
+        showLockScreen();
+        return;
+      }
+    } else {
+      if (lockBtn) lockBtn.style.display = 'none';
+    }
+  } catch (err) {
+    console.error('Failed to init passkey check', err);
+  }
+  load('today');
+}
+initApp();
+</script>
+</body>
+</html>

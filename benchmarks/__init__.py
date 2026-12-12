@@ -1,1 +1,1 @@
-"""OpenYantra performance and latency benchmarks."""
+"""Oyantra performance and latency benchmarks."""

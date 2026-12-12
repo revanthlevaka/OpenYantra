@@ -1,19 +1,19 @@
-# OpenYantra Deployment Guide -- v7.1.0
+# Oyantra Deployment Guide -- v1.0.0
 
-> OpenYantra Engine · Gateway Proxy (:7332) · Ambient Menubar · Desktop HUD · MCP Server · Git Mesh · LangChain · CrewAI · SQLite WAL · Passkey Lock
+> Oyantra Engine · Gateway Proxy (:7332) · Ambient Menubar · Desktop HUD · MCP Server · Git Mesh · LangChain · CrewAI · SQLite WAL · Passkey Lock
 
 ## 1. Installation
 
 ```bash
 # macOS / Linux (Self-contained)
-curl -sSL https://raw.githubusercontent.com/revanthlevaka/OpenYantra/main/install.sh | bash
+curl -sSL https://raw.githubusercontent.com/revanthlevaka/Oyantra/main/install.sh | bash
 
 # Windows (PowerShell)
-irm https://raw.githubusercontent.com/revanthlevaka/OpenYantra/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/revanthlevaka/Oyantra/main/install.ps1 | iex
 
 # Manual pip install
-git clone https://github.com/revanthlevaka/OpenYantra.git
-cd OpenYantra
+git clone https://github.com/revanthlevaka/Oyantra.git
+cd Oyantra
 pip install -e ".[full]"
 ```
 
@@ -51,7 +51,7 @@ yantra mcp setup --client claude
 yantra mcp setup --client cursor
 ```
 
-After running, restart Claude Desktop or Cursor to immediately access OpenYantra memory tools (`yantra_search`, `yantra_get_sheet`, `yantra_request_write`, etc.).
+After running, restart Claude Desktop or Cursor to immediately access Oyantra memory tools (`yantra_search`, `yantra_get_sheet`, `yantra_request_write`, etc.).
 
 ---
 
@@ -75,7 +75,7 @@ yantra dream --dry-run
 
 ## 5. Bi-Directional Obsidian Vault Sync
 
-Keep your Obsidian notes and OpenYantra ledger in sync:
+Keep your Obsidian notes and Oyantra ledger in sync:
 
 ```bash
 # Bi-directional sync (imports checkbox changes, re-exports notes)
@@ -84,7 +84,7 @@ yantra vault sync ~/my_vault
 # Export only
 yantra vault export ~/my_vault
 
-# Import only (detects checked - [x] tasks and resolves them in OpenYantra)
+# Import only (detects checked - [x] tasks and resolves them in Oyantra)
 yantra vault import ~/my_vault
 ```
 
@@ -120,31 +120,31 @@ Interactive keyboard shortcuts: `[i]` Quick Capture, `[d]` Run Dream, `[h]` Laun
 
 ### LangChain Integration:
 ```python
-from openyantra import OpenYantra
-from openyantra.adapters.langchain import OpenYantraChatMessageHistory, OpenYantraRetriever
+from oyantra import Oyantra
+from oyantra.adapters.langchain import OyantraChatMessageHistory, OyantraRetriever
 
-oy = OpenYantra("~/openyantra/chitrapat.ods")
+oy = Oyantra("~/oyantra/chitrapat.ods")
 
 # Chat History
-history = OpenYantraChatMessageHistory(oy, session_id="session_42")
+history = OyantraChatMessageHistory(oy, session_id="session_42")
 history.add_user_message("Let's refactor the database schema")
 history.add_ai_message("I suggest enabling WAL mode")
 history.flush_to_session_log()
 
 # Semantic Retriever
-retriever = OpenYantraRetriever(oy, top_k=5)
+retriever = OyantraRetriever(oy, top_k=5)
 docs = retriever.invoke("What are my core architectural beliefs?")
 ```
 
 ### CrewAI Multi-Agent Memory:
 ```python
-from openyantra import OpenYantra
-from openyantra.adapters.crewai import OpenYantraCrewMemory
+from oyantra import Oyantra
+from oyantra.adapters.crewai import OyantraCrewMemory
 
-oy = OpenYantra("~/openyantra/chitrapat.ods")
-memory = OpenYantraCrewMemory(oy, agent_name="ResearchAnalyst")
+oy = Oyantra("~/oyantra/chitrapat.ods")
+memory = OyantraCrewMemory(oy, agent_name="ResearchAnalyst")
 
-# Agent saves discovery directly into OpenYantra
+# Agent saves discovery directly into Oyantra
 memory.save("QuantumSync reached 99.9% fault tolerance", metadata={"type": "project", "domain": "Core"})
 ```
 
@@ -158,7 +158,7 @@ Create `/etc/systemd/system/yantra-proxy.service`:
 
 ```ini
 [Unit]
-Description=OpenYantra Transparent Memory Gateway (:7332)
+Description=Oyantra Transparent Memory Gateway (:7332)
 After=network.target
 
 [Service]

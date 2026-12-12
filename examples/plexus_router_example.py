@@ -1,12 +1,12 @@
 """
 examples/plexus_router_example.py -- External Routing Adapter Example (Plexus / Apical Arbor)
 
-Demonstrates how to connect an external low-latency routing layer to OpenYantra
+Demonstrates how to connect an external low-latency routing layer to Oyantra
 via the VidyaKosha.set_external_router() hook.
 """
 
 from typing import List, Dict, Optional
-from openyantra.core import OpenYantra, SHEET_TASKS, SHEET_BELIEFS, SHEET_OPEN_LOOPS
+from oyantra.core import Oyantra, SHEET_TASKS, SHEET_BELIEFS, SHEET_OPEN_LOOPS
 
 
 class MockPlexusRouter:
@@ -41,17 +41,17 @@ class MockPlexusRouter:
         if matched_sheets:
             return [{"sheet": s, "score": 0.99 - (i * 0.05)} for i, s in enumerate(matched_sheets[:top_k])]
 
-        return None  # Triggers graceful fallback to OpenYantra's internal centroid router
+        return None  # Triggers graceful fallback to Oyantra's internal centroid router
 
 
 def main():
-    print("\nOpenYantra External Router Integration Example")
-    oy = OpenYantra("~/openyantra/chitrapat.ods")
+    print("\n🔌 Oyantra External Router Integration Example")
+    oy = Oyantra("~/oyantra/chitrapat.ods")
 
     # 1. Instantiate the external router
     plexus = MockPlexusRouter()
 
-    # 2. Hook into OpenYantra's VidyaKosha routing pipeline
+    # 2. Hook into Oyantra's VidyaKosha routing pipeline
     oy.set_external_router(plexus.route)
     print("  ✓ External router successfully attached to VidyaKosha hook.")
 

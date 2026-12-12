@@ -1,0 +1,5 @@
+language = "C"
+include_guard = "OYANTRA_FFI_H"
+cpp_compat = true
+tab_width = 4
+style = "both"
